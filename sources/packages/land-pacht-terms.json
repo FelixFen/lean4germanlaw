@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 1,
+  "id": "land-pacht-terms",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.LandPachtTerms",
+  "limits": [
+    "Das Ende mit Zeitablauf setzt den wirksam vereinbarten Ablauf der festen Pachtzeit und den Ausschluss einschlägiger Verlängerungsgründe voraus. Die Anfrage muss bei laufender Pacht zugehen. Eine rechtlich feststehende vorzeitige Beendigung sperrt die Verlängerung nach § 594.",
+    "Bei § 594 Satz 4 sind vollständige Voraussetzungen und kumulativ fehlende Voraussetzungen unmittelbar geprüft. Bei allein fehlendem Hinweis oder allein verfehltem drittletztem Pachtjahr bleibt die Rechtsfolge ohne fallbezogene Beurteilung offen.",
+    "Die Schriftform der konkret bezeichneten Einzelerklärungen und die Textform einer kürzeren Fristvereinbarung werden ausdrücklich beurteilt. Die Feiertags- und Werktagsbefunde betreffen die jeweilige gesetzliche Frist und den maßgeblichen Ort.",
+    "Für § 594b wird die Dauer anhand des wirksam vereinbarten Beginns, des Endes und der bestimmten Dreißigjahresgrenze geprüft. Lebenszeitpacht ist eine gesonderte rechtliche Einordnung.",
+    "Berufsunfähigkeit nach den Vorschriften der gesetzlichen Rentenversicherung und Bewirtschaftungsgewähr durch den vorgeschlagenen Dritten bleiben ausdrückliche Beurteilungen."
+  ],
+  "sections": [
+    {
+      "paragraph": "594",
+      "xmlDocumentId": "BJNR001950896BJNE060903377",
+      "sha256": "7390018dcdafc3248dad8bb33fe202f15fc20bb605cd74fd21ac6a15889dea9c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.594.1.1.fixed-time-expiry",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Pachtverhältnis endet mit dem Ablauf der Zeit, für die es eingegangen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtTerms.FixedTerm.expired",
+            "GermanLegalLean.BGB.LandPachtTerms.RenewalReview.endedByExpiry",
+            "GermanLegalLean.BGB.LandPachtTerms.renewalFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtTerms.Examples.renewalDependsOnIndividualInquiryAndRefusalConditions"
+          ],
+          "caseIds": [
+            "LPT-FESTE-DAUER-ABGELAUFEN",
+            "LPT-SCHWEIGEN-AUF-ANFRAGE"
+          ],
+          "premises": [
+            "Zeitablauf der rechtlich wirksamen festen Dauer sowie geprüfte Verlängerungsgründe."
+          ]
+        },
+        {
+          "id": "bgb.594.1.2.indefinite-continuation-after-qualified-inquiry",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Es verlängert sich bei Pachtverträgen, die auf mindestens drei Jahre geschlossen worden sind, auf unbestimmte Zeit,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtTerms.FixedTerm.atLeastYears",
+            "GermanLegalLean.BGB.LandPachtTerms.RenewalReview.noTimelyRefusal",
+            "GermanLegalLean.BGB.LandPachtTerms.RenewalReview.renewed",
+            "GermanLegalLean.BGB.LandPachtTerms.renewalFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtTerms.Examples.renewalDependsOnIndividualInquiryAndRefusalConditions"
+          ],
+          "caseIds": [
+            "LPT-SCHWEIGEN-AUF-ANFRAGE",
+            "LPT-ANFRAGE-NACH-PACHTENDE",
+            "LPT-PACHTENDE-NACH-ANFRAGE",
+            "LPT-ABLEHNUNG-FRISTGERECHT",
+            "LPT-ABLEHNUNG-VERSPAETET"
+          ],
+          "premises": [
+            "Mindestvertragszeit, wirksame Anfrage bei laufender Pacht und drei Monate ohne rechtlich wirksame Ablehnung. Eine feststehende vorzeitige Beendigung wird berücksichtigt."
+          ]
+        },
+        {
+          "id": "bgb.594.1.3.inquiry-and-refusal-in-writing",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Anfrage und die Ablehnung bedürfen der schriftlichen Form.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtTerms.Declaration.formMet",
+            "GermanLegalLean.BGB.LandPachtTerms.RenewalReview.validInquiry",
+            "GermanLegalLean.BGB.LandPachtTerms.RenewalReview.noTimelyRefusal",
+            "GermanLegalLean.BGB.LandPachtTerms.renewalFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtTerms.Examples.renewalDependsOnIndividualInquiryAndRefusalConditions"
+          ],
+          "caseIds": [
+            "LPT-SCHWEIGEN-AUF-ANFRAGE",
+            "LPT-ABLEHNUNG-OHNE-SCHRIFTFORM",
+            "LPT-ANFRAGE-OHNE-SCHRIFTFORM"
+          ],
+          "premises": [
+            "Schriftform wird für Anfrage und Ablehnung jeweils für die betreffende Erklärung beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.594.1.4.notice-of-effect-and-third-last-year",
+          "absatz": null,
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Die Anfrage ist ohne Wirkung, wenn in ihr nicht auf die Folge der Nichtbeachtung ausdrücklich hingewiesen wird und wenn sie nicht innerhalb des drittletzten Pachtjahrs gestellt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtTerms.RenewalReview.inThirdLastYear",
+            "GermanLegalLean.BGB.LandPachtTerms.RenewalReview.contentAndYear",
+            "GermanLegalLean.BGB.LandPachtTerms.renewalFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtTerms.Examples.renewalDependsOnIndividualInquiryAndRefusalConditions"
+          ],
+          "caseIds": [
+            "LPT-SCHWEIGEN-AUF-ANFRAGE",
+            "LPT-NUR-HINWEIS-FEHLT",
+            "LPT-BEIDE-VORAUSSETZUNGEN-FEHLEN"
+          ],
+          "premises": [
+            "Ausdrücklicher Hinweis und Zugang im drittletzten Pachtjahr. Einzelne fehlende Voraussetzung bleibt eine offene Rechtsfrage ohne zugeordnete Beurteilung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "594a",
+      "xmlDocumentId": "BJNR001950896BJNE235504125",
+      "sha256": "d0a670b70089ded138c1d6da8ab4b3e3ed8c13e3d8f490611172755b817db85a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.594a.1.1.third-workday-for-next-pacht-year-end",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "spätestens am dritten Werktag eines Pachtjahrs für den Schluss des nächsten Pachtjahrs kündigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtTerms.PachtNotice.byThirdWorkday",
+            "GermanLegalLean.BGB.LandPachtTerms.PachtNotice.ordinary",
+            "GermanLegalLean.BGB.LandPachtTerms.ordinaryFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtTerms.Examples.statutoryNoticeComputesDifferentWorkdayWindowsAndUsesDistinctForms"
+          ],
+          "caseIds": [
+            "LPT-DRITTER-WERKTAG",
+            "LPT-KUERZERE-FRIST"
+          ],
+          "premises": [
+            "Unbestimmte Pachtzeit, Jahrgrenzen, Erklärung und rechtlich maßgebliche Werktage."
+          ]
+        },
+        {
+          "id": "bgb.594a.1.2.calendar-year-where-pacht-year-in-doubt",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Im Zweifel gilt das Kalenderjahr als Pachtjahr.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtTerms.PachtYearBasis.matches",
+            "GermanLegalLean.BGB.LandPachtTerms.ordinaryFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtTerms.Examples.statutoryNoticeComputesDifferentWorkdayWindowsAndUsesDistinctForms"
+          ],
+          "caseIds": [
+            "LPT-DRITTER-WERKTAG",
+            "LPT-KALENDERJAHR-OFFEN"
+          ],
+          "premises": [
+            "Kalenderjahrroute setzt nach Prüfung Zweifel an abweichender Bestimmung des Pachtjahres voraus."
+          ]
+        },
+        {
+          "id": "bgb.594a.1.3.shorter-agreed-notice-in-text-form",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Vereinbarung einer kürzeren Frist bedarf der Textform.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtTerms.ShorterAgreement.formMet",
+            "GermanLegalLean.BGB.LandPachtTerms.ShorterAgreement.permits",
+            "GermanLegalLean.BGB.LandPachtTerms.ordinaryFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtTerms.Examples.statutoryNoticeComputesDifferentWorkdayWindowsAndUsesDistinctForms"
+          ],
+          "caseIds": [
+            "LPT-KUERZERE-FRIST",
+            "LPT-KUERZERE-FRIST-OHNE-TEXTFORM"
+          ],
+          "premises": [
+            "Rechtsgeschäftlich vereinbarte verkürzte Frist und Textform der Vereinbarung."
+          ]
+        },
+        {
+          "id": "bgb.594a.2.1.extraordinary-notice-by-third-workday-of-last-half-year",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sie hat spätestens am dritten Werktag des halben Jahres zu erfolgen, mit dessen Ablauf die Pacht enden soll.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtTerms.PachtNotice.byThirdWorkday",
+            "GermanLegalLean.BGB.LandPachtTerms.PachtNotice.extraordinary",
+            "GermanLegalLean.BGB.LandPachtTerms.DisabilityReview.permits",
+            "GermanLegalLean.BGB.LandPachtTerms.disabilityFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtTerms.Examples.statutoryNoticeComputesDifferentWorkdayWindowsAndUsesDistinctForms"
+          ],
+          "caseIds": [
+            "LPT-BERUFSUNFAEHIGKEIT",
+            "LPT-DRITTER-UNGEEIGNET"
+          ],
+          "premises": [
+            "Gesetzlicher Sondergrund, genau das Ende des betroffenen Pachtjahres und dritter rechtlicher Werktag seines letzten Halbjahres."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "594b",
+      "xmlDocumentId": "BJNR001950896BJNE235602377",
+      "sha256": "41987a1d83002a0cd2ce5b7821746d61360b3a22e353c273b14b82fb4ebe855d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.594b.1.1.notice-after-thirty-years-for-longer-contract",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann nach 30 Jahren jeder Vertragsteil das Pachtverhältnis spätestens am dritten Werktag eines Pachtjahrs für den Schluss des nächsten Pachtjahrs kündigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtTerms.PachtNotice.afterThirtyYears",
+            "GermanLegalLean.BGB.LandPachtTerms.extendedFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtTerms.Examples.longFixedPachtAndLifetimeExceptionHaveTheirOwnScope"
+          ],
+          "caseIds": [
+            "LPT-NACH-DREISSIG-JAHREN",
+            "LPT-VERTRAG-GENAU-DREISSIG-JAHRE"
+          ],
+          "premises": [
+            "Vereinbarte Dauer mehr als dreißig Jahre. Seit Pachtbeginn sind bei Zugang dreißig Jahre verstrichen."
+          ]
+        },
+        {
+          "id": "bgb.594b.1.2.no-thirty-year-notice-for-life-lease",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Kündigung ist nicht zulässig, wenn der Vertrag für die Lebenszeit des Verpächters oder des Pächters geschlossen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtTerms.PachtNotice.afterThirtyYears",
+            "GermanLegalLean.BGB.LandPachtTerms.extendedFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtTerms.Examples.longFixedPachtAndLifetimeExceptionHaveTheirOwnScope"
+          ],
+          "caseIds": [
+            "LPT-LEBENSZEITPACHT",
+            "LPT-NACH-DREISSIG-JAHREN"
+          ],
+          "premises": [
+            "Pacht wurde nach ausdrücklicher Rechtsbeurteilung für die Lebenszeit einer Vertragspartei geschlossen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "594c",
+      "xmlDocumentId": "BJNR001950896BJNE235703377",
+      "sha256": "b1e6a923018860d388abc1088afa442dbfac1ce60c8802bc39805b704295f783",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.594c.1.1.tenant-disability-and-refusal-of-qualified-third-user",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn der Verpächter der Überlassung der Pachtsache zur Nutzung an einen Dritten, der eine ordnungsmäßige Bewirtschaftung gewährleistet, widerspricht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtTerms.DisabilityReview.ground",
+            "GermanLegalLean.BGB.LandPachtTerms.DisabilityReview.permits",
+            "GermanLegalLean.BGB.LandPachtTerms.disabilityFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtTerms.Examples.professionalDisabilityRequiresPensionCriterionObjectionAndSuitableThirdUser"
+          ],
+          "caseIds": [
+            "LPT-BERUFSUNFAEHIGKEIT",
+            "LPT-DRITTER-UNGEEIGNET"
+          ],
+          "premises": [
+            "Voraussetzungen der gesetzlichen Rentenversicherung, Gewähr durch den bezeichneten Dritten und gerade dagegen gerichteter Widerspruch."
+          ]
+        },
+        {
+          "id": "bgb.594c.1.2.invalid-departure-from-disability-rule",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Eine abweichende Vereinbarung ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtTerms.disabilityClause",
+            "GermanLegalLean.BGB.LandPachtTerms.disabilityFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtTerms.Examples.professionalDisabilityRequiresPensionCriterionObjectionAndSuitableThirdUser"
+          ],
+          "caseIds": [
+            "LPT-BERUFSUNFAEHIGKEIT",
+            "LPT-DRITTER-UNGEEIGNET"
+          ],
+          "premises": [
+            "Die konkret vereinbarte Klausel weicht vom gesetzlichen Kündigungsrecht nach Satz 1 ab."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "594f",
+      "xmlDocumentId": "BJNR001950896BJNE236002377",
+      "sha256": "7ba89946a0c1c3944f5f23a88a9c00231130d34b7bd9750a63d9907f95b538ba",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.594f.1.1.notice-must-be-in-writing",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Kündigung bedarf der schriftlichen Form.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtTerms.Declaration.formMet",
+            "GermanLegalLean.BGB.LandPachtTerms.PachtNotice.written",
+            "GermanLegalLean.BGB.LandPachtTerms.PachtNotice.partyWriting",
+            "GermanLegalLean.BGB.LandPachtTerms.ordinaryFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtTerms.Examples.statutoryNoticeComputesDifferentWorkdayWindowsAndUsesDistinctForms"
+          ],
+          "caseIds": [
+            "LPT-DRITTER-WERKTAG",
+            "LPT-KUENDIGUNG-OHNE-SCHRIFTFORM"
+          ],
+          "premises": [
+            "Schriftform und Zurechnung derselben Kündigungserklärung sind belegt."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Der konsolidierte Wortlaut und seine zeitliche Anwendung auf den konkreten Sachverhalt werden jeweils ausdrücklich zugrunde gelegt.",
+      "promulgationEvidence": "Das amtliche konsolidierte Archiv belegt den Wortlaut. Die historische Geltung eines Übergangsfalls bedarf gesonderter Prüfung.",
+      "sections": [
+        {
+          "paragraph": "126",
+          "xmlDocumentId": "BJNR001950896BJNE011704129",
+          "sha256": "dce45ffdc9ca9724e52d7e3931603e94eb136b69538b6faa3910a202a2079b49",
+          "pinpoint": "Gesetzliche Schriftform einschließlich zugelassener Ersatzformen.",
+          "usedBy": [
+            "bgb.594.1.3.inquiry-and-refusal-in-writing",
+            "bgb.594f.1.1.notice-must-be-in-writing"
+          ]
+        },
+        {
+          "paragraph": "126b",
+          "xmlDocumentId": "BJNR001950896BJNE249403360",
+          "sha256": "4f1a90d3f0584930a826c25e9b1c0389ad69feb6629534d600305e8c6e50b39d",
+          "pinpoint": "Gesetzliche Textform.",
+          "usedBy": [
+            "bgb.594a.1.3.shorter-agreed-notice-in-text-form"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Fristbeginn je nach rechtlich bestimmtem Ereignis oder Tagesbeginn.",
+          "usedBy": [
+            "bgb.594.1.2.indefinite-continuation-after-qualified-inquiry",
+            "bgb.594b.1.1.notice-after-thirty-years-for-longer-contract"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Zeitpunkt des Fristendes, einschließlich fehlenden entsprechenden Kalendertags.",
+          "usedBy": [
+            "bgb.594.1.2.indefinite-continuation-after-qualified-inquiry",
+            "bgb.594b.1.1.notice-after-thirty-years-for-longer-contract"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Berücksichtigung von Samstag, Sonntag und staatlich anerkannten Feiertagen bei Erklärungsfrist.",
+          "usedBy": [
+            "bgb.594.1.2.indefinite-continuation-after-qualified-inquiry"
+          ]
+        }
+      ]
+    }
+  ]
+}

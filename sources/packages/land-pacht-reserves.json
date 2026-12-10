@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "land-pacht-reserves",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.LandPachtReserves",
+  "limits": [
+    "Betriebspacht sowie der tatsächlich verfügbare Bestand und der rechtlich beurteilte Bedarf bis zur nächsten Ernte werden demselben Erzeugnis und Zeitpunkt zugeordnet. Die gesetzlich zurückzulassende Menge ist durch den vorhandenen Bestand begrenzt.",
+    "Die Anfangsübernahme oder ihr vollständiges Fehlen wird zum rechtlichen Pachtbeginn festgestellt. Die Mehrmenge folgt aus dem Vergleich der gesetzlich zurückzulassenden und übernommenen Mengen in vergleichbaren Einheiten. Bessere Beschaffenheit ist ein eigenständig zugeordneter Befund.",
+    "Der mögliche Wertersatz bezieht sich ausschließlich auf gesetzlich erforderliche Mehrmenge oder bessere Beschaffenheit. Tatsächliche Rücklassung und rechtlich beurteilte Höhe der Wertdifferenz werden eigenständig geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "596b",
+      "xmlDocumentId": "BJNR001950896BJNE236303377",
+      "sha256": "2895c85700324b7a82c71807a27f64d5ac544fe03112b3dafd40c2c759a6681b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.596b.1.1.leave-available-products-needed-through-next-harvest",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "von den bei Beendigung des Pachtverhältnisses vorhandenen landwirtschaftlichen Erzeugnissen so viel zurückzulassen, wie zur Fortführung der Wirtschaft bis zur nächsten Ernte nötig ist, auch wenn er bei Beginn des Pachtverhältnisses solche Erzeugnisse nicht übernommen hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtReserves.FarmReserve.requiredUnits",
+            "GermanLegalLean.BGB.LandPachtReserves.FarmReserve.owed",
+            "GermanLegalLean.BGB.LandPachtReserves.StockLeft.fulfilled",
+            "GermanLegalLean.BGB.LandPachtReserves.reserveFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtReserves.Examples.reserve_quantity_uses_business_scope_available_stock_and_need_through_harvest"
+          ],
+          "caseIds": [
+            "LPSR-KEINE-ANFANGSUEBERNAHME",
+            "LPSR-VORHANDENER-BESTAND-UNTER-BEDARF",
+            "LPSR-EINZELNE-FLAECHE"
+          ],
+          "premises": [
+            "Betriebspacht, rechtliche Beendigung, vorhandene landwirtschaftliche Erzeugnisse und ermittelter Bedarf bis zur nächsten Ernte. Ob anfangs Erzeugnisse übernommen wurden, ist für die Pflicht unerheblich."
+          ]
+        },
+        {
+          "id": "bgb.596b.2.1.reimbursement-for-required-excess-quantity-or-quality",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit der Pächter nach Absatz 1 Erzeugnisse in größerer Menge oder besserer Beschaffenheit zurückzulassen verpflichtet ist, als er bei Beginn des Pachtverhältnisses übernommen hat, kann er vom Verpächter Ersatz des Wertes verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtReserves.InitialStock.verified",
+            "GermanLegalLean.BGB.LandPachtReserves.StockSurplus.extraUnits",
+            "GermanLegalLean.BGB.LandPachtReserves.StockSurplus.eligible",
+            "GermanLegalLean.BGB.LandPachtReserves.ReserveValuation.payable",
+            "GermanLegalLean.BGB.LandPachtReserves.reserveFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtReserves.Examples.reimbursement_compares_actual_initial_stock_and_the_legally_required_retained_stock"
+          ],
+          "caseIds": [
+            "LPSR-KEINE-ANFANGSUEBERNAHME",
+            "LPSR-FREIWILLIGE-MEHRMENGE",
+            "LPSR-BESSERE-BESCHAFFENHEIT",
+            "LPSR-ZU-VIEL-BEWERTET",
+            "LPSR-ANFANGSBESTAND-ANDERE-EINHEIT"
+          ],
+          "premises": [
+            "Vergleichbare Mengen und beurteilte Qualität desselben Erzeugnisses. Eine Bewertung des Ersatzumfangs ist an die pflichtgemäße Mehrmenge oder bessere Beschaffenheit gebunden."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Der konsolidierte Wortlaut und seine zeitliche Anwendung auf den konkreten Sachverhalt werden jeweils ausdrücklich zugrunde gelegt.",
+      "promulgationEvidence": "Das amtliche konsolidierte Archiv belegt den Wortlaut. Die historische Geltung eines Übergangsfalls bedarf gesonderter Prüfung.",
+      "sections": [
+        {
+          "paragraph": "585",
+          "xmlDocumentId": "BJNR001950896BJNE060004377",
+          "sha256": "ded6eac70bc2022def8a5a166ae89ed2a768ba0a48aeba399c0a49755e3243b5",
+          "pinpoint": "Sachlicher Anwendungsbereich der Landpacht. Die konkrete Betriebspacht ist für § 596b ausdrücklich festgestellt.",
+          "usedBy": [
+            "bgb.596b.1.1.leave-available-products-needed-through-next-harvest"
+          ]
+        },
+        {
+          "paragraph": "596",
+          "xmlDocumentId": "BJNR001950896BJNE061103377",
+          "sha256": "6f6ef219e7dad83b3a90a32e6bab0878113fa54d43a4b4f0b760150944f062a8",
+          "pinpoint": "Absatz 1 zur Rückgabe nach rechtlichem Pachtende. Die betriebliche Rücklassung wird zusätzlich gesondert geprüft.",
+          "usedBy": [
+            "bgb.596b.1.1.leave-available-products-needed-through-next-harvest"
+          ]
+        }
+      ]
+    }
+  ]
+}

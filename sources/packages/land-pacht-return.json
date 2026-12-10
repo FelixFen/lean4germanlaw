@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "id": "land-pacht-return",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.LandPachtReturn",
+  "limits": [
+    "Rechtliches Pachtende, Rückgabe und der Zustand ordnungsmäßiger Bewirtschaftung bis zur Rückgabe sind getrennte Befunde. Widersprechende Enddaten in Pachtakte und Beendigungsnachweis bleiben streitig. Die abhängigen zeitlichen Berechnungen verwenden erst ein feststehendes Ende. Die Drittüberlassung wird derselben Pachtsache und einem bezeichneten Nutzer zugeordnet.",
+    "Ernte-, Holz- und Aufwendungsbeträge werden für die bezeichnete Menge übernommen. Der Erntewert enthält eine angemessene Berücksichtigung des Ernterisikos. Die nur jahreszeitlich bedingte Nichtfeststellbarkeit des Werts führt für die konkret bezeichnete Ernte zu einer gesonderten Aufwendungsprüfung.",
+    "Für vorgesehenes, noch nicht eingeschlagenes Holz ist der Verweis auf Absatz 1 modelliert. Beim Überhieb werden vergleichbare normale und tatsächlich entnommene Mengen voneinander abgezogen und der Wert der Mehrmenge geprüft.",
+    "Die vereinbarte Pacht als Entschädigung bezieht sich auf den festgestellten Vorenthaltungszeitraum ab rechtlichem Pachtende bis längstens zur Rückgabe. Weitere Schäden müssen eigenständig feststehen und rechtlich zugeordnet sein."
+  ],
+  "sections": [
+    {
+      "paragraph": "596",
+      "xmlDocumentId": "BJNR001950896BJNE061103377",
+      "sha256": "6f6ef219e7dad83b3a90a32e6bab0878113fa54d43a4b4f0b760150944f062a8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.596.1.1.return-in-condition-of-continued-proper-management",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Pachtsache nach Beendigung des Pachtverhältnisses in dem Zustand zurückzugeben, der einer bis zur Rückgabe fortgesetzten ordnungsmäßigen Bewirtschaftung entspricht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtReturn.ReturnContext.ended",
+            "GermanLegalLean.BGB.LandPachtReturn.ReturnReview.owed",
+            "GermanLegalLean.BGB.LandPachtReturn.ReturnReview.returned",
+            "GermanLegalLean.BGB.LandPachtReturn.ReturnReview.inProperCondition",
+            "GermanLegalLean.BGB.LandPachtReturn.returnFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtReturn.Examples.returnDutyConditionAndThirdPartyAreIndependentOfTenantRetentionClaim",
+            "GermanLegalLean.BGB.LandPachtReturn.Examples.contraryPachtEndRecordsLeaveReturnHarvestAndWithholdingDisputed"
+          ],
+          "caseIds": [
+            "LPR-RUECKGABE-ORDNUNGSGEMAESS",
+            "LPR-ZUSTAND-NICHT-ORDNUNGSGEMAESS",
+            "LPR-RECHTLICHES-PACHTENDE-STREITIG"
+          ],
+          "premises": [
+            "Beendigung genau dieser Pacht und getrennte Prüfung von Rückgabe und Sollzustand."
+          ]
+        },
+        {
+          "id": "bgb.596.2.1.no-retention-of-land-for-claims-against-lessor",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Dem Pächter steht wegen seiner Ansprüche gegen den Verpächter ein Zurückbehaltungsrecht am Grundstück nicht zu.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtReturn.RetentionDemand.excluded",
+            "GermanLegalLean.BGB.LandPachtReturn.returnFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtReturn.Examples.returnDutyConditionAndThirdPartyAreIndependentOfTenantRetentionClaim"
+          ],
+          "caseIds": [
+            "LPR-RUECKGABE-ORDNUNGSGEMAESS",
+            "LPR-FORDERUNG-GEGEN-FREMDE-PERSON"
+          ],
+          "premises": [
+            "An diesem Grundstück geltend gemachte Zurückbehaltung stützt sich auf Ansprüche des Pächters gegen den Verpächter."
+          ]
+        },
+        {
+          "id": "bgb.596.3.1.lessor-may-demand-return-from-third-user",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann der Verpächter die Sache nach Beendigung des Pachtverhältnisses auch von dem Dritten zurückfordern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtReturn.ThirdUse.lessorMayRecover",
+            "GermanLegalLean.BGB.LandPachtReturn.returnFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtReturn.Examples.returnDutyConditionAndThirdPartyAreIndependentOfTenantRetentionClaim"
+          ],
+          "caseIds": [
+            "LPR-RUECKGABE-ORDNUNGSGEMAESS",
+            "LPR-FORDERUNG-GEGEN-FREMDE-PERSON"
+          ],
+          "premises": [
+            "Der Pächter hat genau die beanspruchte Pachtsache dem bezeichneten Dritten zur Nutzung überlassen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "596a",
+      "xmlDocumentId": "BJNR001950896BJNE236202377",
+      "sha256": "d6cab424ed3df90b1d500ad5019cb25ece24dedcc05f3159f4662dc261de34f9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.596a.1.1.value-of-unseparated-fruits-at-early-end",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "den Wert der noch nicht getrennten, jedoch nach den Regeln einer ordnungsmäßigen Bewirtschaftung vor dem Ende des Pachtjahrs zu trennenden Früchte zu ersetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtReturn.EarlyEnd.beforePachtYearEnd",
+            "GermanLegalLean.BGB.LandPachtReturn.CropReview.preciselyEligible",
+            "GermanLegalLean.BGB.LandPachtReturn.HarvestFile.valueOwed",
+            "GermanLegalLean.BGB.LandPachtReturn.harvestFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtReturn.Examples.fruitsRequireEarlyEndProperHarvestDateAndRiskOrProvedSeasonalIndeterminacy",
+            "GermanLegalLean.BGB.LandPachtReturn.Examples.contraryPachtEndRecordsLeaveReturnHarvestAndWithholdingDisputed"
+          ],
+          "caseIds": [
+            "LPR-FRUECHTE-MIT-ERNTERISIKO",
+            "LPR-NIEMALS-VOR-JAHRESENDE-MASSGEBLICH",
+            "LPR-RECHTLICHES-PACHTENDE-STREITIG"
+          ],
+          "premises": [
+            "Vorzeitiges Ende im konkret maßgeblichen Pachtjahr, noch nicht getrennte Früchte und rechtzeitige Ernte bei ordnungsmäßiger Bewirtschaftung."
+          ]
+        },
+        {
+          "id": "bgb.596a.1.2.allowance-for-harvest-risk",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dabei ist das Ernterisiko angemessen zu berücksichtigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtReturn.CashValuation.applies",
+            "GermanLegalLean.BGB.LandPachtReturn.HarvestFile.valueOwed",
+            "GermanLegalLean.BGB.LandPachtReturn.harvestFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtReturn.Examples.fruitsRequireEarlyEndProperHarvestDateAndRiskOrProvedSeasonalIndeterminacy"
+          ],
+          "caseIds": [
+            "LPR-FRUECHTE-MIT-ERNTERISIKO",
+            "LPR-ERNTERISIKO-UEBERGANGEN"
+          ],
+          "premises": [
+            "Bewertung derselben Früchte am rechtlichen Pachtende mit angemessener Einbeziehung des Ernteausfallrisikos."
+          ]
+        },
+        {
+          "id": "bgb.596a.2.1.proper-costs-if-value-is-seasonally-unascertainable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so hat der Verpächter dem Pächter die Aufwendungen auf diese Früchte insoweit zu ersetzen, als sie einer ordnungsmäßigen Bewirtschaftung entsprechen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtReturn.AssessedExpenses.applies",
+            "GermanLegalLean.BGB.LandPachtReturn.CashValuation.endDateMatches",
+            "GermanLegalLean.BGB.LandPachtReturn.HarvestFile.costsOwed",
+            "GermanLegalLean.BGB.LandPachtReturn.harvestFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtReturn.Examples.fruitsRequireEarlyEndProperHarvestDateAndRiskOrProvedSeasonalIndeterminacy"
+          ],
+          "caseIds": [
+            "LPR-JAHRESZEITLICH-WERT-NICHT-ERMITTELBAR",
+            "LPR-KOSTENGRUND-NICHT-JAHRESZEITLICH",
+            "LPR-BEWERTUNG-ZUM-RUECKGABETAG"
+          ],
+          "premises": [
+            "Saisonal bedingte Nichtfeststellbarkeit und konkret ordnungsmäßig auf diese Früchte verwendeter Betrag. Eine für einen anderen Zeitpunkt erstellte Bewertung entscheidet die Feststellbarkeit zum Pachtende nicht."
+          ]
+        },
+        {
+          "id": "bgb.596a.3.1.value-of-planned-uncut-wood",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Absatz 1 gilt auch für das zum Einschlag vorgesehene, aber noch nicht eingeschlagene Holz.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtReturn.UncutTimber.valueOwed",
+            "GermanLegalLean.BGB.LandPachtReturn.timberFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtReturn.Examples.plannedUncutTimberAndExcessCuttingUseDifferentAssessments"
+          ],
+          "caseIds": [
+            "LPR-HOLZ-GEPLANT-UND-UEBERNUTZT",
+            "LPR-HOLZ-NICHT-GEPLANT-UND-KEIN-MEHR-EINSCHLAG"
+          ],
+          "premises": [
+            "Geplanter Einschlag desselben Bestands vor Ablauf des Pachtjahrs bei ordnungsmäßiger Bewirtschaftung, Holz noch vorhanden und rechtlich bestimmter Wert beim vorzeitigen Ende."
+          ]
+        },
+        {
+          "id": "bgb.596a.3.2.value-of-harvest-exceeding-proper-forestry",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "so hat er dem Verpächter den Wert der die normale Nutzung übersteigenden Holzmenge zu ersetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtReturn.ExcessFelling.excess",
+            "GermanLegalLean.BGB.LandPachtReturn.ExcessFelling.basis",
+            "GermanLegalLean.BGB.LandPachtReturn.ExcessFelling.valueOwed",
+            "GermanLegalLean.BGB.LandPachtReturn.timberFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtReturn.Examples.plannedUncutTimberAndExcessCuttingUseDifferentAssessments"
+          ],
+          "caseIds": [
+            "LPR-HOLZ-GEPLANT-UND-UEBERNUTZT",
+            "LPR-HOLZ-NICHT-GEPLANT-UND-KEIN-MEHR-EINSCHLAG"
+          ],
+          "premises": [
+            "Vergleichbar ermittelte Mengen, Einschlag in der Pachtzeit und Wert gerade der überschießenden Menge."
+          ]
+        },
+        {
+          "id": "bgb.596a.3.3.further-damage-from-overcutting-preserved",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Geltendmachung eines weiteren Schadens ist nicht ausgeschlossen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtReturn.ExcessFelling.furtherDamage",
+            "GermanLegalLean.BGB.LandPachtReturn.AdditionalDamage.assessed",
+            "GermanLegalLean.BGB.LandPachtReturn.timberFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtReturn.Examples.plannedUncutTimberAndExcessCuttingUseDifferentAssessments"
+          ],
+          "caseIds": [
+            "LPR-HOLZ-GEPLANT-UND-UEBERNUTZT",
+            "LPR-HOLZ-NICHT-GEPLANT-UND-KEIN-MEHR-EINSCHLAG"
+          ],
+          "premises": [
+            "Zusätzlicher, rechtlich zurechenbarer Schaden aus dem übermäßigen Einschlag."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "597",
+      "xmlDocumentId": "BJNR001950896BJNE061204377",
+      "sha256": "cc9bf4487cc99629ee734be58bc701fe08651114569f3497bb05795445c131ef",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.597.1.1.agreed-rent-as-compensation-for-period-of-withholding",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann der Verpächter für die Dauer der Vorenthaltung als Entschädigung die vereinbarte Pacht verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtReturn.ReturnContext.ended",
+            "GermanLegalLean.BGB.LandPachtReturn.WithheldReturn.withheld",
+            "GermanLegalLean.BGB.LandPachtReturn.WithheldReturn.rentCompensation",
+            "GermanLegalLean.BGB.LandPachtReturn.delayFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtReturn.Examples.agreedPachtCompensationStopsAtReturnAndFurtherDamageIsIndependent",
+            "GermanLegalLean.BGB.LandPachtReturn.Examples.contraryPachtEndRecordsLeaveReturnHarvestAndWithholdingDisputed"
+          ],
+          "caseIds": [
+            "LPR-VORENTHALTUNG-BIS-RUECKGABE",
+            "LPR-WERTUNGSZEITRAUM-NACH-RUECKGABE",
+            "LPR-RECHTLICHES-PACHTENDE-STREITIG"
+          ],
+          "premises": [
+            "Vorenthaltung ab rechtlichem Pachtende und rechtlich geprüfte vereinbarte Pacht für genau den belegten Zeitraum."
+          ]
+        },
+        {
+          "id": "bgb.597.1.2.further-damage-from-withholding-preserved",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Geltendmachung eines weiteren Schadens ist nicht ausgeschlossen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtReturn.WithheldReturn.furtherDamage",
+            "GermanLegalLean.BGB.LandPachtReturn.AdditionalDamage.assessed",
+            "GermanLegalLean.BGB.LandPachtReturn.delayFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtReturn.Examples.agreedPachtCompensationStopsAtReturnAndFurtherDamageIsIndependent"
+          ],
+          "caseIds": [
+            "LPR-VORENTHALTUNG-BIS-RUECKGABE",
+            "LPR-WEITERER-SCHADEN-UNABHAENGIG"
+          ],
+          "premises": [
+            "Ein weiterer Schaden liegt ursächlich und rechtlich neben dem Anspruch auf vereinbarte Pacht."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Der konsolidierte Wortlaut und seine zeitliche Anwendung auf den konkreten Sachverhalt werden jeweils ausdrücklich zugrunde gelegt.",
+      "promulgationEvidence": "Das amtliche konsolidierte Archiv belegt den Wortlaut. Die historische Geltung eines Übergangsfalls bedarf gesonderter Prüfung.",
+      "sections": [
+        {
+          "paragraph": "585",
+          "xmlDocumentId": "BJNR001950896BJNE060004377",
+          "sha256": "ded6eac70bc2022def8a5a166ae89ed2a768ba0a48aeba399c0a49755e3243b5",
+          "pinpoint": "Sachlicher Anwendungsbereich der Landpacht.",
+          "usedBy": [
+            "bgb.596.1.1.return-in-condition-of-continued-proper-management",
+            "bgb.597.1.1.agreed-rent-as-compensation-for-period-of-withholding"
+          ]
+        },
+        {
+          "paragraph": "586",
+          "xmlDocumentId": "BJNR001950896BJNE060104377",
+          "sha256": "dfbb29bc78b8468486b5fe00c405a4d7acc8005daf3c68b735a227e8cda113f7",
+          "pinpoint": "Pflicht ordnungsmäßiger Bewirtschaftung als Kontext der Rückgabe.",
+          "usedBy": [
+            "bgb.596.1.1.return-in-condition-of-continued-proper-management"
+          ]
+        },
+        {
+          "paragraph": "99",
+          "xmlDocumentId": "BJNR001950896BJNE009002377",
+          "sha256": "48963c39cca237a77b28f36d71e21205eb6408feedbf6e0ab9307218715aec2f",
+          "pinpoint": "Begriff der Früchte und Bezug zur beurteilten Ernte.",
+          "usedBy": [
+            "bgb.596a.1.1.value-of-unseparated-fruits-at-early-end"
+          ]
+        },
+        {
+          "paragraph": "587",
+          "xmlDocumentId": "BJNR001950896BJNE060203377",
+          "sha256": "bc7b958e224414048687aff159c0167c5a2c090acc6fd53c4d6a166a989423ec",
+          "pinpoint": "Vertragliche Rechtsgrundlage der für den Vorenthaltungszeitraum eingegebenen Pacht.",
+          "usedBy": [
+            "bgb.597.1.1.agreed-rent-as-compensation-for-period-of-withholding"
+          ]
+        }
+      ]
+    }
+  ]
+}

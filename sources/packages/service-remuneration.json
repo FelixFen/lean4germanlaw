@@ -1,0 +1,480 @@
+{
+  "schemaVersion": 1,
+  "id": "service-remuneration",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ServiceRemunerationCases",
+  "limits": [
+    "Der wirksame Vertrag, die vereinbarten Dienste und der rechtlich bestimmte Vergütungsabschnitt sind zugeordnet. § 614 berechnet keine Zeitabschnitte aus Vertragswortlaut oder Tarifrecht.",
+    "Die Anwendbarkeit der gesetzlichen Fälligkeits- oder Fortzahlungsregel ist von der Entstehung des Entgeltanspruchs und abweichenden Regelungen getrennt. Erlöschen und Durchsetzbarkeit des Anspruchs werden gesondert behandelt.",
+    "Der Annahmeverzug wird aus §§ 293–299 für denselben zeitlich bestimmten Dienstausfall ermittelt. Die rechtliche Zuweisung eines konkreten Arbeitgeberrisikos bleibt ein eigenständiger Befund.",
+    "Die Betragsprüfung für § 615 zieht die belegten, untereinander abgegrenzten Kostenersparnisse und anderweitigen Einnahmen vom für den Abschnitt festgestellten Vergütungsbetrag in Cent ab. Das Modell setzt die Höhe einer verbleibenden Vergütung bei null nach unten an. Weitere Ansprüche werden eigenständig geprüft.",
+    "§ 616 prüft ein bestimmtes persönliches Hindernis und die zugeordnete, rechtlich beurteilte Dauer. Es gibt keine allgemeine Zeitgrenze im Modell.",
+    "Grundlage und Anspruch aus konkret anwendbarer Kranken- oder Unfallversicherung sind fallbezogene Rechtsprämissen. Die anwendbare sozialversicherungsrechtliche Vorschrift, der Anspruch und sein Umfang können zusätzlich geprüft werden."
+  ],
+  "sections": [
+    {
+      "paragraph": "614",
+      "xmlDocumentId": "BJNR001950896BJNE063002377",
+      "sha256": "cbe01452ddcf2dd49c619fdabc48db59dc3aadff6900922dd674bb31b7ff1fc4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.614.1.remuneration-due-after-performance",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vergütung ist nach der Leistung der Dienste zu entrichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceRemuneration.PayContext.scope",
+            "GermanLegalLean.BGB.ServiceRemuneration.MaturityReview.whenPerformed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceRemunerationCases.Examples.time_period_can_mature_only_at_boundary_and_is_not_service_completion",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.inventory_awaits_complete_service"
+          ],
+          "caseIds": [
+            "service-remuneration-completion-of-all-services",
+            "service-remuneration-some-services-remain-outstanding",
+            "service-remuneration-one-second-before-pay-period-ends"
+          ],
+          "premises": [
+            "Die gesetzliche Fälligkeitsregel gilt. Der Zeitpunkt der vollständigen Bewirkung der vergüteten Dienste wird für den konkreten Vertrag und Vergütungsabschnitt festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.614.2.time-based-remuneration-due-after-each-period",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist die Vergütung nach Zeitabschnitten bemessen, so ist sie nach dem Ablauf der einzelnen Zeitabschnitte zu entrichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceRemuneration.PayMethod.isPeriodic",
+            "GermanLegalLean.BGB.ServiceRemuneration.MaturityReview.whenPeriodEnds"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceRemunerationCases.Examples.time_period_can_mature_only_at_boundary_and_is_not_service_completion",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.leap_month_requires_legal_boundary"
+          ],
+          "caseIds": [
+            "service-remuneration-one-second-before-pay-period-ends",
+            "service-remuneration-first-instant-after-pay-period",
+            "service-remuneration-completion-of-all-services"
+          ],
+          "premises": [
+            "Die Vergütung ist nach rechtlich bestimmten Zeitabschnitten berechnet. Das Ende des einzelnen Zeitabschnitts ist als exklusiver zeitlicher Befund eingegeben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "615",
+      "xmlDocumentId": "BJNR001950896BJNE063102377",
+      "sha256": "ae8e8c38e73699db155e24cfe6f118ad8053bce0c9bbff0e682ed5d2fdd58a62",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.615.1.agreed-remuneration-despite-nonperformance-in-acceptance-default",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kommt der Dienstberechtigte mit der Annahme der Dienste in Verzug, so kann der Verpflichtete für die infolge des Verzugs nicht geleisteten Dienste die vereinbarte Vergütung verlangen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceRemuneration.MissedPerformance.qualifies",
+            "GermanLegalLean.BGB.ServiceRemuneration.RiskReview.inDefault",
+            "GermanLegalLean.BGB.ServiceRemuneration.RiskReview.entitlement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceRemunerationCases.Examples.acceptance_default_requires_a_match_and_ability_to_perform",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.default_same_service_and_time_removes_makeup",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.foreign_and_later_tenders_do_not_establish_entitlement",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.inability_prevents_default_even_on_the_right_shift",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.default_terminated_before_due_shift_does_not_apply"
+          ],
+          "caseIds": [
+            "service-remuneration-creditor-default-and-three-deductions",
+            "service-remuneration-service-provider-unable-to-offer",
+            "service-remuneration-default-record-about-different-period",
+            "service-remuneration-employer-risk-independently-attached"
+          ],
+          "premises": [
+            "Der Verzug genau des Dienstberechtigten zum Ausfallzeitpunkt wird mit der vorhandenen Auswertung der §§ 293–299 geprüft. Der Verzug verursacht den bezeichneten Dienstausfall."
+          ]
+        },
+        {
+          "id": "bgb.615.1.no-subsequent-performance-required",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ohne zur Nachleistung verpflichtet zu sein.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceRemuneration.RiskReview.inDefault",
+            "GermanLegalLean.BGB.ServiceRemuneration.RiskReview.entitlement",
+            "GermanLegalLean.BGB.ServiceRemuneration.RiskReview.noMakeupRequired"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceRemunerationCases.Examples.acceptance_default_requires_a_match_and_ability_to_perform",
+            "GermanLegalLean.BGB.ServiceRemunerationCases.Examples.employer_risk_route_carries_the_credit_rule_independently",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.default_same_service_and_time_removes_makeup",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.foreign_and_later_tenders_do_not_establish_entitlement",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.inability_prevents_default_even_on_the_right_shift",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.default_terminated_before_due_shift_does_not_apply"
+          ],
+          "caseIds": [
+            "service-remuneration-creditor-default-and-three-deductions",
+            "service-remuneration-service-provider-unable-to-offer",
+            "service-remuneration-employer-risk-independently-attached"
+          ],
+          "premises": [
+            "Das Ausbleiben der Nachleistungspflicht folgt beim konkreten Dienstausfall mit der Entgeltfolge auch über den entsprechenden Betriebsrisikozweig."
+          ]
+        },
+        {
+          "id": "bgb.615.2.deduction-of-expenses-saved",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "was er infolge des Unterbleibens der Dienstleistung erspart",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceRemuneration.OffsetPart.assessed",
+            "GermanLegalLean.BGB.ServiceRemuneration.Offsets.totalGuard",
+            "GermanLegalLean.BGB.ServiceRemuneration.Offsets.amountAfter",
+            "GermanLegalLean.BGB.ServiceRemuneration.centsAfterCredits"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceRemunerationCases.Examples.distinct_credit_categories_are_enforced_and_floor_is_zero",
+            "GermanLegalLean.BGB.ServiceRemunerationCases.Examples.employer_risk_route_carries_the_credit_rule_independently",
+            "GermanLegalLean.BGB.ServiceRemuneration.credits_cannot_raise_remuneration",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.employer_risk_independently_preserves_pay_with_offsets",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.duplicate_offsets_or_unresolved_malice_do_not_subtract"
+          ],
+          "caseIds": [
+            "service-remuneration-creditor-default-and-three-deductions",
+            "service-remuneration-employer-risk-independently-attached",
+            "service-remuneration-service-provider-unable-to-offer"
+          ],
+          "premises": [
+            "Der Wert der gerade wegen dieses Dienstausfalls ersparten Aufwendungen ist für den konkreten Abschnitt geprüft."
+          ]
+        },
+        {
+          "id": "bgb.615.2.deduction-of-other-earnings",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "oder durch anderweitige Verwendung seiner Dienste erwirbt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceRemuneration.OffsetPart.assessed",
+            "GermanLegalLean.BGB.ServiceRemuneration.Offsets.totalGuard",
+            "GermanLegalLean.BGB.ServiceRemuneration.Offsets.amountAfter",
+            "GermanLegalLean.BGB.ServiceRemuneration.centsAfterCredits"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceRemunerationCases.Examples.distinct_credit_categories_are_enforced_and_floor_is_zero",
+            "GermanLegalLean.BGB.ServiceRemunerationCases.Examples.employer_risk_route_carries_the_credit_rule_independently",
+            "GermanLegalLean.BGB.ServiceRemuneration.credits_cannot_raise_remuneration",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.employer_risk_independently_preserves_pay_with_offsets",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.duplicate_offsets_or_unresolved_malice_do_not_subtract"
+          ],
+          "caseIds": [
+            "service-remuneration-creditor-default-and-three-deductions",
+            "service-remuneration-employer-risk-independently-attached",
+            "service-remuneration-wrong-category-for-actual-earnings"
+          ],
+          "premises": [
+            "Der anderweitige Verdienst aus Verwendung gerade der frei gewordenen Dienste ist in Cent bestimmt und gegenüber den anderen Positionen abgegrenzt."
+          ]
+        },
+        {
+          "id": "bgb.615.2.deduction-of-maliciously-omitted-earnings",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "oder zu erwerben böswillig unterlässt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceRemuneration.OffsetPart.assessed",
+            "GermanLegalLean.BGB.ServiceRemuneration.Offsets.totalGuard",
+            "GermanLegalLean.BGB.ServiceRemuneration.Offsets.amountAfter",
+            "GermanLegalLean.BGB.ServiceRemuneration.centsAfterCredits"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceRemunerationCases.Examples.distinct_credit_categories_are_enforced_and_floor_is_zero",
+            "GermanLegalLean.BGB.ServiceRemunerationCases.Examples.employer_risk_route_carries_the_credit_rule_independently",
+            "GermanLegalLean.BGB.ServiceRemuneration.credits_cannot_raise_remuneration",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.employer_risk_independently_preserves_pay_with_offsets",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.duplicate_offsets_or_unresolved_malice_do_not_subtract"
+          ],
+          "caseIds": [
+            "service-remuneration-creditor-default-and-three-deductions",
+            "service-remuneration-employer-risk-independently-attached",
+            "service-remuneration-possible-maliciously-foregone-earnings"
+          ],
+          "premises": [
+            "Erwerbsmöglichkeit, böswilliges Unterlassen und Absatzbezug sind für genau diese Dienste belegt. In der Gegenprobe bleibt der Abzug bei unbekannter Böswilligkeit offen."
+          ]
+        },
+        {
+          "id": "bgb.615.3.corresponding-application-for-employer-borne-risk",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Sätze 1 und 2 gelten entsprechend in den Fällen, in denen der Arbeitgeber das Risiko des Arbeitsausfalls trägt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceRemuneration.EmployerRisk.applies",
+            "GermanLegalLean.BGB.ServiceRemuneration.RiskReview.dueToEmployerRisk",
+            "GermanLegalLean.BGB.ServiceRemuneration.RiskReview.entitlement",
+            "GermanLegalLean.BGB.ServiceRemuneration.RiskReview.noMakeupRequired",
+            "GermanLegalLean.BGB.ServiceRemuneration.Offsets.amountAfter"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceRemunerationCases.Examples.employer_risk_route_carries_the_credit_rule_independently",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.employer_risk_independently_preserves_pay_with_offsets",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.unrelated_or_unallocated_employer_risk_does_not_establish_entitlement"
+          ],
+          "caseIds": [
+            "service-remuneration-employer-risk-independently-attached",
+            "service-remuneration-service-provider-unable-to-offer",
+            "service-remuneration-possible-maliciously-foregone-earnings"
+          ],
+          "premises": [
+            "Rechtlich festgestelltes Arbeitsverhältnis, konkreter betrieblicher Ausfallgrund, Zuweisung seines Risikos zum Arbeitgeber und kausaler Dienstausfall sind getrennte Feststellungen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "616",
+      "xmlDocumentId": "BJNR001950896BJNE063204377",
+      "sha256": "e973003801acf6351f01355583dec8e40868c7c0c52f2289e1204874c23efdde",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.616.1.remuneration-kept-during-short-faultless-personal-prevention",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der zur Dienstleistung Verpflichtete wird des Anspruchs auf die Vergütung nicht dadurch verlustig, dass er für eine verhältnismäßig nicht erhebliche Zeit durch einen in seiner Person liegenden Grund ohne sein Verschulden an der Dienstleistung verhindert wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceRemuneration.MissedPerformance.qualifies",
+            "GermanLegalLean.BGB.ServiceRemuneration.PersonalPrevention.retainsPay"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceRemunerationCases.Examples.temporal_scope_fault_and_legal_insurance_are_independent",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.short_faultless_personal_cause_with_statutory_insurance_retains_net_pay",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.insurance_wrong_period_and_personal_fault_or_unreviewed_duration_do_not_qualify"
+          ],
+          "caseIds": [
+            "service-remuneration-short-faultless-prevention-with-insurance",
+            "service-remuneration-prevention-caused-by-own-fault",
+            "service-remuneration-legal-significance-of-duration-open",
+            "service-remuneration-eligible-insurance-facts-still-open"
+          ],
+          "premises": [
+            "Die persönliche Ursache, ihr Zusammenhang mit dem konkreten Dienstausfall, die rechtliche Unerheblichkeit der Gesamtdauer und fehlendes Verschulden werden am bezeichneten Hinderungszeitraum belegt."
+          ]
+        },
+        {
+          "id": "bgb.616.2.deduction-of-statutory-health-or-accident-insurance-benefits",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Er muss sich jedoch den Betrag anrechnen lassen, welcher ihm für die Zeit der Verhinderung aus einer auf Grund gesetzlicher Verpflichtung bestehenden Kranken- oder Unfallversicherung zukommt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceRemuneration.InsuranceBenefit.creditable",
+            "GermanLegalLean.BGB.ServiceRemuneration.InsuranceReview.guard",
+            "GermanLegalLean.BGB.ServiceRemuneration.InsuranceReview.netPay",
+            "GermanLegalLean.BGB.ServiceRemuneration.centsAfterCredits"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceRemunerationCases.Examples.temporal_scope_fault_and_legal_insurance_are_independent",
+            "GermanLegalLean.BGB.ServiceRemuneration.credits_cannot_raise_remuneration",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.short_faultless_personal_cause_with_statutory_insurance_retains_net_pay",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.voluntary_policy_is_excluded_from_the_complete_eligible_list",
+            "GermanLegalLean.Verification.ServiceRemunerationCases.insurance_wrong_period_and_personal_fault_or_unreviewed_duration_do_not_qualify"
+          ],
+          "caseIds": [
+            "service-remuneration-short-faultless-prevention-with-insurance",
+            "service-remuneration-eligible-insurance-facts-still-open",
+            "service-remuneration-voluntary-policy-does-not-reduce-pay",
+            "service-remuneration-prevention-caused-by-own-fault"
+          ],
+          "premises": [
+            "Rechtsgrund, Art und zustehender Betrag einer konkreten Kranken- oder Unfallversicherung sind für dieselbe Verhinderungszeit festgestellt. Die Höhe verlangt eine vollständige Liste der berücksichtigungsfähigen Ansprüche."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die zeitliche Anwendbarkeit ist am jeweils geprüften Dienstvertrag und Zeitraum ein eigener Befund.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "293",
+          "xmlDocumentId": "BJNR001950896BJNE028602377",
+          "sha256": "24001fe71eb27f5ee06132df87f905fe431197f894279877487b3001c9ffa89b",
+          "pinpoint": "§ 293. Nichtannahme gehörig angebotener Leistung und zeitlich zugeordneter Annahmeverzug.",
+          "usedBy": [
+            "bgb.615.1.agreed-remuneration-despite-nonperformance-in-acceptance-default",
+            "bgb.615.1.no-subsequent-performance-required",
+            "bgb.615.2.deduction-of-expenses-saved",
+            "bgb.615.2.deduction-of-other-earnings",
+            "bgb.615.2.deduction-of-maliciously-omitted-earnings"
+          ]
+        },
+        {
+          "paragraph": "294",
+          "xmlDocumentId": "BJNR001950896BJNE028702377",
+          "sha256": "ab7afc247e5ee77bb089514ddd2d9c9bbc8180fa1d17a854a3dbef006847a9c2",
+          "pinpoint": "§ 294. Tatsächliches Leistungsangebot durch den Verpflichteten.",
+          "usedBy": [
+            "bgb.615.1.agreed-remuneration-despite-nonperformance-in-acceptance-default",
+            "bgb.615.1.no-subsequent-performance-required",
+            "bgb.615.2.deduction-of-expenses-saved",
+            "bgb.615.2.deduction-of-other-earnings",
+            "bgb.615.2.deduction-of-maliciously-omitted-earnings"
+          ]
+        },
+        {
+          "paragraph": "295",
+          "xmlDocumentId": "BJNR001950896BJNE028802377",
+          "sha256": "09f54bdef2c75bc88e48425d658ba89c69c2c6e45aea33ac735572ef3c906ad7",
+          "pinpoint": "§ 295. Wörtliches Angebot und Aufforderung des Dienstberechtigten zur Mitwirkung in den bezeichneten Fällen.",
+          "usedBy": [
+            "bgb.615.1.agreed-remuneration-despite-nonperformance-in-acceptance-default",
+            "bgb.615.1.no-subsequent-performance-required",
+            "bgb.615.2.deduction-of-expenses-saved",
+            "bgb.615.2.deduction-of-other-earnings",
+            "bgb.615.2.deduction-of-maliciously-omitted-earnings"
+          ]
+        },
+        {
+          "paragraph": "296",
+          "xmlDocumentId": "BJNR001950896BJNE028902377",
+          "sha256": "093c4a7b4381a2bebdf11f4b24178a9e33f280624cc837d5e2e90f99ac340a60",
+          "pinpoint": "§ 296. Kalendermäßig bestimmte Mitwirkung als Fall entbehrlichen Angebots.",
+          "usedBy": [
+            "bgb.615.1.agreed-remuneration-despite-nonperformance-in-acceptance-default",
+            "bgb.615.1.no-subsequent-performance-required",
+            "bgb.615.2.deduction-of-expenses-saved",
+            "bgb.615.2.deduction-of-other-earnings",
+            "bgb.615.2.deduction-of-maliciously-omitted-earnings"
+          ]
+        },
+        {
+          "paragraph": "297",
+          "xmlDocumentId": "BJNR001950896BJNE029002377",
+          "sha256": "e8ddbc400e2a3ce654ed2a2b8a0b03fbddf02ac80fc4aa51681b6ae3a397e8e3",
+          "pinpoint": "§ 297. Kein Annahmeverzug bei fehlender Leistungsfähigkeit am maßgeblichen Zeitpunkt.",
+          "usedBy": [
+            "bgb.615.1.agreed-remuneration-despite-nonperformance-in-acceptance-default",
+            "bgb.615.1.no-subsequent-performance-required",
+            "bgb.615.2.deduction-of-expenses-saved",
+            "bgb.615.2.deduction-of-other-earnings",
+            "bgb.615.2.deduction-of-maliciously-omitted-earnings"
+          ]
+        },
+        {
+          "paragraph": "298",
+          "xmlDocumentId": "BJNR001950896BJNE029102377",
+          "sha256": "1498dca7d2b09c7271bd7cc4313a1f69fb6d2fb8bd8750b5897e88caa8ebce54",
+          "pinpoint": "§ 298. Annahmeverzug bei fehlender angebotener Gegenleistung.",
+          "usedBy": [
+            "bgb.615.1.agreed-remuneration-despite-nonperformance-in-acceptance-default",
+            "bgb.615.1.no-subsequent-performance-required",
+            "bgb.615.2.deduction-of-expenses-saved",
+            "bgb.615.2.deduction-of-other-earnings",
+            "bgb.615.2.deduction-of-maliciously-omitted-earnings"
+          ]
+        },
+        {
+          "paragraph": "299",
+          "xmlDocumentId": "BJNR001950896BJNE029202377",
+          "sha256": "d5855478a3fd09b19e10cc04d87b783c0af67a3b41af56538f7f24cf174367ef",
+          "pinpoint": "§ 299. Prüfung von vorübergehender Annahmeverhinderung und angemessener Ankündigung.",
+          "usedBy": [
+            "bgb.615.1.agreed-remuneration-despite-nonperformance-in-acceptance-default",
+            "bgb.615.1.no-subsequent-performance-required",
+            "bgb.615.2.deduction-of-expenses-saved",
+            "bgb.615.2.deduction-of-other-earnings",
+            "bgb.615.2.deduction-of-maliciously-omitted-earnings"
+          ]
+        },
+        {
+          "paragraph": "611",
+          "xmlDocumentId": "BJNR001950896BJNE062602377",
+          "sha256": "0ea0b76a16f27ba698c2e934d83579d4bf06ba49798cca9b57e5e05d7188dfe4",
+          "pinpoint": "§ 611 Abs. 1. Rechtlich zugeordneter Dienst- und Vergütungsvertrag im gleichen Leistungsumfang.",
+          "usedBy": [
+            "bgb.614.1.remuneration-due-after-performance",
+            "bgb.614.2.time-based-remuneration-due-after-each-period",
+            "bgb.615.1.agreed-remuneration-despite-nonperformance-in-acceptance-default",
+            "bgb.615.1.no-subsequent-performance-required",
+            "bgb.615.2.deduction-of-expenses-saved",
+            "bgb.615.2.deduction-of-other-earnings",
+            "bgb.615.2.deduction-of-maliciously-omitted-earnings",
+            "bgb.615.3.corresponding-application-for-employer-borne-risk",
+            "bgb.616.1.remuneration-kept-during-short-faultless-personal-prevention",
+            "bgb.616.2.deduction-of-statutory-health-or-accident-insurance-benefits"
+          ]
+        },
+        {
+          "paragraph": "611a",
+          "xmlDocumentId": "BJNR001950896BJNE275600123",
+          "sha256": "f0d30f93ce368357bb1bfc232eebc14eb751670abf5837d0c6a49400985fc69f",
+          "pinpoint": "§ 611a Abs. 1. Arbeitsverhältnis als Voraussetzung des Arbeitgeberrisikos.",
+          "usedBy": [
+            "bgb.615.3.corresponding-application-for-employer-borne-risk"
+          ]
+        },
+        {
+          "paragraph": "612",
+          "xmlDocumentId": "BJNR001950896BJNE233603377",
+          "sha256": "30ca7b08156f93633a253f6119b202e627476198a03a53a35e0978e8043630f0",
+          "pinpoint": "§ 612. Prüfung einer stillschweigend vereinbarten Vergütung.",
+          "usedBy": [
+            "bgb.614.1.remuneration-due-after-performance",
+            "bgb.614.2.time-based-remuneration-due-after-each-period",
+            "bgb.615.1.agreed-remuneration-despite-nonperformance-in-acceptance-default",
+            "bgb.615.1.no-subsequent-performance-required",
+            "bgb.615.2.deduction-of-expenses-saved",
+            "bgb.615.2.deduction-of-other-earnings",
+            "bgb.615.2.deduction-of-maliciously-omitted-earnings",
+            "bgb.615.3.corresponding-application-for-employer-borne-risk",
+            "bgb.616.1.remuneration-kept-during-short-faultless-personal-prevention",
+            "bgb.616.2.deduction-of-statutory-health-or-accident-insurance-benefits"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.ServiceRemunerationCases"
+  ]
+}

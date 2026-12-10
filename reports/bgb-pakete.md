@@ -2,17 +2,17 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1609 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 6340 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1593 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1578 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1628 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 6444 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1612 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1597 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 2894 Beweisterme und 11095 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 13204 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 2955 Beweisterme und 11316 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 13345 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 454 | 435 |
+| 2 · Recht der Schuldverhältnisse | 889 | 470 | 419 |
 | 3 · Sachenrecht | 434 | 425 | 9 |
 | 4 · Familienrecht | 477 | 211 | 266 |
-| 5 · Erbrecht | 436 | 271 | 165 |
+| 5 · Erbrecht | 436 | 274 | 162 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -8122,6 +8122,51 @@ Lean prüfte 2894 Beweisterme und 11095 Regelbezeichner. Der Bericht bestätigt 
 | `employment-independent-reason-for-measure` | Die Maßnahme beruht erwiesenermaßen auf einem anderen Grund. | — | 2 | 0 |
 | `employment-exercise-and-action-in-open-order` | Die Nachweise datieren Rechtsausübung und Maßnahme auf dieselbe Zeitmarke. Die Reihenfolge bleibt offen. | — | 1 | 1 |
 
+## Betriebsübergang, Haftung, Unterrichtung und Widerspruch nach § 613a BGB
+
+[Quellenzuordnung](../sources/packages/employment-transfer.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/EmploymentTransferCases.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 613a | 18 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der konkrete Betriebsübergang, seine zeitliche Anwendbarkeit, die Zuordnung des Arbeitsverhältnisses und die rechtliche Qualifikation als Betrieb oder Betriebsteil sind typisierte Eingaben.
+- Frühere und neue Tarif- oder Betriebsvereinbarungen beziehen sich auf dieselbe Arbeitsbedingung. Deren normative Wirkung, Geltungsbereich und Nachteil werden als konkrete Befunde aufgenommen.
+- Der Jahreszeitraum nach § 613a Abs. 1 und 2 wird als materieller Zeitraum ohne Verschiebung nach § 193 behandelt. Der rechtlich bestimmte Starttyp ist als Eingabe belegt. Die Erklärungsfrist aus Abs. 6 verwendet § 193.
+- Die Haftungsberechnung gilt für einen belegten linear bemessenen Zeitraum. Lohn- oder tarifliche Bewertungsregeln, Bruchteilsrundung und übrige Anspruchsvoraussetzungen werden getrennt behandelt.
+- Die zwei zusammengeführten Tatsachenebenen sind der rechtlich zugeordnete Widerspruchsbefund am Bewertungszeitpunkt und die einzeln belegte Erklärung im Monatsfenster. Sichtbare Widersprüche lassen den Eintritt offen.
+- Die Monatsauswertung betrifft den Widerspruch nach wirksamer Unterrichtung. Andere Widerspruchswege, Folgen einer fehlerhaften Unterrichtung, Verwirkung und Streit über Zugang bleiben eigenständige rechtliche Eingaben.
+- Die Kündigungsprüfung betrifft die Auswirkung des Übergangsgrundes. Andere Kündigungsvoraussetzungen, kollektive Verfahren und die Wirksamkeit aus sonstigen Gründen bleiben eigenständig.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 126 (§ 126 Abs. 1 und 3. Schriftform der einseitigen Erklärung und elektronischer Ersatz.), § 126a (§ 126a Abs. 1. Qualifizierte Signatur im verwendeten Formprüfer.), § 126b (§ 126b Satz 1 und 2. Lesbare Erklärung auf einem dauerhaften Datenträger mit Benennung des Erklärenden.), § 128 (§ 128. Notarielle Form wird als eigener Nachweis des allgemeinen Formprüfers behandelt.), § 129 (§ 129 Abs. 1 und 4. Öffentliche Beglaubigung und Möglichkeiten ihres Ersatzes als Formnachweise.), § 130 (§ 130 Abs. 1 Satz 1. Zugang der konkreten Unterrichtung beziehungsweise Erklärung zum richtigen Empfänger.), § 187 (§ 187 Abs. 1 und 2. Bestimmung des Fristbeginns aus Zugang beziehungsweise Übergang.), § 188 (§ 188 Abs. 2 und 3. Kalendergrenze von Monats- und Jahresfristen.), § 193 (§ 193. Sonnabend, Sonntag oder staatlich anerkannter allgemeiner Feiertag am Erklärungsort beim Widerspruch.), § 421 (§ 421 Satz 1. Anschluss der ermittelten Haftung an das bereits modellierte Gesamtschuldverhältnis.), § 611a (§ 611a Abs. 1. Die Einordnung der Beschäftigung als Arbeitsverhältnis wird sachlich und zeitlich zugeordnet.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `employment-transfer-same-workplace-existing-employment` | Der bezeichnete Betriebsteil geht durch Rechtsgeschäft über. Das Arbeitsverhältnis gehört zum Stichtag zu diesem Teil. Eine vollständige Prüfung ergibt keinen wirksamen Widerspruch. | Der gesetzliche Grundtatbestand des Eintritts des neuen Betriebsinhabers ist für dieses Arbeitsverhältnis erfüllt. · Neuer Werkstattbetrieb tritt in die Rechte und Pflichten des betroffenen Arbeitsverhältnisses ein. | 0 | 0 |
+| `employment-transfer-employment-assigned-elsewhere` | Die Person ist im selben Unternehmen einer anderen Einheit zugeordnet. | — | 2 | 0 |
+| `employment-transfer-collective-benefit-protected` | Der Werkstattzuschlag aus der alten Betriebsvereinbarung soll vor dem Jahrestag nachteilig geändert werden. | Die festgestellte kollektivrechtliche Regelung wird Bestandteil des übergehenden Arbeitsverhältnisses. · Die nachteilige Änderung der übernommenen Bedingung ist vor Jahresablauf durch § 613a Abs. 1 Satz 2 gesperrt. | 3 | 0 |
+| `employment-transfer-collective-rule-at-successor` | Beim neuen Inhaber gilt eine andere Kollektivregel über genau den Zuschlag. | Die andere einschlägige Kollektivregel beim neuen Inhaber trägt die Ausnahme von Satz 2. | 4 | 0 |
+| `employment-transfer-collective-expiry` | Die bisherige Betriebsvereinbarung gilt bei der Änderung nicht mehr. | Die festgestellte kollektivrechtliche Regelung wird Bestandteil des übergehenden Arbeitsverhältnisses. · Der Wegfall der früheren Kollektivregel trägt die Ausnahme zur vorzeitigen Änderung. | 3 | 0 |
+| `employment-transfer-qualified-other-tariff-agreement` | Bei festgestellter fehlender beiderseitiger Tarifbindung ist die Anwendung eines anderen einschlägigen Tarifvertrags vereinbart. | Die festgestellte kollektivrechtliche Regelung wird Bestandteil des übergehenden Arbeitsverhältnisses. · Die Vereinbarung eines anderen einschlägigen Tarifvertrags trägt die Ausnahme bei fehlender beiderseitiger Tarifbindung. | 3 | 0 |
+| `employment-transfer-collective-change-after-protection` | Die Änderung erfolgt am ersten Tag nach Fristablauf. Der Wegfall der alten Betriebsvereinbarung wird als Befund aufgenommen. Die Frage einer Ausnahme innerhalb der Frist stellt sich außerhalb ihres Zeitraums nicht. | Die festgestellte kollektivrechtliche Regelung wird Bestandteil des übergehenden Arbeitsverhältnisses. | 4 | 0 |
+| `employment-transfer-pre-existing-debt-and-allocated-share` | Eine Verpflichtung von 610 Euro entsteht vor Übergang. Von 61 Bemessungstagen vergingen am Übergangsstichtag 31. Die Fälligkeit liegt nach Übergang innerhalb eines Jahres. | Der bisherige Arbeitgeber haftet für die bestimmte Verpflichtung im jeweils einschlägigen Umfang als Gesamtschuldner. · Der aus dem Bemessungszeitraum ermittelte Haftungsanteil des früheren Arbeitgebers beträgt exakt 31000 Cent. | 1 | 0 |
+| `employment-transfer-previous-entity-extinct` | Der erfasste bisherige Rechtsträger ist durch Umwandlung erloschen. | Der bisherige Rechtsträger ist durch eine erfasste Umwandlung erloschen. Die Haftung nach § 613a Abs. 2 ist im Fall ausgeschlossen. | 2 | 0 |
+| `employment-transfer-not-a-debt-before-transfer` | Die Verpflichtung ist nach dem Betriebsübergang entstanden. | — | 3 | 0 |
+| `employment-transfer-dismissal-triggered-by-transfer` | Der bisherige Arbeitgeber erklärt die Kündigung gerade wegen des Betriebsübergangs. | Die konkret bezeichnete Kündigung ist unwirksam, weil sie wegen dieses Betriebsübergangs ausgesprochen ist. | 1 | 0 |
+| `employment-transfer-dismissal-other-identified-reason` | Ein unabhängiger Kündigungsgrund ist im konkreten Fall bezeichnet. | Der konkret festgestellte andere Kündigungsgrund bleibt eigenständig zu beurteilen. | 1 | 0 |
+| `employment-transfer-timely-complete-written-information` | Ein Arbeitgeber informiert vorab in Textform vollständig über den Zeitpunkt, Grund, Folgen und vorgesehene Maßnahmen. | Der bisherige Arbeitgeber oder der neue Inhaber muss die betroffene Person vor dem Übergang in Textform unterrichten. · Die vollständige Unterrichtung in Textform ist vor dem Betriebsübergang nachgewiesen. · Die festgestellte Unterrichtung nennt den tatsächlichen oder beabsichtigten Übergangszeitpunkt. · Der konkrete Grund des Übergangs wurde mitgeteilt. · Die rechtlichen, wirtschaftlichen und sozialen Folgen wurden mitgeteilt. · Die vorgesehenen Maßnahmen für die Arbeitnehmer wurden mitgeteilt. | 0 | 0 |
+| `employment-transfer-plan-without-actual-legal-transfer` | Der Brief über den damals beabsichtigten Vorgang war vollständig. Der später durchgeführte Vorgang ist rechtlich kein Betriebsübergang. | Der bisherige Arbeitgeber oder der neue Inhaber muss die betroffene Person vor dem Übergang in Textform unterrichten. · Die festgestellte Unterrichtung nennt den tatsächlichen oder beabsichtigten Übergangszeitpunkt. · Der konkrete Grund des Übergangs wurde mitgeteilt. · Die rechtlichen, wirtschaftlichen und sozialen Folgen wurden mitgeteilt. · Die vorgesehenen Maßnahmen für die Arbeitnehmer wurden mitgeteilt. | 1 | 0 |
+| `employment-transfer-unknown-social-effects` | Offen bleibt, ob die rechtlich einschlägigen sozialen Folgen mitgeteilt wurden. | Der bisherige Arbeitgeber oder der neue Inhaber muss die betroffene Person vor dem Übergang in Textform unterrichten. · Die festgestellte Unterrichtung nennt den tatsächlichen oder beabsichtigten Übergangszeitpunkt. · Der konkrete Grund des Übergangs wurde mitgeteilt. · Die vorgesehenen Maßnahmen für die Arbeitnehmer wurden mitgeteilt. · Der Widerspruch ist an einen der gesetzlich zugelassenen Arbeitgeber gerichtet. | 0 | 3 |
+| `employment-transfer-missing-required-timing-reason-and-measures` | Der Brief wahrt die Textform, enthält nachweislich aber weder Zeitpunkt, Grund noch eine Mitteilung zu den vorgesehenen Maßnahmen. | Der bisherige Arbeitgeber oder der neue Inhaber muss die betroffene Person vor dem Übergang in Textform unterrichten. · Die rechtlichen, wirtschaftlichen und sozialen Folgen wurden mitgeteilt. · Der Widerspruch ist an einen der gesetzlich zugelassenen Arbeitgeber gerichtet. | 5 | 0 |
+| `employment-transfer-written-objection-last-day` | Der eigenhändig unterschriebene Widerspruch geht dem bisherigen Arbeitgeber am letzten Tag zu. | Der schriftliche Widerspruch ist innerhalb des anhand der Unterrichtung bestimmten Monats zugegangen. · Der Widerspruch ist an einen der gesetzlich zugelassenen Arbeitgeber gerichtet. · Der gesetzliche Grundtatbestand des Eintritts des neuen Betriebsinhabers ist für dieses Arbeitsverhältnis erfüllt. | 1 | 0 |
+| `employment-transfer-one-day-late-and-incoming-recipient` | Die Prüfung vergleicht den Eingang am letzten Fristtag beim neuen Inhaber und einen Eingang nach Fristablauf beim früheren Arbeitgeber. | Der schriftliche Widerspruch ist innerhalb des anhand der Unterrichtung bestimmten Monats zugegangen. · Der Widerspruch ist an einen der gesetzlich zugelassenen Arbeitgeber gerichtet. | 1 | 0 |
+| `employment-transfer-late-notice-and-shifted-end` | Die vollständige Auskunft geht am Tag des Betriebsübergangs danach zu. Die Wirksamkeit als Fristbeginn ist rechtlich bestätigt. Der Monatsablauf am Samstag verschiebt sich auf den belegten Montag. | Der bisherige Arbeitgeber oder der neue Inhaber muss die betroffene Person vor dem Übergang in Textform unterrichten. · Die festgestellte Unterrichtung nennt den tatsächlichen oder beabsichtigten Übergangszeitpunkt. · Der konkrete Grund des Übergangs wurde mitgeteilt. · Die rechtlichen, wirtschaftlichen und sozialen Folgen wurden mitgeteilt. · Die vorgesehenen Maßnahmen für die Arbeitnehmer wurden mitgeteilt. · Der schriftliche Widerspruch ist innerhalb des anhand der Unterrichtung bestimmten Monats zugegangen. · Der Widerspruch ist an einen der gesetzlich zugelassenen Arbeitgeber gerichtet. | 1 | 0 |
+| `employment-transfer-contrary-objection-records` | Eine wirksame Widerspruchserklärung steht einer gegenteiligen, demselben Vertrag zugeordneten Feststellung gegenüber. | Der gesetzliche Grundtatbestand des Eintritts des neuen Betriebsinhabers ist für dieses Arbeitsverhältnis erfüllt. | 0 | 1 |
+
 ## Verlöbnis, Rücktritt, Geschenke und Verjährung (§§ 1297–1299 und 1301–1302 BGB)
 
 [Quellenzuordnung](../sources/packages/engagement.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/Engagement.lean)
@@ -12187,6 +12232,49 @@ Lean prüfte 2894 Beweisterme und 11095 Regelbezeichner. Der Bericht bestätigt 
 | `LPA-SONDERVORTEIL-FUER-NICHTAUSUEBUNG` | Die Vereinbarung belohnt den Verzicht auf die Ausübung mit einem besonderen Vorteil. | Die Vereinbarung des besonderen Vorteils oder Nachteils für Ausübung oder Nichtausübung ist unwirksam. | 1 | 0 |
 | `LPA-KLAUSEL-GEGENSTAND-OFFEN` | Ob die Klausel die gesetzlich geschützte Befugnis erfasst, ist noch ungeklärt. | — | 1 | 1 |
 
+## Fortsetzung der Landpacht nach § 595 BGB
+
+[Quellenzuordnung](../sources/packages/land-pacht-continuation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtContinuation.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 595 | 22 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Existenzgrundlage, notwendige Zupachtung und Härteabwägung werden für den konkret bezeichneten Betrieb und das rechtlich maßgebliche Pachtende beurteilt. Ein erneutes Fortsetzungsverlangen wird anhand derselben Voraussetzungen geprüft.
+- Eigene Kündigung, konkret einschlägige außerordentliche Kündigungsbefugnis des Verpächters und § 594d Absatz 3 werden fallbezogen festgestellt. Die Einordnung der Pachtsache führt zur Anwendung der Zwölf- oder Achtzehnjahresgrenze.
+- Vertragliche Dauer und Höchstgrenze der gerichtlichen Fortsetzung sind getrennt. Letztere berechnet sich ab rechtlichem Beginn der laufenden Pacht. Ausgestaltung, Dauer und etwaige Teilfortsetzung setzen ausdrückliche Rechtsbewertungen voraus.
+- Die kalendarischen letzten Erklärungstage der Vorlauffristen werden als auf dasselbe Pachtende bezogene Fristbeurteilungen erfasst. Bei kürzerer vereinbarter Kündigungsfrist werden die Monatsfristen ab Zugang einschließlich ortsbezogener Feiertage berechnet.
+- Verspätete Antragstellung, die Voraussetzungen nachträglicher Zulassung und die konkret ergangene Zulassung durch das Gericht sind eigene Beurteilungen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 126b (Textform des Fortsetzungsverlangens.), § 187 (Fristbeginn ab rechtlichem Zugang und zugeordneter Beginn des laufenden Pachtverhältnisses.), § 188 (Monatsfristen, Laufzeit und Ablauf.), § 193 (Berücksichtigung rechtlich maßgeblicher Feiertage und des Wochenendes.), § 593a (Satz 3 zur außerordentlichen Kündigungsbefugnis mit gesetzlicher Frist.), § 594 (Sätze 2 bis 4 zur schriftlichen Fortsetzungsanfrage.), § 594d (Absatz 3 zum Ausschluss eines Verlangens gegenüber Kündigung nach dem Tod des Pächters.), § 594e (Außerordentliches fristloses Kündigungsrecht des Verpächters.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `LPC-ACKER-WIRTSCHAFTSGRUNDLAGE` | Pächter benötigt gerade den Acker für seinen existenztragenden Betrieb. Das Landwirtschaftsgericht kann den Südacker bis zur gesetzlichen Obergrenze zusprechen. | Die Voraussetzungen der wirtschaftlichen Lebensgrundlage und der unzumutbaren Härte sind erfüllt. · Der Pächter kann Fortsetzung verlangen. · Das Fortsetzungsverlangen ist dem Verpächter in Textform zugegangen. · Die verlangte Dauer ist nach den geprüften Umständen angemessen. · Die verlangten Fortsetzungsbedingungen erfüllen den gesetzlichen Maßstab. · Das konkrete Verlangen wahrt die jeweils einschlägige Zugangsfrist. · Der Antrag des Pächters ist innerhalb der jeweils einschlägigen Frist eingegangen. · Das Landwirtschaftsgericht kann auf Antrag über Fortsetzung, Dauer und Bedingungen entscheiden. · Die gerichtliche Fortsetzung im geprüften Umfang wahrt die gesetzliche Höchstdauer. | 6 | 0 |
+| `LPC-BETRIEB-ERNEUTES-VERLANGEN` | Bei der Betriebspacht bildet der Betrieb als solcher die wirtschaftliche Grundlage. Der Pächter beantragt erneut angemessene Fortsetzung. | Die Voraussetzungen der wirtschaftlichen Lebensgrundlage und der unzumutbaren Härte sind erfüllt. · Der Pächter kann Fortsetzung erneut verlangen. · Das Fortsetzungsverlangen ist dem Verpächter in Textform zugegangen. · Die verlangte Dauer ist nach den geprüften Umständen angemessen. · Die verlangten Fortsetzungsbedingungen erfüllen den gesetzlichen Maßstab. · Das konkrete Verlangen wahrt die jeweils einschlägige Zugangsfrist. · Der Antrag des Pächters ist innerhalb der jeweils einschlägigen Frist eingegangen. · Das Landwirtschaftsgericht kann auf Antrag über Fortsetzung, Dauer und Bedingungen entscheiden. · Die gerichtliche Fortsetzung im geprüften Umfang wahrt die gesetzliche Höchstdauer. | 6 | 0 |
+| `LPC-HAERTE-NICHT-BEJAHT` | Die Interessenabwägung ergibt keine ungerechtfertigte Härte. | Das Fortsetzungsverlangen ist dem Verpächter in Textform zugegangen. · Das konkrete Verlangen wahrt die jeweils einschlägige Zugangsfrist. · Der Antrag des Pächters ist innerhalb der jeweils einschlägigen Frist eingegangen. · Das Landwirtschaftsgericht kann auf Antrag über Fortsetzung, Dauer und Bedingungen entscheiden. | 11 | 0 |
+| `LPC-EIGENE-KUENDIGUNG` | Der Pächter hat selbst gekündigt. | Die Voraussetzungen der wirtschaftlichen Lebensgrundlage und der unzumutbaren Härte sind erfüllt. · Die eigene Kündigung des Pächters schließt die Fortsetzung aus. · Das Fortsetzungsverlangen ist dem Verpächter in Textform zugegangen. · Das konkrete Verlangen wahrt die jeweils einschlägige Zugangsfrist. · Der Antrag des Pächters ist innerhalb der jeweils einschlägigen Frist eingegangen. · Das Landwirtschaftsgericht kann auf Antrag über Fortsetzung, Dauer und Bedingungen entscheiden. | 9 | 0 |
+| `LPC-AUSSERORDENTLICHES-RECHT-593A` | Die Befugnis zur außerordentlichen Kündigung nach § 593a ist belegt. | Die Voraussetzungen der wirtschaftlichen Lebensgrundlage und der unzumutbaren Härte sind erfüllt. · Das gesetzlich bezeichnete außerordentliche Kündigungsrecht des Verpächters schließt die Fortsetzung aus. · Das Fortsetzungsverlangen ist dem Verpächter in Textform zugegangen. · Das konkrete Verlangen wahrt die jeweils einschlägige Zugangsfrist. · Der Antrag des Pächters ist innerhalb der jeweils einschlägigen Frist eingegangen. · Das Landwirtschaftsgericht kann auf Antrag über Fortsetzung, Dauer und Bedingungen entscheiden. | 9 | 0 |
+| `LPC-ZWOELF-JAHRE-ACKER` | Für die gewöhnliche Grundstückspacht wurden genau zwölf Jahre vereinbart. | Die Voraussetzungen der wirtschaftlichen Lebensgrundlage und der unzumutbaren Härte sind erfüllt. · Die vereinbarte Vertragsdauer erreicht die einschlägige Ausschlussgrenze. · Das Fortsetzungsverlangen ist dem Verpächter in Textform zugegangen. · Das konkrete Verlangen wahrt die jeweils einschlägige Zugangsfrist. · Der Antrag des Pächters ist innerhalb der jeweils einschlägigen Frist eingegangen. · Das Landwirtschaftsgericht kann auf Antrag über Fortsetzung, Dauer und Bedingungen entscheiden. | 9 | 0 |
+| `LPC-ACHTZEHN-JAHRE-BETRIEB` | Die Parteien vereinbarten Betriebspacht für genau achtzehn Jahre. | Die Voraussetzungen der wirtschaftlichen Lebensgrundlage und der unzumutbaren Härte sind erfüllt. · Die vereinbarte Vertragsdauer erreicht die einschlägige Ausschlussgrenze. · Das Fortsetzungsverlangen ist dem Verpächter in Textform zugegangen. · Das konkrete Verlangen wahrt die jeweils einschlägige Zugangsfrist. · Der Antrag des Pächters ist innerhalb der jeweils einschlägigen Frist eingegangen. · Das Landwirtschaftsgericht kann auf Antrag über Fortsetzung, Dauer und Bedingungen entscheiden. | 9 | 0 |
+| `LPC-VORUEBERGEHENDE-PACHT` | Der Verpächter überließ den Acker vorübergehend und will ihn anschließend selbst bewirtschaften. | Die Voraussetzungen der wirtschaftlichen Lebensgrundlage und der unzumutbaren Härte sind erfüllt. · Vorübergehende Verpachtung und beabsichtigte Eigen- oder öffentliche Nutzung schließen die Fortsetzung aus. · Das Fortsetzungsverlangen ist dem Verpächter in Textform zugegangen. · Das konkrete Verlangen wahrt die jeweils einschlägige Zugangsfrist. · Der Antrag des Pächters ist innerhalb der jeweils einschlägigen Frist eingegangen. · Das Landwirtschaftsgericht kann auf Antrag über Fortsetzung, Dauer und Bedingungen entscheiden. | 9 | 0 |
+| `LPC-FORTSETZUNG-UEBER-OBERGRENZE` | Der gerechtfertigte Teilanspruch reicht nach dem Antrag über die absolute Zwölfjahresgrenze hinaus. | Die Voraussetzungen der wirtschaftlichen Lebensgrundlage und der unzumutbaren Härte sind erfüllt. · Der Pächter kann Fortsetzung verlangen. · Das Fortsetzungsverlangen ist dem Verpächter in Textform zugegangen. · Die verlangte Dauer ist nach den geprüften Umständen angemessen. · Die verlangten Fortsetzungsbedingungen erfüllen den gesetzlichen Maßstab. · Das konkrete Verlangen wahrt die jeweils einschlägige Zugangsfrist. · Der Antrag des Pächters ist innerhalb der jeweils einschlägigen Frist eingegangen. · Das Landwirtschaftsgericht kann auf Antrag über Fortsetzung, Dauer und Bedingungen entscheiden. | 7 | 0 |
+| `LPC-BEDINGUNGEN-ANPASSEN` | Die bisherigen Bedingungen sind unzumutbar. Die konkret vorgeschlagene Anpassung ist angemessen. | Die Voraussetzungen der wirtschaftlichen Lebensgrundlage und der unzumutbaren Härte sind erfüllt. · Der Pächter kann Fortsetzung verlangen. · Das Fortsetzungsverlangen ist dem Verpächter in Textform zugegangen. · Die verlangte Dauer ist nach den geprüften Umständen angemessen. · Die verlangten Fortsetzungsbedingungen erfüllen den gesetzlichen Maßstab. · Das konkrete Verlangen wahrt die jeweils einschlägige Zugangsfrist. · Der Antrag des Pächters ist innerhalb der jeweils einschlägigen Frist eingegangen. · Das Landwirtschaftsgericht kann auf Antrag über Fortsetzung, Dauer und Bedingungen entscheiden. · Die gerichtliche Fortsetzung im geprüften Umfang wahrt die gesetzliche Höchstdauer. | 6 | 0 |
+| `LPC-AUSKUNFT-ERTEILT` | Der Verpächter verlangt Auskunft über das Fortsetzungsverlangen. Der Pächter antwortet unverzüglich. | Auf Verlangen des Verpächters soll der Pächter unverzüglich über die Gründe Auskunft geben. · Die Auskunft zu diesem Fortsetzungsverlangen ist unverzüglich erfolgt. | 0 | 0 |
+| `LPC-AUSKUNFT-VERSPAETET` | Der Pächter erteilt Auskunft erst nach einer nicht gerechtfertigten Verzögerung. | Auf Verlangen des Verpächters soll der Pächter unverzüglich über die Gründe Auskunft geben. | 1 | 0 |
+| `LPC-ABLEHNUNG-NACH-ANFRAGE` | Der Pächter hatte die ordnungsgemäße Fortsetzungsanfrage abgelehnt. Der Verpächter macht von seiner Ablehnungsbefugnis Gebrauch. | Die Voraussetzungen der wirtschaftlichen Lebensgrundlage und der unzumutbaren Härte sind erfüllt. · Der Pächter kann Fortsetzung verlangen. · Das Fortsetzungsverlangen ist dem Verpächter in Textform zugegangen. · Die verlangte Dauer ist nach den geprüften Umständen angemessen. · Die verlangten Fortsetzungsbedingungen erfüllen den gesetzlichen Maßstab. · Der Verpächter kann die Fortsetzung wegen fehlender Rechtzeitigkeit oder früherer Ablehnung verweigern. · Das konkrete Verlangen wahrt die jeweils einschlägige Zugangsfrist. · Der Antrag des Pächters ist innerhalb der jeweils einschlägigen Frist eingegangen. · Das Landwirtschaftsgericht kann auf Antrag über Fortsetzung, Dauer und Bedingungen entscheiden. | 6 | 0 |
+| `LPC-ABLEHNUNGSBEFUGNIS-NICHT-AUSGEUEBT` | Der Verpächter durfte ablehnen, hat die Befugnis aber nicht ausgeübt. Die Parteien streiten über die Dauer. | Die Voraussetzungen der wirtschaftlichen Lebensgrundlage und der unzumutbaren Härte sind erfüllt. · Der Pächter kann Fortsetzung verlangen. · Das Fortsetzungsverlangen ist dem Verpächter in Textform zugegangen. · Die verlangte Dauer ist nach den geprüften Umständen angemessen. · Die verlangten Fortsetzungsbedingungen erfüllen den gesetzlichen Maßstab. · Der Verpächter kann die Fortsetzung wegen fehlender Rechtzeitigkeit oder früherer Ablehnung verweigern. · Das konkrete Verlangen wahrt die jeweils einschlägige Zugangsfrist. · Der Antrag des Pächters ist innerhalb der jeweils einschlägigen Frist eingegangen. · Das Landwirtschaftsgericht kann auf Antrag über Fortsetzung, Dauer und Bedingungen entscheiden. · Die gerichtliche Fortsetzung im geprüften Umfang wahrt die gesetzliche Höchstdauer. | 5 | 0 |
+| `LPC-KURZE-KUENDIGUNGSFRIST` | Die vereinbarte Kündigungsfrist beträgt zwölf Monate. Verlangen und Antrag gehen am letzten Tag der jeweiligen Frist ein. | Die Voraussetzungen der wirtschaftlichen Lebensgrundlage und der unzumutbaren Härte sind erfüllt. · Der Pächter kann Fortsetzung verlangen. · Das Fortsetzungsverlangen ist dem Verpächter in Textform zugegangen. · Die verlangte Dauer ist nach den geprüften Umständen angemessen. · Die verlangten Fortsetzungsbedingungen erfüllen den gesetzlichen Maßstab. · Das konkrete Verlangen wahrt die jeweils einschlägige Zugangsfrist. · Der Antrag des Pächters ist innerhalb der jeweils einschlägigen Frist eingegangen. · Das Landwirtschaftsgericht kann auf Antrag über Fortsetzung, Dauer und Bedingungen entscheiden. · Die gerichtliche Fortsetzung im geprüften Umfang wahrt die gesetzliche Höchstdauer. | 6 | 0 |
+| `LPC-HAERTEZULASSUNG` | Gericht lässt den verspäteten Antrag noch während laufender Pacht zur Vermeidung einer unbilligen Härte zu. | Die Voraussetzungen der wirtschaftlichen Lebensgrundlage und der unzumutbaren Härte sind erfüllt. · Der Pächter kann Fortsetzung verlangen. · Das Fortsetzungsverlangen ist dem Verpächter in Textform zugegangen. · Die verlangte Dauer ist nach den geprüften Umständen angemessen. · Die verlangten Fortsetzungsbedingungen erfüllen den gesetzlichen Maßstab. · Das konkrete Verlangen wahrt die jeweils einschlägige Zugangsfrist. · Das Gericht kann den verspäteten Antrag zur Vermeidung unbilliger Härte zulassen. · Das Landwirtschaftsgericht kann auf Antrag über Fortsetzung, Dauer und Bedingungen entscheiden. · Die gerichtliche Fortsetzung im geprüften Umfang wahrt die gesetzliche Höchstdauer. | 6 | 0 |
+| `LPC-KEIN-HAERTEGRUND-FUER-ZULASSUNG` | Der Antrag ist zu spät. Eine unbillige Härte der Versagung ist ausgeschlossen. | Die Voraussetzungen der wirtschaftlichen Lebensgrundlage und der unzumutbaren Härte sind erfüllt. · Der Pächter kann Fortsetzung verlangen. · Das Fortsetzungsverlangen ist dem Verpächter in Textform zugegangen. · Die verlangte Dauer ist nach den geprüften Umständen angemessen. · Die verlangten Fortsetzungsbedingungen erfüllen den gesetzlichen Maßstab. · Das konkrete Verlangen wahrt die jeweils einschlägige Zugangsfrist. | 9 | 0 |
+| `LPC-GERICHTLICHER-VERZICHT` | Die Parteien legen ihren Pachtstreit vor Gericht bei. Dabei erklärt der Pächter einen Verzicht. | Der Verzicht zur Beilegung des Pachtstreits wurde vor einer gesetzlich zugelassenen Stelle erklärt. | 1 | 0 |
+| `LPC-PRIVATER-VERZICHT` | Die Parteien vereinbaren einen Verzicht außerhalb der gesetzlich genannten Stellen. | — | 2 | 0 |
+| `LPC-NACHTEIL-FUER-NICHTAUSUEBUNG` | Ein besonderer Vertragsnachteil ist an die Nichtausübung eines gesetzlichen Fortsetzungsrechts geknüpft. | Vereinbarter besonderer Vor- oder Nachteil für Ausübung oder Nichtausübung ist unwirksam. | 1 | 0 |
+
 ## Beschreibung der Landpachtsache nach § 585b BGB
 
 [Quellenzuordnung](../sources/packages/land-pacht-description.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtDescription.lean)
@@ -12416,6 +12504,113 @@ Lean prüfte 2894 Beweisterme und 11095 Regelbezeichner. Der Bericht bestätigt 
 | `LN-DRITTES-VERSCHULDEN-FREMDER-NUTZER` | Der Verschuldensbefund nennt einen anderen Nutzer. | — | 0 | 1 |
 | `LN-DRITTES-VERSCHULDEN-VOR-PACHTBEGINN` | Überlassung und Verschulden sind im November belegt. Der geprüfte Pachtvertrag beginnt erst im Dezember. | — | 1 | 0 |
 
+## Rücklassung betrieblicher Erzeugnisse nach § 596b BGB
+
+[Quellenzuordnung](../sources/packages/land-pacht-reserves.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtReserves.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 596b | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Betriebspacht sowie der tatsächlich verfügbare Bestand und der rechtlich beurteilte Bedarf bis zur nächsten Ernte werden demselben Erzeugnis und Zeitpunkt zugeordnet. Die gesetzlich zurückzulassende Menge ist durch den vorhandenen Bestand begrenzt.
+- Die Anfangsübernahme oder ihr vollständiges Fehlen wird zum rechtlichen Pachtbeginn festgestellt. Die Mehrmenge folgt aus dem Vergleich der gesetzlich zurückzulassenden und übernommenen Mengen in vergleichbaren Einheiten. Bessere Beschaffenheit ist ein eigenständig zugeordneter Befund.
+- Der mögliche Wertersatz bezieht sich ausschließlich auf gesetzlich erforderliche Mehrmenge oder bessere Beschaffenheit. Tatsächliche Rücklassung und rechtlich beurteilte Höhe der Wertdifferenz werden eigenständig geprüft.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 585 (Sachlicher Anwendungsbereich der Landpacht. Die konkrete Betriebspacht ist für § 596b ausdrücklich festgestellt.), § 596 (Absatz 1 zur Rückgabe nach rechtlichem Pachtende. Die betriebliche Rücklassung wird zusätzlich gesondert geprüft.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `LPSR-KEINE-ANFANGSUEBERNAHME` | Der Pächter übernahm anfangs keinen Futterweizen. Von 120 Kilogramm bei Beendigung werden 75 Kilogramm bis zur nächsten Ernte benötigt. | Der Pächter muss 75 kg des bezeichneten Erzeugnisses für die Fortführung bis zur nächsten Ernte zurücklassen. · Der für die Fortführung gesetzlich geschuldete Bestand wurde zurückgelassen. · Die erforderliche Mehrmenge oder bessere Beschaffenheit gegenüber der Anfangsübernahme begründet einen Wertersatzanspruch. · Der konkret geschuldete und zurückgelassene Mehrumfang ist in Höhe von 18500 Cent zu ersetzen. | 0 | 0 |
+| `LPSR-VORHANDENER-BESTAND-UNTER-BEDARF` | Bis zur Ernte werden 75 Kilogramm benötigt. Bei Beendigung stehen nur 50 Kilogramm zur Verfügung, die vollständig zurückgelassen werden. | Der Pächter muss 50 kg des bezeichneten Erzeugnisses für die Fortführung bis zur nächsten Ernte zurücklassen. · Der für die Fortführung gesetzlich geschuldete Bestand wurde zurückgelassen. · Die erforderliche Mehrmenge oder bessere Beschaffenheit gegenüber der Anfangsübernahme begründet einen Wertersatzanspruch. · Der konkret geschuldete und zurückgelassene Mehrumfang ist in Höhe von 18500 Cent zu ersetzen. | 0 | 0 |
+| `LPSR-EINZELNE-FLAECHE` | Gegenstand des Vertrags ist ein einzelnes Ackergrundstück. Eine Betriebspacht liegt rechtlich nicht vor. | — | 4 | 0 |
+| `LPSR-FREIWILLIGE-MEHRMENGE` | Der Pächter hat 75 Kilogramm gleicher Qualität übernommen und muss 75 Kilogramm zurücklassen. Tatsächlich lässt er 100 Kilogramm zurück. | Der Pächter muss 75 kg des bezeichneten Erzeugnisses für die Fortführung bis zur nächsten Ernte zurücklassen. · Der für die Fortführung gesetzlich geschuldete Bestand wurde zurückgelassen. | 2 | 0 |
+| `LPSR-BESSERE-BESCHAFFENHEIT` | Die erforderlichen 75 Kilogramm haben eine bessere Beschaffenheit als die 75 Kilogramm bei Übernahme. | Der Pächter muss 75 kg des bezeichneten Erzeugnisses für die Fortführung bis zur nächsten Ernte zurücklassen. · Der für die Fortführung gesetzlich geschuldete Bestand wurde zurückgelassen. · Die erforderliche Mehrmenge oder bessere Beschaffenheit gegenüber der Anfangsübernahme begründet einen Wertersatzanspruch. · Der konkret geschuldete und zurückgelassene Mehrumfang ist in Höhe von 18500 Cent zu ersetzen. | 0 | 0 |
+| `LPSR-ZU-VIEL-BEWERTET` | Die Bewertung erfasst 100 Kilogramm. Gesetzlich benötigt werden 75 Kilogramm. | Der Pächter muss 75 kg des bezeichneten Erzeugnisses für die Fortführung bis zur nächsten Ernte zurücklassen. · Der für die Fortführung gesetzlich geschuldete Bestand wurde zurückgelassen. · Die erforderliche Mehrmenge oder bessere Beschaffenheit gegenüber der Anfangsübernahme begründet einen Wertersatzanspruch. | 1 | 0 |
+| `LPSR-ANFANGSBESTAND-ANDERE-EINHEIT` | Die Anfangsakte erfasst Säcke ohne rechtlich geklärte Vergleichbarkeit mit dem Endbestand in Kilogramm. | Der Pächter muss 75 kg des bezeichneten Erzeugnisses für die Fortführung bis zur nächsten Ernte zurücklassen. · Der für die Fortführung gesetzlich geschuldete Bestand wurde zurückgelassen. | 0 | 2 |
+
+## Rückgabe, Ernte und Vorenthaltung nach §§ 596–597 BGB
+
+[Quellenzuordnung](../sources/packages/land-pacht-return.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtReturn.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 596 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 596a | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 597 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Rechtliches Pachtende, Rückgabe und der Zustand ordnungsmäßiger Bewirtschaftung bis zur Rückgabe sind getrennte Befunde. Widersprechende Enddaten in Pachtakte und Beendigungsnachweis bleiben streitig. Die abhängigen zeitlichen Berechnungen verwenden erst ein feststehendes Ende. Die Drittüberlassung wird derselben Pachtsache und einem bezeichneten Nutzer zugeordnet.
+- Ernte-, Holz- und Aufwendungsbeträge werden für die bezeichnete Menge übernommen. Der Erntewert enthält eine angemessene Berücksichtigung des Ernterisikos. Die nur jahreszeitlich bedingte Nichtfeststellbarkeit des Werts führt für die konkret bezeichnete Ernte zu einer gesonderten Aufwendungsprüfung.
+- Für vorgesehenes, noch nicht eingeschlagenes Holz ist der Verweis auf Absatz 1 modelliert. Beim Überhieb werden vergleichbare normale und tatsächlich entnommene Mengen voneinander abgezogen und der Wert der Mehrmenge geprüft.
+- Die vereinbarte Pacht als Entschädigung bezieht sich auf den festgestellten Vorenthaltungszeitraum ab rechtlichem Pachtende bis längstens zur Rückgabe. Weitere Schäden müssen eigenständig feststehen und rechtlich zugeordnet sein.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 585 (Sachlicher Anwendungsbereich der Landpacht.), § 586 (Pflicht ordnungsmäßiger Bewirtschaftung als Kontext der Rückgabe.), § 99 (Begriff der Früchte und Bezug zur beurteilten Ernte.), § 587 (Vertragliche Rechtsgrundlage der für den Vorenthaltungszeitraum eingegebenen Pacht.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `LPR-RUECKGABE-ORDNUNGSGEMAESS` | Die Pachtsache wird nach rechtlichem Ende in einem Zustand bis dahin fortgesetzter ordnungsmäßiger Bewirtschaftung zurückgegeben. Die Drittüberlassung ist belegt. | Der Pächter schuldet nach Beendigung die Rückgabe im Zustand bis dahin fortgesetzter ordnungsmäßiger Bewirtschaftung. · Die konkrete Rückgabe ist erfolgt. Der Zustand entspricht der bis zur Rückgabe gebotenen ordnungsmäßigen Bewirtschaftung. · Der Pächter hat wegen seiner Ansprüche gegen den Verpächter kein Zurückbehaltungsrecht an diesem Grundstück. · Der Verpächter kann nach Beendigung die Sache auch vom bezeichneten Drittnutzer zurückverlangen. | 0 | 0 |
+| `LPR-ZUSTAND-NICHT-ORDNUNGSGEMAESS` | Die Rückgabe ist erfolgt. Der festgestellte Zustand entspricht der ordnungsmäßigen Bewirtschaftung bis zur Rückgabe nicht. | Der Pächter schuldet nach Beendigung die Rückgabe im Zustand bis dahin fortgesetzter ordnungsmäßiger Bewirtschaftung. · Der Pächter hat wegen seiner Ansprüche gegen den Verpächter kein Zurückbehaltungsrecht an diesem Grundstück. · Der Verpächter kann nach Beendigung die Sache auch vom bezeichneten Drittnutzer zurückverlangen. | 1 | 0 |
+| `LPR-FORDERUNG-GEGEN-FREMDE-PERSON` | Der Pächter stützt Zurückbehaltung auf eine Forderung gegen eine außenstehende Person. | Der Pächter schuldet nach Beendigung die Rückgabe im Zustand bis dahin fortgesetzter ordnungsmäßiger Bewirtschaftung. · Die konkrete Rückgabe ist erfolgt. Der Zustand entspricht der bis zur Rückgabe gebotenen ordnungsmäßigen Bewirtschaftung. | 2 | 0 |
+| `LPR-FRUECHTE-MIT-ERNTERISIKO` | Die Quitten sind bei vorzeitigem Pachtende ungetrennt. Der ermittelte Wert berücksichtigt das Ernteausfallrisiko. | Der Verpächter schuldet 275000 Cent Erntewert mit angemessen berücksichtigtem Ernterisiko. | 1 | 0 |
+| `LPR-NIEMALS-VOR-JAHRESENDE-MASSGEBLICH` | Die ordnungsmäßige Trennung läge erst nach Ablauf des endenden Pachtjahrs. | — | 2 | 0 |
+| `LPR-BEWERTUNG-ZUM-RUECKGABETAG` | Die vorgelegte Bewertung betrifft den späteren Rückgabetag. Ob der Erntewert bei Beendigung ermittelbar war, bleibt offen. | — | 1 | 1 |
+| `LPR-ERNTERISIKO-UEBERGANGEN` | Der angesetzte Nettowert hat das relevante Ernterisiko nicht angemessen berücksichtigt. | — | 2 | 0 |
+| `LPR-JAHRESZEITLICH-WERT-NICHT-ERMITTELBAR` | Die wertbestimmenden Eigenschaften der Quitten sind jahreszeitlich noch unbekannt. Die ordnungsmäßigen Aufwendungen stehen fest. | Der Verpächter schuldet 55000 Cent ordnungsmäßig aufgewendete Kosten dieser Ernte. | 1 | 0 |
+| `LPR-KOSTENGRUND-NICHT-JAHRESZEITLICH` | Die fehlenden Informationen beruhen nach Feststellung nicht auf der Jahreszeit. | — | 1 | 1 |
+| `LPR-HOLZ-GEPLANT-UND-UEBERNUTZT` | Ein bezeichneter Holzbestand war zum Einschlag vorgesehen. An einer anderen konkret bewerteten Stelle ist die normale Nutzung überschritten. | Der Verpächter schuldet 97000 Cent für das vorgesehene noch nicht eingeschlagene Holz. · Der Pächter schuldet 96000 Cent für 12 überzählige Einheiten eingeschlagenen Holzes. · Der Verpächter kann den zugeordneten weitergehenden Schaden aus dem Einschlag geltend machen. | 0 | 0 |
+| `LPR-HOLZ-NICHT-GEPLANT-UND-KEIN-MEHR-EINSCHLAG` | Für den vorhandenen Bestand fehlt der Einschlagsplan. Die gefällte Menge entspricht exakt der normalen Nutzung. | — | 3 | 0 |
+| `LPR-VORENTHALTUNG-BIS-RUECKGABE` | Der Pächter hält die Pachtsache nach Beendigung bis zum erfassten Rückgabetag vor. Vereinbarte Pacht und weiterer Schaden sind festgestellt. | Für die Zeit der Vorenthaltung schuldet der Pächter 80000 Cent vereinbarte Pacht als Entschädigung. · Der Verpächter kann einen gesondert belegten weiteren Schaden aus der Vorenthaltung geltend machen. | 0 | 0 |
+| `LPR-WERTUNGSZEITRAUM-NACH-RUECKGABE` | Der geltend gemachte Zeitraum erstreckt sich über die bestätigte Rückgabe hinaus. | — | 2 | 0 |
+| `LPR-RECHTLICHES-PACHTENDE-STREITIG` | Die Pachtakte und der Beendigungsnachweis geben unterschiedliche Enddaten an. Rückgabepflichten, Bewirtschaftungsausgleich und Vorenthaltungsentschädigung bleiben für die widersprüchlichen Akten offen. | — | 0 | 8 |
+| `LPR-WEITERER-SCHADEN-UNABHAENGIG` | Der selbständige weitere Schaden ist belegt. Die Höhe der vereinbarten Pacht für den Zeitraum steht noch aus. | Der Verpächter kann einen gesondert belegten weiteren Schaden aus der Vorenthaltung geltend machen. | 0 | 1 |
+
+## Kündigung bei Pächtertod und aus wichtigem Grund nach §§ 594d–594e BGB
+
+[Quellenzuordnung](../sources/packages/land-pacht-special-notice.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtSpecialNotice.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 594d | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 594e | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Beim Tod des Pächters beginnt die Monatsfrist bei der Kenntnis der konkret kündigenden Seite. Die sechsmonatige Kündigungsfrist und das Quartalsende werden zusätzlich geprüft. Die rechtlich richtige Erbenvertretung ist eine Fallprämisse.
+- Der letzte Tag für den mindestens dreimonatigen Vorlauf des Widerspruchs und der Gründe stammt aus einer auf dasselbe Vertragsende bezogenen Fristprüfung. Ordnungsmäßige Bewirtschaftung, Beauftragung, Textform und gerichtlicher Antrag bleiben eigenständige Befunde.
+- Für die entsprechenden Kündigungsgründe nach §§ 543 und 569 Absätze 1 und 2 werden der Anlass, Abmahnung oder Abhilfe sowie entsprechende Einwendungen fallbezogen geprüft. Andere allein herangezogene Wohnraumnormen sind von diesem Verweis ausgeschlossen.
+- Fälligkeit, Beginn und fortbestehender Verzug sind dokumentiert. Beträge und Terminpositionen werden verglichen. Bei kurzen Zahlungsabschnitten wird die rechtliche Erheblichkeit des aus beiden Terminen zusammengesetzten Rückstands beurteilt. Bei der anderen Verzugsregel ist der erhebliche Teil des einheitlichen Rückstands maßgeblich. Befriedigung und wirksame unverzügliche Aufrechnung bleiben ausdrückliche Beurteilungen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 543 (Absatz 1, Absatz 2 Nummern 1 und 2 und Sätze 2 und 3 sowie Absätze 3 und 4. Absatz 2 Satz 1 Nummer 3 Buchstaben a und b wird für den Pachtverzug durch § 594e Absatz 2 ersetzt.), § 569 (Verweis beschränkt auf Absätze 1 und 2.), § 126b (Textform von Widerspruch und Begründung.), § 187 (Ereignisfrist ab Kenntnis, Zugang und Eintritt des Verzugs.), § 188 (Berechnung der Monats- und Mehrmonatsfristen.), § 193 (Kalender für Frist der Kündigungserklärung ab Kenntnis.), § 595 (Der allgemeine Fortsetzungsanspruch ist nach dieser Verpächterkündigung ausgeschlossen.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `LPSN-TOD-KUENDIGUNG-VERPAECHTER` | Der Verpächter kündigt im Monat ab eigener Kenntnis und mit sechs Monaten Frist zum Quartalsende. Die Erben erheben fristgerecht einen in Textform begründeten Widerspruch. | Die nach dem Tod des Pächters erklärte Kündigung hält Berechtigung und gesetzliche Fristen ein. · Die Erben können der Kündigung des Verpächters widersprechen und Fortsetzung verlangen. · Widerspruch und Mitteilung der Bewirtschaftungsumstände sind in Textform zugegangen. · Wegen des Streits über die Fortsetzung entscheidet das Landwirtschaftsgericht auf Antrag. · Gegenüber dieser Kündigung des Verpächters ist die Erbenfortsetzung nach § 595 ausgeschlossen. | 1 | 0 |
+| `LPSN-TOD-KUENDIGUNG-ERBEN` | Die Erbin kündigt schriftlich am letzten Tag ab ihrer eigenen Kenntnis zum folgenden zulässigen Quartalsende. | Die nach dem Tod des Pächters erklärte Kündigung hält Berechtigung und gesetzliche Fristen ein. · Widerspruch und Mitteilung der Bewirtschaftungsumstände sind in Textform zugegangen. | 4 | 0 |
+| `LPSN-TOD-KENNTNIS-FREMD` | In der Akte ist nur die Kenntnis der anderen Partei belegt. | Widerspruch und Mitteilung der Bewirtschaftungsumstände sind in Textform zugegangen. | 1 | 4 |
+| `LPSN-TOD-FRIST-ZU-KURZ` | Die Kündigung erfolgt zum Quartalsende, zwischen Zugang und Pachtende liegen aber weniger als sechs Monate. | Widerspruch und Mitteilung der Bewirtschaftungsumstände sind in Textform zugegangen. | 5 | 0 |
+| `LPSN-UMSTAENDE-ZU-SPAET` | Der Widerspruch ist pünktlich. Die Mitteilung der Bewirtschaftungsumstände kommt einen Tag zu spät. | Die nach dem Tod des Pächters erklärte Kündigung hält Berechtigung und gesetzliche Fristen ein. · Die Erben können der Kündigung des Verpächters widersprechen und Fortsetzung verlangen. · Widerspruch und Mitteilung der Bewirtschaftungsumstände sind in Textform zugegangen. · Der Verpächter kann wegen der fehlenden wirksamen fristgerechten Erklärungen die Fortsetzung ablehnen. · Wegen des Streits über die Fortsetzung entscheidet das Landwirtschaftsgericht auf Antrag. · Gegenüber dieser Kündigung des Verpächters ist die Erbenfortsetzung nach § 595 ausgeschlossen. | 0 | 0 |
+| `LPSN-WIDERSPRUCH-OHNE-TEXTFORM` | Die Erbin widerspricht nur mündlich und teilt die Bewirtschaftungsumstände in Textform mit. | Die nach dem Tod des Pächters erklärte Kündigung hält Berechtigung und gesetzliche Fristen ein. · Die Erben können der Kündigung des Verpächters widersprechen und Fortsetzung verlangen. · Der Verpächter kann wegen der fehlenden wirksamen fristgerechten Erklärungen die Fortsetzung ablehnen. · Gegenüber dieser Kündigung des Verpächters ist die Erbenfortsetzung nach § 595 ausgeschlossen. | 2 | 0 |
+| `LPSN-KEIN-BEAUFTRAGTER` | Die genannte geeignete Person ist von den Erben nicht mit der Bewirtschaftung beauftragt. | Die nach dem Tod des Pächters erklärte Kündigung hält Berechtigung und gesetzliche Fristen ein. · Widerspruch und Mitteilung der Bewirtschaftungsumstände sind in Textform zugegangen. · Gegenüber dieser Kündigung des Verpächters ist die Erbenfortsetzung nach § 595 ausgeschlossen. | 3 | 0 |
+| `LPSN-KEIN-STREIT` | Die Parteien haben sich über die Fortsetzung der Pacht geeinigt. | Die nach dem Tod des Pächters erklärte Kündigung hält Berechtigung und gesetzliche Fristen ein. · Die Erben können der Kündigung des Verpächters widersprechen und Fortsetzung verlangen. · Widerspruch und Mitteilung der Bewirtschaftungsumstände sind in Textform zugegangen. · Gegenüber dieser Kündigung des Verpächters ist die Erbenfortsetzung nach § 595 ausgeschlossen. | 2 | 0 |
+| `LPSN-JAHRESPACHT-DREI-MONATE-UEBERSCHRITTEN` | Der rechtlich festgestellte Rückstand mit der Jahrespacht besteht länger als drei Monate. | Ein für diese Landpacht einschlägiger wichtiger Grund zur fristlosen Kündigung besteht. · Die konkret geprüfte außerordentliche fristlose Kündigung ist wirksam. | 0 | 0 |
+| `LPSN-JAHRESPACHT-GENAU-DREI-MONATE` | Die Kündigung geht am letzten Tag des gesetzlich berechneten Dreimonatszeitraums zu. | — | 2 | 0 |
+| `LPSN-ZWEI-AUFEINANDERFOLGENDE-RATEN` | Für die kürzeren Zahlungsabschnitte ist an zwei aufeinanderfolgenden Terminen Verzug belegt. Der Gesamtrückstand ist rechtlich nicht unerheblich. | Ein für diese Landpacht einschlägiger wichtiger Grund zur fristlosen Kündigung besteht. · Die konkret geprüfte außerordentliche fristlose Kündigung ist wirksam. | 0 | 0 |
+| `LPSN-TEILRUECKSTAENDE-ZUSAMMEN-ERHEBLICH` | Zwei Rückstände an aufeinanderfolgenden Zahlungsterminen sind jeweils für sich unerheblich. Beide Beträge sind zusammen rechtlich nicht unerheblich. | Ein für diese Landpacht einschlägiger wichtiger Grund zur fristlosen Kündigung besteht. · Die konkret geprüfte außerordentliche fristlose Kündigung ist wirksam. | 0 | 0 |
+| `LPSN-TEILRUECKSTAENDE-ZUSAMMEN-UNERHEBLICH` | Die beiden aufeinanderfolgenden Rückstände sind auch zusammen rechtlich unerheblich. | — | 2 | 0 |
+| `LPSN-UEBERSPRUNGENER-TERMIN` | Zwischen den beiden rückständigen Positionen liegt ein weiterer Fälligkeitstermin. | — | 2 | 0 |
+| `LPSN-AUFRECHNUNG` | Eine unverzüglich erklärte mögliche Aufrechnung befreit den Pächter von derselben kündigungserheblichen Schuld. | Ein für diese Landpacht einschlägiger wichtiger Grund zur fristlosen Kündigung besteht. | 1 | 0 |
+| `LPSN-GESUNDHEITSGEFAHR` | Eine erhebliche Gesundheitsgefahr bei Nutzung des Pachtgegenstands trägt nach entsprechender Prüfung die schriftliche Kündigung des Pächters. | Ein für diese Landpacht einschlägiger wichtiger Grund zur fristlosen Kündigung besteht. · Die konkret geprüfte außerordentliche fristlose Kündigung ist wirksam. | 0 | 0 |
+| `LPSN-NICHT-VERWIESENE-WOHNRAUMNORM` | Als ausschließlicher Grund wird der Rückstand mit einer Wohnraumsicherheit nach § 569 Absatz 2a angegeben. | — | 2 | 0 |
+
 ## Betriebsübergabe und dingliche Vorgänge nach §§ 593a–593b BGB
 
 [Quellenzuordnung](../sources/packages/land-pacht-succession.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtSuccession.lean)
@@ -12447,6 +12642,53 @@ Lean prüfte 2894 Beweisterme und 11095 Regelbezeichner. Der Bericht bestätigt 
 | `LPS-VERWEIS-KEINE-PFLICHTUEBERNAHME` | Für die Veräußerung vor Überlassung ist festgestellt, dass der Erwerber keine Pflichten übernommen hat. | Bei der dinglichen Veräußerung oder Belastung gelten die §§ 566 bis 567b entsprechend. | 1 | 0 |
 | `LPS-VERWEIS-VORAUSSETZUNG-OFFEN` | Die Veräußerung ist bestätigt. Die konkreten Voraussetzungen beim Eintritt bleiben offen. | Bei der dinglichen Veräußerung oder Belastung gelten die §§ 566 bis 567b entsprechend. | 0 | 1 |
 | `LPS-VERWEIS-FREMDER-ERWERBER` | Die Anschlussprüfung identifiziert einen anderen Erwerber. | Bei der dinglichen Veräußerung oder Belastung gelten die §§ 566 bis 567b entsprechend. | 0 | 1 |
+
+## Ablauf, Kündigungsfrist und Form der Landpacht nach §§ 594–594c und 594f BGB
+
+[Quellenzuordnung](../sources/packages/land-pacht-terms.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtTerms.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 594 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 594a | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 594b | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 594c | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 594f | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das Ende mit Zeitablauf setzt den wirksam vereinbarten Ablauf der festen Pachtzeit und den Ausschluss einschlägiger Verlängerungsgründe voraus. Die Anfrage muss bei laufender Pacht zugehen. Eine rechtlich feststehende vorzeitige Beendigung sperrt die Verlängerung nach § 594.
+- Bei § 594 Satz 4 sind vollständige Voraussetzungen und kumulativ fehlende Voraussetzungen unmittelbar geprüft. Bei allein fehlendem Hinweis oder allein verfehltem drittletztem Pachtjahr bleibt die Rechtsfolge ohne fallbezogene Beurteilung offen.
+- Die Schriftform der konkret bezeichneten Einzelerklärungen und die Textform einer kürzeren Fristvereinbarung werden ausdrücklich beurteilt. Die Feiertags- und Werktagsbefunde betreffen die jeweilige gesetzliche Frist und den maßgeblichen Ort.
+- Für § 594b wird die Dauer anhand des wirksam vereinbarten Beginns, des Endes und der bestimmten Dreißigjahresgrenze geprüft. Lebenszeitpacht ist eine gesonderte rechtliche Einordnung.
+- Berufsunfähigkeit nach den Vorschriften der gesetzlichen Rentenversicherung und Bewirtschaftungsgewähr durch den vorgeschlagenen Dritten bleiben ausdrückliche Beurteilungen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 126 (Gesetzliche Schriftform einschließlich zugelassener Ersatzformen.), § 126b (Gesetzliche Textform.), § 187 (Fristbeginn je nach rechtlich bestimmtem Ereignis oder Tagesbeginn.), § 188 (Zeitpunkt des Fristendes, einschließlich fehlenden entsprechenden Kalendertags.), § 193 (Berücksichtigung von Samstag, Sonntag und staatlich anerkannten Feiertagen bei Erklärungsfrist.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `LPT-SCHWEIGEN-AUF-ANFRAGE` | Die schriftliche Anfrage mit Hinweis geht im drittletzten Pachtjahr zu. Bis zum Fristablauf geht keine Ablehnung ein. | Die Anfrage zur Fortsetzung erfüllt die geprüften Anforderungen an Inhalt, Zeitpunkt und Schriftform. · Die Pacht verlängert sich nach rechtlich wirksamer Anfrage ohne fristgerechte Ablehnung auf unbestimmte Zeit. | 1 | 0 |
+| `LPT-ANFRAGE-NACH-PACHTENDE` | Das Landpachtverhältnis wurde bereits vor Zugang der schriftlichen Fortsetzungsanfrage wirksam beendet. | — | 3 | 0 |
+| `LPT-PACHTENDE-NACH-ANFRAGE` | Die Anfrage war beim Zugang wirksam. Vor Ablauf der Antwortfrist wurde die Pacht aus einem anderen Rechtsgrund vorzeitig beendet. | Die Anfrage zur Fortsetzung erfüllt die geprüften Anforderungen an Inhalt, Zeitpunkt und Schriftform. | 2 | 0 |
+| `LPT-ABLEHNUNG-FRISTGERECHT` | Die andere Partei lehnt am letzten Tag der Frist schriftlich ab. | Die Anfrage zur Fortsetzung erfüllt die geprüften Anforderungen an Inhalt, Zeitpunkt und Schriftform. | 2 | 0 |
+| `LPT-ABLEHNUNG-VERSPAETET` | Die schriftliche Ablehnung geht einen Tag zu spät zu. | Die Anfrage zur Fortsetzung erfüllt die geprüften Anforderungen an Inhalt, Zeitpunkt und Schriftform. · Die Pacht verlängert sich nach rechtlich wirksamer Anfrage ohne fristgerechte Ablehnung auf unbestimmte Zeit. | 1 | 0 |
+| `LPT-ABLEHNUNG-OHNE-SCHRIFTFORM` | Die rechtzeitig zugegangene Mitteilung der Ablehnung wahrt die Schriftform nicht. | Die Anfrage zur Fortsetzung erfüllt die geprüften Anforderungen an Inhalt, Zeitpunkt und Schriftform. · Die Pacht verlängert sich nach rechtlich wirksamer Anfrage ohne fristgerechte Ablehnung auf unbestimmte Zeit. | 1 | 0 |
+| `LPT-ANFRAGE-OHNE-SCHRIFTFORM` | Die Fortsetzungsanfrage wahrt die Schriftform nicht. | — | 3 | 0 |
+| `LPT-NUR-HINWEIS-FEHLT` | Die schriftliche Anfrage erfolgt im drittletzten Pachtjahr. Die Rechtsfolge des allein fehlenden Hinweises ist in der Fallakte offen. | — | 1 | 2 |
+| `LPT-BEIDE-VORAUSSETZUNGEN-FEHLEN` | Der Hinweis fehlt und die Anfrage fällt nicht in das drittletzte Pachtjahr. | — | 3 | 0 |
+| `LPT-FESTE-DAUER-ABGELAUFEN` | Die vereinbarte Laufzeit ist erreicht. Die Anfrage ist formwidrig. | Das Pachtverhältnis hat mit Ablauf der vereinbarten festen Pachtzeit geendet. | 2 | 0 |
+| `LPT-DRITTER-WERKTAG` | Zum Ende des nächsten Pachtjahrs geht die schriftliche Kündigung der unbestimmten Landpacht am dritten rechtlichen Werktag zu. | Die zugegangene Kündigung hält die gesetzliche Schriftform ein. · Die unbestimmte Pacht kann unter der gesetzlichen Frist zum Schluss des nächsten Pachtjahrs gekündigt werden. · Die Vereinbarung einer kürzeren Kündigungsfrist wahrt die Textform. · Diese Kündigung ist nach der wirksam vereinbarten kürzeren Frist möglich. | 0 | 0 |
+| `LPT-KUERZERE-FRIST` | Der gesetzliche dritte Werktag ist verstrichen. Die vereinbarte kürzere Frist ist in Textform belegt. | Die zugegangene Kündigung hält die gesetzliche Schriftform ein. · Die Vereinbarung einer kürzeren Kündigungsfrist wahrt die Textform. · Diese Kündigung ist nach der wirksam vereinbarten kürzeren Frist möglich. | 1 | 0 |
+| `LPT-KUERZERE-FRIST-OHNE-TEXTFORM` | Die kürzere Frist ist lediglich mündlich abgesprochen. | Die zugegangene Kündigung hält die gesetzliche Schriftform ein. | 3 | 0 |
+| `LPT-KUENDIGUNG-OHNE-SCHRIFTFORM` | Die unbestimmte Pacht wird innerhalb der Frist ohne Schriftform gekündigt. | Die Vereinbarung einer kürzeren Kündigungsfrist wahrt die Textform. | 3 | 0 |
+| `LPT-KALENDERJAHR-OFFEN` | Die Akte hat nicht geklärt, ob wirklich Zweifel über ein anderes Pachtjahr bestehen. | Die zugegangene Kündigung hält die gesetzliche Schriftform ein. · Die Vereinbarung einer kürzeren Kündigungsfrist wahrt die Textform. · Diese Kündigung ist nach der wirksam vereinbarten kürzeren Frist möglich. | 0 | 1 |
+| `LPT-NACH-DREISSIG-JAHREN` | Eine auf mehr als dreißig Jahre fest vereinbarte Pacht wird nach Ablauf von dreißig Jahren fristgerecht gekündigt. | Diese Kündigung nach Ablauf von 30 Jahren erfüllt die gesetzlichen Voraussetzungen. | 1 | 0 |
+| `LPT-VERTRAG-GENAU-DREISSIG-JAHRE` | Die ursprünglich vereinbarte Pachtzeit beträgt exakt dreißig Jahre. | — | 2 | 0 |
+| `LPT-LEBENSZEITPACHT` | Für die spezielle Kündigung nach dreißig Jahren ist der Abschluss auf Lebenszeit festgestellt. | Der Abschluss auf Lebenszeit schließt die Kündigung nach der Dreißigjahresregel aus. | 1 | 0 |
+| `LPT-BERUFSUNFAEHIGKEIT` | Die einschlägige Berufsunfähigkeit ist belegt. Der Verpächter widerspricht der Überlassung an die Person, die ordnungsmäßige Bewirtschaftung gewährleistet. | Berufsunfähigkeit und Widerspruch gegen die Überlassung an den geeigneten Dritten begründen das außerordentliche Kündigungsrecht. · Die Kündigung des berufsunfähigen Pächters hält Schriftform und gesetzliche Frist ein. · Die von diesem Kündigungsrecht abweichende Vereinbarung ist unwirksam. | 0 | 0 |
+| `LPT-DRITTER-UNGEEIGNET` | Der Verpächter widerspricht der Überlassung an den vorgeschlagenen Dritten, der eine ordnungsmäßige Bewirtschaftung nicht gewährleistet. | — | 3 | 0 |
 
 ## Nutzungsänderung und vertragswidriger Gebrauch in der Landpacht nach §§ 590 und 590a BGB
 
@@ -20371,6 +20613,47 @@ Lean prüfte 2894 Beweisterme und 11095 Regelbezeichner. Der Bericht bestätigt 
 | `service-contract-no-obligation-for-this-service` | Trotz eines bestehenden Dienstvertrags ist die konkret bezeichnete Zusatzleistung ausdrücklich nicht versprochen. | — | 1 | 0 |
 | `service-contract-claim-for-pay-instead-of-services` | Die angegebene Forderung ist ein Vergütungsanspruch. Der Zweig zur Übertragbarkeit eines Anspruchs auf Dienste ist dafür geprüft. | — | 1 | 0 |
 
+## Fälligkeit, Annahmeverzug, Betriebsrisiko und persönliche Verhinderung (§§ 614–616 BGB)
+
+[Quellenzuordnung](../sources/packages/service-remuneration.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ServiceRemunerationCases.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 614 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 615 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 616 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der wirksame Vertrag, die vereinbarten Dienste und der rechtlich bestimmte Vergütungsabschnitt sind zugeordnet. § 614 berechnet keine Zeitabschnitte aus Vertragswortlaut oder Tarifrecht.
+- Die Anwendbarkeit der gesetzlichen Fälligkeits- oder Fortzahlungsregel ist von der Entstehung des Entgeltanspruchs und abweichenden Regelungen getrennt. Erlöschen und Durchsetzbarkeit des Anspruchs werden gesondert behandelt.
+- Der Annahmeverzug wird aus §§ 293–299 für denselben zeitlich bestimmten Dienstausfall ermittelt. Die rechtliche Zuweisung eines konkreten Arbeitgeberrisikos bleibt ein eigenständiger Befund.
+- Die Betragsprüfung für § 615 zieht die belegten, untereinander abgegrenzten Kostenersparnisse und anderweitigen Einnahmen vom für den Abschnitt festgestellten Vergütungsbetrag in Cent ab. Das Modell setzt die Höhe einer verbleibenden Vergütung bei null nach unten an. Weitere Ansprüche werden eigenständig geprüft.
+- § 616 prüft ein bestimmtes persönliches Hindernis und die zugeordnete, rechtlich beurteilte Dauer. Es gibt keine allgemeine Zeitgrenze im Modell.
+- Grundlage und Anspruch aus konkret anwendbarer Kranken- oder Unfallversicherung sind fallbezogene Rechtsprämissen. Die anwendbare sozialversicherungsrechtliche Vorschrift, der Anspruch und sein Umfang können zusätzlich geprüft werden.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 293 (§ 293. Nichtannahme gehörig angebotener Leistung und zeitlich zugeordneter Annahmeverzug.), § 294 (§ 294. Tatsächliches Leistungsangebot durch den Verpflichteten.), § 295 (§ 295. Wörtliches Angebot und Aufforderung des Dienstberechtigten zur Mitwirkung in den bezeichneten Fällen.), § 296 (§ 296. Kalendermäßig bestimmte Mitwirkung als Fall entbehrlichen Angebots.), § 297 (§ 297. Kein Annahmeverzug bei fehlender Leistungsfähigkeit am maßgeblichen Zeitpunkt.), § 298 (§ 298. Annahmeverzug bei fehlender angebotener Gegenleistung.), § 299 (§ 299. Prüfung von vorübergehender Annahmeverhinderung und angemessener Ankündigung.), § 611 (§ 611 Abs. 1. Rechtlich zugeordneter Dienst- und Vergütungsvertrag im gleichen Leistungsumfang.), § 611a (§ 611a Abs. 1. Arbeitsverhältnis als Voraussetzung des Arbeitgeberrisikos.), § 612 (§ 612. Prüfung einer stillschweigend vereinbarten Vergütung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `service-remuneration-completion-of-all-services` | Die einmalige Vergütung ist an die vollständige Bewirkung der bezeichneten Dienste gebunden. | Die Fälligkeit der Vergütung nach Bewirkung der vollständigen Dienste ist eingetreten. | 1 | 0 |
+| `service-remuneration-some-services-remain-outstanding` | Ein Teil der bezeichneten Dienste ist noch nicht bewirkt. | — | 2 | 0 |
+| `service-remuneration-one-second-before-pay-period-ends` | Die Vergütung ist monatlich bemessen. Der März ist zum Prüfzeitpunkt noch eine Sekunde offen. | — | 2 | 0 |
+| `service-remuneration-first-instant-after-pay-period` | Der März ist abgelaufen. Vergütung für genau diesen Zeitabschnitt ist nach der geprüften Regel fällig. | Die Fälligkeit der zeitabschnittsbezogenen Vergütung ist mit Ablauf dieses Abschnitts eingetreten. | 1 | 0 |
+| `service-remuneration-creditor-default-and-three-deductions` | Die tatsächlich gehörig angebotene Arbeit wurde nicht angenommen. Offenlegungen und Beträge sind für drei getrennte Anrechnungskategorien belegt. | Der vereinbarte Vergütungsanspruch bleibt für die infolge Annahmeverzugs ausgefallenen Dienste dem Grund nach erhalten. · Die ausgefallenen Dienste müssen in der erfassten Annahmeverzugs- oder Betriebsrisikokonstellation nicht nachgeleistet werden. · Durch Unterbleiben gerade dieser Dienste ersparte Aufwendungen · Durch anderweitige Verwendung der freigewordenen Dienste erzielter Erwerb · Böswillig unterlassener Erwerb aus anderweitiger Verwendung der Dienste · Nach Anrechnung bleiben 82500 Cent Vergütung. | 0 | 1 |
+| `service-remuneration-service-provider-unable-to-offer` | Zum Angebotszeitpunkt war die dienstverpflichtete Person nachweislich außerstande zu leisten. | — | 7 | 0 |
+| `service-remuneration-default-record-about-different-period` | Die Verzugsakte nennt einen anderen Vergütungsabschnitt. | — | 0 | 7 |
+| `service-remuneration-employer-risk-independently-attached` | Der Arbeitgeber trägt das Risiko genau des belegten Betriebsausfalls. Ein Annahmeverzug hat ihn nachweislich nicht verursacht. | Bei diesem vom Arbeitgeber getragenen Arbeitsausfall gelten der Vergütungserhalt und die Anrechnung entsprechend. · Die ausgefallenen Dienste müssen in der erfassten Annahmeverzugs- oder Betriebsrisikokonstellation nicht nachgeleistet werden. · Durch Unterbleiben gerade dieser Dienste ersparte Aufwendungen · Durch anderweitige Verwendung der freigewordenen Dienste erzielter Erwerb · Böswillig unterlassener Erwerb aus anderweitiger Verwendung der Dienste · Nach Anrechnung bleiben 82500 Cent Vergütung. | 1 | 0 |
+| `service-remuneration-possible-maliciously-foregone-earnings` | Ob die Erwerbsmöglichkeit böswillig unterlassen wurde, bleibt ungeklärt. | Bei diesem vom Arbeitgeber getragenen Arbeitsausfall gelten der Vergütungserhalt und die Anrechnung entsprechend. · Die ausgefallenen Dienste müssen in der erfassten Annahmeverzugs- oder Betriebsrisikokonstellation nicht nachgeleistet werden. · Durch Unterbleiben gerade dieser Dienste ersparte Aufwendungen · Durch anderweitige Verwendung der freigewordenen Dienste erzielter Erwerb | 1 | 2 |
+| `service-remuneration-wrong-category-for-actual-earnings` | Der Beleg über ersparte Aufwendungen wird irrtümlich zusätzlich als anderweitiger Erwerb angegeben. | Bei diesem vom Arbeitgeber getragenen Arbeitsausfall gelten der Vergütungserhalt und die Anrechnung entsprechend. · Die ausgefallenen Dienste müssen in der erfassten Annahmeverzugs- oder Betriebsrisikokonstellation nicht nachgeleistet werden. · Durch Unterbleiben gerade dieser Dienste ersparte Aufwendungen · Böswillig unterlassener Erwerb aus anderweitiger Verwendung der Dienste | 3 | 0 |
+| `service-remuneration-short-faultless-prevention-with-insurance` | Eine kurzfristige persönliche Verhinderung ist schuldlos. Für diesen Zeitraum besteht ein Anspruch auf 70 Euro aus Pflichtversicherung. | Bei der eingeordneten vorübergehenden persönlichen Verhinderung geht der Vergütungsanspruch dem Grund nach nicht verloren. · Der dem Dienstverpflichteten für die geprüfte Verhinderungszeit zustehende gesetzliche Versicherungsbetrag wird angerechnet. · Nach Anrechnung bleiben 113000 Cent Vergütung. | 0 | 0 |
+| `service-remuneration-eligible-insurance-facts-still-open` | Die schuldlose persönliche Verhinderung steht fest. Höhe und Art möglicher Versicherungsleistungen bleiben ungeklärt. | Bei der eingeordneten vorübergehenden persönlichen Verhinderung geht der Vergütungsanspruch dem Grund nach nicht verloren. | 0 | 2 |
+| `service-remuneration-voluntary-policy-does-not-reduce-pay` | Es gibt eine freiwillige Police. Nach vollständiger Prüfung bestehen keine berücksichtigungsfähigen Versicherungsansprüche. | Bei der eingeordneten vorübergehenden persönlichen Verhinderung geht der Vergütungsanspruch dem Grund nach nicht verloren. · Nach Anrechnung bleiben 120000 Cent Vergütung. | 1 | 0 |
+| `service-remuneration-prevention-caused-by-own-fault` | Die vorübergehende persönliche Verhinderung ist durch eigenes Verschulden verursacht. | — | 3 | 0 |
+| `service-remuneration-legal-significance-of-duration-open` | Der Zeitraum ist dokumentiert. Die rechtliche Erheblichkeit seiner Dauer ist noch offen. | — | 0 | 3 |
+
 ## Bestimmung, Rang und Komponenten der Aufrechnung (§ 396 BGB)
 
 [Quellenzuordnung](../sources/packages/set-off-allocation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/SetOffAllocation.lean)
@@ -21842,6 +22125,70 @@ Lean prüfte 2894 Beweisterme und 11095 Regelbezeichner. Der Bericht bestätigt 
 | `T2083-burdened-person-and-eligible-omitted-heir-are-distinct` | Bea schuldet die bezeichnete Leistung. Der übergangene Pflichtteilsberechtigte Alex ist für denselben Verfügungsausschnitt anfechtungsberechtigt. Bea kann die Leistung verweigern. | Für diese Verfügung im bezeichneten Umfang ist der ausgewählte materielle Anfechtungsgrund festgestellt. · Der Beschwerte kann die aus der anfechtbaren Verfügung geschuldete Leistung im erfassten Umfang verweigern. Die Fristsperre des § 2082 steht dieser Einrede nicht entgegen. | 4 | 0 |
 | `T2083-other-ground-does-not-settle-avoidability-of-present-obligation` | Die Beschwer von Bea und der Anfechtungsgrund sind festgestellt. Der vorgelegte Berechtigungsbefund von Alex betrifft einen anderen Grund. Die Angaben zum geprüften Grund sind lückenhaft. | Für diese Verfügung im bezeichneten Umfang ist der ausgewählte materielle Anfechtungsgrund festgestellt. | 4 | 1 |
 | `T2083-complete-record-with-no-entitled-person-lacks-avoidability` | Die vollständige Akte belegt einen materiellen Anfechtungsgrund. Auch dem übergangenen Pflichtteilsberechtigten Alex käme die Aufhebung dieses genau begrenzten Ausschnitts ausdrücklich nicht unmittelbar zugute. | Für diese Verfügung im bezeichneten Umfang ist der ausgewählte materielle Anfechtungsgrund festgestellt. | 5 | 0 |
+
+## Bestimmung und Vollziehung einer testamentarischen Auflage (§§ 2193–2194 BGB)
+
+[Quellenzuordnung](../sources/packages/testamentary-charge-execution.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryChargeExecution.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 2193 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| § 2194 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Ausgangsanordnung und ihre Bindung des bezeichneten Beschwerten werden anhand konkreter Fallakten geprüft. Die Rechtsprüfung nach § 2194 stellt die Befugnis fest, Vollziehung zu verlangen. Weitere Voraussetzungen einer sofortigen gerichtlichen Durchsetzung sind gesondert zu beurteilen.
+- Mitteilungen und Erklärungen sind nach Zugang, Person und identifiziertem Inhalt zugeordnet. Zur Bestimmung des Begünstigten wird im Fall einer Drittbefugnis die vom Erblasser vorgegebene Zweckbindung geprüft.
+- Verfahrensakte, gesetzlich maßgebliche Wirksamkeit und erste ausgeschlossene Zeit der Fristen kommen als geprüfte Falldaten in die Auswertung. Die gerichtliche Erklärungsfrist und die vom Kläger gesetzte Vollziehungsfrist betreffen unterschiedliche gesetzliche Vorgänge.
+- Auswirkungen einer Nichtigkeit oder rechtswirksamen Anfechtung, deren Voraussetzungen bei einer Leistungsbestimmung insbesondere § 318 Abs. 2 gesondert regelt, sowie Eigenständigkeit einer neu begründeten Bestimmungsbefugnis sind rechtlich zugeordnete Vorfragen. Die Fallauswertung verknüpft eine gesondert begründete Befugnis mit einem eigenen Auswahlauftrag.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `A2193-dritter-bestimmt-gegenueber-beschwertem` | Der Erblasser bestimmt den Förderzweck. Der beauftragte Dritte erklärt dem Beschwerten die Auswahl der begünstigten Person. | Der bezeichnete Dritte darf die begünstigte Person für den vom Erblasser bestimmten Zweck auswählen. · Die ausgewählte Person ist durch Erklärung des dazu berechtigten Dritten gegenüber dem Beschwerten bestimmt. | 3 | 0 |
+| `A2193-bestimmungsrecht-bereits-ausgeuebt` | Nadja ist für den einzelnen Auftrag bereits wirksam bestimmt. Der Dritte erklärt danach für denselben Auftrag eine Auswahl von Farid. | Der bezeichnete Dritte darf die begünstigte Person für den vom Erblasser bestimmten Zweck auswählen. · Die ausgewählte Person ist durch Erklärung des dazu berechtigten Dritten gegenüber dem Beschwerten bestimmt. | 4 | 0 |
+| `A2193-auswahl-zeitlich-nicht-geordnet` | Für dieselbe Erklärung und dieselbe Zugangsmarke sind zwei verschiedene Personen als ausgewählt dokumentiert. | Der bezeichnete Dritte darf die begünstigte Person für den vom Erblasser bestimmten Zweck auswählen. | 3 | 2 |
+| `A2193-falscher-adressat` | Der Dritte erklärt die Auswahl gegenüber der ausgewählten Person. Die erforderliche Erklärung gegenüber dem Beschwerten fehlt. | Der bezeichnete Dritte darf die begünstigte Person für den vom Erblasser bestimmten Zweck auswählen. | 4 | 0 |
+| `A2193-zweck-nicht-vorgegeben` | Der Erblasser überlässt dem Dritten auch die Bestimmung des Auflagenzwecks. | — | 5 | 0 |
+| `A2193-unvermoegen-des-dritten` | Der Dritte ist dauerhaft an der Bestimmung gehindert und hatte zuvor keine wirksame Auswahl erklärt. | Der bezeichnete Dritte darf die begünstigte Person für den vom Erblasser bestimmten Zweck auswählen. · Mit dem Unvermögen des Dritten geht das noch offene Bestimmungsrecht auf den Beschwerten über. | 2 | 0 |
+| `A2193-nachlassgerichtliche-frist-verstrichen` | Der Miterbe hat die Erklärungsfrist beantragt. Die Mitteilung geht am ersten Zeitpunkt nach Ablauf der Frist zu. | Der bezeichnete Dritte darf die begünstigte Person für den vom Erblasser bestimmten Zweck auswählen. · Mangels vorheriger wirksamer Bestimmung geht das Recht nach Ablauf der nachlassgerichtlichen Erklärungsfrist auf den Beschwerten über. · Der Beschwerte oder ein Vollziehungsberechtigter ist als Beteiligter im bezeichneten Fristverfahren antragsbefugt. | 3 | 0 |
+| `A2193-erklaerung-vor-ablauf` | Die Erklärung geht bei t=49 beim Beschwerten ein. Die gerichtliche Frist läuft erst bei t=50 ab. | Der bezeichnete Dritte darf die begünstigte Person für den vom Erblasser bestimmten Zweck auswählen. · Die ausgewählte Person ist durch Erklärung des dazu berechtigten Dritten gegenüber dem Beschwerten bestimmt. · Der Beschwerte oder ein Vollziehungsberechtigter ist als Beteiligter im bezeichneten Fristverfahren antragsbefugt. | 3 | 0 |
+| `A2193-antrag-eines-nur-beguenstigten` | Die Antragstellerin ist lediglich als Begünstigte benannt. Eine eigene Stellung nach § 2194 ist ausgeschlossen. | Der bezeichnete Dritte darf die begünstigte Person für den vom Erblasser bestimmten Zweck auswählen. | 4 | 0 |
+| `A2193-klaegerin-setzt-vollziehungsfrist` | Nach Rechtskraft setzt die Klägerin eine angemessene Vollziehungsfrist. Die Auflage wird bis zu ihrem Ablauf nicht vollzogen. | Der Beschwerte darf die begünstigte Person für den vom Erblasser bestimmten Zweck auswählen. · Der Kläger hat dem rechtskräftig zur Vollziehung verurteilten Beschwerten eine angemessene Vollziehungsfrist gesetzt. · Die angemessene Vollziehungsfrist ist verstrichen. Wegen ausbleibender rechtzeitiger Vollziehung darf der Kläger die Person bestimmen. | 3 | 0 |
+| `A2193-vollziehung-rechtzeitig` | Der Beschwerte vollzieht die Auflage bei t=69, noch bevor die angemessene Frist bei t=70 abläuft. | Der Beschwerte darf die begünstigte Person für den vom Erblasser bestimmten Zweck auswählen. · Der Kläger hat dem rechtskräftig zur Vollziehung verurteilten Beschwerten eine angemessene Vollziehungsfrist gesetzt. | 4 | 0 |
+| `A2193-rechtskraft-noch-offen` | Die Verurteilung ist belegt. Der Eintritt der Rechtskraft ist offen. | Der Beschwerte darf die begünstigte Person für den vom Erblasser bestimmten Zweck auswählen. | 3 | 2 |
+| `A2194-erbe-miterbin-und-unmittelbarer-vorteil` | Erbe und Miterbin verlangen Vollziehung. Einem weiteren Beteiligten käme der Wegfall der ursprünglich Beschwerten unmittelbar zugute. | Die nachgewiesene Stellung als Erbe oder Miterbe berechtigt zur Forderung der Vollziehung. · Der unmittelbare Vorteil beim hypothetischen Wegfall des ursprünglich Beschwerten berechtigt zur Forderung der Vollziehung. | 6 | 0 |
+| `A2194-behoerde-und-oeffentliches-interesse` | Die Zuständigkeit und das öffentliche Interesse decken sich nur beim Verlangen der Behörde A. | Die zuständige Behörde kann wegen des öffentlichen Interesses Vollziehung verlangen. | 11 | 0 |
+
+## Entsprechende Anwendung vermächtnisrechtlicher Regeln auf Auflagen (§ 2192 BGB)
+
+[Quellenzuordnung](../sources/packages/testamentary-charge-rules.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryChargeRules.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 2192 | 9 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Zuordnung zur Auflage setzt den konkreten testamentarischen Leistungszweck und den erfassten Umfang der Anordnung voraus. Die für die jeweilige entsprechende Anwendung benötigten rechtlichen und tatsächlichen Befunde sind ausgewiesen.
+- Vermächtniswerte und Erbteile werden als geprüfte Eingaben in der einschlägigen Gruppe verwendet. Zur Bildung von Geldansprüchen werden keine Rundungsannahmen getroffen.
+- Die Zweckregel bezeichnet die Bezugsnormen §§ 315 bis 319. Einzelne Leistungsbestimmungen, gerichtliche Kontrolle und wirksame Fristen zur Wahl sind auf der einschlägigen Grundlage gesondert zu beurteilen.
+- Bei einem späteren Anfangstermin oder Bedingungseintritt wird die bezeugte Behebung anhand der konkreten Zeitfolge geprüft. Fälle, in denen der Beschwerte vor Eintritt der rechtlichen Bindung stirbt, brauchen eine eigene Fälligkeitsprüfung.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `A2192-2065-geltung-der-auflage` | Ein Dritter soll darüber entscheiden, ob die Auflage gelten soll. | Die Entscheidung über die Geltung der Auflage kann dem Dritten hier nicht überlassen werden. | 2 | 0 |
+| `A2192-2065-zweckgebundene-personenwahl` | Die Befugnis des Dritten ist als Auswahl der begünstigten Person für den vom Erblasser selbst bestimmten Zweck der Auflage geprüft. | — | 3 | 0 |
+| `A2192-2147-erbe-oder-vermaechtnisnehmer` | Mangels abweichender Anordnung ist die Erbin beschwert. Ein Vermächtnisnehmer kann ausdrücklich beschwert sein. | Die Person ist für die bezeichnete Auflage nach der testamentarischen Zuordnung oder der gesetzlichen Erbenregel beschwert. | 1 | 0 |
+| `A2192-2148-mehrere-erben` | Die beiden Beschwerten haben Erbquoten von einer Hälfte und einem Viertel. Der Erblasser bestimmt keine abweichende Lastenverteilung. | Die Beschwer wird im Verhältnis der Erbteilen aufgeteilt. Mara 2/3, Jan 1/3 | 0 | 0 |
+| `A2192-2148-mehrere-vermaechtnisnehmer` | Zwei durch dieselbe Auflage beschwerte Vermächtnisnehmer erhalten unterschiedlich wertvolle Zuwendungen. | Die Beschwer wird im Verhältnis der Werten der Vermächtnisse aufgeteilt. Kian 1/5, Ria 4/5 | 0 | 0 |
+| `A2192-2154-dritter-waehlt-zugunsten-der-auflage` | Der Dritte wählt aus zwei testamentarisch benannten Leistungen und erklärt seine Wahl dem Beschwerten. | Der gewählte einzelne Gegenstand ist als Leistung aus der Auflage geschuldet. | 0 | 0 |
+| `A2192-2154-gerichtlicher-fristablauf` | Die gerichtliche Erklärungsfrist ist abgelaufen. Der Beschwerte übt das übergegangene Wahlrecht aus. | Der gewählte einzelne Gegenstand ist als Leistung aus der Auflage geschuldet. | 0 | 0 |
+| `A2192-2155-auswahl-offenbar-unpassend` | Die bestimmte Sache gehört zur Gattung, passt aber offenbar nicht zu den für die Auflage maßgeblichen Umständen. | Wegen der offenbar unpassenden Sonderauswahl ist eine nach den maßgeblichen Umständen geeignete Gattungssache zu leisten. · Der bezeichnete Gegenstand erfüllt die geprüften Eignungsvoraussetzungen für die gewöhnliche Gattungsleistung. | 0 | 0 |
+| `A2192-2156-leistung-nach-billigem-ermessen` | Der Erblasser legt den Ausbildungszweck fest und überlässt die Wahl der geeigneten Förderleistung nach billigem Ermessen. | Die Bestimmung der Leistung ist an den vom Erblasser bestimmten Zweck und an billiges Ermessen gebunden. Die §§ 315 bis 319 sind entsprechend anzuwenden. | 0 | 0 |
+| `A2192-2161-unmittelbarer-nachfolger` | Die zunächst Beschwerte erwirbt die vorgesehene Stellung wegen Vorversterbens nicht. Die Auflage bleibt wirksam und beschwert die unmittelbar Begünstigte. | Die Auflage bleibt beim belegten Nichterwerb der vorgesehenen Stellung des zunächst Beschwerten wirksam. · Die Auflage beschwert die Person, der der Wegfall unmittelbar zugute kommt. | 0 | 0 |
+| `A2192-2171-leistung-nach-rechtzeitiger-behebung` | Die zunächst für jedermann unmögliche Leistung wird vor dem späteren Beginn der Auflage möglich. | Die Auflage erfüllt die geprüften Voraussetzungen für Wirksamkeit nach der Regel über Unmöglichkeit und gesetzliches Verbot. | 0 | 0 |
+| `A2192-2171-rechtliches-verbot-beim-erbfall` | Die Unmöglichkeit wäre behebbar. Ein beim Erbfall bestehendes gesetzliches Verbot steht der Auflage entgegen. | — | 1 | 0 |
+| `A2192-2181-faelligkeit-beim-tod` | Der Beschwerte hatte die Zeit der Erfüllung frei zu bestimmen. Sein Tod ist eindeutig festgestellt. | Die in freies zeitliches Belieben gestellte Leistung wird nach der gesetzlichen Auslegung beim Tod des Beschwerten fällig. | 0 | 0 |
 
 ## BGB §§ 2074–2077 – Bedingungen und Veränderungen der Partnerbeziehung
 

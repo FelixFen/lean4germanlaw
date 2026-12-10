@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 1,
+  "id": "employment-transfer",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.EmploymentTransferCases",
+  "limits": [
+    "Der konkrete Betriebsübergang, seine zeitliche Anwendbarkeit, die Zuordnung des Arbeitsverhältnisses und die rechtliche Qualifikation als Betrieb oder Betriebsteil sind typisierte Eingaben.",
+    "Frühere und neue Tarif- oder Betriebsvereinbarungen beziehen sich auf dieselbe Arbeitsbedingung. Deren normative Wirkung, Geltungsbereich und Nachteil werden als konkrete Befunde aufgenommen.",
+    "Der Jahreszeitraum nach § 613a Abs. 1 und 2 wird als materieller Zeitraum ohne Verschiebung nach § 193 behandelt. Der rechtlich bestimmte Starttyp ist als Eingabe belegt. Die Erklärungsfrist aus Abs. 6 verwendet § 193.",
+    "Die Haftungsberechnung gilt für einen belegten linear bemessenen Zeitraum. Lohn- oder tarifliche Bewertungsregeln, Bruchteilsrundung und übrige Anspruchsvoraussetzungen werden getrennt behandelt.",
+    "Die zwei zusammengeführten Tatsachenebenen sind der rechtlich zugeordnete Widerspruchsbefund am Bewertungszeitpunkt und die einzeln belegte Erklärung im Monatsfenster. Sichtbare Widersprüche lassen den Eintritt offen.",
+    "Die Monatsauswertung betrifft den Widerspruch nach wirksamer Unterrichtung. Andere Widerspruchswege, Folgen einer fehlerhaften Unterrichtung, Verwirkung und Streit über Zugang bleiben eigenständige rechtliche Eingaben.",
+    "Die Kündigungsprüfung betrifft die Auswirkung des Übergangsgrundes. Andere Kündigungsvoraussetzungen, kollektive Verfahren und die Wirksamkeit aus sonstigen Gründen bleiben eigenständig."
+  ],
+  "sections": [
+    {
+      "paragraph": "613a",
+      "xmlDocumentId": "BJNR001950896BJNE233805377",
+      "sha256": "07eb898cbe9275b5f66395e7936731c7c43afa23f905e92cc5548807cc68ce3e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.613a.1.1.successor-enters-existing-employment-relations",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Geht ein Betrieb oder Betriebsteil durch Rechtsgeschäft auf einen anderen Inhaber über, so tritt dieser in die Rechte und Pflichten aus den im Zeitpunkt des Übergangs bestehenden Arbeitsverhältnissen ein.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentTransfer.Transfer.qualified",
+            "GermanLegalLean.BGB.EmploymentTransfer.Attachment.qualifies",
+            "GermanLegalLean.BGB.EmploymentTransfer.Review.successionBasis",
+            "GermanLegalLean.BGB.EmploymentTransfer.Review.succeeds"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EmploymentTransferCases.Examples.the_transfer_and_the_collective_rule_require_the_specific_job_and_date",
+            "GermanLegalLean.BGB.EmploymentTransferCases.Examples.an_established_objection_displaces_succession_and_flags_a_contrary_file",
+            "GermanLegalLean.Verification.EmploymentTransferCases.existing_job_and_collective_change_constraints"
+          ],
+          "caseIds": [
+            "employment-transfer-same-workplace-existing-employment",
+            "employment-transfer-employment-assigned-elsewhere",
+            "employment-transfer-written-objection-last-day",
+            "employment-transfer-contrary-objection-records"
+          ],
+          "premises": [
+            "Die rechtliche Einordnung des Vorgangs, die Zuordnung des bestehenden Arbeitsverhältnisses zur übertragenen Einheit und ein wirksamer Widerspruch sind getrennte Befunde."
+          ]
+        },
+        {
+          "id": "bgb.613a.1.2.collective-terms-form-part-of-employment",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sind diese Rechte und Pflichten durch Rechtsnormen eines Tarifvertrags oder durch eine Betriebsvereinbarung geregelt, so werden sie Inhalt des Arbeitsverhältnisses zwischen dem neuen Inhaber und dem Arbeitnehmer",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentTransfer.CollectiveTerm.scope",
+            "GermanLegalLean.BGB.EmploymentTransfer.CollectiveTerm.incorporated"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EmploymentTransferCases.Examples.the_transfer_and_the_collective_rule_require_the_specific_job_and_date",
+            "GermanLegalLean.Verification.EmploymentTransferCases.existing_job_and_collective_change_constraints"
+          ],
+          "caseIds": [
+            "employment-transfer-collective-benefit-protected",
+            "employment-transfer-collective-rule-at-successor"
+          ],
+          "premises": [
+            "Die konkret bezeichnete Tarif- oder Betriebsvereinbarung regelt dieselben Rechte und Pflichten im Zeitpunkt des Übergangs. Andere einschlägige Kollektivregeln beim Erwerber werden gesondert geprüft."
+          ]
+        },
+        {
+          "id": "bgb.613a.1.2.adverse-change-unavailable-before-one-year",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "und dürfen nicht vor Ablauf eines Jahres nach dem Zeitpunkt des Übergangs zum Nachteil des Arbeitnehmers geändert werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentTransfer.YearWindow.exclusiveBoundary",
+            "GermanLegalLean.BGB.EmploymentTransfer.Change.withinProtection",
+            "GermanLegalLean.BGB.EmploymentTransfer.Change.earlyChangeBar"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EmploymentTransferCases.Examples.the_transfer_and_the_collective_rule_require_the_specific_job_and_date",
+            "GermanLegalLean.BGB.EmploymentTransfer.established_early_exception_refutes_bar",
+            "GermanLegalLean.Verification.EmploymentTransferCases.existing_job_and_collective_change_constraints"
+          ],
+          "caseIds": [
+            "employment-transfer-collective-benefit-protected",
+            "employment-transfer-collective-expiry",
+            "employment-transfer-qualified-other-tariff-agreement",
+            "employment-transfer-collective-change-after-protection"
+          ],
+          "premises": [
+            "Die Änderung derselben übernommenen Arbeitsbedingung wirkt nachteilig. Die rechtliche Fristberechnung ist dem konkreten Betriebsübergang zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.613a.1.3.other-collective-rules-at-new-employer",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Satz 2 gilt nicht, wenn die Rechte und Pflichten bei dem neuen Inhaber durch Rechtsnormen eines anderen Tarifvertrags oder durch eine andere Betriebsvereinbarung geregelt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentTransfer.CollectiveTerm.scope",
+            "GermanLegalLean.BGB.EmploymentTransfer.CurrentNormReview.exempts"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EmploymentTransferCases.Examples.the_transfer_and_the_collective_rule_require_the_specific_job_and_date",
+            "GermanLegalLean.Verification.EmploymentTransferCases.existing_job_and_collective_change_constraints"
+          ],
+          "caseIds": [
+            "employment-transfer-collective-rule-at-successor",
+            "employment-transfer-collective-benefit-protected"
+          ],
+          "premises": [
+            "Die andere Kollektivregel gilt gerade für die bezeichneten Arbeitsbedingungen beim neuen Inhaber im rechtlich maßgeblichen Zeitpunkt."
+          ]
+        },
+        {
+          "id": "bgb.613a.1.4.earlier-change-on-expiry-of-former-collective-norm",
+          "absatz": "1",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Vor Ablauf der Frist nach Satz 2 können die Rechte und Pflichten geändert werden, wenn der Tarifvertrag oder die Betriebsvereinbarung nicht mehr gilt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentTransfer.Change.lapse",
+            "GermanLegalLean.BGB.EmploymentTransfer.Change.earlyByLapse",
+            "GermanLegalLean.BGB.EmploymentTransfer.Change.withinProtection"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EmploymentTransferCases.Examples.the_transfer_and_the_collective_rule_require_the_specific_job_and_date",
+            "GermanLegalLean.BGB.EmploymentTransfer.established_early_exception_refutes_bar",
+            "GermanLegalLean.Verification.EmploymentTransferCases.existing_job_and_collective_change_constraints"
+          ],
+          "caseIds": [
+            "employment-transfer-collective-expiry",
+            "employment-transfer-collective-benefit-protected",
+            "employment-transfer-collective-change-after-protection"
+          ],
+          "premises": [
+            "Das Ende der Geltung der früheren Kollektivregel ist gerade im Zeitpunkt der nachteiligen Änderung festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.613a.1.4.earlier-change-by-qualified-tariff-agreement",
+          "absatz": "1",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "bei fehlender beiderseitiger Tarifgebundenheit im Geltungsbereich eines anderen Tarifvertrags dessen Anwendung zwischen dem neuen Inhaber und dem Arbeitnehmer vereinbart wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentTransfer.Change.otherTariff",
+            "GermanLegalLean.BGB.EmploymentTransfer.Change.earlyByTariffAgreement",
+            "GermanLegalLean.BGB.EmploymentTransfer.Change.withinProtection"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EmploymentTransferCases.Examples.the_transfer_and_the_collective_rule_require_the_specific_job_and_date",
+            "GermanLegalLean.BGB.EmploymentTransfer.established_early_exception_refutes_bar",
+            "GermanLegalLean.Verification.EmploymentTransferCases.existing_job_and_collective_change_constraints"
+          ],
+          "caseIds": [
+            "employment-transfer-qualified-other-tariff-agreement",
+            "employment-transfer-collective-benefit-protected",
+            "employment-transfer-collective-change-after-protection"
+          ],
+          "premises": [
+            "Fehlende beiderseitige Tarifgebundenheit, der konkrete Geltungsbereich und die Vereinbarung durch die richtigen Parteien sind separat festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.613a.2.1.former-employer-jointly-liable-for-certain-existing-debts",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der bisherige Arbeitgeber haftet neben dem neuen Inhaber für Verpflichtungen nach Absatz 1, soweit sie vor dem Zeitpunkt des Übergangs entstanden sind und vor Ablauf von einem Jahr nach diesem Zeitpunkt fällig werden, als Gesamtschuldner.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentTransfer.ExistingDebt.ordered",
+            "GermanLegalLean.BGB.EmploymentTransfer.ExistingDebt.joint",
+            "GermanLegalLean.BGB.EmploymentTransfer.YearWindow.beforeExpiry"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EmploymentTransferCases.Examples.joint_liability_uses_the_debt_creation_deadline_and_elapsed_assessment_period",
+            "GermanLegalLean.Verification.EmploymentTransferCases.joint_and_proportional_liability_and_statutory_entity_exception"
+          ],
+          "caseIds": [
+            "employment-transfer-pre-existing-debt-and-allocated-share",
+            "employment-transfer-previous-entity-extinct",
+            "employment-transfer-not-a-debt-before-transfer"
+          ],
+          "premises": [
+            "Die genaue arbeitsvertragliche Verpflichtung, ihre Entstehung und ihre rechtliche Fälligkeit sind zeitlich zugeordnet. Der frühere Arbeitgeber erlischt im erfassten Grundfall nicht."
+          ]
+        },
+        {
+          "id": "bgb.613a.2.2.former-employer-proportional-liability",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Werden solche Verpflichtungen nach dem Zeitpunkt des Übergangs fällig, so haftet der bisherige Arbeitgeber für sie jedoch nur in dem Umfang, der dem im Zeitpunkt des Übergangs abgelaufenen Teil ihres Bemessungszeitraums entspricht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentTransfer.ExistingDebt.proportionalAmount",
+            "GermanLegalLean.BGB.EmploymentTransfer.AssessmentPeriod.elapsedRatio"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EmploymentTransferCases.Examples.joint_liability_uses_the_debt_creation_deadline_and_elapsed_assessment_period",
+            "GermanLegalLean.Verification.EmploymentTransferCases.joint_and_proportional_liability_and_statutory_entity_exception"
+          ],
+          "caseIds": [
+            "employment-transfer-pre-existing-debt-and-allocated-share",
+            "employment-transfer-previous-entity-extinct",
+            "employment-transfer-not-a-debt-before-transfer"
+          ],
+          "premises": [
+            "Der rechtlich einschlägige Bemessungszeitraum und seine linear anzusetzenden Zeiteinheiten sind festgestellt. Die Auswertung berechnet einen exakten rationalen Centwert."
+          ]
+        },
+        {
+          "id": "bgb.613a.3.1.no-prior-owner-liability-after-dissolution-by-conversion",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Absatz 2 gilt nicht, wenn eine juristische Person oder eine Personenhandelsgesellschaft durch Umwandlung erlischt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentTransfer.FormerEntityOutcome.excludes",
+            "GermanLegalLean.BGB.EmploymentTransfer.ExistingDebt.joint"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EmploymentTransferCases.Examples.joint_liability_uses_the_debt_creation_deadline_and_elapsed_assessment_period",
+            "GermanLegalLean.Verification.EmploymentTransferCases.joint_and_proportional_liability_and_statutory_entity_exception"
+          ],
+          "caseIds": [
+            "employment-transfer-previous-entity-extinct",
+            "employment-transfer-pre-existing-debt-and-allocated-share"
+          ],
+          "premises": [
+            "Qualifizierter Rechtsträger, Umwandlung und gerade dadurch bewirktes Erlöschen sind für den bisherigen Arbeitgeber festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.613a.4.1.dismissal-because-of-transfer-is-ineffective",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Kündigung des Arbeitsverhältnisses eines Arbeitnehmers durch den bisherigen Arbeitgeber oder durch den neuen Inhaber wegen des Übergangs eines Betriebs oder eines Betriebsteils ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentTransfer.Dismissal.scope",
+            "GermanLegalLean.BGB.EmploymentTransfer.Dismissal.ineffectiveBecauseOfTransfer"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EmploymentTransferCases.Examples.transfer_related_dismissal_is_distinct_from_separate_grounds"
+          ],
+          "caseIds": [
+            "employment-transfer-dismissal-triggered-by-transfer",
+            "employment-transfer-dismissal-other-identified-reason"
+          ],
+          "premises": [
+            "Die Kündigungserklärung ist diesem Arbeitsverhältnis und einem der beiden Arbeitgeber zugeordnet. Der Betriebsübergang ist im Fall der tragende Grund."
+          ]
+        },
+        {
+          "id": "bgb.613a.4.2.dismissal-on-other-grounds-remains-separately-assessable",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Recht zur Kündigung des Arbeitsverhältnisses aus anderen Gründen bleibt unberührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentTransfer.Dismissal.scope",
+            "GermanLegalLean.BGB.EmploymentTransfer.Dismissal.independentGroundRemains"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EmploymentTransferCases.Examples.transfer_related_dismissal_is_distinct_from_separate_grounds"
+          ],
+          "caseIds": [
+            "employment-transfer-dismissal-other-identified-reason",
+            "employment-transfer-dismissal-triggered-by-transfer"
+          ],
+          "premises": [
+            "Der unabhängige Kündigungsgrund ist bezeichnet und der Übergang als maßgeblicher Grund verneint. Die Wirksamkeit aus anderen Gründen wird gesondert geprüft."
+          ]
+        },
+        {
+          "id": "bgb.613a.5.1.prior-information-in-text-form",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der bisherige Arbeitgeber oder der neue Inhaber hat die von einem Übergang betroffenen Arbeitnehmer vor dem Übergang in Textform zu unterrichten über:",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentTransferNotice.NoticeContext.affected",
+            "GermanLegalLean.BGB.EmploymentTransferNotice.Information.generalBasis",
+            "GermanLegalLean.BGB.EmploymentTransferNotice.Information.completedBeforeTransfer"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EmploymentTransferCases.Examples.information_and_the_objection_period_depend_on_content_receipt_and_calendar",
+            "GermanLegalLean.Verification.EmploymentTransferCases.notice_content_recipient_and_timely_notice_differ_from_clock_start",
+            "GermanLegalLean.Verification.EmploymentTransferCases.the_planned_notice_remains_complete_without_an_actual_qualifying_transfer"
+          ],
+          "caseIds": [
+            "employment-transfer-timely-complete-written-information",
+            "employment-transfer-late-notice-and-shifted-end",
+            "employment-transfer-missing-required-timing-reason-and-measures",
+            "employment-transfer-plan-without-actual-legal-transfer"
+          ],
+          "premises": [
+            "Die Unterrichtung betrifft einen bestimmten Arbeitnehmer und Übergang. Form, Inhalt, richtiger Zugang, Vorzeitigkeit gegenüber dem tatsächlichen Übergang und dessen rechtliche Qualifikation sind getrennt geprüft."
+          ]
+        },
+        {
+          "id": "bgb.613a.5.1.time-or-planned-time",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "den Zeitpunkt oder den geplanten Zeitpunkt des Übergangs,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentTransferNotice.Information.timing",
+            "GermanLegalLean.BGB.EmploymentTransferNotice.Information.contentsComplete"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EmploymentTransferCases.Examples.information_and_the_objection_period_depend_on_content_receipt_and_calendar",
+            "GermanLegalLean.Verification.EmploymentTransferCases.notice_content_recipient_and_timely_notice_differ_from_clock_start"
+          ],
+          "caseIds": [
+            "employment-transfer-timely-complete-written-information",
+            "employment-transfer-missing-required-timing-reason-and-measures"
+          ],
+          "premises": [
+            "Der richtige tatsächliche oder geplante Zeitpunkt des bezeichneten Übergangs ist mitgeteilt."
+          ]
+        },
+        {
+          "id": "bgb.613a.5.2.reasons-for-transfer",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "den Grund für den Übergang,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentTransferNotice.Information.reasons",
+            "GermanLegalLean.BGB.EmploymentTransferNotice.Information.contentsComplete"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EmploymentTransferCases.Examples.information_and_the_objection_period_depend_on_content_receipt_and_calendar",
+            "GermanLegalLean.Verification.EmploymentTransferCases.notice_content_recipient_and_timely_notice_differ_from_clock_start"
+          ],
+          "caseIds": [
+            "employment-transfer-timely-complete-written-information",
+            "employment-transfer-missing-required-timing-reason-and-measures"
+          ],
+          "premises": [
+            "Eine konkret auf diesen Übergang bezogene Begründung ist mitgeteilt."
+          ]
+        },
+        {
+          "id": "bgb.613a.5.3.legal-economic-and-social-effects",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "die rechtlichen, wirtschaftlichen und sozialen Folgen des Übergangs für die Arbeitnehmer und",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentTransferNotice.Information.consequences",
+            "GermanLegalLean.BGB.EmploymentTransferNotice.Information.contentsComplete"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EmploymentTransferCases.Examples.information_and_the_objection_period_depend_on_content_receipt_and_calendar",
+            "GermanLegalLean.Verification.EmploymentTransferCases.notice_content_recipient_and_timely_notice_differ_from_clock_start"
+          ],
+          "caseIds": [
+            "employment-transfer-timely-complete-written-information",
+            "employment-transfer-unknown-social-effects"
+          ],
+          "premises": [
+            "Zu allen drei gesetzlich benannten Kategorien sind separate Feststellungen aufgenommen."
+          ]
+        },
+        {
+          "id": "bgb.613a.5.4.measures-envisaged-for-employees",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "die hinsichtlich der Arbeitnehmer in Aussicht genommenen Maßnahmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentTransferNotice.Information.measures",
+            "GermanLegalLean.BGB.EmploymentTransferNotice.Information.contentsComplete"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EmploymentTransferCases.Examples.information_and_the_objection_period_depend_on_content_receipt_and_calendar",
+            "GermanLegalLean.Verification.EmploymentTransferCases.notice_content_recipient_and_timely_notice_differ_from_clock_start"
+          ],
+          "caseIds": [
+            "employment-transfer-timely-complete-written-information",
+            "employment-transfer-missing-required-timing-reason-and-measures"
+          ],
+          "premises": [
+            "Die für die konkret betroffene Person vorgesehenen Maßnahmen sind zutreffend und vollständig benannt."
+          ]
+        },
+        {
+          "id": "bgb.613a.6.1.written-objection-within-one-month-after-qualifying-information",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Arbeitnehmer kann dem Übergang des Arbeitsverhältnisses innerhalb eines Monats nach Zugang der Unterrichtung nach Absatz 5 schriftlich widersprechen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentTransferNotice.Information.startsClock",
+            "GermanLegalLean.BGB.EmploymentTransferNotice.ObjectionClock.firstLateTick",
+            "GermanLegalLean.BGB.EmploymentTransferNotice.Objection.inMonthlyWindow",
+            "GermanLegalLean.BGB.EmploymentTransferNotice.withVerifiedObjection"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EmploymentTransferCases.Examples.information_and_the_objection_period_depend_on_content_receipt_and_calendar",
+            "GermanLegalLean.BGB.EmploymentTransferCases.Examples.an_established_objection_displaces_succession_and_flags_a_contrary_file",
+            "GermanLegalLean.Verification.EmploymentTransferCases.calendar_month_end_recipients_and_objection_effect"
+          ],
+          "caseIds": [
+            "employment-transfer-unknown-social-effects",
+            "employment-transfer-written-objection-last-day",
+            "employment-transfer-one-day-late-and-incoming-recipient",
+            "employment-transfer-late-notice-and-shifted-end"
+          ],
+          "premises": [
+            "Das Paket berechnet die Monatsgrenze ab der konkreten frühesten fristsetzenden Mitteilung. Rechtlich maßgeblicher Ort, lokaler Feiertag und wirksamer Zugang sind zugeordnet. Andere Widerspruchswege bleiben eine gesonderte Feststellung."
+          ]
+        },
+        {
+          "id": "bgb.613a.6.2.objection-to-former-or-incoming-employer",
+          "absatz": "6",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Widerspruch kann gegenüber dem bisherigen Arbeitgeber oder dem neuen Inhaber erklärt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentTransferNotice.Objection.subject",
+            "GermanLegalLean.BGB.EmploymentTransferNotice.Objection.directedToEither",
+            "GermanLegalLean.BGB.EmploymentTransferNotice.Objection.receipt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EmploymentTransferCases.Examples.information_and_the_objection_period_depend_on_content_receipt_and_calendar",
+            "GermanLegalLean.Verification.EmploymentTransferCases.calendar_month_end_recipients_and_objection_effect"
+          ],
+          "caseIds": [
+            "employment-transfer-written-objection-last-day",
+            "employment-transfer-one-day-late-and-incoming-recipient"
+          ],
+          "premises": [
+            "Der Empfänger ist der bisherige oder neue Inhaber. Der Zugang gerade bei dieser Person ist zugeordnet."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die zeitliche Anwendbarkeit des § 613a ist für den einzelnen Betriebsvorgang eine ausdrücklich zugeordnete Fallprämisse.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "126",
+          "xmlDocumentId": "BJNR001950896BJNE011704129",
+          "sha256": "dce45ffdc9ca9724e52d7e3931603e94eb136b69538b6faa3910a202a2079b49",
+          "pinpoint": "§ 126 Abs. 1 und 3. Schriftform der einseitigen Erklärung und elektronischer Ersatz.",
+          "usedBy": [
+            "bgb.613a.6.1.written-objection-within-one-month-after-qualifying-information"
+          ]
+        },
+        {
+          "paragraph": "126a",
+          "xmlDocumentId": "BJNR001950896BJNE249305360",
+          "sha256": "c97405cabee5ed9c054bb9289ce917e74a58b0b95ad8d25b1e963e4a30f38d78",
+          "pinpoint": "§ 126a Abs. 1. Qualifizierte Signatur im verwendeten Formprüfer.",
+          "usedBy": [
+            "bgb.613a.6.1.written-objection-within-one-month-after-qualifying-information"
+          ]
+        },
+        {
+          "paragraph": "126b",
+          "xmlDocumentId": "BJNR001950896BJNE249403360",
+          "sha256": "4f1a90d3f0584930a826c25e9b1c0389ad69feb6629534d600305e8c6e50b39d",
+          "pinpoint": "§ 126b Satz 1 und 2. Lesbare Erklärung auf einem dauerhaften Datenträger mit Benennung des Erklärenden.",
+          "usedBy": [
+            "bgb.613a.5.1.prior-information-in-text-form",
+            "bgb.613a.5.1.time-or-planned-time",
+            "bgb.613a.5.2.reasons-for-transfer",
+            "bgb.613a.5.3.legal-economic-and-social-effects",
+            "bgb.613a.5.4.measures-envisaged-for-employees",
+            "bgb.613a.6.1.written-objection-within-one-month-after-qualifying-information"
+          ]
+        },
+        {
+          "paragraph": "128",
+          "xmlDocumentId": "BJNR001950896BJNE012002377",
+          "sha256": "c25652ffd5c7145a604abc23a91b97f9f9d479a37e400f108c8336e0c5af1801",
+          "pinpoint": "§ 128. Notarielle Form wird als eigener Nachweis des allgemeinen Formprüfers behandelt.",
+          "usedBy": [
+            "bgb.613a.6.1.written-objection-within-one-month-after-qualifying-information"
+          ]
+        },
+        {
+          "paragraph": "129",
+          "xmlDocumentId": "BJNR001950896BJNE012104129",
+          "sha256": "3e28fcb2c7a1f5d283e2b0be764d1c481a3fed3e67791eacfb83adc4f9b7f0ae",
+          "pinpoint": "§ 129 Abs. 1 und 4. Öffentliche Beglaubigung und Möglichkeiten ihres Ersatzes als Formnachweise.",
+          "usedBy": [
+            "bgb.613a.6.1.written-objection-within-one-month-after-qualifying-information"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "§ 130 Abs. 1 Satz 1. Zugang der konkreten Unterrichtung beziehungsweise Erklärung zum richtigen Empfänger.",
+          "usedBy": [
+            "bgb.613a.5.1.prior-information-in-text-form",
+            "bgb.613a.5.1.time-or-planned-time",
+            "bgb.613a.5.2.reasons-for-transfer",
+            "bgb.613a.5.3.legal-economic-and-social-effects",
+            "bgb.613a.5.4.measures-envisaged-for-employees",
+            "bgb.613a.6.1.written-objection-within-one-month-after-qualifying-information",
+            "bgb.613a.6.2.objection-to-former-or-incoming-employer"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "§ 187 Abs. 1 und 2. Bestimmung des Fristbeginns aus Zugang beziehungsweise Übergang.",
+          "usedBy": [
+            "bgb.613a.1.2.adverse-change-unavailable-before-one-year",
+            "bgb.613a.1.4.earlier-change-on-expiry-of-former-collective-norm",
+            "bgb.613a.1.4.earlier-change-by-qualified-tariff-agreement",
+            "bgb.613a.2.1.former-employer-jointly-liable-for-certain-existing-debts",
+            "bgb.613a.2.2.former-employer-proportional-liability",
+            "bgb.613a.6.1.written-objection-within-one-month-after-qualifying-information"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "§ 188 Abs. 2 und 3. Kalendergrenze von Monats- und Jahresfristen.",
+          "usedBy": [
+            "bgb.613a.1.2.adverse-change-unavailable-before-one-year",
+            "bgb.613a.1.4.earlier-change-on-expiry-of-former-collective-norm",
+            "bgb.613a.1.4.earlier-change-by-qualified-tariff-agreement",
+            "bgb.613a.2.1.former-employer-jointly-liable-for-certain-existing-debts",
+            "bgb.613a.2.2.former-employer-proportional-liability",
+            "bgb.613a.6.1.written-objection-within-one-month-after-qualifying-information"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "§ 193. Sonnabend, Sonntag oder staatlich anerkannter allgemeiner Feiertag am Erklärungsort beim Widerspruch.",
+          "usedBy": [
+            "bgb.613a.6.1.written-objection-within-one-month-after-qualifying-information"
+          ]
+        },
+        {
+          "paragraph": "421",
+          "xmlDocumentId": "BJNR001950896BJNE041402377",
+          "sha256": "21b03dc217b731bf39d83717f2164ccc0ab7946b022657e5958670b14d75c29a",
+          "pinpoint": "§ 421 Satz 1. Anschluss der ermittelten Haftung an das bereits modellierte Gesamtschuldverhältnis.",
+          "usedBy": [
+            "bgb.613a.2.1.former-employer-jointly-liable-for-certain-existing-debts",
+            "bgb.613a.2.2.former-employer-proportional-liability"
+          ]
+        },
+        {
+          "paragraph": "611a",
+          "xmlDocumentId": "BJNR001950896BJNE275600123",
+          "sha256": "f0d30f93ce368357bb1bfc232eebc14eb751670abf5837d0c6a49400985fc69f",
+          "pinpoint": "§ 611a Abs. 1. Die Einordnung der Beschäftigung als Arbeitsverhältnis wird sachlich und zeitlich zugeordnet.",
+          "usedBy": [
+            "bgb.613a.1.1.successor-enters-existing-employment-relations",
+            "bgb.613a.4.1.dismissal-because-of-transfer-is-ineffective"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.EmploymentTransferCases"
+  ]
+}

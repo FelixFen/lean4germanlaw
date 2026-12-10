@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "id": "testamentary-charge-execution",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.TestamentaryChargeExecution",
+  "limits": [
+    "Die Ausgangsanordnung und ihre Bindung des bezeichneten Beschwerten werden anhand konkreter Fallakten geprüft. Die Rechtsprüfung nach § 2194 stellt die Befugnis fest, Vollziehung zu verlangen. Weitere Voraussetzungen einer sofortigen gerichtlichen Durchsetzung sind gesondert zu beurteilen.",
+    "Mitteilungen und Erklärungen sind nach Zugang, Person und identifiziertem Inhalt zugeordnet. Zur Bestimmung des Begünstigten wird im Fall einer Drittbefugnis die vom Erblasser vorgegebene Zweckbindung geprüft.",
+    "Verfahrensakte, gesetzlich maßgebliche Wirksamkeit und erste ausgeschlossene Zeit der Fristen kommen als geprüfte Falldaten in die Auswertung. Die gerichtliche Erklärungsfrist und die vom Kläger gesetzte Vollziehungsfrist betreffen unterschiedliche gesetzliche Vorgänge.",
+    "Auswirkungen einer Nichtigkeit oder rechtswirksamen Anfechtung, deren Voraussetzungen bei einer Leistungsbestimmung insbesondere § 318 Abs. 2 gesondert regelt, sowie Eigenständigkeit einer neu begründeten Bestimmungsbefugnis sind rechtlich zugeordnete Vorfragen. Die Fallauswertung verknüpft eine gesondert begründete Befugnis mit einem eigenen Auswahlauftrag."
+  ],
+  "sections": [
+    {
+      "paragraph": "2193",
+      "xmlDocumentId": "BJNR001950896BJNE214702377",
+      "sha256": "997100bbc350d496228a36ce314e1e527804937aa83c844db54e4fcd24c371e7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2193.1.1.purpose-bound-recipient-of-charge",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erblasser kann bei der Anordnung einer Auflage, deren Zweck er bestimmt hat, die Bestimmung der Person, an welche die Leistung erfolgen soll, dem Beschwerten oder einem Dritten überlassen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Mandate.purposeIsSet",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Mandate.byBearer",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Mandate.byThird",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Mandate.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Examples.a_third_person_declares_to_the_bearer_within_the_testators_purpose"
+          ],
+          "caseIds": [
+            "A2193-dritter-bestimmt-gegenueber-beschwertem",
+            "A2193-zweck-nicht-vorgegeben",
+            "A2193-klaegerin-setzt-vollziehungsfrist"
+          ],
+          "premises": [
+            "Die Pflicht ist als testamentarische Auflage und der konkret bestimmte Zweck als Anordnung des Erblassers nachgewiesen. Beschwerter und gewählte Auswahlsituation beziehen sich auf dieselbe Auflage."
+          ]
+        },
+        {
+          "id": "bgb.2193.2.1.plaintiff-sets-reasonable-performance-term-after-final-judgment",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Steht die Bestimmung dem Beschwerten zu, so kann ihm, wenn er zur Vollziehung der Auflage rechtskräftig verurteilt ist, von dem Kläger eine angemessene Frist zur Vollziehung bestimmt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Judgment.applies",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.PlaintiffReview.termSet",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.PlaintiffReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Examples.plaintiff_choice_needs_final_judgment_and_no_timely_execution",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Examples.court_deadline_differs_from_the_plaintiffs_performance_term"
+          ],
+          "caseIds": [
+            "A2193-klaegerin-setzt-vollziehungsfrist",
+            "A2193-rechtskraft-noch-offen"
+          ],
+          "premises": [
+            "Rechtskräftiges Urteil, darin bestimmter Kläger und Beschwerter, mitgeteilte Frist und Angemessenheit sind genau dieser Vollziehung zugeordnet. Das Bestimmungsrecht steht dem Beschwerten bei Fristsetzung zu."
+          ]
+        },
+        {
+          "id": "bgb.2193.2.1.plaintiff-chooses-after-expiry-without-timely-performance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "nach dem Ablauf der Frist ist der Kläger berechtigt, die Bestimmung zu treffen, wenn nicht die Vollziehung rechtzeitig erfolgt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.PerformanceHistory.notPerformedInTime",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.PlaintiffReview.plaintiffMayChoose",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.PlaintiffReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Examples.plaintiff_choice_needs_final_judgment_and_no_timely_execution"
+          ],
+          "caseIds": [
+            "A2193-klaegerin-setzt-vollziehungsfrist",
+            "A2193-vollziehung-rechtzeitig"
+          ],
+          "premises": [
+            "Maßgeblich sind Ablauf der Vollziehungsfrist und vollständiger Befund zur rechtzeitigen Leistung. Eine Auswahl der Person ist für sich genommen keine Vollziehung."
+          ]
+        },
+        {
+          "id": "bgb.2193.3.1.third-party-declares-to-burdened-person",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Steht die Bestimmung einem Dritten zu, so erfolgt sie durch Erklärung gegenüber dem Beschwerten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Declaration.towardsBearer",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.ThirdReview.noneDeclaredBefore",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.ThirdReview.noCompetingChoiceAt",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.ThirdReview.thirdChoice",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.ThirdReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Examples.a_third_person_declares_to_the_bearer_within_the_testators_purpose",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Examples.inability_transfers_the_still_open_choice_to_the_bearer",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Examples.an_effective_choice_exhausts_this_single_mandate"
+          ],
+          "caseIds": [
+            "A2193-dritter-bestimmt-gegenueber-beschwertem",
+            "A2193-falscher-adressat",
+            "A2193-bestimmungsrecht-bereits-ausgeuebt",
+            "A2193-auswahl-zeitlich-nicht-geordnet"
+          ],
+          "premises": [
+            "Der zuständige Dritte, der rechtlich maßgebliche Zugang der konkreten weisungsgemäßen Auswahl beim Beschwerten und die fortbestehende Bestimmungsmacht sind belegt. Der einzelne Bestimmungsauftrag ist durch eine frühere wirksame Auswahl erschöpft. Bei nicht unterscheidbarer Zugangsreihenfolge widersprechender Auswahlen bleibt der Befund offen."
+          ]
+        },
+        {
+          "id": "bgb.2193.3.2.right-transfers-on-third-partys-inability",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Kann der Dritte die Bestimmung nicht treffen, so geht das Bestimmungsrecht auf den Beschwerten über.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Inability.applies",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.ThirdReview.noneDeclaredBefore",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.ThirdReview.byInabilityAt",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.ThirdReview.transferredAt",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.ThirdReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Examples.inability_transfers_the_still_open_choice_to_the_bearer"
+          ],
+          "caseIds": [
+            "A2193-unvermoegen-des-dritten",
+            "A2193-dritter-bestimmt-gegenueber-beschwertem"
+          ],
+          "premises": [
+            "Das rechtliche oder tatsächliche Unvermögen zur konkreten Bestimmung und das Fehlen einer wirksamen vorherigen Auswahl sind bis zum Übergang geprüft."
+          ]
+        },
+        {
+          "id": "bgb.2193.3.3.corresponding-probate-court-deadline",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Vorschrift des § 2151 Abs. 3 Satz 2 findet entsprechende Anwendung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.ProbateTerm.applies",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.ThirdReview.noneDeclaredBefore",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.ThirdReview.byDeadlineAt",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.ThirdReview.transferredAt",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.ThirdReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Examples.court_deadline_differs_from_the_plaintiffs_performance_term"
+          ],
+          "caseIds": [
+            "A2193-nachlassgerichtliche-frist-verstrichen",
+            "A2193-erklaerung-vor-ablauf"
+          ],
+          "premises": [
+            "Zuständiges Nachlassgericht, Antrag, wirksame Fristsetzung und Fehlen der wirksamen Erklärung vor ihrem Ablauf werden für dieselbe Aufgabe geprüft. In entsprechender Anwendung geht das Bestimmungsrecht auf den Beschwerten über."
+          ]
+        },
+        {
+          "id": "bgb.2193.3.3.burdened-and-enforcement-entitled-are-interested",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "zu den Beteiligten im Sinne dieser Vorschrift gehören der Beschwerte und diejenigen, welche die Vollziehung der Auflage zu verlangen berechtigt sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.InterestedApplicant.mayApply",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Applicant.mayDemand",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.ProbateTerm.interested",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.ThirdReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Examples.court_deadline_differs_from_the_plaintiffs_performance_term",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Examples.statutory_enforcement_roles_do_not_follow_from_selecting_a_beneficiary"
+          ],
+          "caseIds": [
+            "A2193-nachlassgerichtliche-frist-verstrichen",
+            "A2193-antrag-eines-nur-beguenstigten"
+          ],
+          "premises": [
+            "Die Rolle als Beschwerter oder Vollziehungsberechtigter nach § 2194 ist zum Antrag auf Erklärungsfrist für dieselbe Auflage belegt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2194",
+      "xmlDocumentId": "BJNR001950896BJNE214802377",
+      "sha256": "36e1d3cabe2712e6e3a68ab48e6948efddeb9313e46655cec2d946f552589fe6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2194.1.heir-and-coheir-may-demand-performance",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vollziehung einer Auflage können der Erbe, der Miterbe",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Applicant.bound",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Applicant.heirOrCoheir",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Applicant.mayDemand",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Applicant.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Examples.statutory_enforcement_roles_do_not_follow_from_selecting_a_beneficiary"
+          ],
+          "caseIds": [
+            "A2194-erbe-miterbin-und-unmittelbarer-vorteil"
+          ],
+          "premises": [
+            "Die Erben- oder Miterbenstellung der Person im betroffenen Nachlass zur Prüfung der bezeichneten Auflage ist festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.2194.1.direct-benefit-from-initial-bearer-vacancy",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "derjenige verlangen, welchem der Wegfall des mit der Auflage zunächst Beschwerten unmittelbar zustatten kommen würde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Applicant.bound",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Applicant.directBenefit",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Applicant.mayDemand",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Applicant.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Examples.statutory_enforcement_roles_do_not_follow_from_selecting_a_beneficiary"
+          ],
+          "caseIds": [
+            "A2194-erbe-miterbin-und-unmittelbarer-vorteil"
+          ],
+          "premises": [
+            "Der unmittelbare rechtliche Vorteil durch den hypothetischen Wegfall gerade des zunächst Beschwerten ist für die verlangende Person belegt."
+          ]
+        },
+        {
+          "id": "bgb.2194.2.competent-authority-acts-in-public-interest",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Liegt die Vollziehung im öffentlichen Interesse, so kann auch die zuständige Behörde die Vollziehung verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Applicant.bound",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Applicant.publicAuthority",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Applicant.mayDemand",
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Applicant.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryChargeExecution.Examples.statutory_enforcement_roles_do_not_follow_from_selecting_a_beneficiary"
+          ],
+          "caseIds": [
+            "A2194-behoerde-und-oeffentliches-interesse"
+          ],
+          "premises": [
+            "Das öffentliche Interesse an der Vollziehung sowie die Zuständigkeit genau der bezeichneten Behörde sind eigenständige Befunde."
+          ]
+        }
+      ]
+    }
+  ]
+}

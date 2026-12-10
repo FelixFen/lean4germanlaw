@@ -4,3 +4,5 @@ import GermanLegalLean.Statutes.BGB.InventoryRanges
 import GermanLegalLean.Statutes.BGB.Packages
 import GermanLegalLean.Analysis.Report
 import GermanLegalLean.Verification.EngagementCases
+import GermanLegalLean.Verification.EmploymentTransferCases
+import GermanLegalLean.Verification.ServiceRemunerationCases
