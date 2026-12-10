@@ -24,6 +24,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 15–21** Vorsatz und Fahrlässigkeit, Tatumstands- und Verbotsirrtum, Erfolgsqualifikation, Schuldunfähigkeit (Alter aus Geburts- und Tattag nach § 187 Abs. 2 BGB) und verminderte Schuldfähigkeit
 - **§§ 25–31** Täterschaft, Mittäterschaft, Anstiftung, Beihilfe, besondere persönliche Merkmale, eigene Schuld, Versuch der Beteiligung und Rücktritt davon
 - **§§ 32–35** Notwehr, Notwehrüberschreitung, rechtfertigender und entschuldigender Notstand einschließlich § 35 Abs. 2
+- **§§ 38, 40, 49** gemilderter Strafrahmen konkret berechnet (lebenslang, drei Viertel des Höchstmaßes, abgesenkte Mindeststrafen, Ermessensmilderung)
 - **§§ 78–78c** Verfolgungsverjährung: Frist aus dem Höchstmaß, Beginn mit Beendigung oder späterem Erfolg, Unterbrechung je Beschuldigtem, absolute Grenze und Urteil vor Fristablauf, mit taggenau berechnetem Fristende
 
 ```bash

@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "id": "mitigation",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Mitigation",
+  "limits": [
+    "Strafrahmen werden in vollen Monaten Freiheitsstrafe und Tagessätzen erfasst; bei drei Vierteln des Höchstmaßes werden Bruchteile eines Monats abgerundet. Wochen und Tage nach § 39 sind nicht erfasst.",
+    "Erfasst ist allein angedrohte lebenslange oder zeitige Freiheitsstrafe, jeweils mit oder ohne Geldstrafe. Wahlweise lebenslange oder zeitige Freiheitsstrafe und Strafrahmenverschiebungen durch mehrere Milderungsgründe sind nicht modelliert.",
+    "Ob eine Milderung vorgeschrieben oder zugelassen ist, ergibt sich aus der verweisenden Vorschrift (etwa §§ 13, 17, 21, 23, 27, 28, 30, 35). Die Höhe des Tagessatzes nach § 40 Abs. 2–4 ist nicht Teil des Pakets."
+  ],
+  "sections": [
+    {
+      "paragraph": "38",
+      "xmlDocumentId": "BJNR001270871BJNE010502307",
+      "sha256": "32c1dd926d75a718a39e289a2a0d5d647535574085f4b02a8aaae0480d3b7adf",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.38.1.1.fixed-term-unless-life-imprisonment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Freiheitsstrafe ist zeitig, wenn das Gesetz nicht lebenslange Freiheitsstrafe androht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Mitigation.Range.valid",
+            "GermanLegalLean.StGB.Mitigation.discretionary"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Mitigation.Examples.discretionary_mitigation_reaches_the_statutory_minimum_and_allows_a_fine"
+          ],
+          "caseIds": [
+            "stgb-49-murder",
+            "stgb-38-invalid-range"
+          ],
+          "premises": [
+            "Die Strafdrohung ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.38.2.1.fixed-term-from-one-month-to-fifteen-years",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Höchstmaß der zeitigen Freiheitsstrafe ist fünfzehn Jahre, ihr Mindestmaß ein Monat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Mitigation.Range.valid",
+            "GermanLegalLean.StGB.Mitigation.statutoryMinimumMonths",
+            "GermanLegalLean.StGB.Mitigation.statutoryMaximumMonths"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Mitigation.Examples.ranges_outside_sections_38_and_40_are_rejected"
+          ],
+          "caseIds": [
+            "stgb-49-robbery",
+            "stgb-38-invalid-range"
+          ],
+          "premises": [
+            "Der Regelstrafrahmen ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "40",
+      "xmlDocumentId": "BJNR001270871BJNE010705360",
+      "sha256": "b0a784e93a0ca90df1243b677a3164232ef1c6c1dd0564ed6cd68f45a45ce7a0",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.40.1.2.five-to-three-hundred-sixty-daily-rates",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sie beträgt mindestens fünf und, wenn das Gesetz nichts anderes bestimmt, höchstens dreihundertsechzig volle Tagessätze.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Mitigation.Range.valid",
+            "GermanLegalLean.StGB.Mitigation.statutoryMinimumRates",
+            "GermanLegalLean.StGB.Mitigation.statutoryMaximumRates"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Mitigation.Examples.ranges_outside_sections_38_and_40_are_rejected",
+            "GermanLegalLean.StGB.Mitigation.Examples.fine_maximum_is_cut_to_three_quarters_too"
+          ],
+          "caseIds": [
+            "stgb-49-theft",
+            "stgb-38-invalid-range"
+          ],
+          "premises": [
+            "Abweichende Höchstzahlen besonderer Gesetze sind nicht erfasst."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "49",
+      "xmlDocumentId": "BJNR001270871BJNE011802307",
+      "sha256": "6646e985aa57672c30a1b16b71347b9bd6ec6f90e8023e2683a4514ef2b6421c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.49.1.1.1.life-becomes-at-least-three-years",
+          "absatz": "1",
+          "satz": null,
+          "nummer": 1,
+          "excerpt": "An die Stelle von lebenslanger Freiheitsstrafe tritt Freiheitsstrafe nicht unter drei Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Mitigation.mandatory",
+            "GermanLegalLean.StGB.Mitigation.Sentence.findings",
+            "GermanLegalLean.StGB.Mitigation.Range.text"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Mitigation.Examples.life_becomes_three_to_fifteen_years"
+          ],
+          "caseIds": [
+            "stgb-49-murder",
+            "stgb-38-invalid-range"
+          ],
+          "premises": [
+            "Die Milderung ist vorgeschrieben oder zugelassen."
+          ]
+        },
+        {
+          "id": "stgb.49.1.1.2.three-quarters-of-the-maximum",
+          "absatz": "1",
+          "satz": null,
+          "nummer": 2,
+          "excerpt": "Bei zeitiger Freiheitsstrafe darf höchstens auf drei Viertel des angedrohten Höchstmaßes erkannt werden. Bei Geldstrafe gilt dasselbe für die Höchstzahl der Tagessätze.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Mitigation.mandatory",
+            "GermanLegalLean.StGB.Mitigation.Sentence.findings",
+            "GermanLegalLean.StGB.Mitigation.Range.text"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Mitigation.Examples.raised_minimums_are_reduced_and_maximum_cut_to_three_quarters",
+            "GermanLegalLean.StGB.Mitigation.Examples.fine_maximum_is_cut_to_three_quarters_too",
+            "GermanLegalLean.StGB.Mitigation.Examples.mandatory_mitigation_never_raises_a_fixed_term_range"
+          ],
+          "caseIds": [
+            "stgb-49-theft",
+            "stgb-49-robbery",
+            "stgb-38-invalid-range"
+          ],
+          "premises": [
+            "Die Milderung ist vorgeschrieben oder zugelassen."
+          ]
+        },
+        {
+          "id": "stgb.49.1.1.3.raised-minimum-reduced",
+          "absatz": "1",
+          "satz": null,
+          "nummer": 3,
+          "excerpt": "im Falle eines Mindestmaßes von zehn oder fünf Jahren auf zwei Jahre,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Mitigation.reducedMinimum",
+            "GermanLegalLean.StGB.Mitigation.mandatory",
+            "GermanLegalLean.StGB.Mitigation.Sentence.findings",
+            "GermanLegalLean.StGB.Mitigation.Range.text"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Mitigation.Examples.raised_minimums_are_reduced_and_maximum_cut_to_three_quarters",
+            "GermanLegalLean.StGB.Mitigation.Examples.mandatory_mitigation_never_raises_a_fixed_term_range"
+          ],
+          "caseIds": [
+            "stgb-49-manslaughter",
+            "stgb-49-aggravated-robbery",
+            "stgb-49-assault",
+            "stgb-38-invalid-range"
+          ],
+          "premises": [
+            "Die Milderung ist vorgeschrieben oder zugelassen."
+          ]
+        },
+        {
+          "id": "stgb.49.2.1.discretionary-mitigation-to-statutory-minimum-or-fine",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann es bis zum gesetzlichen Mindestmaß der angedrohten Strafe herabgehen oder statt auf Freiheitsstrafe auf Geldstrafe erkennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Mitigation.discretionary",
+            "GermanLegalLean.StGB.Mitigation.Sentence.findings",
+            "GermanLegalLean.StGB.Mitigation.Range.text"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Mitigation.Examples.discretionary_mitigation_reaches_the_statutory_minimum_and_allows_a_fine"
+          ],
+          "caseIds": [
+            "stgb-49-robbery",
+            "stgb-49-murder",
+            "stgb-38-invalid-range"
+          ],
+          "premises": [
+            "Das Gesetz lässt die Milderung nach Ermessen zu."
+          ]
+        }
+      ]
+    }
+  ]
+}

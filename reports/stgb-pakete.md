@@ -2,15 +2,15 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-36 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 88 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 33 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 33 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+39 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 95 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 35 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 35 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 68 Beweisterme und 80 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 90 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 74 Beweisterme und 90 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 97 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 67 der 88 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 74 der 95 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
-| 1 · Allgemeiner Teil | 140 | 36 | 104 |
+| 1 · Allgemeiner Teil | 140 | 39 | 101 |
 | 2 · Besonderer Teil | 406 | 0 | 406 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
@@ -113,6 +113,32 @@ Für 67 der 88 modellierten Paketaussagen enthalten die ausdrücklich zugeordnet
 | `stgb-78-3-5-trespass` | Hausfriedensbruch ist im Höchstmaß mit einem Jahr bedroht. | Die Verjährungsfrist beträgt 3 Jahre · Die Verfolgungsverjährung beginnt am 2020-03-10 und endet mit Ablauf des 2023-03-09 · Die Verjährung schließt die Ahndung der Tat und die Anordnung von Maßnahmen aus | 0 | 0 |
 | `stgb-78-2-murder` | Ein Mord wird nach fünfzig Jahren verfolgt. | — | 3 | 0 |
 | `stgb-78b-3-judgment` | Vor Fristablauf ist ein erstinstanzliches Urteil ergangen. | Die Verjährungsfrist beträgt 5 Jahre · Die Verfolgungsverjährung beginnt am 2020-03-10 und endet mit Ablauf des 2025-03-09 | 1 | 0 |
+
+## Strafrahmen und besondere gesetzliche Milderungsgründe nach §§ 38, 40, 49 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/mitigation.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Mitigation.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 38 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 40 | 1 | 1 | 0 | 0 | Teilinventar |
+| § 49 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Strafrahmen werden in vollen Monaten Freiheitsstrafe und Tagessätzen erfasst; bei drei Vierteln des Höchstmaßes werden Bruchteile eines Monats abgerundet. Wochen und Tage nach § 39 sind nicht erfasst.
+- Erfasst ist allein angedrohte lebenslange oder zeitige Freiheitsstrafe, jeweils mit oder ohne Geldstrafe. Wahlweise lebenslange oder zeitige Freiheitsstrafe und Strafrahmenverschiebungen durch mehrere Milderungsgründe sind nicht modelliert.
+- Ob eine Milderung vorgeschrieben oder zugelassen ist, ergibt sich aus der verweisenden Vorschrift (etwa §§ 13, 17, 21, 23, 27, 28, 30, 35). Die Höhe des Tagessatzes nach § 40 Abs. 2–4 ist nicht Teil des Pakets.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-49-murder` | Mord: lebenslange Freiheitsstrafe, etwa Beihilfe (§ 27 Abs. 2). | Gemilderter Strafrahmen nach § 49 Abs. 1: Freiheitsstrafe von 3 Jahren bis 15 Jahren · Ermessensmilderung nach § 49 Abs. 2: Freiheitsstrafe von 1 Monat bis 15 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 0 | 0 |
+| `stgb-49-manslaughter` | Totschlag: fünf bis fünfzehn Jahre. | Gemilderter Strafrahmen nach § 49 Abs. 1: Freiheitsstrafe von 2 Jahren bis 11 Jahren und 3 Monaten · Ermessensmilderung nach § 49 Abs. 2: Freiheitsstrafe von 1 Monat bis 15 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 0 | 0 |
+| `stgb-49-robbery` | Raub: ein bis fünfzehn Jahre. | Gemilderter Strafrahmen nach § 49 Abs. 1: Freiheitsstrafe von 3 Monaten bis 11 Jahren und 3 Monaten · Ermessensmilderung nach § 49 Abs. 2: Freiheitsstrafe von 1 Monat bis 15 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 0 | 0 |
+| `stgb-49-aggravated-robbery` | Schwerer Raub: drei bis fünfzehn Jahre. | Gemilderter Strafrahmen nach § 49 Abs. 1: Freiheitsstrafe von 6 Monaten bis 11 Jahren und 3 Monaten · Ermessensmilderung nach § 49 Abs. 2: Freiheitsstrafe von 1 Monat bis 15 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 0 | 0 |
+| `stgb-49-theft` | Diebstahl: bis fünf Jahre oder Geldstrafe. | Gemilderter Strafrahmen nach § 49 Abs. 1: Freiheitsstrafe von 1 Monat bis 3 Jahren und 9 Monaten oder Geldstrafe von 5 bis 270 Tagessätzen · Ermessensmilderung nach § 49 Abs. 2: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 0 | 0 |
+| `stgb-49-assault` | Gefährliche Körperverletzung: sechs Monate bis zehn Jahre. | Gemilderter Strafrahmen nach § 49 Abs. 1: Freiheitsstrafe von 1 Monat bis 7 Jahren und 6 Monaten · Ermessensmilderung nach § 49 Abs. 2: Freiheitsstrafe von 1 Monat bis 10 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 0 | 0 |
+| `stgb-38-invalid-range` | Ein Strafrahmen von zwanzig Jahren überschreitet § 38 Abs. 2. | — | 2 | 0 |
 
 ## Unterlassen, Handeln für einen anderen und parlamentarische Äußerungen nach §§ 13, 14, 36, 37 StGB
 
