@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "id": "measure-duration",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.MeasureDuration",
+  "limits": [
+    "Vollzogene Dauer, Anrechnung, Fluchtzeiten und Gefahrprognose sind Eingaben; Dauern in vollen Monaten, Fristende am Tag vor dem entsprechenden Kalendertag, Fluchttage werden angehängt.",
+    "Aussetzung zur Bewährung (§ 67d Abs. 2), Erledigung bei Wegfall der Voraussetzungen (§ 67d Abs. 5, Abs. 6 Satz 1) und der Nichteintritt der Führungsaufsicht sind nicht modelliert.",
+    "Die Gründe für unbefristete Führungsaufsicht (§ 68c Abs. 2, 3) sind als eine Eingabe zusammengefasst; der Beginn nach § 68c Abs. 4 Satz 1 ist Eingabe."
+  ],
+  "sections": [
+    {
+      "paragraph": "67d",
+      "xmlDocumentId": "BJNR001270871BJNE015110123",
+      "sha256": "46aecf80ed6790e09dbf66df18c2249982c7bc8dcf88e81b8ae9b66d03e89c12",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.67d.1.1.addiction-treatment-at-most-two-years",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Unterbringung in einer Entziehungsanstalt darf zwei Jahre nicht übersteigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MeasureDuration.Detention.maximumMonths",
+            "GermanLegalLean.StGB.MeasureDuration.Detention.released",
+            "GermanLegalLean.StGB.MeasureDuration.Detention.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MeasureDuration.Examples.addiction_treatment_ends_after_two_years"
+          ],
+          "caseIds": [
+            "stgb-67d-1-addiction",
+            "stgb-67d-4-release"
+          ],
+          "premises": [
+            "Der Beginn der Unterbringung ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.67d.1.2.period-runs-from-start",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Frist läuft vom Beginn der Unterbringung an.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MeasureDuration.Detention.maximumEnd",
+            "GermanLegalLean.StGB.MeasureDuration.Detention.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MeasureDuration.Examples.addiction_treatment_ends_after_two_years"
+          ],
+          "caseIds": [
+            "stgb-67d-1-addiction",
+            "stgb-67d-1-extension"
+          ],
+          "premises": [
+            "Der Beginn der Unterbringung ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.67d.1.3.extension-by-prison-term",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "so verlängert sich die Höchstfrist um die Dauer der Freiheitsstrafe, soweit die Zeit des Vollzugs der Maßregel auf die Strafe angerechnet wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MeasureDuration.Detention.maximumMonths",
+            "GermanLegalLean.StGB.MeasureDuration.Detention.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MeasureDuration.Examples.prior_execution_extends_by_the_credited_prison_term"
+          ],
+          "caseIds": [
+            "stgb-67d-1-extension",
+            "stgb-67d-1-addiction"
+          ],
+          "premises": [
+            "Vorwegvollzug und Anrechnung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.67d.3.1.preventive-detention-ends-after-ten-years",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind zehn Jahre der Unterbringung in der Sicherungsverwahrung vollzogen worden, so erklärt das Gericht die Maßregel für erledigt,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MeasureDuration.Detention.ended",
+            "GermanLegalLean.StGB.MeasureDuration.Detention.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MeasureDuration.Examples.preventive_detention_ends_after_ten_years_without_serious_danger"
+          ],
+          "caseIds": [
+            "stgb-67d-3-ten-years",
+            "stgb-67d-3-danger"
+          ],
+          "premises": [
+            "Die Gefahrprognose ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.67d.4.1.release-when-maximum-expires",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Höchstfrist abgelaufen, so wird der Untergebrachte entlassen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MeasureDuration.Detention.released",
+            "GermanLegalLean.StGB.MeasureDuration.Detention.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MeasureDuration.Examples.addiction_treatment_ends_after_two_years"
+          ],
+          "caseIds": [
+            "stgb-67d-4-release",
+            "stgb-67d-1-addiction"
+          ],
+          "premises": [
+            "Die vollzogene Dauer ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.67d.6.2.psychiatric-six-years-regularly-disproportionate",
+          "absatz": "6",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dauert die Unterbringung sechs Jahre, ist ihre Fortdauer in der Regel nicht mehr verhältnismäßig,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MeasureDuration.Detention.ended",
+            "GermanLegalLean.StGB.MeasureDuration.Detention.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MeasureDuration.Examples.psychiatric_detention_six_years_regularly_disproportionate"
+          ],
+          "caseIds": [
+            "stgb-67d-6-six-years",
+            "stgb-67d-3-ten-years"
+          ],
+          "premises": [
+            "Die Gefahrprognose ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.67d.6.3.psychiatric-ten-years",
+          "absatz": "6",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Sind zehn Jahre der Unterbringung vollzogen, gilt Absatz 3 Satz 1 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MeasureDuration.Detention.ended",
+            "GermanLegalLean.StGB.MeasureDuration.Detention.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MeasureDuration.Examples.psychiatric_detention_six_years_regularly_disproportionate"
+          ],
+          "caseIds": [
+            "stgb-67d-6-ten-years",
+            "stgb-67d-3-ten-years"
+          ],
+          "premises": [
+            "Die Gefahrprognose ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "68c",
+      "xmlDocumentId": "BJNR001270871BJNE015806377",
+      "sha256": "dbdf6ea381ce25d346f2e89b51a4f608f95ee24f32b91e81f9fff7e0404720fc",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.68c.1.1.supervision-two-to-five-years",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Führungsaufsicht dauert mindestens zwei und höchstens fünf Jahre.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MeasureDuration.Supervision.valid",
+            "GermanLegalLean.StGB.MeasureDuration.Supervision.lastDay",
+            "GermanLegalLean.StGB.MeasureDuration.Supervision.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MeasureDuration.Examples.supervision_two_to_five_years_and_time_on_the_run_not_counted"
+          ],
+          "caseIds": [
+            "stgb-68c-three-years",
+            "stgb-68c-too-long"
+          ],
+          "premises": [
+            "Der Beginn der Führungsaufsicht ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.68c.2.1.unlimited-supervision",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht kann eine die Höchstdauer nach Absatz 1 Satz 1 überschreitende unbefristete Führungsaufsicht anordnen,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MeasureDuration.Supervision.valid",
+            "GermanLegalLean.StGB.MeasureDuration.Supervision.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MeasureDuration.Examples.supervision_two_to_five_years_and_time_on_the_run_not_counted"
+          ],
+          "caseIds": [
+            "stgb-68c-2-unlimited",
+            "stgb-68c-three-years"
+          ],
+          "premises": [
+            "Die Voraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.68c.4.2.time-not-counted",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "In ihre Dauer wird die Zeit nicht eingerechnet, in welcher die verurteilte Person flüchtig ist, sich verborgen hält oder auf behördliche Anordnung in einer Anstalt verwahrt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MeasureDuration.Supervision.lastDay",
+            "GermanLegalLean.StGB.MeasureDuration.Supervision.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MeasureDuration.Examples.supervision_two_to_five_years_and_time_on_the_run_not_counted"
+          ],
+          "caseIds": [
+            "stgb-68c-4-fugitive",
+            "stgb-68c-three-years"
+          ],
+          "premises": [
+            "Die Fluchtzeit ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Limitation"
+  ]
+}

@@ -2,15 +2,15 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-64 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 168 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 40 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 40 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+66 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 178 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 40 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 40 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 125 Beweisterme und 165 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 175 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 130 Beweisterme und 173 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 186 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 129 der 168 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 133 der 178 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
-| 1 · Allgemeiner Teil | 140 | 64 | 76 |
+| 1 · Allgemeiner Teil | 140 | 66 | 74 |
 | 2 · Besonderer Teil | 406 | 0 | 406 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
@@ -283,6 +283,35 @@ Für 129 der 168 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-78-3-5-trespass` | Hausfriedensbruch ist im Höchstmaß mit einem Jahr bedroht. | Die Verjährungsfrist beträgt 3 Jahre · Die Verfolgungsverjährung beginnt am 2020-03-10 und endet mit Ablauf des 2023-03-09 · Die Verjährung schließt die Ahndung der Tat und die Anordnung von Maßnahmen aus | 0 | 0 |
 | `stgb-78-2-murder` | Ein Mord wird nach fünfzig Jahren verfolgt. | — | 3 | 0 |
 | `stgb-78b-3-judgment` | Vor Fristablauf ist ein erstinstanzliches Urteil ergangen. | Die Verjährungsfrist beträgt 5 Jahre · Die Verfolgungsverjährung beginnt am 2020-03-10 und endet mit Ablauf des 2025-03-09 | 1 | 0 |
+
+## Dauer freiheitsentziehender Maßregeln und der Führungsaufsicht nach §§ 67d, 68c StGB
+
+[Quellenzuordnung](../sources/stgb-packages/measure-duration.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/MeasureDuration.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 67d | 7 | 3 | 0 | 0 | Teilinventar |
+| § 68c | 3 | 1 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Vollzogene Dauer, Anrechnung, Fluchtzeiten und Gefahrprognose sind Eingaben; Dauern in vollen Monaten, Fristende am Tag vor dem entsprechenden Kalendertag, Fluchttage werden angehängt.
+- Aussetzung zur Bewährung (§ 67d Abs. 2), Erledigung bei Wegfall der Voraussetzungen (§ 67d Abs. 5, Abs. 6 Satz 1) und der Nichteintritt der Führungsaufsicht sind nicht modelliert.
+- Die Gründe für unbefristete Führungsaufsicht (§ 68c Abs. 2, 3) sind als eine Eingabe zusammengefasst; der Beginn nach § 68c Abs. 4 Satz 1 ist Eingabe.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-67d-1-addiction` | Entziehungsanstalt seit 1. Februar 2025, zehn Monate vollzogen. | Die Höchstfrist der Unterbringung endet mit Ablauf des 2027-01-31 | 2 | 0 |
+| `stgb-67d-4-release` | Zwei Jahre Entziehungsanstalt sind vollzogen. | Die Höchstfrist der Unterbringung endet mit Ablauf des 2027-01-31 · Der Untergebrachte wird entlassen; Führungsaufsicht tritt ein | 1 | 0 |
+| `stgb-67d-1-extension` | Vorwegvollzug neben 30 Monaten Freiheitsstrafe, 20 Monate werden angerechnet. | Die Höchstfrist der Unterbringung endet mit Ablauf des 2028-09-30 | 2 | 0 |
+| `stgb-67d-3-ten-years` | Zehn Jahre Sicherungsverwahrung, keine Gefahr schwerer Taten. | Die Maßregel ist für erledigt zu erklären | 2 | 0 |
+| `stgb-67d-3-danger` | Zehn Jahre Sicherungsverwahrung, Gefahr schwerer Taten besteht. | — | 3 | 0 |
+| `stgb-67d-6-six-years` | Sechs Jahre psychiatrisches Krankenhaus, keine Gefahr schwerer Taten. | Die Maßregel ist für erledigt zu erklären | 2 | 0 |
+| `stgb-67d-6-ten-years` | Zehn Jahre psychiatrisches Krankenhaus, keine Gefahr schwerer Taten. | Die Maßregel ist für erledigt zu erklären | 2 | 0 |
+| `stgb-68c-three-years` | Drei Jahre Führungsaufsicht ab 1. Februar 2027. | Die Führungsaufsicht endet mit Ablauf des 2030-01-31 | 0 | 0 |
+| `stgb-68c-4-fugitive` | Die verurteilte Person war 30 Tage flüchtig. | Die Führungsaufsicht endet mit Ablauf des 2030-03-02 | 0 | 0 |
+| `stgb-68c-too-long` | Sechs Jahre befristete Führungsaufsicht. | — | 1 | 0 |
+| `stgb-68c-2-unlimited` | Unbefristete Führungsaufsicht nach verweigerter Einwilligung. | Unbefristete Führungsaufsicht | 0 | 0 |
 
 ## Strafrahmen und besondere gesetzliche Milderungsgründe nach §§ 38, 40, 49 StGB
 
