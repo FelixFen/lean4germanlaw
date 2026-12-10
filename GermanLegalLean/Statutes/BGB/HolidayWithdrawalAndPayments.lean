@@ -116,7 +116,7 @@ def DatedHandover.qualifies (d : DatedHandover) (s : Subject) : Guard := .all [d
         (copy.document == d.document && copy.recipient == d.recipient &&
           copy.available.name == d.actual.occurrence.name && copy.available.atTime == d.actual.occurrence.atTime),
       s.negotiationIdentity n,
-      if s.closed.established && (conclusion.scope n).established &&
+      if s.classification.context.contract.concluded == .yes && (conclusion.scope n).established &&
         conclusion.occurred.atTime != s.classification.context.contract.atTime then
         premise rightSource "Geprüfte Vertragsabschrift beruht auf einer abweichenden belegten Abschlusszeit" .disputed
       else .top,
@@ -262,7 +262,17 @@ structure ContractChronology where
   contractDocument : Record DatedHandover := {}
   priorInformation : DeliveryHistory := .unknown
   advisory : DeliveryHistory := .unknown
+  withdrawableDespiteOtherValidityIssue : Evidence := .unknown
   deriving Repr
+
+def ContractChronology.mainConclusionForWithdrawal (x : ContractChronology) : Guard :=
+  let s := x.subject
+  let terms := s.classification.context.contract
+  let facts : ConsumerContractScope.Facts := {contract := terms,asOf := s.asOf}
+  .all [facts.closed,.any [
+    premise rightSource "Der konkret geschlossene Ferienvertrag ist im Übrigen wirksam" terms.otherwiseEffective,
+    premise rightSource "Das Widerrufsrecht ist trotz offener sonstiger Wirksamkeit oder festgestellter anderweitiger Unwirksamkeit ausübbar"
+      x.withdrawableDespiteOtherValidityIssue]]
 
 def ContractChronology.birthGuard (x : ContractChronology) : Guard :=
   let sub := x.subject
@@ -272,11 +282,11 @@ def ContractChronology.birthGuard (x : ContractChronology) : Guard :=
     .check "Vertrag ist ab dem 13. Juni 2014 geschlossen. Art. 229 § 32 EGBGB bleibt im Übrigen gesondert"
       ((compare (Std.Time.PlainDate.ofYearMonthDayClip 2014 6 13) d.calendar.day).isLE)]
   .all [sub.scope, match x.formation with
-    | .mainAgreementOnly absent => .all [sub.closed,
+    | .mainAgreementOnly absent => .all [x.mainConclusionForWithdrawal,
         premise rightSource "Ein eigener früherer bindender Vorvertrag ist ausgeschlossen" absent,
         match date with | some entry => byCurrentRules entry | none => unresolved rightSource "Beleg des endgültigen Vertragsschlusses"]
     | .earlierBindingAgreement p => .all [p.preliminary sub, byCurrentRules p.reached,
-        if sub.closed.established then .check "Der bindende Vorvertrag ging dem endgültigen Vertragsschluss voraus"
+        if main.concluded == .yes then .check "Der bindende Vorvertrag ging dem endgültigen Vertragsschluss voraus"
           (p.reached.occurrence.atTime < main.atTime)
         else .top]
     | .unknown => unresolved rightSource "Vertragsschluss oder Abschluss eines rechtlich bindenden Vorvertrags"
@@ -330,7 +340,7 @@ structure WithdrawalClock where
 def PairedDetails.qualifies (p : PairedDetails) (a : ContractChronology) : Guard :=
   let first := a.subject
   let second := p.other.subject
-  .all [first.closed, second.closed, a.birthGuard, p.other.birthGuard,
+  .all [a.mainConclusionForWithdrawal,p.other.mainConclusionForWithdrawal,a.birthGuard,p.other.birthGuard,
     .check "Teilzeit-Wohnrecht und Tauschsystem sind zwei verschiedene Verträge dieses Verbrauchers und beziehen sich auf dieselbe Bewertungszeit"
       (((first.family == .timeshare && second.family == .exchangeSystem) ||
         (first.family == .exchangeSystem && second.family == .timeshare)) &&
@@ -962,7 +972,7 @@ private def handedOver (s : Subject) (when : DatedOccurrence) : DatedHandover :=
 private def chronology (s : Subject) (when : DatedOccurrence := formed) : ContractChronology :=
   ⟨s,.mainAgreementOnly .yes,only (handedOver s when),
     .firstProven (.external (disclosure s .priorInformation timelyInformation)),
-    .firstProven (.external (disclosure s .withdrawalAdvisory timelyAdvice))⟩
+    .firstProven (.external (disclosure s .withdrawalAdvisory timelyAdvice)),.unknown⟩
 private abbrev cleanCalendar : CalendarPolicy := ⟨.other,.other,[]⟩
 private def clockFor (s : Subject) (when : DatedOccurrence := formed) : WithdrawalClock :=
   ⟨chronology s when,.independent .yes,cleanCalendar⟩

@@ -142,6 +142,7 @@ def DivorceCutoff.applies (d : DivorceCutoff) (s : Schedule) : Guard := .all [
     match s.cutoff with
     | .divorceProceeding candidate e =>
       if e == .disputed || e == .no || (e == .yes && candidate != pendingAt) then contradicted else .top
+    | .earlyApplication _ .yes | .earlyApplication _ .disputed
     | .termination .yes | .termination .disputed | .disputed => contradicted
     | _ => .top]
   | _,_ => gap divorceCutoffSource "Zeit von Rechtshängigkeit und tatsächlicher Beendigung ist bestimmt"]

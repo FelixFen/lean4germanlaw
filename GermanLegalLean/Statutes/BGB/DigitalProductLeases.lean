@@ -23,7 +23,7 @@ abbrev componentSource := "bgb.578b.3.1.exclusions-limited-to-digital-part-of-li
 abbrev supplierSource := "bgb.578b.4.1.lease-cost-recourse-excluded-for-concrete-section-327l-expense"
 abbrev supplierSubstituteSource := "bgb.578b.4.2.digital-distribution-recourse-rules-replace-section-536a-2"
 
-private def inForce := (startOfDayTick (PlainDate.ofYearMonthDayClip 2022 1 1)).getD 0
+def inForce := (startOfDayTick (PlainDate.ofYearMonthDayClip 2022 1 1)).getD 0
 
 inductive RentalObject where
   | directDigital
@@ -48,19 +48,22 @@ structure Review where
   qualifiesAsLease : Evidence := .unknown
   deriving Repr
 
-def Review.temporal (r : Review) (source : String) : Guard :=
-  let date := r.context.contract.atTime
+def consumerTransition (context : DigitalProductScope.Context) (source : String) : Guard :=
+  let date := context.contract.atTime
   let inconsistent := fact source "Vertragsschluss und Zuordnung im digitalen Übergangsrecht widersprechen sich" .disputed
-  .all [.check "Prüfung im seit Januar 2022 eröffneten Regime" (inForce ≤ r.context.asOf),
+  .all [.check "Prüfung im seit Januar 2022 eröffneten Regime" (inForce ≤ context.asOf),
     if inForce ≤ date then
-      match r.context.transition with
+      match context.transition with
       | .earlierContract _ | .disputed => inconsistent
       | .contractFrom2022 | .unknown => .top
     else
-      match r.context.transition with
+      match context.transition with
       | .earlierContract supplied => fact source "Beim Altvertrag erfolgt gerade die vertragsgegenständliche Bereitstellung ab dem 1. Januar 2022 (Art. 229 § 57 Abs. 2 EGBGB)" supplied
       | .disputed | .contractFrom2022 => inconsistent
       | .unknown => gap source "Bereitstellungszeit der digitalen Leistung aus dem Altvertrag"]
+
+def Review.temporal (r : Review) (source : String) : Guard :=
+  consumerTransition r.context source
 
 def Review.base (r : Review) (source : String) : Guard :=
   let contract : ConsumerContractScope.Facts := { contract := r.context.contract, asOf := r.context.asOf }

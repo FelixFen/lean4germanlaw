@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "id": "emergency-testament-duration",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.EmergencyTestamentDuration",
+  "sections": [
+    {
+      "paragraph": "2252",
+      "xmlDocumentId": "BJNR001950896BJNE219402377",
+      "sha256": "21adc44f80c8fef0ac1fae0c1600bcd5efcf3fcd170c1f3032736a7713429084",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2252.1.1.emergency-will-deemed-unmade-after-three-months-if-testator-still-lives",
+          "excerpt": "Ein nach § 2249, § 2250 oder § 2251 errichtetes Testament gilt als nicht errichtet, wenn seit der Errichtung drei Monate verstrichen sind und der Erblasser noch lebt.",
+          "status": "modeled",
+          "premises": [
+            "Die einschlägige Errichtung ist belegt. Die Laufzeit wird als Dreimonatsfrist unter den bekannten Hemmungen berechnet. Der Fristablauf und das tatsächliche Überleben werden separat geprüft."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.Scope.bound",
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.CycleHistory.read",
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.ClockReading.ended",
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.SurvivalRecord.livedAt",
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.Review.clock",
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.Review.deemedUnmade",
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.Review.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.Examples.three_calendar_months_do_not_supply_proof_of_survival",
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.Examples.incomplete_or_disputed_dates_do_not_establish_expiry_and_aliased_event_roles_are_reported",
+            "GermanLegalLean.Verification.IndependentEmergencyTestamentDuration.three_months_are_measured_at_end_of_day_without_prejudging_survival",
+            "GermanLegalLean.Verification.IndependentEmergencyTestamentDuration.unproved_departure_date_cannot_establish_the_old_deadline_as_operational",
+            "GermanLegalLean.Verification.IndependentEmergencyTestamentDuration.insufficient_notarial_history_keeps_expiry_and_the_statutory_fiction_open"
+          ],
+          "caseIds": [
+            "ETD-THREE-MONTHS-SURVIVED",
+            "ETD-THREE-MONTHS-DEATH-BEFORE",
+            "ETD-THREE-MONTHS-OLD-NEWS",
+            "ETD-START-STILL-PAUSED",
+            "ETD-NOTARY-FILE-ENDING-EARLY",
+            "ETD-VOYAGE-DATE-DISPUTED"
+          ]
+        },
+        {
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2252.2.1.notarial-inability-suspends-start-and-running-of-period",
+          "excerpt": "Beginn und Lauf der Frist sind gehemmt, solange der Erblasser außerstande ist, ein Testament vor einem Notar zu errichten.",
+          "status": "modeled",
+          "premises": [
+            "Beginn einer möglichen Errichtung vor dem Notar, durchgehende Unmöglichkeit und spätere Hemmungsintervalle betreffen diese Person und dieselbe Fristphase. Ganztägige Grenzen sind bereits rechtlich abgestimmt."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.CycleHistory.bound",
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.CycleHistory.pausesChecked",
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.CycleHistory.hadSuspension",
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.CycleHistory.read",
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.Review.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.Examples.an_initial_inability_and_an_intervening_inability_affect_the_clock_independently",
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.Examples.incomplete_or_disputed_dates_do_not_establish_expiry_and_aliased_event_roles_are_reported",
+            "GermanLegalLean.Verification.IndependentEmergencyTestamentDuration.overlapping_notarial_inability_is_counted_once_and_late_pause_has_no_retroactive_effect",
+            "GermanLegalLean.Verification.IndependentEmergencyTestamentDuration.insufficient_notarial_history_keeps_expiry_and_the_statutory_fiction_open",
+            "GermanLegalLean.Verification.IndependentEmergencyTestamentDuration.shared_identifiers_in_restoration_and_missing_person_evidence_are_disputed"
+          ],
+          "caseIds": [
+            "ETD-START-PAUSED",
+            "ETD-START-STILL-PAUSED",
+            "ETD-RUNNING-PAUSED",
+            "ETD-RUNNING-HISTORY-OPEN",
+            "ETD-THREE-MONTHS-SURVIVED",
+            "ETD-NOTARY-FILE-ENDING-EARLY"
+          ]
+        },
+        {
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2252.3.1.timely-new-sea-voyage-interrupts-period-and-renews-full-term",
+          "excerpt": "Tritt im Falle des § 2251 der Erblasser vor dem Ablauf der Frist eine neue Seereise an, so wird die Frist mit der Wirkung unterbrochen, dass nach Beendigung der neuen Reise die volle Frist von neuem zu laufen beginnt.",
+          "status": "modeled",
+          "premises": [
+            "Die ursprüngliche Errichtung fällt unter § 2251. Die eindeutig bezeichnete neue Reise ist vor dem wirksam bestimmten Fristablauf begonnen. Nachweis des Endes betrifft dieselbe Reise. Der neue Fristlauf wird separat berechnet."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.Review.initialAt",
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.RenewedVoyage.departureBound",
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.RenewedVoyage.qualifies",
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.RenewedVoyage.afterReturn",
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.Review.clock",
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.Review.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.Examples.a_new_voyage_only_restarts_the_maritime_period_before_its_expiry",
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.Examples.incomplete_or_disputed_dates_do_not_establish_expiry_and_aliased_event_roles_are_reported",
+            "GermanLegalLean.Verification.IndependentEmergencyTestamentDuration.only_the_new_sea_voyage_of_a_maritime_testator_can_renew_a_full_term",
+            "GermanLegalLean.Verification.IndependentEmergencyTestamentDuration.unproved_departure_date_cannot_establish_the_old_deadline_as_operational",
+            "GermanLegalLean.Verification.IndependentEmergencyTestamentDuration.differently_dated_voyage_start_and_end_with_a_shared_identifier_are_disputed"
+          ],
+          "caseIds": [
+            "ETD-NEW-VOYAGE",
+            "ETD-LATE-VOYAGE",
+            "ETD-NON-MARITIME",
+            "ETD-VOYAGE-ONGOING",
+            "ETD-VOYAGE-DATE-DISPUTED"
+          ]
+        },
+        {
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2252.4.1.emergency-testament-retained-for-certain-missing-person-decisions",
+          "excerpt": "Wird der Erblasser nach dem Ablauf der Frist für tot erklärt oder wird seine Todeszeit nach den Vorschriften des Verschollenheitsgesetzes festgestellt, so behält das Testament seine Kraft, wenn die Frist zu der Zeit, zu welcher der Erblasser nach den vorhandenen Nachrichten noch gelebt hat, noch nicht verstrichen war.",
+          "status": "modeled",
+          "premises": [
+            "Entscheidungstyp, rechtlich maßgebliches Ereignis und Zeitpunkt der letzten tatsächlichen Lebensnachricht sind ausdrücklich an dieselbe Person gebunden. Die Einordnung nach VerschG ist ein externer Beurteilungsbefund."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.MissingPersonFile.preserves",
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.Review.clock",
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.Review.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.Examples.a_missing_person_decision_uses_the_last_actual_news_date_and_the_order_of_the_events",
+            "GermanLegalLean.BGB.EmergencyTestamentDuration.Examples.incomplete_or_disputed_dates_do_not_establish_expiry_and_aliased_event_roles_are_reported",
+            "GermanLegalLean.Verification.IndependentEmergencyTestamentDuration.a_binding_missing_person_file_is_distinct_from_true_survival_and_other_court_dates",
+            "GermanLegalLean.Verification.IndependentEmergencyTestamentDuration.shared_identifiers_in_restoration_and_missing_person_evidence_are_disputed"
+          ],
+          "caseIds": [
+            "ETD-PRONOUNCED-DEAD",
+            "ETD-TIME-DETERMINED",
+            "ETD-REPORT-AFTER-EXPIRY",
+            "ETD-REPORT-TIMING-OPEN"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Die Gültigkeitsdauer bezieht sich auf die genau bezeichnete bereits geprüfte Notform. Ihr Ablauf, tatsächliches Überleben und die besondere Konstellation mit gerichtlicher Verschollenheitsentscheidung werden separat festgestellt. Der nach VerschG vermutete Tod ist kein Nachweis einer konkreten biologischen Lebens- oder Todeszeit.",
+    "Das Grundprofil rechnet drei Kalendermonate nach §§ 186–188. Ein Ereignis als Auslöser und ein bei Aufhebung anfänglicher Hemmung rechtlich geprüfter Tagesbeginn werden auseinandergehalten. Die Ausschlussfrist endet mit dem kalendarischen Ablauf. Das Modell behandelt sie als keine Frist zur Abgabe einer Erklärung oder Bewirkung einer Leistung nach § 193.",
+    "Anfängliche Unmöglichkeit und belegte spätere ganztägige oder rechtlich auf ganze Tage normalisierte Hemmungszeiten sind getrennt. Überlappende nachgewiesene Zeiten werden über dieselben Kalenderdaten nur einmal übersprungen. Die zugrunde gelegte Notariatsgeschichte muss den Beobachtungszeitraum abdecken. Die Tagesauswertung untersucht höchstens 5.000 Tage; ein erschöpftes Suchfenster bleibt offen.",
+    "Die ausführbare Reisefolge umfasst keinen oder einen vollständig zugeordneten weiteren Reisebeginn. Bei mehrfachen oder nicht zuverlässig geordneten Reisen ist eine weitere chronologische Prüfung erforderlich. Unklare untertägige Grenzfälle, rechtliche Normalisierung komplexer Hemmung und einzelfallgenaue VerschG-Verfahren bleiben bezeichnete externe Feststellungen."
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Aktueller konsolidierter Lesestand. Die zeitliche Anwendbarkeit früherer Einzelfassungen wurde nicht allgemein ermittelt.",
+      "promulgationEvidence": "Für die gelesenen Anschlussnormen sichert das konsolidierte Archiv die Textidentität. Eine unbekannte historische Einzelanwendung wird nicht aus dem Abrufdatum abgeleitet.",
+      "sections": [
+        {
+          "paragraph": "186",
+          "xmlDocumentId": "BJNR001950896BJNE017802377",
+          "sha256": "58c4eeda09923580821a7e7c28a101bff847cecc303da959bee3ae9e1a8c6d44",
+          "pinpoint": "S. 1",
+          "usedBy": [
+            "bgb.2252.1.1.emergency-will-deemed-unmade-after-three-months-if-testator-still-lives",
+            "bgb.2252.2.1.notarial-inability-suspends-start-and-running-of-period",
+            "bgb.2252.3.1.timely-new-sea-voyage-interrupts-period-and-renews-full-term"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Abs. 1 und Abs. 2 S. 1",
+          "usedBy": [
+            "bgb.2252.1.1.emergency-will-deemed-unmade-after-three-months-if-testator-still-lives",
+            "bgb.2252.2.1.notarial-inability-suspends-start-and-running-of-period",
+            "bgb.2252.3.1.timely-new-sea-voyage-interrupts-period-and-renews-full-term"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Abs. 2 und 3",
+          "usedBy": [
+            "bgb.2252.1.1.emergency-will-deemed-unmade-after-three-months-if-testator-still-lives",
+            "bgb.2252.2.1.notarial-inability-suspends-start-and-running-of-period",
+            "bgb.2252.3.1.timely-new-sea-voyage-interrupts-period-and-renews-full-term"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Reichweite der Regel zu Erklärungen und Leistungen",
+          "usedBy": [
+            "bgb.2252.1.1.emergency-will-deemed-unmade-after-three-months-if-testator-still-lives",
+            "bgb.2252.3.1.timely-new-sea-voyage-interrupts-period-and-renews-full-term"
+          ]
+        },
+        {
+          "paragraph": "2249",
+          "xmlDocumentId": "BJNR001950896BJNE219105129",
+          "sha256": "1d34edbfe63fb120e31b38379be99d00915652e56154528ca33ffcf9404e8022",
+          "pinpoint": "Geprüfte Form vor dem Bürgermeister",
+          "usedBy": [
+            "bgb.2252.1.1.emergency-will-deemed-unmade-after-three-months-if-testator-still-lives"
+          ]
+        },
+        {
+          "paragraph": "2250",
+          "xmlDocumentId": "BJNR001950896BJNE219203129",
+          "sha256": "d97f28ea727dd3162e61d7e5c406a94b8d5744a3762540571154c758b849992f",
+          "pinpoint": "Notform vor drei Zeugen oder bei Absperrung",
+          "usedBy": [
+            "bgb.2252.1.1.emergency-will-deemed-unmade-after-three-months-if-testator-still-lives"
+          ]
+        },
+        {
+          "paragraph": "2251",
+          "xmlDocumentId": "BJNR001950896BJNE219302377",
+          "sha256": "ad7b96e030660f1cf371bb05d5470c295e33cf656c60dc3f36504c24326b27f8",
+          "pinpoint": "Notform auf See als besondere Voraussetzung",
+          "usedBy": [
+            "bgb.2252.1.1.emergency-will-deemed-unmade-after-three-months-if-testator-still-lives",
+            "bgb.2252.3.1.timely-new-sea-voyage-interrupts-period-and-renews-full-term"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verschg-gii-xml-20260506-174914",
+      "statute": "Verschollenheitsgesetz",
+      "path": "sources/originals/verschg-gii-xml-20260506-174914/verschg.zip",
+      "url": "https://www.gesetze-im-internet.de/verschg/xml.zip",
+      "retrievedAt": "2026-12-09T10:01:54.458+00:00",
+      "retrievalEvidence": "UTC-Abrufende aus lokaler Dateizeit des vollständig abgeschlossenen Direktdownloads.",
+      "sha256": "ed138645a209c62266819feb81dc6d1d02cd67f6b5b2d6f6a2fdddda253c10bf",
+      "xmlSha256": "c3d9b2590180ee72d7962ed17c69e9822740249c6fc34619633eb212d167eab3",
+      "xmlMember": "BJNR011860939.xml",
+      "documentId": "BJNR011860939",
+      "providerBuildDate": "20260506174914",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 182 V v. 31.8.2015 I 1474"
+      ],
+      "temporalApplicability": "Konsolidierter Lesestand für das zugeordnete Verfahren. Die historische Einzelfassung ist nicht bestimmt.",
+      "promulgationEvidence": "Konsolidierte nichtamtliche Fassung. Verkündung der Einzelvorschriften noch nicht gesondert abgeglichen.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "1",
+          "xmlDocumentId": "BJNR011860939BJNE000700303",
+          "sha256": "42f085dcc0465b3ab79c75ba68aa9de990f85a1ad39b11dd3a737bce3e0393c7",
+          "pinpoint": "Abs. 1 und 2 zum Begriff der Verschollenheit",
+          "usedBy": [
+            "bgb.2252.4.1.emergency-testament-retained-for-certain-missing-person-decisions"
+          ]
+        },
+        {
+          "paragraph": "2",
+          "xmlDocumentId": "BJNR011860939BJNE000800303",
+          "sha256": "b8a13ffa610200ae71665bb7f718d6572847f68f834b4668cc5838908dae4969",
+          "pinpoint": "Todeserklärung",
+          "usedBy": [
+            "bgb.2252.4.1.emergency-testament-retained-for-certain-missing-person-decisions"
+          ]
+        },
+        {
+          "paragraph": "9",
+          "xmlDocumentId": "BJNR011860939BJNE001501377",
+          "sha256": "b8ccdf50438318744ec6d041789c430361d71e06a19086302bc55091819e1941",
+          "pinpoint": "Abs. 1–4 zur Vermutung und vorausgesetzten Feststellung",
+          "usedBy": [
+            "bgb.2252.4.1.emergency-testament-retained-for-certain-missing-person-decisions"
+          ]
+        },
+        {
+          "paragraph": "29",
+          "xmlDocumentId": "BJNR011860939BJNE004002140",
+          "sha256": "fd690fa9b9d7cabb7527c693674244f43640ba57962d9bfa2f6cbb1697a4370e",
+          "pinpoint": "Wirksamwerden der Todeserklärung",
+          "usedBy": [
+            "bgb.2252.4.1.emergency-testament-retained-for-certain-missing-person-decisions"
+          ]
+        },
+        {
+          "paragraph": "39",
+          "xmlDocumentId": "BJNR011860939BJNE005101377",
+          "sha256": "e8df50d6ac06ad516bf05a1a835b286f5712ad4b028549b13503027482534576",
+          "pinpoint": "Verfahren zur Feststellung des Todes",
+          "usedBy": [
+            "bgb.2252.4.1.emergency-testament-retained-for-certain-missing-person-decisions"
+          ]
+        },
+        {
+          "paragraph": "40",
+          "xmlDocumentId": "BJNR011860939BJNE005200303",
+          "sha256": "3cb0a5e34ba7eac40919facd52ee80e94101cbc1b0b12b9f1238b37a0d8c0e0e",
+          "pinpoint": "Verfahren entsprechend den Vorschriften über die Todeserklärung",
+          "usedBy": [
+            "bgb.2252.4.1.emergency-testament-retained-for-certain-missing-person-decisions"
+          ]
+        },
+        {
+          "paragraph": "44",
+          "xmlDocumentId": "BJNR011860939BJNE005600303",
+          "sha256": "8205fea2a99e93bb36bb29352f1c1dfbefea1e9797092bb70a2712f75c72f678",
+          "pinpoint": "Abs. 1 und 2 zur Feststellung und Vermutung",
+          "usedBy": [
+            "bgb.2252.4.1.emergency-testament-retained-for-certain-missing-person-decisions"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentEmergencyTestamentDuration"
+  ]
+}

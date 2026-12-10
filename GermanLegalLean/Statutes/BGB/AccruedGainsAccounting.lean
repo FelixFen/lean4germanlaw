@@ -138,16 +138,16 @@ def PrivilegedAcquisition.withinAccountingPeriod (a : PrivilegedAcquisition) (s 
       else Guard.top
     | none => .top
   let earlierCutoff := match s.cutoff with
-    | .divorceProceeding proposed applicability =>
+    | .divorceProceeding proposed applicability | .earlyApplication proposed applicability =>
       if a.acquiredAt ≤ proposed then .top
       else match applicability with
       | .yes =>
         if (s.finish source).established then
-          .check "Zuerwerb liegt bis zum rechtlich maßgeblichen Stichtag der Rechtshängigkeit" (a.acquiredAt ≤ proposed)
-        else gap source "Die Vorverlagerung des Berechnungsstichtags ist für diesen Scheidungsfall belegt"
+          .check "Zuerwerb liegt bis zum rechtlich maßgeblichen früheren Berechnungsstichtag" (a.acquiredAt ≤ proposed)
+        else gap source "Die Vorverlagerung des Berechnungsstichtags ist für diese Rechnung belegt"
       | .no => .top
-      | .unknown => gap source "Der angegebene frühere Stichtag der Rechtshängigkeit ist für diesen Fall anwendbar"
-      | .disputed => fact source "Maßgeblichkeit des angegebenen früheren Stichtags der Rechtshängigkeit ist streitig" .disputed
+      | .unknown => gap source "Der angegebene frühere Berechnungsstichtag ist für diesen Fall anwendbar"
+      | .disputed => fact source "Maßgeblichkeit des angegebenen früheren Berechnungsstichtags ist streitig" .disputed
     | .termination .yes => .top
     | .termination .disputed | .disputed =>
       fact source "Der für den Zuerwerb maßgebliche Berechnungsstichtag ist streitig" .disputed

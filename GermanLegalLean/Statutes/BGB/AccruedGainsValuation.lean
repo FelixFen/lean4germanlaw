@@ -22,6 +22,7 @@ structure Scope where
 inductive ClosingCutoff where
   | termination (isDefinitiveForThisCalculation : Evidence)
   | divorceProceeding (pendingAt : Tick) (controlsThisCalculationUnder1384 : Evidence)
+  | earlyApplication (filedAt : Tick) (controlsThisCalculationUnder1387 : Evidence)
   | unknown | disputed
   deriving Repr
 
@@ -48,6 +49,7 @@ def Schedule.closingAt (s : Schedule) : Option Tick :=
   match s.cutoff with
   | .termination _ => s.termination.ended.time
   | .divorceProceeding pendingAt _ => some pendingAt
+  | .earlyApplication filedAt _ => some filedAt
   | .unknown | .disputed => none
 
 def Schedule.finish (s : Schedule) (source : String) : Guard := .all [
@@ -60,6 +62,10 @@ def Schedule.finish (s : Schedule) (source : String) : Guard := .all [
     .check "Rechtshängigkeit liegt im Zeitraum seit Eintritt in den Güterstand bis zu dessen Beendigung"
       (s.entryAt ≤ pendingAt && pendingAt ≤ endedAt),
     fact source "Im konkreten Scheidungsfall tritt nach § 1384 die belegte Rechtshängigkeit an die Stelle der Beendigung" e]
+  | .earlyApplication filedAt e,some endedAt => .all [
+    .check "Der Antrag ist seit Eintritt in den Güterstand bis zu dessen vorzeitiger Beendigung gestellt"
+      (s.entryAt ≤ filedAt && filedAt ≤ endedAt),
+    fact source "Bei der vorzeitigen Aufhebung tritt nach § 1387 der belegte Zeitpunkt der maßgeblichen Antragstellung an die Stelle der Beendigung" e]
   | .disputed,_ => fact source "Der rechtliche Berechnungsstichtag ist streitig" .disputed
   | _,_ => gap source "Der rechtliche Berechnungsstichtag und das tatsächliche Güterstandsende sind bestimmt"]
 
