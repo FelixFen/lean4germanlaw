@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-66 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 178 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 40 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 40 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+70 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 187 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 42 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 42 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 130 Beweisterme und 173 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 186 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 135 Beweisterme und 185 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 196 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 133 der 178 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 138 der 187 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 66 | 74 |
-| 2 · Besonderer Teil | 406 | 0 | 406 |
+| 2 · Besonderer Teil | 406 | 4 | 402 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
 
@@ -506,6 +506,36 @@ Für 133 der 178 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-59-2-measure` | Neben der Verwarnung ist eine Maßregel angeordnet. | — | 6 | 0 |
 | `stgb-60-dispense` | Der Täter wurde bei dem von ihm verschuldeten Unfall schwer verletzt; ein Jahr verwirkt. | Die Freiheitsstrafe darf verhängt werden · Das Gericht sieht von Strafe ab | 4 | 0 |
 | `stgb-60-too-high` | Dreizehn Monate verwirkt. | Die Freiheitsstrafe darf verhängt werden | 5 | 0 |
+
+## Diebstahl, besonders schwerer Fall, qualifizierter Diebstahl und Antragserfordernis nach §§ 242–244, 248a StGB
+
+[Quellenzuordnung](../sources/stgb-packages/theft.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Theft.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 242 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 243 | 3 | 2 | 0 | 0 | Teilinventar |
+| § 244 | 3 | 0 | 0 | 0 | Teilinventar |
+| § 248a | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Tatbestandsmerkmale, Geringwertigkeit, verwirklichte Regelbeispiele und Qualifikationsmerkmale sind Eingaben; die Wertgrenze der Geringwertigkeit ist gesetzlich nicht bestimmt.
+- Ob ein unbenannter besonders schwerer Fall vorliegt, ist nicht modelliert; die Regelwirkung kann als widerlegt eingegeben werden.
+- Unterschlagung (§ 246), Haus- und Familiendiebstahl (§ 247) und die Einzelheiten der Regelbeispiele und Qualifikationen sind nicht Teil des Pakets.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-242-shoplifting` | Ladendiebstahl einer Tafel Schokolade. | Diebstahl: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 2 | 0 |
+| `stgb-248a-public-interest` | Geringwertige Sache, die Staatsanwaltschaft bejaht das öffentliche Interesse. | Diebstahl: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 3 | 0 |
+| `stgb-242-attempt` | Der Täter wird vor der Wegnahme gestellt. | Versuchter Diebstahl: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 3 | 0 |
+| `stgb-242-borrowing` | Der Täter will das Fahrrad nur kurz benutzen und zurückbringen. | — | 4 | 0 |
+| `stgb-243-break-in` | Einbruch in einen Geschäftsraum. | Diebstahl: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall des Diebstahls: Freiheitsstrafe von 3 Monaten bis 10 Jahren | 2 | 0 |
+| `stgb-243-2-petty` | Einbruch in einen Geschäftsraum, erbeutet wird nur eine geringwertige Sache. | Diebstahl: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 2 | 0 |
+| `stgb-243-7-weapon` | Diebstahl einer erlaubnispflichtigen Handfeuerwaffe von geringem Wert. | Diebstahl: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall des Diebstahls: Freiheitsstrafe von 3 Monaten bis 10 Jahren · Die Tat wird nur auf Antrag verfolgt | 1 | 0 |
+| `stgb-244-weapon` | Der Ladendieb führt ein Messer bei sich. | Diebstahl: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Diebstahl mit Waffen, Bandendiebstahl oder Wohnungseinbruchdiebstahl: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 2 | 0 |
+| `stgb-244-4-flat` | Einbruch in eine dauerhaft genutzte Privatwohnung. | Diebstahl: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Diebstahl mit Waffen, Bandendiebstahl oder Wohnungseinbruchdiebstahl: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 2 | 0 |
+| `stgb-244-3-less-severe` | Einbruch in eine leerstehende Ferienwohnung, minder schwerer Fall. | Diebstahl: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Diebstahl mit Waffen, Bandendiebstahl oder Wohnungseinbruchdiebstahl: Freiheitsstrafe von 3 Monaten bis 5 Jahren | 2 | 0 |
 
 ## Gesetzlichkeit, zeitliche und örtliche Geltung nach §§ 1–4, 8, 9 StGB
 
