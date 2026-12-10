@@ -1,4 +1,5 @@
 import GermanLegalLean.Statutes.BGB.InheritanceSaleCorrespondingEffects
+import GermanLegalLean.Statutes.BGB.InheritanceSaleCorrespondingBenefitAndLiabilityCases
 
 namespace GermanLegalLean.BGB.InheritanceSaleCorrespondingEffects.Cases
 
@@ -396,7 +397,7 @@ def cases : List PackageCase :=
      "Die eigenständig bestätigte Rechtsgrundlage ordnet gerade die frühe Zinsperiode dem Veräußerer zu. Der zugeordnete Anspruch ist dennoch in der Außenhaftung zu berücksichtigen."
      (resale.periodicFindings unrelatedEarlierInterest (some qualifiedEarlierInterest) ++
        resale.creditorFindings protectionAgainstEarlierPeriodicDebt (some qualifiedEarlierInterest)),
-   row resale "FURTHER-CORRESPONDING-EFFECTS-STILL-OPEN" "Der gesetzlich erfasste Weiterverkauf steht fest. Fünf weitere Gruppen entsprechender Folgen benötigen im Modell ihre eigene wirksame Verknüpfung."
+   row resale "FURTHER-CORRESPONDING-EFFECTS-STILL-OPEN" "Der gesetzlich erfasste Weiterverkauf steht fest. Für die fünf bezeichneten einzelnen Folgen fehlen in dieser Fallakte eigene zugeordnete Belege."
      ([.laterAdvantage,.presumptivelyRetained,.replacement,.warranty,.mergedRelationship].map resale.unconnected)]
 
 end GermanLegalLean.BGB.InheritanceSaleCorrespondingEffects.Cases
@@ -404,6 +405,7 @@ end GermanLegalLean.BGB.InheritanceSaleCorrespondingEffects.Cases
 namespace GermanLegalLean.BGB.InheritanceSaleCorrespondingEffectsCases
 
 def package : Package := ⟨"inheritance-sale-analogies","Vertragliche Nachlassveräußerung und beurteilte entsprechende Folgen",
-  InheritanceSaleAnalogies.Examples.cases ++ InheritanceSaleCorrespondingEffects.Cases.cases⟩
+  InheritanceSaleAnalogies.Examples.cases ++ InheritanceSaleCorrespondingEffects.Cases.cases ++
+    InheritanceSaleCorrespondingBenefitAndLiabilityCases.cases⟩
 
 end GermanLegalLean.BGB.InheritanceSaleCorrespondingEffectsCases

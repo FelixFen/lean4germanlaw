@@ -158,23 +158,27 @@ structure Depletion where
 
 def Depletion.key (d : Depletion) : DepletionKey := ⟨d.parcel,d.kind,d.happened.name,d.happened.atTime⟩
 
-def Depletion.bound (d : Depletion) (r : Review) (s : String) : Guard := .all [
-  r.valid,.check "Die erfasste Vermögensposition und der konkrete Verlustvorgang sind dem genau geprüften Kauf zugeordnet"
+def Depletion.withinTransfer (d : Depletion) (r : Review) (s : String)
+    (effect : Occurrence := r.contract.agreedAt) : Guard := .all [
+  .check "Die erfasste Vermögensposition und der konkrete Verlustvorgang sind dem genau geprüften Vertrag zugeordnet"
     (d.parcel.bound r && !d.happened.name.isEmpty),
   d.happened.observed r.contract.estate.asOf "Konkreter Verbrauch, Verfügung oder anderer Verlust der bezeichneten Nachlassposition" [s],
-  (let a := r.contract.agreedAt
-   if a.name == d.happened.name && a.established == .yes && d.happened.established == .yes && a.atTime != d.happened.atTime then
-     fact s "Kaufvertrag und konkreter Verlust tragen dieselbe Ereigniskennung mit verschiedenen bestätigten Zeiten" .disputed
+  (if [r.contract.agreedAt,effect].any (fun a => a.name == d.happened.name && a.established == .yes &&
+      d.happened.established == .yes && a.atTime != d.happened.atTime) then
+     fact s "Vertrag oder Wirksamkeitsereignis und Verlust tragen dieselbe Kennung mit verschiedenen bestätigten Zeiten" .disputed
    else .top),
   fact s "Genau dieser Gegenstand gehörte im beigebrachten Umfang zur veräußerten Erbschaft" d.estateItemInSoldExtent,
   fact s "Die Art des Vorgangs oder Schadens an diesem Gegenstand ist rechtlich bestimmt" d.concreteActOrOtherLossIsActuallyDetermined]
 
-def Depletion.specialBeforeSale (d : Depletion) (r : Review) : Guard :=
+def Depletion.bound (d : Depletion) (r : Review) (s : String) : Guard :=
+  .all [r.valid,d.withinTransfer r s]
+
+def Depletion.specialBeforeEffect (d : Depletion) (r : Review) (effect : Occurrence := r.contract.agreedAt) : Guard :=
   let s := d.kind.legalSource
   let a := r.contract
-  .all [d.bound r s,
+  .all [d.withinTransfer r s effect,
     strictlyBefore a.opening d.happened s "Der konkret beurteilte Vermögensvorgang liegt nach dem Erbfall",
-    strictlyBefore d.happened a.agreedAt s "Der konkret beurteilte Vermögensvorgang liegt vor dem wirksamen Kauf",
+    strictlyBefore d.happened effect s "Der konkret beurteilte Vermögensvorgang liegt vor dem maßgeblichen Vertragsereignis",
     fact s "Der Verkäufer hat den konkret erfassten Verbrauch oder die unentgeltliche Verfügung vorgenommen" d.attributedToTheSellerWhenRequired,
     match d.kind with
     | .consumed | .givenAwayWithoutConsideration | .gratuitouslyEncumbered => .top
@@ -182,19 +186,25 @@ def Depletion.specialBeforeSale (d : Depletion) (r : Review) : Guard :=
     | .disputed => fact s "Die Art des konkret bezeichneten Vermögensvorgangs ist streitig" .disputed
     | _ => .bottom]
 
-def Depletion.other (d : Depletion) (r : Review) : Guard :=
+def Depletion.specialBeforeSale (d : Depletion) (r : Review) : Guard :=
+  .all [r.valid,d.specialBeforeEffect r]
+
+def Depletion.otherBeforeEffect (d : Depletion) (r : Review) (effect : Occurrence := r.contract.agreedAt) : Guard :=
   let s := otherLossSource
   let a := r.contract
-  .all [d.bound r s,
+  .all [d.withinTransfer r s effect,
     strictlyBefore a.opening d.happened s "Die andere konkret geprüfte Verschlechterung, Entziehung oder Unmöglichkeit betrifft die Position im bereits angefallenen Nachlass",
-    (if a.agreedAt.atTime < d.happened.atTime then
-      gap s "Das Ereignis nach dem Kauf ist nach den konkreten Regeln über Gefahr und nachträgliche Pflichtverletzungen eigenständig zu beurteilen"
-     else strictlyBefore d.happened a.agreedAt s "Die hier geprüfte andere Beeinträchtigung der Herausgabe bestand schon vor dem Kauf"),
+    (if effect.atTime < d.happened.atTime then
+      gap s "Das Ereignis nach dem maßgeblichen Vertragsereignis ist anhand der Regeln zu Gefahr und nachträglichen Pflichtverletzungen eigenständig zu beurteilen"
+     else strictlyBefore d.happened effect s "Die andere Beeinträchtigung der Herausgabe bestand bereits vor dem maßgeblichen Vertragsereignis"),
     match d.kind with
     | .otherwiseDeteriorated | .otherwiseDestroyed | .otherInabilityToDeliver => .top
     | .unknown => gap s "Andere Verschlechterung, Untergang oder Unmöglichkeit für die konkret geschuldete Herausgabe ist ermittelt"
     | .disputed => fact s "Die rechtliche Zuordnung dieser Unmöglichkeit ist streitig" .disputed
     | _ => .bottom]
+
+def Depletion.other (d : Depletion) (r : Review) : Guard :=
+  .all [r.valid,d.otherBeforeEffect r]
 
 structure KnowledgeAtPurchase where
   affected : DepletionKey
@@ -203,11 +213,14 @@ structure KnowledgeAtPurchase where
   knewTheActualConsumptionOrGratuitousDisposition : Evidence := .unknown
   deriving Repr
 
-def KnowledgeAtPurchase.known (k : KnowledgeAtPurchase) (d : Depletion) (r : Review) : Guard :=
-  if k.affected != d.key || k.buyer != r.contract.buyer || k.atPurchase != r.contract.agreedAt.atTime then
-    gap awareSource "Kenntnisfrage gehört genau dem konkreten Käufer, Vorgang und Abschlusszeitpunkt"
-  else fact awareSource "Der konkret bezeichnete Käufer kannte diesen Verbrauch oder die unentgeltliche Verfügung bereits beim Abschluss"
+def KnowledgeAtPurchase.knownAt (k : KnowledgeAtPurchase) (d : Depletion) (r : Review) (effect : Occurrence) : Guard :=
+  if k.affected != d.key || k.buyer != r.contract.buyer || k.atPurchase != effect.atTime then
+    gap awareSource "Kenntnisfrage gehört genau dem Erwerber, Vorgang und maßgeblichen Zeitpunkt"
+  else fact awareSource "Der konkret bezeichnete Erwerber kannte diesen Verbrauch oder die unentgeltliche Verfügung am maßgeblichen Zeitpunkt"
     k.knewTheActualConsumptionOrGratuitousDisposition
+
+def KnowledgeAtPurchase.known (k : KnowledgeAtPurchase) (d : Depletion) (r : Review) : Guard :=
+  k.knownAt d r r.contract.agreedAt
 
 structure Valuation where
   affected : DepletionKey
@@ -249,12 +262,15 @@ structure Replacement where
 def Replacement.ground (e : Replacement) (r : Review) : Guard :=
   .all [e.loss.specialBeforeSale r,.deny (e.awareness.known e.loss r)]
 
-def Replacement.obligation (e : Replacement) (r : Review) : Guard :=
+def Replacement.positiveValue (e : Replacement) (r : Review) : Guard :=
   let source := e.loss.kind.legalSource
-  .all [e.ground r,e.valuation.elim (gap source "Für die konkrete Zahlungspflicht ist eine positive Wertdifferenz oder ein positiver Wert ausgewiesen") (fun v =>
+  e.valuation.elim (gap source "Für die konkrete Zahlungspflicht ist eine positive Wertdifferenz oder ein positiver Wert ausgewiesen") (fun v =>
     .all [v.check r e.loss,
       .check "Der konkret ermittelte Wert oder die berechnete Wertminderung ergibt einen positiven Betrag"
-        ((v.amount e.loss).any (fun q => q.units > 0))])]
+        ((v.amount e.loss).any (fun q => q.units > 0))])
+
+def Replacement.obligation (e : Replacement) (r : Review) : Guard :=
+  .all [e.ground r,e.positiveValue r]
 
 def Replacement.amount (e : Replacement) (r : Review) : Option Money :=
   if (e.obligation r).established then
@@ -310,17 +326,20 @@ structure LegalDefect where
   kind : LegalDefectKind
   deriving Repr
 
-def LegalDefect.ground (d : LegalDefect) (r : Review) : Guard := .all [r.valid,
+def LegalDefect.withinTransfer (d : LegalDefect) (r : Review) (effect : Occurrence) (title : Guard) : Guard := .all [
   .check "Beschränkung und ihr konkreter Umfang sind der veräußerten Erbschaft bei Abschluss zugeordnet"
-    (d.contract == r.contract.key && !d.scope.isEmpty && d.measuredAt == r.contract.agreedAt.atTime),
+    (d.contract == r.contract.key && !d.scope.isEmpty && d.measuredAt == effect.atTime),
   match d.kind with
-  | .sellersLackOfInheritanceTitle => .deny (r.contract.vestedInheritance legalSource)
+  | .sellersLackOfInheritanceTitle => .deny title
   | .coveredBurden _ basis actuallyApplies => .all [.check "Rechtsgrund oder einzelner betroffener Nachlassgläubiger ist bestimmt" !basis.isEmpty,
       fact legalSource "Die eingetragene rechtliche Belastung betrifft gerade im bezeichneten Umfang die erworbene Erbschaft"
         actuallyApplies]
   | .otherRight _ => .bottom
   | .unknown => gap legalSource "Art des belegten Rechtsmangels ist in diesem Erbschaftskauf rechtlich eingeordnet"
   | .disputed => fact legalSource "Art oder Umfang der Belastung dieses Erbschaftskaufs ist streitig" .disputed]
+
+def LegalDefect.ground (d : LegalDefect) (r : Review) : Guard :=
+  .all [r.valid,d.withinTransfer r r.contract.agreedAt (r.contract.vestedInheritance legalSource)]
 
 def LegalDefect.finding (d : LegalDefect) (r : Review) : Branch String :=
   let a := r.contract
@@ -353,13 +372,16 @@ structure QualityDefect where
   includedInTheSaleAfterConsideringSection2373 : Evidence := .unknown
   deriving Repr
 
-def QualityDefect.establishedIn (d : QualityDefect) (r : Review) : Guard := .all [r.valid,
+def QualityDefect.withinTransfer (d : QualityDefect) (r : Review) (effect : Occurrence) : Guard := .all [
   .check "Sachmangel und betroffener Gegenstand sind diesem konkret veräußerten Nachlass und Abschluss zugeordnet"
-    (d.review.affected.bound r && !d.review.fault.isEmpty && d.review.measuredAt == r.contract.agreedAt.atTime),
+    (d.review.affected.bound r && !d.review.fault.isEmpty && d.review.measuredAt == effect.atTime),
   fact qualitySource "Der beurteilte Gegenstand gehört zur Erbschaft und weist den konkret bezeichneten Sachmangel auf"
     d.estateAssetAndSpecifiedPhysicalDefectEstablished,
   fact qualitySource "Der beurteilte Gegenstand ist im einschlägig ausgelegten Vertragsumfang tatsächlich vom Kauf erfasst"
     d.includedInTheSaleAfterConsideringSection2373]
+
+def QualityDefect.establishedIn (d : QualityDefect) (r : Review) : Guard :=
+  .all [r.valid,d.withinTransfer r r.contract.agreedAt]
 
 def QualityDefect.exceptionPath (d : QualityDefect) (r : Review) (guarantee : Bool) : Guard :=
   let s := if guarantee then guaranteeSource else fraudSource
@@ -402,14 +424,14 @@ structure MergedRelation where
   separatelyNecessaryToRestoreBetweenTheseParties : Evidence := .unknown
   deriving Repr
 
-def MergedRelation.revivesBetweenTheParties (d : MergedRelation) (r : Review) : Guard :=
+def MergedRelation.extinctionAtOpening (d : MergedRelation) (r : Review) (originalHeir : String) : Guard :=
   let a := r.contract
   let s := revivesSource
-  .all [r.valid,
-    .check "Konkretes Rechtsverhältnis und dessen beide Rollen betreffen genau diesen Erbfall und Erbschaftskauf"
+  .all [.check "Konkretes Rechtsverhältnis und dessen beide Rollen betreffen genau diesen Erbfall und Erbschaftsvertrag"
       (d.contract == a.key && !d.relation.isEmpty && !d.assetOrClaim.isEmpty &&
-        ((d.creditorOrRightHolderBeforeFall == a.seller && d.debtorOrBurdenHolderBeforeFall == a.estate.decedent) ||
-         (d.creditorOrRightHolderBeforeFall == a.estate.decedent && d.debtorOrBurdenHolderBeforeFall == a.seller))),
+        !originalHeir.isEmpty && originalHeir != a.estate.decedent &&
+        ((d.creditorOrRightHolderBeforeFall == originalHeir && d.debtorOrBurdenHolderBeforeFall == a.estate.decedent) ||
+         (d.creditorOrRightHolderBeforeFall == a.estate.decedent && d.debtorOrBurdenHolderBeforeFall == originalHeir))),
     d.legalMergerOnTheConfirmedDeath.observed a.estate.asOf "Erlöschen gerade durch Vereinigung bei dem konkret erfassten Erbfall" [s],
     (if d.legalMergerOnTheConfirmedDeath.established == .yes && a.opening.established == .yes &&
         d.legalMergerOnTheConfirmedDeath.name == a.opening.name && d.legalMergerOnTheConfirmedDeath.atTime != a.opening.atTime then
@@ -421,12 +443,17 @@ def MergedRelation.revivesBetweenTheParties (d : MergedRelation) (r : Review) : 
      | .otherCause => .bottom
      | .unknown => gap s "Das maßgebliche Erlöschen durch Zusammenfallen von Recht und Verbindlichkeit oder Belastung ist bestimmt"
      | .disputed => fact s "Maßgeblicher rechtlicher Grund dieses Erlöschens ist streitig" .disputed),
-    (let inheritance := a.vestedInheritance s
-     if inheritance.established false && d.hadActuallyExistedUntilMergerAndTerminatedPreciselyForThisReason == .yes then
-       fact s "Die behauptete Vereinigung beim Erbfall widerspricht der für diesen Verkäufer festgestellten fehlenden Erbenstellung" .disputed
-     else inheritance),
     fact s "Das Rechtsverhältnis bestand bis zum Erbfall und ist gerade wegen der beim Erbfall eingetretenen konkreten Vereinigung erloschen"
       d.hadActuallyExistedUntilMergerAndTerminatedPreciselyForThisReason]
+
+def MergedRelation.revivesBetweenTheParties (d : MergedRelation) (r : Review) : Guard :=
+  let a := r.contract
+  let s := revivesSource
+  let inheritance := a.vestedInheritance s
+  .all [r.valid,d.extinctionAtOpening r a.seller,
+    if inheritance.established false && d.hadActuallyExistedUntilMergerAndTerminatedPreciselyForThisReason == .yes then
+      fact s "Die behauptete Vereinigung beim Erbfall widerspricht der für diesen Verkäufer festgestellten fehlenden Erbenstellung" .disputed
+    else inheritance]
 
 def MergedRelation.restoration (d : MergedRelation) (r : Review) : Guard := .all [d.revivesBetweenTheParties r,
   fact restoreSource "Das bezeichnete Rechtsverhältnis ist zur konkreten Durchführung der Wirkungen zwischen Verkäufer und Käufer wiederherzustellen"

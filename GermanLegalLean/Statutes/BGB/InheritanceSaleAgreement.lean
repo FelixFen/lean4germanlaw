@@ -94,13 +94,14 @@ def Agreement.bound (a : Agreement) (s : String) : Guard := .all [
   a.subject.wholeEstateInterest s,
   fact s "Die Parteien sind sich über diese konkrete Erbschaft im bezeichneten Umfang einig" a.fullAgreementOverExactlyThisExtent]
 
-def Agreement.vestedInheritance (a : Agreement) (s : String) : Guard := match a.title with
+def Title.inheritedAt (title : Title) (estate : IntestateSuccession.Context) (person : String)
+    (subject : SoldInterest) (s : String) : Guard := match title with
   | .inheritedIntestate f =>
-    if EstateKey.of f.context != EstateKey.of a.estate then
+    if EstateKey.of f.context != EstateKey.of estate then
       gap s "Ermittelte gesetzliche Erbenstellung ist für genau diesen Erbfall festgestellt"
-    else match f.shares,a.subject.quota with
+    else match f.shares,subject.quota with
     | some recipients,some q =>
-      let owned := recipients.filter (·.person == a.seller)
+      let owned := recipients.filter (·.person == person)
       .all [f.context.legal,.check "Der Verkäufer erbt nach der geprüften gesetzlichen Erbfolge mindestens den veräußerten Anteil"
         (!owned.isEmpty && q ≤ IntestateSuccession.shareSum owned)]
     | _,_ => gap s "Gesetzliche Erbposition und veräußerter Umfang sind für diesen Kauf ermittelt"
@@ -110,6 +111,9 @@ def Agreement.vestedInheritance (a : Agreement) (s : String) : Guard := match a.
   | .acquiredUnderEarlierAgreement .. => .bottom
   | .unknown => gap s "Wirkliche Erbenstellung des Verkäufers für den bezeichneten Erbfall ist bestimmt"
   | .disputed => fact s "Eigentliches Erbrecht des Verkäufers im konkret übertragenen Umfang ist streitig" .disputed
+
+def Agreement.vestedInheritance (a : Agreement) (s : String) : Guard :=
+  a.title.inheritedAt a.estate a.seller a.subject s
 
 def Agreement.previouslyAcquired (a : Agreement) (s : String) : Guard := match a.title with
   | .acquiredUnderEarlierAgreement act deed e => .all [
@@ -214,11 +218,10 @@ structure Benefit where
   advantageActuallyResultsForTheSoldEstateInThisExtent : Evidence := .unknown
   deriving Repr
 
-def Benefit.forBuyer (v : Benefit) (r : Review) : Guard :=
+def Benefit.withinTransfer (v : Benefit) (a : Agreement)
+    (effect : Occurrence := a.agreedAt) (transferorHasSeparateCoheirPosition : Guard := .bottom) : Guard :=
   let s := v.kind.source
-  let a := r.contract
-  .all [r.valid,
-    .check "Vertrag und der konkret ausgewertete Vorteil betreffen denselben Nachlassausschnitt"
+  .all [.check "Vertrag und der konkret ausgewertete Vorteil betreffen denselben Nachlassausschnitt"
       (v.contract == a.key && !v.affectedPortion.isEmpty && !v.event.name.isEmpty),
     v.event.observed a.estate.asOf "Rechtlich beurteilter Zeitpunkt des konkret ausgewiesenen Vorteils" [s],
     (if a.opening.name == v.event.name && a.opening.established == .yes && v.event.established == .yes &&
@@ -227,6 +230,9 @@ def Benefit.forBuyer (v : Benefit) (r : Review) : Guard :=
      else if a.agreedAt.name == v.event.name && a.agreedAt.established == .yes && v.event.established == .yes &&
         a.agreedAt.atTime != v.event.atTime then
       fact s "Kauf und Entstehen des Vorteils teilen eine Ereigniskennung mit verschiedenen festgestellten Zeitpunkten" .disputed
+     else if effect.name == v.event.name && effect.established == .yes && v.event.established == .yes &&
+        effect.atTime != v.event.atTime then
+       fact s "Vertragswirksamkeit und Vorteil tragen dieselbe Kennung mit verschiedenen festgestellten Zeiten" .disputed
      else .check "Der ausgewertete Vorteil entsteht beim oder nach dem konkret bestätigten Erbfall" (a.estate.fallAt ≤ v.event.atTime)),
     (match v.kind with
      | .legacyLapse clause e => .all [.check "Weggefallene Vermächtnisklausel ist identifiziert" !clause.isEmpty,
@@ -234,14 +240,18 @@ def Benefit.forBuyer (v : Benefit) (r : Review) : Guard :=
      | .chargeLapse clause e => .all [.check "Weggefallene Auflage ist identifiziert" !clause.isEmpty,
          fact s "Genau diese Auflage ist im konkret geprüften Umfang rechtlich weggefallen" e]
      | .coheirEqualization person basis e => .all [
-         .check "Andere Person und der konkrete Grund ihrer Ausgleichungspflicht sind bezeichnet"
-           (!person.isEmpty && person != a.seller && person != a.estate.decedent && !basis.isEmpty),
+         .check "Die bezeichnete Miterbenperson und der konkrete Grund ihrer Ausgleichungspflicht sind festgestellt"
+           (!person.isEmpty && person != a.estate.decedent && !basis.isEmpty),
+         if person == a.seller then transferorHasSeparateCoheirPosition else .top,
          fact s "Der konkret bezeichnete Miterbe unterliegt für diese Erbschaft der zugeordneten Ausgleichungspflicht" e]
      | .unknown => gap s "Der Entstehungsgrund des konkret beurteilten Vorteils ist rechtlich eingeordnet"
      | .disputed => fact s "Entstehungsgrund oder Umfang des konkreten Vorteils ist streitig" .disputed
      | .unrelated => .bottom),
     fact s "Der im bezeichneten Umfang tatsächlich anzurechnende Vorteil ergibt sich genau aus diesem Grund für die verkaufte Erbschaft"
       v.advantageActuallyResultsForTheSoldEstateInThisExtent]
+
+def Benefit.forBuyer (v : Benefit) (r : Review) : Guard :=
+  .all [r.valid,v.withinTransfer r.contract]
 
 def Benefit.finding (v : Benefit) (r : Review) : Branch String :=
   let a := r.contract
@@ -275,15 +285,14 @@ structure Part where
   interpretation : Interpretation := .unknown
   deriving Repr
 
-def Part.scope (p : Part) (r : Review) : Guard :=
-  let a := r.contract
+def Part.withinTransfer (p : Part) (a : Agreement) (effect : Occurrence := a.agreedAt) : Guard :=
   let s := p.basis.source
   let later := fun e => p.occurred.elim (gap s "Zeitpunkt des konkret zusätzlich angefallenen Erbteils ist bestimmt") (fun t => .all [
     .check "Eigenständig bezeichnetes Ereignis begründet den späteren Erbteil" !t.name.isEmpty,
     t.observed a.estate.asOf "Zusätzlich angefallener Erbteil" [s],
-    strictlyBefore a.agreedAt t s "Der bezeichnete weitere Anteil ist erst nach dem konkret geprüften Kauf angefallen",
+    strictlyBefore effect t s "Der bezeichnete weitere Anteil ist erst nach dem konkret maßgeblichen Vertragsereignis angefallen",
     fact s "Der abgegrenzte weitere Erbteil ist gerade dem Verkäufer tatsächlich angefallen" e])
-  .all [r.valid,.check "Vertrag, konkreter Gegenstand und für § 2373 erheblicher Ausschnitt sind genau zugeordnet"
+  .all [.check "Vertrag, konkreter Gegenstand und für § 2373 erheblicher Ausschnitt sind genau zugeordnet"
     (p.contract == a.key && !p.assetOrLaterShare.isEmpty),
     match p.basis with
     | .laterSubsequentSuccession designation e => .all [.check "Konkrete Nacherbfolge ist bezeichnet" !designation.isEmpty,later e]
@@ -298,12 +307,16 @@ def Part.scope (p : Part) (r : Review) : Guard :=
     | .unknown => gap s "Rechtliche Einordnung der gesetzlichen Zweifelsvariante ist festgestellt"
     | .disputed => fact s "Einordnung des Gegenstands oder späteren Anteils ist streitig" .disputed]
 
-def Part.presumptivelyRemains (p : Part) (r : Review) : Guard := .all [p.scope r,
+def Part.scope (p : Part) (r : Review) : Guard := .all [r.valid,p.withinTransfer r.contract]
+
+def Part.remainingDoubt (p : Part) : Guard :=
   match p.interpretation with
   | .noClearCoverageAfterInterpretation => .top
   | .explicitlyExcluded | .explicitlyIncluded => .bottom
   | .unknown => gap p.basis.source "Der Vertrag ist für den genau bezeichneten Ausschnitt ausgelegt und der verbleibende Zweifel festgestellt"
-  | .disputed => fact p.basis.source "Rechtsgeschäftliche Bedeutung der Vereinbarung für diesen Ausschnitt ist streitig" .disputed]
+  | .disputed => fact p.basis.source "Rechtsgeschäftliche Bedeutung der Vereinbarung für diesen Ausschnitt ist streitig" .disputed
+
+def Part.presumptivelyRemains (p : Part) (r : Review) : Guard := .all [p.scope r,p.remainingDoubt]
 
 def Part.finding (p : Part) (r : Review) : Branch String :=
   let a := r.contract

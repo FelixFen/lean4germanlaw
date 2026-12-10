@@ -11,6 +11,7 @@ open InheritanceSaleInternalAccounts
 open InheritanceSaleCreditorProtection
 
 inductive Question where
+  | estateAdvantage | retainedPart | replacement | defectWarranty | mergedRelation
   | internalDebt | useAndBurden | lossRisk | expenses
   | externalDebt | liabilityExtent | inventory | notice | inspection
   deriving BEq, Repr
@@ -348,8 +349,6 @@ def Basis.inspectionFinding (b : Basis) (i : Inspection) : Branch String :=
     "Das Nachlassgericht gestattet der Person die Einsicht in die konkret eingegangene Anzeige aufgrund des glaubhaft gemachten rechtlichen Interesses."
     (b.inspectionAllowed i) (some i.request.atTime)
 
-abbrev unconnectedSource := "bgb.2385.1.1.further-corresponding-effects-await-specific-implementation"
-
 inductive OpenConnection where
   | laterAdvantage | presumptivelyRetained | replacement | warranty | mergedRelationship
   deriving Repr
@@ -362,9 +361,10 @@ def OpenConnection.question : OpenConnection → String
   | .mergedRelationship => "Wiederherstellung eines durch den Erbfall erloschenen Rechts nach § 2377"
 
 def Basis.unconnected (b : Basis) (q : OpenConnection) : Branch String :=
-  corresponding b "2385-further-corresponding-effect-needs-its-own-rule-connection" unconnectedSource
-    q.question "Die entsprechende Einzelfolge ist in diesem Zweig noch nicht operativ angebunden."
-    (.all [b.context.valid,gap unconnectedSource q.question]) none
+  ⟨"2385-further-corresponding-effect-needs-its-own-rule-connection", [b.source],
+    b.subject ++ " · " ++ q.question,
+    "Die Akte enthält zur bezeichneten Einzelfolge keine eigens zugeordneten Tatsachen.",
+    .all [b.context.valid,gap b.source q.question], none⟩
 
 theorem Basis.creditor_requires_corresponding_agreement (b : Basis) (p : CreditorProtection)
     (supported : (b.creditorLiability p).established = true) :
