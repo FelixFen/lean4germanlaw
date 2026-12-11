@@ -60,6 +60,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 267, 268** Urkundenfälschung und Fälschung technischer Aufzeichnungen mit Versuch, Regelbeispielen und gewerbsmäßiger Bandenbegehung
 - **§§ 306–306d** Brandstiftung, schwere und besonders schwere Brandstiftung, Brandstiftung mit Todesfolge, fahrlässige Brandstiftung
 - **§ 323a** Vollrausch mit Deckelung durch die Rauschtat und Antragserfordernis
+- **§§ 315b, 316a** gefährliche Eingriffe in den Straßenverkehr (Nr. 1–3, Versuch, Qualifikation, Fahrlässigkeit) und räuberischer Angriff auf Kraftfahrer mit Ausnutzen der Verkehrsverhältnisse und Todesfolge
 - **§ 323c** Unterlassene Hilfeleistung mit eigener Gefahr und anderen wichtigen Pflichten als Grenzen, Behinderung von Helfern
 - **§§ 77, 77b, 77d** Strafantrag: Antragsfrist von drei Monaten mit Verschiebung über Wochenende und Feiertage, gesonderte Fristen, Rücknahme
 - **§§ 79–79b** Vollstreckungsverjährung: Fristen nach Strafart und -höhe, lebenslang unverjährbar, zugleich verhängte Strafen, Ruhen und Verlängerung um die Hälfte

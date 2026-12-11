@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-147 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 474 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 98 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 98 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+149 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 490 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 100 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 100 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 290 Beweisterme und 601 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 595 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 296 Beweisterme und 627 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 611 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 370 der 474 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 386 der 490 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 77 | 63 |
-| 2 · Besonderer Teil | 406 | 70 | 336 |
+| 2 · Besonderer Teil | 406 | 72 | 334 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
 
@@ -1444,6 +1444,40 @@ Für 370 der 474 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-4-flag` | Die Tat geschieht im Ausland an Bord eines Schiffs unter deutscher Flagge. | Das deutsche Strafrecht gilt für die Tat | 0 | 0 |
 | `stgb-3-foreign` | Handlung und Erfolg liegen vollständig im Ausland. | — | 1 | 0 |
 | `stgb-9-2-domestic-helper` | Ein Gehilfe unterstützt von Köln aus eine Auslandstat, die am Tatort straflos ist. | Das deutsche Strafrecht gilt für die Teilnahme | 0 | 0 |
+
+## Gefährliche Eingriffe in den Straßenverkehr und räuberischer Angriff auf Kraftfahrer nach §§ 315b, 316a StGB
+
+[Quellenzuordnung](../sources/stgb-packages/traffic-interference.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/TrafficInterference.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 315b | 11 | 11 | 0 | 0 | als vollständig ausgewiesen |
+| § 316a | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert sind § 315b Abs. 1 bis 5 und § 316a Abs. 1 bis 3. § 315b Abs. 3 ist als Merkmal der Eingabe modelliert: Ob die Voraussetzungen des § 315 Abs. 3 (Absicht, einen Unglücksfall herbeizuführen oder eine andere Straftat zu ermöglichen oder zu verdecken, oder Gefährdung einer großen Zahl von Menschen) vorliegen, wird nicht hergeleitet.
+- Verkehrsfremder Eingriff (Außeneingriff oder Inneneingriff mit Schädigungsvorsatz, nicht bloßes Fehlverhalten im Verkehr), konkrete Gefahr, Vorsatz und Fahrlässigkeit, Tatentschluss und unmittelbares Ansetzen, minder schwerer Fall sowie Todesfolge (wenigstens leichtfertig) sind festgestellte Eingaben und werden nicht aus Sachverhaltsdetails abgeleitet.
+- Bei § 316a sind Raubabsicht, Kraftfahrzeug, Opferstellung, Angriff und das Ausnutzen der besonderen Verhältnisse des Straßenverkehrs Eingaben; Raub, räuberischer Diebstahl und räuberische Erpressung (§§ 249, 250, 252, 255) werden nicht geprüft. Das Ausnutzen wird nur als Verkehrseinbindung des Opfers plus Ausnutzen abgebildet. Strafrahmen: Mindest- und Höchstdauer in Monaten (Höchstmaß 15 Jahre bei zeitiger Freiheitsstrafe); Konkurrenzen und Strafzumessung bleiben außer Betracht.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-315b-nr1` | Karl lockert nachts die Radmuttern an einem fremden Auto auf einem Parkplatz an der Straße; der später fahrende Halter verliert ein Rad und gerät in Lebensgefahr. | Gefährlicher Eingriff durch Zerstören oder Beschädigen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-315b-nr2` | Karl legt einen Baumstamm quer auf eine Landstraße; ein Motorradfahrer kann nur knapp bremsen. | Gefährlicher Eingriff durch Hindernisbereiten: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-315b-nr3` | Karl wirft von einer Brücke Steine auf die Autobahn und beschädigt ein Fahrzeug von bedeutendem Wert. | Gefährlicher Eingriff durch ähnlichen Eingriff: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-315b-foreign-missing` | Karl überholt auf der Landstraße riskant und drängt einen Radfahrer ab; es liegt nur ein Verkehrsverstoß, kein verkehrsfeindlicher Eingriff vor. | — | 8 | 0 |
+| `stgb-315b-no-danger` | Karl legt einen Baumstamm quer auf die Straße, doch ein Passant räumt ihn weg, bevor jemand gefährdet wird. | — | 8 | 0 |
+| `stgb-315b-attempt` | Karl will einen Pkw von der Brücke aus mit einem Stein treffen; der Stein verfehlt die Fahrbahn. | Versuchter gefährlicher Eingriff in den Straßenverkehr | 7 | 0 |
+| `stgb-315b-3-qualified` | Karl legt das Hindernis in der Absicht aus, einen Unfall herbeizuführen, um den Fahrer auszurauben. | Gefährlicher Eingriff durch Hindernisbereiten: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Qualifizierter gefährlicher Eingriff: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 6 | 0 |
+| `stgb-315b-3-minor` | Der Täter legt das Hindernis in Unfallabsicht, der Eingriff ist aber ungewöhnlich harmlos. | Gefährlicher Eingriff durch Hindernisbereiten: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Qualifizierter gefährlicher Eingriff: Freiheitsstrafe von 1 Jahr bis 10 Jahren · Minder schwerer Fall der Qualifikation: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 5 | 0 |
+| `stgb-315b-4-negligent-danger` | Karl legt vorsätzlich ein Hindernis aus und rechnet fahrlässig nicht damit, dass jemand gefährdet wird. | Vorsätzlicher Eingriff, fahrlässig verursachte Gefahr: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-315b-5-negligent-both` | Karl lässt beim Schneiden einer Hecke fahrlässig Äste auf die Fahrbahn fallen und gefährdet fahrlässig einen Radfahrer. | Fahrlässiger Eingriff und fahrlässig verursachte Gefahr: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-316a-1-robbery` | Max steigt an der Ampel in ein fremdes Auto, würgt die Fahrerin und nimmt ihr bei laufendem Verkehr die Handtasche ab. | Räuberischer Angriff auf Kraftfahrer: Freiheitsstrafe von 5 Jahren bis 15 Jahren | 2 | 0 |
+| `stgb-316a-1-standing` | Max überfällt den Fahrer, der geparkt hat, ausgestiegen ist und Einkäufe verlädt; der Fahrer ist nicht mit Verkehrsvorgängen befasst. | — | 3 | 0 |
+| `stgb-316a-1-no-purpose` | Max schlägt in der Fahrt auf den Fahrer ein, weil er sich über dessen Fahrweise ärgert; Raubabsicht fehlt. | — | 3 | 0 |
+| `stgb-316a-2-minor` | Max bedroht den Fahrer an der Ampel nur kurz mit der Faust und erbeutet fünf Euro. | Räuberischer Angriff auf Kraftfahrer: Freiheitsstrafe von 5 Jahren bis 15 Jahren · Minder schwerer Fall: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 1 | 0 |
+| `stgb-316a-3-death` | Der Überfallene verliert bei dem Angriff die Kontrolle über das Auto und stirbt; Max hat dies wenigstens leichtfertig verursacht. | Räuberischer Angriff auf Kraftfahrer: Freiheitsstrafe von 5 Jahren bis 15 Jahren · Räuberischer Angriff mit Todesfolge: lebenslange Freiheitsstrafe | 1 | 0 |
+| `stgb-316a-3-no-reckless` | Der Fahrer stirbt durch einen vom Angriff unabhängigen Herzinfarkt. | Räuberischer Angriff auf Kraftfahrer: Freiheitsstrafe von 5 Jahren bis 15 Jahren | 2 | 0 |
 
 ## Unerlaubtes Entfernen vom Unfallort, Gefährdung des Straßenverkehrs und Trunkenheit im Verkehr nach §§ 142, 315c, 316 StGB
 
