@@ -35,8 +35,8 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 | `020230` | Urkundenfälschung | 17 | 2 | 0 | 15 |
 | `020240` | Insolvenzstraftaten | 5 | 5 | 0 | 0 |
 | `020250` | Strafbarer Eigennutz | 14 | 10 | 0 | 4 |
-| `020260` | Straftaten gegen den Wettbewerb | 6 | 0 | 0 | 6 |
-| `020270` | Sachbeschädigung | 7 | 3 | 1 | 3 |
+| `020260` | Straftaten gegen den Wettbewerb | 6 | 6 | 0 | 0 |
+| `020270` | Sachbeschädigung | 7 | 6 | 1 | 0 |
 | `020280` | Gemeingefährliche Straftaten | 37 | 12 | 1 | 24 |
 | `020290` | Straftaten gegen die Umwelt | 13 | 5 | 4 | 4 |
 | `020300` | Straftaten im Amt | 25 | 0 | 5 | 20 |

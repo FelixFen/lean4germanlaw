@@ -1,0 +1,900 @@
+{
+  "schemaVersion": 1,
+  "id": "commercial-corruption",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.CommercialCorruption",
+  "limits": [
+    "Modelliert sind §§ 298, 299, 299a, 299b, 300, 301, 304, 305 und 305a StGB; in diesen Paragraphen ist kein Absatz, Satz und keine Nummer übersprungen. Nicht modelliert ist § 297 Gefährdung von Schiffen, Kraft- und Luftfahrzeugen durch Bannware; § 302 ist weggefallen, § 303 siehe eigenes Paket.",
+    "Ausschreibung, rechtswidrige Absprache, Zielrichtung auf einen bestimmten Zuschlag, Angestellten- oder Beauftragteneigenschaft, geschäftlicher Verkehr, Vorteil, Unrechtsvereinbarung (Gegenleistung), unlautere Bevorzugung im Wettbewerb, fehlende Einwilligung, Pflichtverletzung, Heilberuf mit staatlich geregelter Ausbildung, Berufszusammenhang und die Art des Gegenstands sind Eingaben und werden nicht hergeleitet; die Sozialadäquanz geringfügiger Zuwendungen wird nicht geprüft. Die Alternativen Fordern, Sich-versprechen-lassen und Annehmen sowie Anbieten, Versprechen und Gewähren sind Alternativen.",
+    "Die Regelbeispiele des § 300 Satz 2 setzen im Modell die vollendete Grundtat nach § 299, 299a oder 299b voraus und führen nicht von selbst zum besonders schweren Fall; dieser ist eine eigene Eingabe. Gegenindizien und die Rechtsfolgenwahl im Einzelfall werden nicht entschieden; der Strafrahmen folgt nur aus der Eingabe des besonders schweren Falles. Ob ein Vorteil großen Ausmaßes vorliegt und ob eine Bande besteht, ist Eingabe.",
+    "Der Rücktritt nach § 298 Abs. 3 ist modelliert als Eingabe (freiwilliges Verhindern, bzw. ohne Zutun ausbleibende Annahme und ernsthaftes Bemühen). § 301 gilt nur für § 299; der Strafantrag und die Bejahung des besonderen öffentlichen Interesses durch die Strafverfolgungsbehörde sind Eingaben, Frist und Rücknahme (§§ 77 ff.) werden nicht geprüft. Das Antragsrecht der Verbände und Kammern nach § 8 Abs. 3 Nr. 2 und 4 UWG ist als Eingabe der Verbandseigenschaft modelliert, ohne diese Vorschrift zu prüfen.",
+    "Der Versuch nach §§ 304 Abs. 3, 305 Abs. 2, 305a Abs. 2 ist als unmittelbares Ansetzen eine Eingabe; bei § 304 Abs. 3 gilt der Versuch für Abs. 1 und 2 (Rechtswidrigkeit oder Unbefugtheit). § 305a Abs. 1 Nr. 1 verweist auf § 316b Abs. 1 Nr. 1 oder 2; die dort genannten Anlagen werden nicht geprüft, die wesentliche Bedeutung ist Eingabe. Fremdheit verlangen im Modell nur § 305 und § 305a Nr. 1; § 304 verlangt sie nach dem Wortlaut nicht."
+  ],
+  "sections": [
+    {
+      "paragraph": "298",
+      "xmlDocumentId": "BJNR001270871BJNE061002308",
+      "sha256": "8b830ce382ca53d5916d08491ab54d9d5aabd7300550c2829972bfaed6ab9174",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.298.1.1.rigged-bid",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer bei einer Ausschreibung über Waren oder Dienstleistungen ein Angebot abgibt, das auf einer rechtswidrigen Absprache beruht, die darauf abzielt, den Veranstalter zur Annahme eines bestimmten Angebots zu veranlassen, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.tenderBid",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.rigging",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.biddingPunishable",
+            "GermanLegalLean.StGB.CommercialCorruption.upToFiveYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.bid_rigging_needs_agreement_and_no_withdrawal"
+          ],
+          "caseIds": [
+            "stgb-298-bid",
+            "stgb-298-no-agreement"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.298.2.1.negotiated-award-equal",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Ausschreibung im Sinne des Absatzes 1 steht die freihändige Vergabe eines Auftrages nach vorausgegangenem Teilnahmewettbewerb gleich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.negotiatedBid",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.bidRigging"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.bid_rigging_needs_agreement_and_no_withdrawal"
+          ],
+          "caseIds": [
+            "stgb-298-negotiated",
+            "stgb-298-no-agreement"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.298.3.1.prevented-acceptance",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach Absatz 1, auch in Verbindung mit Absatz 2, wird nicht bestraft, wer freiwillig verhindert, daß der Veranstalter das Angebot annimmt oder dieser seine Leistung erbringt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.preventedAcceptance",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.biddingPunishable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.bid_rigging_needs_agreement_and_no_withdrawal"
+          ],
+          "caseIds": [
+            "stgb-298-prevented",
+            "stgb-298-bid"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.298.3.2.serious-effort",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wird ohne Zutun des Täters das Angebot nicht angenommen oder die Leistung des Veranstalters nicht erbracht, so wird er straflos, wenn er sich freiwillig und ernsthaft bemüht, die Annahme des Angebots oder das Erbringen der Leistung zu verhindern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.seriousEffort",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.biddingPunishable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.bid_rigging_needs_agreement_and_no_withdrawal"
+          ],
+          "caseIds": [
+            "stgb-298-effort",
+            "stgb-298-bid"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "299",
+      "xmlDocumentId": "BJNR001270871BJNE061103308",
+      "sha256": "e9c6d40015edd646f8ae98376b1e455831f163ac17268f9adb29f577639748eb",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.299.1.1.employee-taking",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe wird bestraft, wer im geschäftlichen Verkehr als Angestellter oder Beauftragter eines Unternehmens",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.takerIntro",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.employeeTaking",
+            "GermanLegalLean.StGB.CommercialCorruption.upToThreeYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.commercial_bribery_needs_agreement_and_preference_or_breach"
+          ],
+          "caseIds": [
+            "stgb-299-taking-preference",
+            "stgb-299-no-quid"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.299.1.1.1.unfair-preference",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "einen Vorteil für sich oder einen Dritten als Gegenleistung dafür fordert, sich versprechen lässt oder annimmt, dass er bei dem Bezug von Waren oder Dienstleistungen einen anderen im inländischen oder ausländischen Wettbewerb in unlauterer Weise bevorzuge",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.takingPreference",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.takeBenefit",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.takes"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.commercial_bribery_needs_agreement_and_preference_or_breach"
+          ],
+          "caseIds": [
+            "stgb-299-taking-preference",
+            "stgb-299-no-quid"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.299.1.1.2.breach-of-duty",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "ohne Einwilligung des Unternehmens einen Vorteil für sich oder einen Dritten als Gegenleistung dafür fordert, sich versprechen lässt oder annimmt, dass er bei dem Bezug von Waren oder Dienstleistungen eine Handlung vornehme oder unterlasse und dadurch seine Pflichten gegenüber dem Unternehmen verletze",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.takingBreach"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.commercial_bribery_needs_agreement_and_preference_or_breach"
+          ],
+          "caseIds": [
+            "stgb-299-taking-breach",
+            "stgb-299-consented"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.299.2.1.giving-to-employee",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer im geschäftlichen Verkehr einem Angestellten oder Beauftragten eines Unternehmens",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.giverIntro",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.employeeGiving"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.commercial_bribery_needs_agreement_and_preference_or_breach"
+          ],
+          "caseIds": [
+            "stgb-299-giving-preference",
+            "stgb-299-no-quid"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.299.2.1.1.unfair-preference",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "einen Vorteil für diesen oder einen Dritten als Gegenleistung dafür anbietet, verspricht oder gewährt, dass er bei dem Bezug von Waren oder Dienstleistungen ihn oder einen anderen im inländischen oder ausländischen Wettbewerb in unlauterer Weise bevorzuge",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.givingPreference",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.giveBenefit",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.gives"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.commercial_bribery_needs_agreement_and_preference_or_breach"
+          ],
+          "caseIds": [
+            "stgb-299-giving-preference",
+            "stgb-299-no-quid"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.299.2.1.2.breach-of-duty",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "ohne Einwilligung des Unternehmens einen Vorteil für diesen oder einen Dritten als Gegenleistung dafür anbietet, verspricht oder gewährt, dass er bei dem Bezug von Waren oder Dienstleistungen eine Handlung vornehme oder unterlasse und dadurch seine Pflichten gegenüber dem Unternehmen verletze",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.givingBreach",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.commercialBribery"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.commercial_bribery_needs_agreement_and_preference_or_breach"
+          ],
+          "caseIds": [
+            "stgb-299-giving-breach",
+            "stgb-299-consented"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "299a",
+      "xmlDocumentId": "BJNR001270871BJNE067400123",
+      "sha256": "d66cb4ff1030a5ccd508146b847519459be2241022c7c26c13cbc4634f96a429",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.299a.1.health-professional-taking",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer als Angehöriger eines Heilberufs, der für die Berufsausübung oder die Führung der Berufsbezeichnung eine staatlich geregelte Ausbildung erfordert, im Zusammenhang mit der Ausübung seines Berufs einen Vorteil für sich oder einen Dritten als Gegenleistung dafür fordert, sich versprechen lässt oder annimmt, dass er",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.healthTakerIntro",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.healthTakingVia"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.health_corruption_needs_profession_and_area"
+          ],
+          "caseIds": [
+            "stgb-299a-prescribing",
+            "stgb-299a-no-profession"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.299a.1.1.prescribing",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "bei der Verordnung von Arznei-, Heil- oder Hilfsmitteln oder von Medizinprodukten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.prescribingOf",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.healthTaking"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.health_corruption_needs_profession_and_area"
+          ],
+          "caseIds": [
+            "stgb-299a-prescribing",
+            "stgb-299a-referral"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.299a.1.2.procurement",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "bei dem Bezug von Arznei- oder Hilfsmitteln oder von Medizinprodukten, die jeweils zur unmittelbaren Anwendung durch den Heilberufsangehörigen oder einen seiner Berufshelfer bestimmt sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.procuringOf"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.health_corruption_needs_profession_and_area"
+          ],
+          "caseIds": [
+            "stgb-299a-procurement",
+            "stgb-299a-prescribing"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.299a.1.3.referral",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "bei der Zuführung von Patienten oder Untersuchungsmaterial",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.referralOf"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.health_corruption_needs_profession_and_area"
+          ],
+          "caseIds": [
+            "stgb-299a-referral",
+            "stgb-299a-prescribing"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.299a.1.unfair-preference-and-penalty",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "einen anderen im inländischen oder ausländischen Wettbewerb in unlauterer Weise bevorzuge, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.healthTaking",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.healthTakingVia",
+            "GermanLegalLean.StGB.CommercialCorruption.upToThreeYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.health_corruption_needs_profession_and_area"
+          ],
+          "caseIds": [
+            "stgb-299a-prescribing",
+            "stgb-299a-no-profession"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "299b",
+      "xmlDocumentId": "BJNR001270871BJNE067500123",
+      "sha256": "c4b3d6466a651cbb63945d982ef4ef7de09902e857e4ef4a1b10aa3cd72d54ce",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.299b.1.giving-to-health-professional",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einem Angehörigen eines Heilberufs im Sinne des § 299a im Zusammenhang mit dessen Berufsausübung einen Vorteil für diesen oder einen Dritten als Gegenleistung dafür anbietet, verspricht oder gewährt, dass er",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.healthGiverIntro",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.healthGivingVia"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.health_corruption_needs_profession_and_area"
+          ],
+          "caseIds": [
+            "stgb-299b-referral",
+            "stgb-299b-no-quid"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.299b.1.1.prescribing",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "bei der Verordnung von Arznei-, Heil- oder Hilfsmitteln oder von Medizinprodukten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.prescribingOf",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.healthGiving"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.health_corruption_needs_profession_and_area"
+          ],
+          "caseIds": [
+            "stgb-299b-prescribing",
+            "stgb-299b-referral"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.299b.1.2.procurement",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "bei dem Bezug von Arznei- oder Hilfsmitteln oder von Medizinprodukten, die jeweils zur unmittelbaren Anwendung durch den Heilberufsangehörigen oder einen seiner Berufshelfer bestimmt sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.procuringOf"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.health_corruption_needs_profession_and_area"
+          ],
+          "caseIds": [
+            "stgb-299b-procurement",
+            "stgb-299b-prescribing"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.299b.1.3.referral",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "bei der Zuführung von Patienten oder Untersuchungsmaterial",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.referralOf"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.health_corruption_needs_profession_and_area"
+          ],
+          "caseIds": [
+            "stgb-299b-referral",
+            "stgb-299b-prescribing"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.299b.1.unfair-preference-and-penalty",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ihn oder einen anderen im inländischen oder ausländischen Wettbewerb in unlauterer Weise bevorzuge, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.healthGiving",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.healthGivingVia",
+            "GermanLegalLean.StGB.CommercialCorruption.upToThreeYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.health_corruption_needs_profession_and_area"
+          ],
+          "caseIds": [
+            "stgb-299b-prescribing",
+            "stgb-299b-no-quid"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "300",
+      "xmlDocumentId": "BJNR001270871BJNE061202123",
+      "sha256": "dceab3e9a3d42dfe6e9b2251debc3843da5765e23ea61865b0477e7078a79b95",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.300.1.severe-case-range",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen wird eine Tat nach den §§ 299, 299a und 299b mit Freiheitsstrafe von drei Monaten bis zu fünf Jahren bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.corruptionSevere",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.corruption",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.range300",
+            "GermanLegalLean.StGB.CommercialCorruption.corruptionSevereRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.severe_corruption_needs_offence_and_range"
+          ],
+          "caseIds": [
+            "stgb-300-large",
+            "stgb-300-no-offence"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.300.2.regular-examples",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein besonders schwerer Fall liegt in der Regel vor, wenn",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.corruptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.severe_corruption_needs_offence_and_range"
+          ],
+          "caseIds": [
+            "stgb-300-large",
+            "stgb-300-no-offence"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.300.2.1.large-benefit",
+          "absatz": null,
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "die Tat sich auf einen Vorteil großen Ausmaßes bezieht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.largeBenefitExample"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.severe_corruption_needs_offence_and_range"
+          ],
+          "caseIds": [
+            "stgb-300-large",
+            "stgb-300-no-offence"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.300.2.2.commercial-or-gang",
+          "absatz": null,
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "der Täter gewerbsmäßig handelt oder als Mitglied einer Bande, die sich zur fortgesetzten Begehung solcher Taten verbunden hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.commercialOrGangExample"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.severe_corruption_needs_offence_and_range"
+          ],
+          "caseIds": [
+            "stgb-300-gang",
+            "stgb-300-no-offence"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "301",
+      "xmlDocumentId": "BJNR001270871BJNE061303308",
+      "sha256": "f3c85430b029d927c73ae2074760399050055f084a1ae09ab0cec6460a64fbce",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.301.1.1.complaint-or-public-interest",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Bestechlichkeit und Bestechung im geschäftlichen Verkehr nach § 299 wird nur auf Antrag verfolgt, es sei denn, daß die Strafverfolgungsbehörde wegen des besonderen öffentlichen Interesses an der Strafverfolgung ein Einschreiten von Amts wegen für geboten hält.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.commercialProsecutable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.commercial_bribery_needs_complaint_or_public_interest"
+          ],
+          "caseIds": [
+            "stgb-301-complaint",
+            "stgb-301-no-complaint"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.301.2.1.associations-may-file",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Recht, den Strafantrag nach Absatz 1 zu stellen, haben in den Fällen des § 299 Absatz 1 Nummer 1 und Absatz 2 Nummer 1 neben dem Verletzten auch die in § 8 Absatz 3 Nummer 2 und 4 des Gesetzes gegen den unlauteren Wettbewerb bezeichneten Verbände und Kammern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.complaintRight",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.preferenceCase"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.commercial_bribery_needs_complaint_or_public_interest"
+          ],
+          "caseIds": [
+            "stgb-301-association",
+            "stgb-301-association-breach"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "304",
+      "xmlDocumentId": "BJNR001270871BJNE050603377",
+      "sha256": "db44a523f44ca1e88d482dc927e8d1c7976c36653ecbd7937d9ef53b74d9cf25",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.304.1.1.damaging-public-objects",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer rechtswidrig Gegenstände der Verehrung einer im Staat bestehenden Religionsgesellschaft oder Sachen, die dem Gottesdienst gewidmet sind, oder Grabmäler, öffentliche Denkmäler, Naturdenkmäler, Gegenstände der Kunst, der Wissenschaft oder des Gewerbes, welche in öffentlichen Sammlungen aufbewahrt werden oder öffentlich aufgestellt sind, oder Gegenstände, welche zum öffentlichen Nutzen oder zur Verschönerung öffentlicher Wege, Plätze oder Anlagen dienen, beschädigt oder zerstört, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.publicDamage",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.protectedObject",
+            "GermanLegalLean.StGB.CommercialCorruption.upToThreeYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.public_objects_need_protected_object_and_damage"
+          ],
+          "caseIds": [
+            "stgb-304-damage",
+            "stgb-304-private"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.304.2.1.altering-appearance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer unbefugt das Erscheinungsbild einer in Absatz 1 bezeichneten Sache oder eines dort bezeichneten Gegenstandes nicht nur unerheblich und nicht nur vorübergehend verändert.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.publicAlteration"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.public_objects_need_protected_object_and_damage"
+          ],
+          "caseIds": [
+            "stgb-304-alteration",
+            "stgb-304-temporary"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.304.3.1.attempt-punishable",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.publicAttempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.public_objects_need_protected_object_and_damage"
+          ],
+          "caseIds": [
+            "stgb-304-attempt",
+            "stgb-304-private"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "305",
+      "xmlDocumentId": "BJNR001270871BJNE050702307",
+      "sha256": "f55a5daa3c10351674c345bb4bf3d5c4f351d214103341002a4974d9936a1136",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.305.1.1.destroying-buildings",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer rechtswidrig ein Gebäude, ein Schiff, eine Brücke, einen Damm, eine gebaute Straße, eine Eisenbahn oder ein anderes Bauwerk, welche fremdes Eigentum sind, ganz oder teilweise zerstört, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.buildingDestruction",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.structureOf",
+            "GermanLegalLean.StGB.CommercialCorruption.upToFiveYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.destruction_needs_foreign_structure_or_listed_equipment"
+          ],
+          "caseIds": [
+            "stgb-305-destroy",
+            "stgb-305-own"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.305.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.buildingAttempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.destruction_needs_foreign_structure_or_listed_equipment"
+          ],
+          "caseIds": [
+            "stgb-305-attempt",
+            "stgb-305-own"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "305a",
+      "xmlDocumentId": "BJNR001270871BJNE059103360",
+      "sha256": "2c37ed26ab6b03811de00c067a343d5adc204d12795b40666479c4443da57917",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.305a.1.1.unlawful-destruction",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer rechtswidrig",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.equipmentIntro"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.destruction_needs_foreign_structure_or_listed_equipment"
+          ],
+          "caseIds": [
+            "stgb-305a-plant",
+            "stgb-305a-low-value"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.305a.1.1.1.plant-equipment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "ein fremdes technisches Arbeitsmittel von bedeutendem Wert, das für die Errichtung einer Anlage oder eines Unternehmens im Sinne des § 316b Abs. 1 Nr. 1 oder 2 oder einer Anlage, die dem Betrieb oder der Entsorgung einer solchen Anlage oder eines solchen Unternehmens dient, von wesentlicher Bedeutung ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.plantEquipment",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.equipmentVia"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.destruction_needs_foreign_structure_or_listed_equipment"
+          ],
+          "caseIds": [
+            "stgb-305a-plant",
+            "stgb-305a-low-value"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.305a.1.1.2.emergency-equipment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "ein für den Einsatz wesentliches technisches Arbeitsmittel der Polizei, der Bundeswehr, der Feuerwehr, des Katastrophenschutzes oder eines Rettungsdienstes, das von bedeutendem Wert ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.emergencyEquipment"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.destruction_needs_foreign_structure_or_listed_equipment"
+          ],
+          "caseIds": [
+            "stgb-305a-emergency-equipment",
+            "stgb-305a-low-value"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.305a.1.1.3.emergency-vehicle",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "ein Kraftfahrzeug der Polizei, der Bundeswehr, der Feuerwehr, des Katastrophenschutzes oder eines Rettungsdienstes",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.emergencyVehicle"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.destruction_needs_foreign_structure_or_listed_equipment"
+          ],
+          "caseIds": [
+            "stgb-305a-vehicle",
+            "stgb-305a-low-value"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.305a.1.1.destruction-penalty",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ganz oder teilweise zerstört, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.equipmentDestruction",
+            "GermanLegalLean.StGB.CommercialCorruption.Act.equipmentObject",
+            "GermanLegalLean.StGB.CommercialCorruption.upToFiveYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.destruction_needs_foreign_structure_or_listed_equipment"
+          ],
+          "caseIds": [
+            "stgb-305a-plant",
+            "stgb-305a-low-value"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.305a.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommercialCorruption.Act.equipmentAttempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommercialCorruption.Examples.destruction_needs_foreign_structure_or_listed_equipment"
+          ],
+          "caseIds": [
+            "stgb-305a-attempt",
+            "stgb-305a-low-value"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Absprache, Unrechtsvereinbarung, unlautere Bevorzugung, Heilberuf, Gegenstandsart, Wert, Strafantrag und Rücktritt sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}
