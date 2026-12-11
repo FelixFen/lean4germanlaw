@@ -29,7 +29,7 @@ Geprüfter Normenstand `hgb-gii-xml-20261204-215503` mit 814 XML-Datensätzen un
 | `040050` | Speditionsgeschäft | 14 | 0 | 0 | 14 |
 | `040060` | Lagergeschäft | 17 | 17 | 0 | 0 |
 | `050010` | Personen der Schifffahrt | 5 | 0 | 0 | 5 |
-| `050020` | Beförderungsverträge | 72 | 0 | 0 | 72 |
+| `050020` | Beförderungsverträge | 72 | 12 | 2 | 58 |
 | `050030` | Schiffsüberlassungsverträge | 17 | 0 | 0 | 17 |
 | `050040` | Schiffsnotlagen | 26 | 0 | 0 | 26 |
 | `050050` | Schiffsgläubiger | 9 | 0 | 0 | 9 |
