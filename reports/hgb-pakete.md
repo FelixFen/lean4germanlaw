@@ -2,11 +2,11 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `hgb-gii-xml-20261204-215503` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/hgb-manifest.json) · [Maschinenlesbarer Bericht](hgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](hgb-pakete-faelle.json.gz)
 
-219 der 663 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 1065 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 219 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 219 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+227 der 663 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 1093 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 227 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 227 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 847 Beweisterme und 1798 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 4257 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 853 Beweisterme und 1846 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 4289 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 1065 der 1065 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 1092 der 1093 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
@@ -14,7 +14,7 @@ Für 1065 der 1065 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | 2 · Handelsgesellschaften und stille Gesellschaft | 74 | 25 | 49 |
 | 3 · Handelsbücher | 182 | 2 | 180 |
 | 4 · Handelsgeschäfte | 150 | 79 | 71 |
-| 5 · Seehandel | 144 | 0 | 144 |
+| 5 · Seehandel | 144 | 8 | 136 |
 
 ## Haftung und Forderungsübergang bei Geschäftserwerb nach § 25 HGB
 
@@ -8293,6 +8293,60 @@ Für 1065 der 1065 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `hgb-rejected-goods-care-late-notice-causes-loss` | Die versäumte Nachricht vom Verkauf verursacht dem Verkäufer einen Schaden. | Der Käufer muss die beanstandete Ware einstweilen sichern · Der Käufer hat seine vorläufige Sicherungspflicht erfüllt · Der Käufer darf die beanstandete Ware nach dem Verfahren des § 373 HGB notverkaufen lassen · Der vollzogene Notverkauf erfolgt auf Rechnung des Verkäufers · Käufer und Verkäufer dürfen bei der öffentlichen Versteigerung mitbieten · Der Käufer muss den Verkäufer vorher über die öffentliche Versteigerung informieren · Der Käufer muss den Verkäufer vom vollzogenen Notverkauf unverzüglich benachrichtigen · Der Käufer haftet für den durch die unentschuldigte Unterlassung einer Benachrichtigung entstandenen Schaden | 0 | 0 |
 | `hgb-rejected-goods-care-notice-impracticable` | Die nachträgliche Benachrichtigung ist untunlich. | Der Käufer muss die beanstandete Ware einstweilen sichern · Der Käufer hat seine vorläufige Sicherungspflicht erfüllt · Der Käufer darf die beanstandete Ware nach dem Verfahren des § 373 HGB notverkaufen lassen · Der vollzogene Notverkauf erfolgt auf Rechnung des Verkäufers · Käufer und Verkäufer dürfen bei der öffentlichen Versteigerung mitbieten · Der Käufer muss den Verkäufer vorher über die öffentliche Versteigerung informieren | 2 | 0 |
 | `hgb-rejected-goods-care-prior-notice-omitted` | Die fehlende vorherige Nachricht von der Versteigerung verursacht einen Schaden. | Der Käufer muss die beanstandete Ware einstweilen sichern · Der Käufer hat seine vorläufige Sicherungspflicht erfüllt · Der Käufer darf die beanstandete Ware nach dem Verfahren des § 373 HGB notverkaufen lassen · Der vollzogene Notverkauf erfolgt auf Rechnung des Verkäufers · Käufer und Verkäufer dürfen bei der öffentlichen Versteigerung mitbieten · Der Käufer muss den Verkäufer vorher über die öffentliche Versteigerung informieren · Der Käufer muss den Verkäufer vom vollzogenen Notverkauf unverzüglich benachrichtigen · Der Käufer haftet für den durch die unentschuldigte Unterlassung einer Benachrichtigung entstandenen Schaden | 0 | 0 |
+
+## Ansprüche und Fristen im Personenbeförderungsvertrag im Seehandel nach §§ 545–552 HGB
+
+[Quellenzuordnung](../sources/hgb-packages/sea-passenger-claims.json) · [Lean-Modul](../GermanLegalLean/Statutes/HGB/SeaPassengerClaims.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 545 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 546 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 547 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 548 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 549 | 7 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| § 550 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 551 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 552 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert werden die §§ 545 bis 552 HGB, der Rest des Personenbeförderungsvertrags im Seehandel: Wegfall der Höchstbeträge bei Absicht oder leichtfertigem Handeln des Beförderers selbst im Bewusstsein wahrscheinlichen Schadens, einschließlich des vertraglichen Höchstbetrags (§ 545), die Haftung des ausführenden Beförderers samt Textformzustimmung bei Haftungserweiterung, Einwendungen und Gesamtschuld (§ 546), die Berufung der Leute und der Besatzung auf Einreden und Beschränkungen samt Ausschluss bei eigenem Vorsatz oder bewusster Leichtfertigkeit und Gesamtschuld (§ 547), der Ausschluss anderer Anspruchsgrundlagen (§ 548), die Schadensanzeige mit Vermutung unbeschädigten Empfangs, Textform, Absendung und den Fristen bis zur Ausschiffung, Aushändigung oder 15 Tage danach (§ 549), das Erlöschen nach drei Jahren ab Kenntnis oder fünf Jahren ab Ausschiffung (§ 550), die Unwirksamkeit vorheriger Haftungsvereinbarungen außer dem Selbstbehalt des § 542 Absatz 4 (§ 551) und das Pfandrecht am Gepäck (§ 552). Tatsachen, Verschulden, Leichtfertigkeit, Bewusstsein, Zugehörigkeit zu den Leuten oder zur Besatzung und die Stützung auf andere Rechtsgrundlagen werden als Belege eingegeben. Gerechnet werden die Fristen nach den §§ 187, 188 BGB aus eingegebenen Kalendertagen (15 Tage, drei und fünf Jahre); Uhrzeiten werden nicht modelliert, sodass die Anzeige bei Nummer 1 und 2 am Tag der Ausschiffung oder Aushändigung genügt. Die Höchstbeträge der §§ 541, 542 sind als eingegebener Betrag geführt. Der Fristbeginn nach § 550 Nummer 2 ist der spätere Tag aus tatsächlicher und geplanter Ausschiffung. Deutung zu § 550: Wörtlich genügt die Wahrung einer der beiden Fristen (Wortlaut: innerhalb einer der folgenden Fristen); der Anspruch erlischt erst, wenn beide verstrichen sind. Deutung zu § 547 Absatz 2: Vorsatz, oder Leichtfertigkeit zusammen mit dem Bewusstsein wahrscheinlichen Schadens. Deutung zu § 551: Eine Vereinbarung am Tag des Ereignisses gilt nicht als vor dem Ereignis getroffen. Das Pfandrecht wird nur als Bestehen und Erlöschen durch Besitzverlust geführt, nicht die Verwertung oder der Rang.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `hgb-sea-passenger-claims-unlimited` | Der Beförderer unterließ bewusst und leichtfertig die Wartung; die Höchstbeträge entfallen. | Die Höchstbeträge der §§ 541 und 542 gelten nicht · Auch der vertragliche Höchstbetrag gilt nicht · Der Beförderer hat selbst gehandelt · Der Beförderer handelte leichtfertig im Bewusstsein wahrscheinlichen Schadens | 1 | 0 |
+| `hgb-sea-passenger-claims-unlimited-intent` | Absicht ohne Bewusstseinsfeststellung; der vertragliche Höchstbetrag entfällt ebenfalls. | Die Höchstbeträge der §§ 541 und 542 gelten nicht · Auch der vertragliche Höchstbetrag gilt nicht · Der Beförderer hat selbst gehandelt · Der Beförderer handelte in Schädigungsabsicht | 1 | 0 |
+| `hgb-sea-passenger-claims-unlimited-leichtfertig` | Leichtfertig, aber ohne Bewusstsein wahrscheinlichen Schadens; die Höchstbeträge bleiben. | Der Beförderer hat selbst gehandelt | 4 | 0 |
+| `hgb-sea-passenger-claims-unlimited-crew` | Die Besatzung hat gehandelt, nicht der Beförderer selbst; die Höchstbeträge bleiben. | — | 5 | 0 |
+| `hgb-sea-passenger-claims-performing` | Eine Partnerreederei führt die Teilstrecke aus; Beförderer und sie haften gesamtschuldnerisch. | Der ausführende Beförderer haftet, als wäre er der Beförderer · Der ausführende Beförderer kann die Einwendungen des Beförderers geltend machen · Beförderer und ausführender Beförderer haften als Gesamtschuldner | 2 | 0 |
+| `hgb-sea-passenger-claims-performing-extension` | Der Beförderer hat seine Haftung erweitert; der ausführende Beförderer stimmte in Textform zu. | Der ausführende Beförderer haftet, als wäre er der Beförderer · Die Haftungserweiterung wirkt gegen den ausführenden Beförderer · Der ausführende Beförderer kann die Einwendungen des Beförderers geltend machen · Beförderer und ausführender Beförderer haften als Gesamtschuldner | 1 | 0 |
+| `hgb-sea-passenger-claims-performing-extension-ineffective` | Haftungserweiterung ohne Zustimmung des ausführenden Beförderers. | Der ausführende Beförderer haftet, als wäre er der Beförderer · Die Haftungserweiterung wirkt mangels Textformzustimmung nicht gegen ihn · Beförderer und ausführender Beförderer haften als Gesamtschuldner | 2 | 0 |
+| `hgb-sea-passenger-claims-performing-third-is-carrier` | Der Dritte ist selbst der Beförderer; § 546 greift nicht. | — | 5 | 0 |
+| `hgb-sea-passenger-claims-personal` | Ein Steward der Leute beruft sich auf die Haftungsbeschränkung. | Die Person kann sich auf Einreden und Haftungsbeschränkungen berufen · Die Berufung steht der Person im Ergebnis zu · Beförderer und Person haften als Gesamtschuldner | 2 | 0 |
+| `hgb-sea-passenger-claims-personal-crew` | Ein Besatzungsmitglied handelte in Ausübung seiner Verrichtungen. | Das Besatzungsmitglied kann sich darauf berufen · Die Berufung steht der Person im Ergebnis zu · Beförderer und Person haften als Gesamtschuldner | 2 | 0 |
+| `hgb-sea-passenger-claims-personal-barred` | Der Steward handelte vorsätzlich; die Berufung ist ausgeschlossen. | Die Person kann sich auf Einreden und Haftungsbeschränkungen berufen · Die Berufung auf die Haftungsbeschränkungen ist ausgeschlossen · Beförderer und Person haften als Gesamtschuldner | 2 | 0 |
+| `hgb-sea-passenger-claims-personal-outside-duties` | Der Steward handelte außerhalb seiner Verrichtungen. | — | 5 | 0 |
+| `hgb-sea-passenger-claims-exclusive` | Der Fahrgast stützt den Gepäckschaden auf Deliktsrecht; das ist ausgeschlossen. | Der Anspruch besteht nur nach den Vorschriften dieses Unterabschnitts · Eine andere Anspruchsgrundlage ist ausgeschlossen | 0 | 0 |
+| `hgb-sea-passenger-claims-exclusive-other-claim` | Der Anspruch richtet sich gegen einen Dritten, nicht gegen den Beförderer. | — | 2 | 0 |
+| `hgb-sea-passenger-claims-notice-hidden` | Verborgener Schaden: Anzeige am 15. Tag in Textform abgesendet, am 17. Tag zugegangen. | Die Anzeige ist binnen 15 Tagen rechtzeitig · Die Schadensanzeige wahrt die Textform · Die rechtzeitige Absendung genügt trotz späten Zugangs | 4 | 0 |
+| `hgb-sea-passenger-claims-notice-late` | Die Anzeige wurde am 16. Tag abgesendet; die Vermutung unbeschädigten Empfangs greift. | Die Schadensanzeige wahrt die Textform · Es wird vermutet, dass der Fahrgast das Gepäck unbeschädigt erhalten hat | 5 | 0 |
+| `hgb-sea-passenger-claims-notice-cabin-visible` | Äußerlich erkennbarer Kabinengepäckschaden, am Tag der Ausschiffung angezeigt. | Die Anzeige ist bis zur Ausschiffung rechtzeitig · Die Schadensanzeige wahrt die Textform · Die rechtzeitige Absendung genügt trotz späten Zugangs | 4 | 0 |
+| `hgb-sea-passenger-claims-notice-other-visible` | Äußerlich erkennbarer Schaden an anderem Gepäck, bei der Aushändigung angezeigt. | Die Anzeige ist bis zur Aushändigung rechtzeitig · Die Schadensanzeige wahrt die Textform · Die rechtzeitige Absendung genügt trotz späten Zugangs | 4 | 0 |
+| `hgb-sea-passenger-claims-notice-other-visible-late` | Äußerlich erkennbarer Schaden an anderem Gepäck, erst nach der Aushändigung angezeigt. | Die Schadensanzeige wahrt die Textform · Es wird vermutet, dass der Fahrgast das Gepäck unbeschädigt erhalten hat | 5 | 0 |
+| `hgb-sea-passenger-claims-notice-joint-exam` | Der Zustand wurde bei Empfang gemeinsam festgestellt; keine Anzeige nötig. | Die Schadensanzeige wahrt die Textform · Eine Anzeige ist wegen gemeinsamer Feststellung entbehrlich | 5 | 0 |
+| `hgb-sea-passenger-claims-notice-not-in-text-form` | Die Anzeige erfolgte mündlich, nicht in Textform. | Die Anzeige ist binnen 15 Tagen rechtzeitig · Die rechtzeitige Absendung genügt trotz späten Zugangs · Es wird vermutet, dass der Fahrgast das Gepäck unbeschädigt erhalten hat | 4 | 0 |
+| `hgb-sea-passenger-claims-expiry` | Keine Klage innerhalb beider Fristen; der Anspruch erlischt. | Der Schadensersatzanspruch ist erloschen | 2 | 0 |
+| `hgb-sea-passenger-claims-expiry-sued-3y` | Klage am letzten Tag der Dreijahresfrist. | Die Klage wahrt die Dreijahresfrist ab Kenntnis · Die Klage wahrt die Fünfjahresfrist ab Ausschiffung | 1 | 0 |
+| `hgb-sea-passenger-claims-expiry-sued-5y` | Klage nach Ablauf von drei, aber innerhalb von fünf Jahren. | Die Klage wahrt die Fünfjahresfrist ab Ausschiffung | 2 | 0 |
+| `hgb-sea-passenger-claims-expiry-late` | Klage nach Ablauf beider Fristen. | Der Schadensersatzanspruch ist erloschen | 2 | 0 |
+| `hgb-sea-passenger-claims-expiry-latent` | Späte Kenntnis; die Dreijahresfrist läuft noch. | — | 3 | 0 |
+| `hgb-sea-passenger-claims-deviation` | Vor dem Ereignis vereinbarter Haftungsausschluss. | Die Vereinbarung ist unwirksam | 1 | 0 |
+| `hgb-sea-passenger-claims-deviation-deductible` | Ein Selbstbehalt nach § 542 Absatz 4 bleibt wirksam. | Der Selbstbehalt nach § 542 Absatz 4 bleibt zulässig | 1 | 0 |
+| `hgb-sea-passenger-claims-deviation-after` | Die Vereinbarung folgt dem Ereignis. | — | 2 | 0 |
+| `hgb-sea-passenger-claims-lien` | Der Koffer ist zurückbehalten; das Pfandrecht besteht. | Der Beförderer hat ein Pfandrecht am Gepäck des Fahrgasts · Das Pfandrecht besteht, solange das Gepäck zurückbehalten oder hinterlegt ist | 1 | 0 |
+| `hgb-sea-passenger-claims-lien-lapsed` | Der Koffer wurde herausgegeben; das Pfandrecht ist erloschen. | Der Beförderer hat ein Pfandrecht am Gepäck des Fahrgasts · Das Pfandrecht besteht nicht mehr | 1 | 0 |
+| `hgb-sea-passenger-claims-lien-deposited` | Der Koffer ist hinterlegt. | Der Beförderer hat ein Pfandrecht am Gepäck des Fahrgasts · Das Pfandrecht besteht, solange das Gepäck zurückbehalten oder hinterlegt ist | 1 | 0 |
 
 ## Übliche Verkäufe und Empfangnahmen im Laden oder offenen Warenlager nach § 56 HGB
 
