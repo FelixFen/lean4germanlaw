@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-186 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 720 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 128 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 128 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+191 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 745 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 128 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 128 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 366 Beweisterme und 972 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 885 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 373 Beweisterme und 1024 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 921 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 608 der 720 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 633 der 745 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 77 | 63 |
-| 2 · Besonderer Teil | 406 | 109 | 297 |
+| 2 · Besonderer Teil | 406 | 114 | 292 |
 
 ## Menschenraub, Verschleppung, Entziehung Minderjähriger und Kinderhandel nach §§ 234, 234a, 235, 236 StGB
 
@@ -986,6 +986,64 @@ Für 608 der 720 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-239b-release` | Der Täter lässt den entführten Zeugen frei und verzichtet auf die Forderung. | Geiselnahme: Freiheitsstrafe von 5 Jahren bis 15 Jahren · Milderung nach § 49 Abs. 1 möglich: Freiheitsstrafe von 2 Jahren bis 11 Jahren und 3 Monaten | 8 | 0 |
 | `stgb-239b-less-severe` | Der Täter bedroht einen entführten Mitarbeiter schwer, die Umstände sind außergewöhnlich entlastend. | Geiselnahme: Freiheitsstrafe von 5 Jahren bis 15 Jahren · Geiselnahme, minder schwerer Fall: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 8 | 0 |
 | `stgb-239b-effort` | Der Geisel entkommt von selbst; der Täter hatte sich ernsthaft um die Freilassung bemüht und auf die Forderung verzichtet. | Geiselnahme: Freiheitsstrafe von 5 Jahren bis 15 Jahren · Milderung nach § 49 Abs. 1 möglich: Freiheitsstrafe von 2 Jahren bis 11 Jahren und 3 Monaten | 8 | 0 |
+
+## Menschenhandel, Zwangsprostitution, Zwangsarbeit, Ausbeutung der Arbeitskraft und Ausbeutung unter Ausnutzung einer Freiheitsberaubung nach §§ 232 bis 233a StGB
+
+[Quellenzuordnung](../sources/stgb-packages/human-trafficking.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/HumanTrafficking.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 232 | 6 | 6 | 0 | 0 | Teilinventar |
+| § 232a | 5 | 5 | 0 | 0 | Teilinventar |
+| § 232b | 4 | 4 | 0 | 0 | Teilinventar |
+| § 233 | 6 | 6 | 0 | 0 | Teilinventar |
+| § 233a | 4 | 4 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Modelliert sind § 232 Abs. 1 bis 4, § 232a Abs. 1 bis 5, § 232b Abs. 1 bis 4, § 233 Abs. 1 bis 5 und § 233a Abs. 1 bis 4 jeweils auf Absatz- und Satzebene; die Nummern und Buchstaben (Ausbeutungszwecke, Qualifikationsmerkmale) sind in den Regeln der Absatzaussagen enthalten, aber nicht als eigene Aussagen verzeichnet. Deshalb ist keiner der fünf Paragraphen als vollständiges Inventar ausgewiesen.
+- § 232a Abs. 6 (Freierstrafbarkeit) fehlt vollständig, ebenso die Rechtsfolgen- und Strafaufhebungsregeln dieses Absatzes.
+- Zwangslage, Hilflosigkeit im fremden Land, Anwerben und die übrigen Tathandlungen, Veranlassen, Ausbeutung, Gewinnstreben, auffälliges Missverhältnis, Tatmittel, Gewerbsmäßigkeit, Bandenmitgliedschaft, Gefahrenlage und minder schwerer Fall sind Eingaben und werden nicht hergeleitet. Das Alter geht in Jahren ein (unter einundzwanzig als Alternative zur Zwangslage, unter achtzehn als Qualifikation).
+- Der Versuch wird für die Grundtatbestände modelliert (§ 232 Abs. 4 für Abs. 1 und 2, § 232a Abs. 2, § 232b Abs. 2, § 233 Abs. 3, § 233a Abs. 2); Versuch der Qualifikationen, Konkurrenzen, Teilnahme und § 232b Abs. 4 in Verbindung mit § 232a Abs. 4 und 5 sind nur als Rahmen modelliert. Rechtsfolgenrahmen sind als Mitigation.Range abgebildet; die Wahl unter mehreren Rahmen bei zusammentreffenden Qualifikationen und minder schweren Fällen folgt der einfachsten Lesart.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-232-sexual` | Der Täter holt eine Frau in einer Notlage im Ausland zu sich, damit sie der Prostitution nachgeht. | Menschenhandel: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 24 | 0 |
+| `stgb-232-labour` | Der Täter bringt die Arbeiter in einer Notlage in Unterkünfte, damit sie zu Hungerlöhnen arbeiten. | Menschenhandel: Freiheitsstrafe von 6 Monaten bis 5 Jahren · Ausbeuterische Beschäftigung im Sinne des Abs. 1 Satz 1 Nr. 1 Buchstabe b | 23 | 0 |
+| `stgb-232-not-ruthless` | Der Täter vermittelt Arbeiter zu ortsüblichen, wenn auch niedrigen Löhnen ohne Gewinnstreben. | — | 25 | 0 |
+| `stgb-232-adult-no-plight` | Die erwachsene Frau handelt freiwillig und ohne Zwangslage. | — | 25 | 0 |
+| `stgb-232-no-purpose` | Der Täter beherbergt die Frau in einer Notlage ohne Ausbeutungsabsicht. | — | 25 | 0 |
+| `stgb-232-young-victim` | Das Opfer ist zwanzig Jahre alt und befindet sich in keiner Zwangslage. | Menschenhandel: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 24 | 0 |
+| `stgb-232-force` | Der Täter zwingt die Frau mit Gewalt in seine Obhut, damit sie der Prostitution nachgeht. | Menschenhandel: Freiheitsstrafe von 6 Monaten bis 5 Jahren · Menschenhandel mit Gewalt, Drohung, List oder Entführung: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 23 | 0 |
+| `stgb-232-abduction` | Der Täter entführt die Frau, damit sie der Prostitution nachgeht. | Menschenhandel mit Gewalt, Drohung, List oder Entführung: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 24 | 0 |
+| `stgb-232-minor` | Das Opfer ist sechzehn Jahre alt. | Menschenhandel: Freiheitsstrafe von 6 Monaten bis 5 Jahren · Menschenhandel, Qualifikation: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 23 | 0 |
+| `stgb-232-gang-force` | Die Bande wirbt das Opfer mit List an. | Menschenhandel: Freiheitsstrafe von 6 Monaten bis 5 Jahren · Menschenhandel mit Gewalt, Drohung, List oder Entführung: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Menschenhandel, Qualifikation: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Menschenhandel nach Abs. 2, Qualifikation: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 21 | 0 |
+| `stgb-232-attempt` | Der Täter versucht, die Frau in seine Wohnung zu bringen, scheitert aber. | Der Versuch ist strafbar | 24 | 0 |
+| `stgb-232a-prostitution` | Der Täter veranlasst die Frau in einer Notlage, der Prostitution nachzugehen. | Zwangsprostitution: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 24 | 0 |
+| `stgb-232a-attempt` | Der Täter versucht erfolglos, die Frau zur Prostitution zu veranlassen. | Der Versuch ist strafbar | 24 | 0 |
+| `stgb-232a-no-inducement` | Die Frau geht aus eigenem Entschluss der Prostitution nach. | — | 25 | 0 |
+| `stgb-232a-guile` | Der Täter täuscht die erwachsene Frau über ihre Arbeit und veranlasst sie zur Prostitution. | Zwangsprostitution mit Gewalt, Drohung oder List: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 24 | 0 |
+| `stgb-232a-gang` | Eine Bande veranlasst die Frau zur Prostitution. | Zwangsprostitution: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Zwangsprostitution, Qualifikation: Freiheitsstrafe von 1 Jahr bis 10 Jahren (Abs. 1) beziehungsweise Freiheitsstrafe von 1 Jahr bis 15 Jahren (Abs. 3) | 23 | 0 |
+| `stgb-232a-less` | Der Täter veranlasst die Frau zur Prostitution, die Umstände sind außergewöhnlich entlastend. | Zwangsprostitution: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Zwangsprostitution, minder schwerer Fall: Freiheitsstrafe von 3 Monaten bis 5 Jahren (Abs. 1) beziehungsweise Freiheitsstrafe von 6 Monaten bis 10 Jahren | 23 | 0 |
+| `stgb-232b-labour` | Der Täter veranlasst den Arbeiter in einer Notlage zu einer ausbeuterischen Beschäftigung. | Ausbeuterische Beschäftigung im Sinne des Abs. 1 Satz 1 Nr. 1 Buchstabe b · Zwangsarbeit: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 23 | 0 |
+| `stgb-232b-attempt` | Der Täter versucht erfolglos, den Arbeiter zur Arbeit zu veranlassen. | Ausbeuterische Beschäftigung im Sinne des Abs. 1 Satz 1 Nr. 1 Buchstabe b · Der Versuch ist strafbar | 21 | 0 |
+| `stgb-232b-not-ruthless` | Die Arbeitsbedingungen sind nicht auffällig schlechter als üblich. | — | 25 | 0 |
+| `stgb-232b-force-begging` | Der Täter zwingt den erwachsenen Mann mit Gewalt zur Bettelei, bei der er ausgebeutet wird. | Zwangsarbeit mit Gewalt, Drohung oder List: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 24 | 0 |
+| `stgb-232b-minor-less` | Der Täter veranlasst die Sechzehnjährige zu ausbeuterischer Arbeit; der Fall ist minder schwer. | Ausbeuterische Beschäftigung im Sinne des Abs. 1 Satz 1 Nr. 1 Buchstabe b · Zwangsarbeit: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Qualifikation oder minder schwerer Fall nach § 232a Abs. 4 und 5 | 22 | 0 |
+| `stgb-233-exploitation` | Der Täter lässt den Arbeiter in einer Notlage zu Hungerlöhnen arbeiten. | Ausbeuterische Beschäftigung im Sinne des Abs. 1 Satz 1 Nr. 1 Buchstabe b · Ausbeutung der Arbeitskraft: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 23 | 0 |
+| `stgb-233-no-disproportion` | Der Täter lässt den Arbeiter zu ortsüblichen Bedingungen arbeiten. | — | 25 | 0 |
+| `stgb-233-withheld` | Der Täter hält dem Arbeiter den Lohn vor und stürzt ihn in wirtschaftliche Not. | Ausbeuterische Beschäftigung im Sinne des Abs. 1 Satz 1 Nr. 1 Buchstabe b · Ausbeutung der Arbeitskraft: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Ausbeutung der Arbeitskraft, Qualifikation: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 22 | 0 |
+| `stgb-233-withheld-no-need` | Der Täter hält dem Arbeiter den Lohn kurz zurück, ohne ihn in Not zu bringen. | Ausbeuterische Beschäftigung im Sinne des Abs. 1 Satz 1 Nr. 1 Buchstabe b · Ausbeutung der Arbeitskraft: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 23 | 0 |
+| `stgb-233-minor` | Der Arbeiter ist siebzehn Jahre alt. | Ausbeuterische Beschäftigung im Sinne des Abs. 1 Satz 1 Nr. 1 Buchstabe b · Ausbeutung der Arbeitskraft: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Ausbeutung der Arbeitskraft, Qualifikation: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 22 | 0 |
+| `stgb-233-attempt` | Der Täter versucht erfolglos, den Arbeiter auszubeuten. | Ausbeuterische Beschäftigung im Sinne des Abs. 1 Satz 1 Nr. 1 Buchstabe b · Der Versuch ist strafbar | 21 | 0 |
+| `stgb-233-less` | Der Täter beutet den Arbeiter in einem minder schweren Fall aus. | Ausbeuterische Beschäftigung im Sinne des Abs. 1 Satz 1 Nr. 1 Buchstabe b · Ausbeutung der Arbeitskraft: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Minder schwerer Fall: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen (Abs. 1) beziehungsweise Freiheitsstrafe von 3 Monaten bis 5 Jahren (Abs. 2) | 22 | 0 |
+| `stgb-233-promoting` | Die Vermittlerin vermittelt eine ausbeuterische Beschäftigung. | Vorschubleisten: Freiheitsstrafe bis zu zwei Jahren oder Geldstrafe | 24 | 0 |
+| `stgb-233-promoting-harsher` | Die Vermittlerin vermittelt eine ausbeuterische Beschäftigung; die Tat ist bereits anderweitig schwerer bedroht. | Satz 1 gilt nicht: die Tat ist anderweitig mit schwererer Strafe bedroht | 24 | 0 |
+| `stgb-233a-confinement` | Der Täter sperrt die Frau ein und lässt sie der Prostitution nachgehen. | Ausbeutung unter Ausnutzung einer Freiheitsberaubung: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 24 | 0 |
+| `stgb-233a-no-confinement` | Die Frau ist nicht eingesperrt und geht der Prostitution nach. | — | 25 | 0 |
+| `stgb-233a-attempt` | Der Täter versucht erfolglos, die Eingesperrte auszubeuten. | Der Versuch ist strafbar | 24 | 0 |
+| `stgb-233a-minor` | Die eingesperrte Ausgebeutete ist fünfzehn Jahre alt. | Ausbeutung unter Ausnutzung einer Freiheitsberaubung: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Qualifikation: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 23 | 0 |
+| `stgb-233a-less` | Der Täter beutet die eingesperrte Fünfzehnjährige in einem minder schweren Fall aus. | Ausbeutung unter Ausnutzung einer Freiheitsberaubung: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Qualifikation: Freiheitsstrafe von 1 Jahr bis 10 Jahren · Minder schwerer Fall: Freiheitsstrafe von 3 Monaten bis 5 Jahren (Abs. 1) beziehungsweise Freiheitsstrafe von 6 Monaten bis 10 Jahren (Abs. 3) | 22 | 0 |
 
 ## Insolvenzstraftaten nach §§ 283, 283a, 283b, 283c, 283d StGB
 
