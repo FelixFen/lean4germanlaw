@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-163 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 570 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 113 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 113 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+166 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 592 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 114 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 114 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 327 Beweisterme und 728 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 707 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 335 Beweisterme und 766 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 733 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 465 der 570 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 487 der 592 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 77 | 63 |
-| 2 · Besonderer Teil | 406 | 86 | 320 |
+| 2 · Besonderer Teil | 406 | 89 | 317 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
 
@@ -1343,6 +1343,51 @@ Für 465 der 570 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-161-negligent-affirmation` | Eva Roth versichert fahrlässig falsch an Eides Statt. | Fahrlässiger Falscheid oder fahrlässige falsche Versicherung: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 6 | 0 |
 | `stgb-161-2-corrected` | Jan Moll berichtigt seinen fahrlässig falschen Eid rechtzeitig bei Gericht; straflos. | Straflosigkeit wegen rechtzeitiger Berichtigung | 6 | 0 |
 | `stgb-161-2-too-late` | Jan Moll berichtigt erst, nachdem Anzeige gegen ihn erstattet wurde; verspätet. | Fahrlässiger Falscheid oder fahrlässige falsche Versicherung: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Die Berichtigung ist verspätet | 5 | 0 |
+
+## Verletzung der Vertraulichkeit des Wortes, des Briefgeheimnisses und von Privatgeheimnissen nach §§ 201 bis 203 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/privacy-offences.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/PrivacyOffences.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 201 | 8 | 8 | 0 | 0 | Teilinventar |
+| § 202 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 203 | 10 | 10 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Modelliert sind § 201 Abs. 1 bis 4, § 202 Abs. 1 bis 3 und von § 203 Abs. 1 Satz 1 (mit Nr. 1 und Nr. 3 als Beispiele; Nr. 2, 3a, 4 bis 7 laufen nur über den Code 1 bis 8), Abs. 2 Satz 1 (Nr. 1 gesondert, Nr. 1 bis 6 als Code), Abs. 3, Abs. 4 Satz 1, Abs. 5 und Abs. 6. Übersprungen sind § 201 Abs. 5 (Einziehung), § 203 Abs. 2 Satz 2 (Einzelangaben der Verwaltung), Abs. 4 Satz 2 (Verpflichtung mitwirkender Personen, Fortwirken nach dem Tod der Verpflichteten); § 201 und § 203 sind deshalb nicht vollständig.
+- Nichtöffentlichkeit des Wortes, Befugnis (Einwilligung, Schweigepflichtentbindung), Fremdheit des Geheimnisses, Verschluss, Kenntnisbestimmung, Erforderlichkeit der Weitergabe an Mitwirkende, Eignung zur Interessenbeeinträchtigung und überragendes öffentliches Interesse sind Eingaben und werden nicht hergeleitet; Rechtfertigungsgründe außer Einwilligung und § 201 Abs. 2 Satz 3 (etwa § 34, Offenbarungsbefugnisse) werden nicht geprüft.
+- Die Subsidiaritätsklausel des § 202 Abs. 1 (§ 206) gilt im Modell nur für Abs. 1, nicht für Abs. 2. Abs. 6 gilt im Modell für die Taten nach Abs. 1, 2 und Abs. 4 Satz 1; § 203 Abs. 5 verlangt, dass die Tat nach Abs. 1, 2 oder 4 Satz 1 auch erfüllt ist. Rechtsfolgen sind als Strafrahmen im Text der Feststellung, nicht als Strafzumessung abgebildet.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-201-secret-recording` | Tom nimmt ein vertrauliches Gespräch ohne Wissen der Sprecherin heimlich auf Band auf. | Aufnahme des nichtöffentlich gesprochenen Wortes: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-201-public-speech` | Tom nimmt eine öffentliche Rede im Stadtpark auf; das Wort ist nicht nichtöffentlich gesprochen. | — | 8 | 0 |
+| `stgb-201-consent` | Tom nimmt das Gespräch mit Einwilligung aller Beteiligten auf. | — | 8 | 0 |
+| `stgb-201-use` | Tom spielt eine heimlich hergestellte Aufnahme Dritten vor. | Gebrauch oder Zugänglichmachen der Aufnahme: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-201-eavesdrop` | Tom hört mit einem Abhörgerät ein Gespräch im Nebenzimmer ab. | Abhören mit einem Abhörgerät: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-201-publish` | Tom veröffentlicht die Aufnahme auf einer Webseite; das schadet der Sprecherin. | Öffentliche Mitteilung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die öffentliche Mitteilung beeinträchtigt berechtigte Interessen | 6 | 0 |
+| `stgb-201-publish-harmless` | Tom teilt öffentlich einen Inhalt mit, der berechtigte Interessen nicht beeinträchtigt. | — | 8 | 0 |
+| `stgb-201-publish-public-interest` | Eine Journalistin veröffentlicht die Aufnahme zur Aufdeckung schwerer Missstände; überragendes öffentliches Interesse. | Die öffentliche Mitteilung beeinträchtigt berechtigte Interessen · Die öffentliche Mitteilung ist wegen überragender öffentlicher Interessen nicht rechtswidrig | 6 | 0 |
+| `stgb-201-official` | Ein Polizist nimmt unbefugt ein Gespräch auf; höhere Strafandrohung. | Aufnahme des nichtöffentlich gesprochenen Wortes: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Verletzung der Vertraulichkeit des Wortes durch Amtsträger: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 6 | 0 |
+| `stgb-201-attempt` | Tom schaltet das Aufnahmegerät ein, die Aufnahme misslingt; es bleibt beim Versuch. | Der Versuch ist strafbar | 7 | 0 |
+| `stgb-202-letter-opened` | Mia öffnet den verschlossenen Brief ihrer Nachbarin. | Öffnen eines verschlossenen Briefes: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 3 | 0 |
+| `stgb-202-open-envelope` | Mia liest eine offene Postkarte; der Brief ist nicht verschlossen. | — | 4 | 0 |
+| `stgb-202-letter-xray` | Mia liest den Brief mit einem Durchleuchtungsgerät, ohne ihn zu öffnen. | Kenntnisnahme mit technischen Mitteln: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 3 | 0 |
+| `stgb-202-section-206` | Eine Postmitarbeiterin öffnet einen Brief; die Tat ist nach § 206 strafbar. | — | 4 | 0 |
+| `stgb-202-safe` | Mia öffnet einen verschlossenen Tresor und liest ein Dokument darin. | Kenntnisnahme aus gesichertem Behältnis: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 3 | 0 |
+| `stgb-202-photo` | Mia öffnet einen verschlossenen Umschlag mit einem Foto; die Abbildung steht dem Schriftstück gleich. | Öffnen eines verschlossenen Briefes: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Eine Abbildung steht dem Schriftstück gleich | 2 | 0 |
+| `stgb-203-doctor-discloses` | Eine Ärztin erzählt einem Journalisten von der Diagnose einer Patientin. | Offenbaren eines Geheimnisses durch Berufsgeheimnisträger: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Täter ist Arzt oder Angehöriger eines Heilberufs | 8 | 0 |
+| `stgb-203-doctor-released` | Die Ärztin gibt die Diagnose preis, nachdem die Patientin sie von der Schweigepflicht entbunden hat. | — | 10 | 0 |
+| `stgb-203-lawyer-discloses` | Ein Rechtsanwalt verrät das Geschäftsgeheimnis seines Mandanten. | Offenbaren eines Geheimnisses durch Berufsgeheimnisträger: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Täter ist Rechtsanwalt, Notar oder Steuerberater | 8 | 0 |
+| `stgb-203-official-discloses` | Eine Amtsträgerin gibt ein dienstlich bekanntes Geheimnis weiter. | Offenbaren eines Geheimnisses durch Amtsträger oder Gleichgestellte: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Täter ist Amtsträger | 8 | 0 |
+| `stgb-203-doctor-assistant` | Die Ärztin gibt Patientendaten an ihre angestellte Sprechstundenhilfe. | Kein Offenbaren gegenüber berufsmäßig tätigen Gehilfen | 9 | 0 |
+| `stgb-203-doctor-it-service` | Die Ärztin gibt Patientendaten an den IT-Dienstleister, soweit für die Wartung erforderlich. | Erforderliche Offenbarung an mitwirkende Personen ist zulässig | 9 | 0 |
+| `stgb-203-doctor-it-unnecessary` | Die Ärztin gibt dem IT-Dienstleister mehr Patientendaten, als die Wartung erfordert. | Offenbaren eines Geheimnisses durch Berufsgeheimnisträger: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Täter ist Arzt oder Angehöriger eines Heilberufs | 8 | 0 |
+| `stgb-203-contributor-leaks` | Ein IT-Dienstleister der Praxis verrät Patientendaten. | Offenbaren durch mitwirkende Person: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 9 | 0 |
+| `stgb-203-after-death` | Die Ärztin offenbart das Geheimnis nach dem Tod der Patientin. | Offenbaren eines Geheimnisses durch Berufsgeheimnisträger: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Täter ist Arzt oder Angehöriger eines Heilberufs · Die Absätze 1 bis 4 gelten auch nach dem Tod des Betroffenen | 7 | 0 |
+| `stgb-203-doctor-for-pay` | Die Ärztin verkauft Patientendaten gegen Entgelt. | Offenbaren eines Geheimnisses durch Berufsgeheimnisträger: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Täter ist Arzt oder Angehöriger eines Heilberufs · Handeln gegen Entgelt oder mit Bereicherungs- oder Schädigungsabsicht: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
 
 ## Strafaussetzung und Aussetzung des Strafrestes nach §§ 56, 56a, 57, 57a StGB
 
