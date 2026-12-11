@@ -26,7 +26,7 @@ Geprüfter Normenstand `hgb-gii-xml-20261204-215503` mit 814 XML-Datensätzen un
 | `040020` | Handelskauf | 8 | 8 | 0 | 0 |
 | `040030` | Kommissionsgeschäft | 24 | 24 | 0 | 0 |
 | `040040` | Frachtgeschäft | 57 | 0 | 0 | 57 |
-| `040050` | Speditionsgeschäft | 14 | 0 | 0 | 14 |
+| `040050` | Speditionsgeschäft | 14 | 12 | 1 | 1 |
 | `040060` | Lagergeschäft | 17 | 17 | 0 | 0 |
 | `050010` | Personen der Schifffahrt | 5 | 0 | 0 | 5 |
 | `050020` | Beförderungsverträge | 72 | 0 | 0 | 72 |
