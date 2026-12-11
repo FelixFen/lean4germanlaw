@@ -2,11 +2,11 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `hgb-gii-xml-20261204-215503` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/hgb-manifest.json) · [Maschinenlesbarer Bericht](hgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](hgb-pakete-faelle.json.gz)
 
-219 der 663 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 1065 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 219 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 219 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+223 der 663 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 1073 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 223 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 223 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 847 Beweisterme und 1798 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 4257 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 851 Beweisterme und 1814 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 4270 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 1065 der 1065 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 1073 der 1073 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
@@ -14,7 +14,7 @@ Für 1065 der 1065 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | 2 · Handelsgesellschaften und stille Gesellschaft | 74 | 25 | 49 |
 | 3 · Handelsbücher | 182 | 2 | 180 |
 | 4 · Handelsgeschäfte | 150 | 79 | 71 |
-| 5 · Seehandel | 144 | 0 | 144 |
+| 5 · Seehandel | 144 | 4 | 140 |
 
 ## Haftung und Forderungsübergang bei Geschäftserwerb nach § 25 HGB
 
@@ -8293,6 +8293,37 @@ Für 1065 der 1065 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `hgb-rejected-goods-care-late-notice-causes-loss` | Die versäumte Nachricht vom Verkauf verursacht dem Verkäufer einen Schaden. | Der Käufer muss die beanstandete Ware einstweilen sichern · Der Käufer hat seine vorläufige Sicherungspflicht erfüllt · Der Käufer darf die beanstandete Ware nach dem Verfahren des § 373 HGB notverkaufen lassen · Der vollzogene Notverkauf erfolgt auf Rechnung des Verkäufers · Käufer und Verkäufer dürfen bei der öffentlichen Versteigerung mitbieten · Der Käufer muss den Verkäufer vorher über die öffentliche Versteigerung informieren · Der Käufer muss den Verkäufer vom vollzogenen Notverkauf unverzüglich benachrichtigen · Der Käufer haftet für den durch die unentschuldigte Unterlassung einer Benachrichtigung entstandenen Schaden | 0 | 0 |
 | `hgb-rejected-goods-care-notice-impracticable` | Die nachträgliche Benachrichtigung ist untunlich. | Der Käufer muss die beanstandete Ware einstweilen sichern · Der Käufer hat seine vorläufige Sicherungspflicht erfüllt · Der Käufer darf die beanstandete Ware nach dem Verfahren des § 373 HGB notverkaufen lassen · Der vollzogene Notverkauf erfolgt auf Rechnung des Verkäufers · Käufer und Verkäufer dürfen bei der öffentlichen Versteigerung mitbieten · Der Käufer muss den Verkäufer vorher über die öffentliche Versteigerung informieren | 2 | 0 |
 | `hgb-rejected-goods-care-prior-notice-omitted` | Die fehlende vorherige Nachricht von der Versteigerung verursacht einen Schaden. | Der Käufer muss die beanstandete Ware einstweilen sichern · Der Käufer hat seine vorläufige Sicherungspflicht erfüllt · Der Käufer darf die beanstandete Ware nach dem Verfahren des § 373 HGB notverkaufen lassen · Der vollzogene Notverkauf erfolgt auf Rechnung des Verkäufers · Käufer und Verkäufer dürfen bei der öffentlichen Versteigerung mitbieten · Der Käufer muss den Verkäufer vorher über die öffentliche Versteigerung informieren · Der Käufer muss den Verkäufer vom vollzogenen Notverkauf unverzüglich benachrichtigen · Der Käufer haftet für den durch die unentschuldigte Unterlassung einer Benachrichtigung entstandenen Schaden | 0 | 0 |
+
+## Schiffszusammenstoß nach §§ 570–573 HGB
+
+[Quellenzuordnung](../sources/hgb-packages/ship-collision.json) · [Lean-Modul](../GermanLegalLean/Statutes/HGB/ShipCollision.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 570 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 571 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 572 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 573 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert werden aus den §§ 570 bis 573 die Regeln des HGB selbst: die Haftung des Reeders des verursachenden Seeschiffs beim Zusammenstoß (§ 570 Satz 1), das Verschuldenserfordernis (Reeder oder in § 480 genannte Person, § 570 Satz 2), der Umfang des Ersatzes nach dem Verhältnis der Schwere des Verschuldens und die gleichen Teile bei nicht feststellbarem Verhältnis (§ 571 Absatz 1), die gesamtschuldnerische Haftung bei Tod und Körperverletzung mit Ausgleich nach Absatz 1 (§ 571 Absatz 2), die entsprechende Anwendung ohne Zusammenstoß (§ 572) und bei Beteiligung eines Binnenschiffs (§ 573). Zusammenstoß, Verursachung, Schaden, Manöver- oder Regelverstoß, Verschulden und die Art der Schiffe werden als Belege oder Eingaben übernommen und nicht hergeleitet; § 480 wird nur als Beleg des Verschuldens einer dort genannten Person abgebildet. Die Verschuldensgrade sind Gewichte (z. B. 3 : 1); die Schwere des Verschuldens wird nicht bewertet. Beträge sind ganze Euro; der Anteil des Reeders A wird abgerundet, der Rest fällt dem Reeder B zu. Nur zwei Reeder werden berechnet; bei mehr als zwei Beteiligten gilt dieselbe Verhältnisregel, sie ist hier nicht ausgerechnet. Die Verteilung bei Binnenschiffen (§ 573) wird nur als Haftungsgrund geprüft; die Mitverschuldensrechnung gilt dafür entsprechend und wird nicht gesondert dargestellt. Die weiteren Rechtsfolgen, Verjährung und Haftungsbeschränkung bleiben außer Betracht.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `hgb-ship-collision-collision` | Zwei Seeschiffe stoßen zusammen; den Reeder des verursachenden Schiffs trifft ein Verschulden. | Der Reeder haftet für den durch den Zusammenstoß verursachten Schaden · Die Ersatzpflicht tritt ein, weil den Reeder ein Verschulden trifft | 2 | 0 |
+| `hgb-ship-collision-chance` | Der Zusammenstoß beruht auf höherer Gewalt; ein Verschulden fehlt. | Der Reeder haftet für den durch den Zusammenstoß verursachten Schaden | 3 | 0 |
+| `hgb-ship-collision-no-damage` | Beim Zusammenstoß entsteht kein Schaden. | — | 4 | 0 |
+| `hgb-ship-collision-not-causal` | Das Schiff hat den Schaden nicht verursacht. | — | 4 | 0 |
+| `hgb-ship-collision-distant` | Ein Schiff beschädigt durch ein Manöver ein anderes, ohne dass es zum Zusammenstoß kommt. | Die §§ 570 und 571 gelten entsprechend, obwohl kein Zusammenstoß stattfand | 3 | 0 |
+| `hgb-ship-collision-distant-no-breach` | Ohne Manöver- oder Regelverstoß entsteht ohne Zusammenstoß kein Anspruch. | — | 4 | 0 |
+| `hgb-ship-collision-inland` | Ein Seeschiff stößt mit einem Binnenschiff zusammen. | Die Vorschriften gelten entsprechend, weil ein Binnenschiff beteiligt ist | 3 | 0 |
+| `hgb-ship-collision-inland-chance` | Der Zusammenstoß mit dem Binnenschiff geschieht ohne Verschulden. | — | 4 | 0 |
+| `hgb-ship-collision-ratio` | Der Schaden von 100.000 Euro wird nach Verschulden 3 : 1 verteilt. | Der Reeder haftet im Verhältnis der Schwere seines Verschuldens | 3 | 0 |
+| `hgb-ship-collision-ratio-wrong` | Reeder A soll nur die Hälfte tragen, obwohl sein Verschulden dreimal so schwer wiegt. | — | 4 | 0 |
+| `hgb-ship-collision-equal` | Das Verschuldensverhältnis ist nicht feststellbar; Reeder A trägt die Hälfte. | Mangels feststellbaren Verhältnisses haften die Reeder zu gleichen Teilen | 3 | 0 |
+| `hgb-ship-collision-joint` | Ein Matrose wird verletzt; jeder Reeder schuldet ihm den gesamten Schaden. | Die Reeder haften für Tod und Körperverletzung als Gesamtschuldner | 3 | 0 |
+| `hgb-ship-collision-internal` | Im Innenverhältnis trägt Reeder A bei Verschulden 3 : 1 drei Viertel des Personenschadens. | Im Verhältnis zueinander gilt der Anteil nach Absatz 1 | 3 | 0 |
 
 ## Übliche Verkäufe und Empfangnahmen im Laden oder offenen Warenlager nach § 56 HGB
 
