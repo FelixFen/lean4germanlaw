@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-151 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 497 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 102 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 102 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+155 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 507 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 106 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 106 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 302 Beweisterme und 640 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 628 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 308 Beweisterme und 658 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 643 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 393 der 497 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 403 der 507 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 77 | 63 |
-| 2 · Besonderer Teil | 406 | 74 | 332 |
+| 2 · Besonderer Teil | 406 | 78 | 328 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
 
@@ -723,6 +723,42 @@ Für 393 der 497 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-263-5-call-centre` | Bande betreibt gewerbsmäßig ein betrügerisches Callcenter. | Betrug: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall des Betrugs: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Gewerbsmäßiger Bandenbetrug: Freiheitsstrafe von 1 Jahr bis 10 Jahren; Führungsaufsicht kann angeordnet werden | 1 | 0 |
 | `stgb-263-2-attempt` | Die Täuschung fällt auf, bevor gezahlt wird. | Versuchter Betrug: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 3 | 0 |
 | `stgb-263-no-deception` | Keine Täuschung über Tatsachen. | — | 4 | 0 |
+
+## Unerlaubtes Glücksspiel und Lotterie nach §§ 284 bis 287 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/gambling.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Gambling.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 284 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 285 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 286 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 287 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert sind § 284 Abs. 1 bis 4, § 285, § 286 Satz 1 und 2 sowie § 287 Abs. 1 und 2; kein Satz ist übersprungen. Abs. 3 ist als zwei Nummern (gewerbsmäßig, Bande) geführt.
+- Zufallscharakter (Abgrenzung zum Geschicklichkeitsspiel), fehlende behördliche Erlaubnis, Öffentlichkeit, Veranstalten, Halten, Bereitstellen, Werben, Gewerbs- und Bandenmäßigkeit, Lotterie oder Ausspielung und die Eigentumslage bei der Einziehung sind Eingaben; sie werden nicht hergeleitet. Der Glücksspielstaatsvertrag und die Erlaubnisverfahren der Länder werden nicht geprüft.
+- Die fehlende Erlaubnis ist bei Werben (§ 284 Abs. 4, § 287 Abs. 2) und Beteiligung (§ 285) als ungeschriebene Voraussetzung angenommen: nur Werbung für und Teilnahme an Spielen, die nach Abs. 1 oder 2 unerlaubt sind. Die Abgrenzung von Glücksspiel und Wette, Einsatz und Gewinn sowie Irrtums-, Versuchs- und Konkurrenzfragen werden nicht modelliert.
+- § 286 ist als Feststellung geführt, ob die Einziehung zwingend (Satz 1) oder im Ermessen (Satz 2) steht; Einziehungsgegenstand und § 74a werden nicht näher geprüft. Die Geldstrafe bei Abs. 1, 4 und § 287 wird mit dem gesetzlichen Höchstmaß von 360 Tagessätzen angegeben.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-284-roulette` | Der Täter betreibt in seiner Gaststätte ohne Erlaubnis ein Roulette für jedermann. | Unerlaubtes Glücksspiel: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 9 | 0 |
+| `stgb-284-skill-game` | Der Täter veranstaltet ein Schachturnier um Geldpreise; das Ergebnis hängt von Geschick ab. | — | 10 | 0 |
+| `stgb-284-licensed` | Der Betreiber einer Spielbank veranstaltet Roulette mit behördlicher Erlaubnis. | — | 10 | 0 |
+| `stgb-284-closed-habitual` | In einem Verein mit geschlossenem Mitgliederkreis wird jeden Freitag um Geld gepokert; der Vorsitzende stellt den Tisch. | Unerlaubtes Glücksspiel: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Glücksspiel in Verein oder geschlossener Gesellschaft gilt als öffentlich: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 8 | 0 |
+| `stgb-284-private-evening` | Fünf Freunde spielen einmalig zu Hause um Geld; der Gastgeber hält das Spiel. | — | 10 | 0 |
+| `stgb-284-commercial` | Der Täter betreibt ohne Erlaubnis dauerhaft Spielautomaten, um sich eine Einnahmequelle zu verschaffen. | Unerlaubtes Glücksspiel: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Gewerbsmäßiges unerlaubtes Glücksspiel: Freiheitsstrafe von 3 Monaten bis 5 Jahren | 8 | 0 |
+| `stgb-284-gang` | Drei Täter betreiben als verabredete Gruppe fortgesetzt illegale Spielrunden. | Unerlaubtes Glücksspiel: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Unerlaubtes Glücksspiel als Bandenmitglied: Freiheitsstrafe von 3 Monaten bis 5 Jahren | 8 | 0 |
+| `stgb-284-ad` | Der Täter wirbt mit Plakaten für ein nicht erlaubtes öffentliches Pokerturnier um Geld. | Werben für öffentliches Glücksspiel: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 9 | 0 |
+| `stgb-285-player` | Die Spielerin setzt in einem nicht erlaubten öffentlichen Glücksspiel Geld ein. | Beteiligung am unerlaubten Glücksspiel: Freiheitsstrafe von 1 Monat bis 6 Monaten oder Geldstrafe von 5 bis 180 Tagessätzen | 9 | 0 |
+| `stgb-285-player-licensed` | Die Spielerin spielt in einer erlaubten Spielbank. | — | 10 | 0 |
+| `stgb-286-own-items` | Das Gericht entscheidet über den dem Täter gehörenden Spieltisch samt Bankgeld. | Unerlaubtes Glücksspiel: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Spieleinrichtungen und Spielgeld werden eingezogen | 8 | 0 |
+| `stgb-286-third-party-items` | Der Spieltisch gehört einem gutgläubigen Verleiher. | Unerlaubtes Glücksspiel: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Einziehung nur nach Ermessen, § 74a ist anzuwenden | 8 | 0 |
+| `stgb-287-lottery` | Der Täter verkauft ohne Erlaubnis öffentlich Lose einer Tombola mit Geldpreisen. | Unerlaubte Lotterie oder Ausspielung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 9 | 0 |
+| `stgb-287-lottery-licensed` | Der Verein veranstaltet eine Tombola mit behördlicher Erlaubnis. | — | 10 | 0 |
+| `stgb-287-lottery-ad` | Der Täter wirbt öffentlich für die nicht erlaubte Lotterie eines anderen. | Werben für öffentliche Lotterie: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 9 | 0 |
 
 ## Mord, Totschlag, minder schwerer Fall, Tötung auf Verlangen und fahrlässige Tötung nach §§ 211–213, 216, 222 StGB
 

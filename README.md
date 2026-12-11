@@ -62,6 +62,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§ 323a** Vollrausch mit Deckelung durch die Rauschtat und Antragserfordernis
 - **§§ 315b, 316a** gefährliche Eingriffe in den Straßenverkehr (Nr. 1–3, Versuch, Qualifikation, Fahrlässigkeit) und räuberischer Angriff auf Kraftfahrer mit Ausnutzen der Verkehrsverhältnisse und Todesfolge
 - **§§ 239a, 239b** erpresserischer Menschenraub und Geiselnahme mit stabilisierter Bemächtigungslage, Todesfolge und tätiger Reue
+- **§§ 284–287** unerlaubtes Glücksspiel, Beteiligung, Einziehung und unerlaubte Lotterie oder Ausspielung
 - **§ 323c** Unterlassene Hilfeleistung mit eigener Gefahr und anderen wichtigen Pflichten als Grenzen, Behinderung von Helfern
 - **§§ 77, 77b, 77d** Strafantrag: Antragsfrist von drei Monaten mit Verschiebung über Wochenende und Feiertage, gesonderte Fristen, Rücknahme
 - **§§ 79–79b** Vollstreckungsverjährung: Fristen nach Strafart und -höhe, lebenslang unverjährbar, zugleich verhängte Strafen, Ruhen und Verlängerung um die Hälfte
