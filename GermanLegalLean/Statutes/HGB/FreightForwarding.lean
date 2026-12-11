@@ -55,6 +55,7 @@ abbrev shipperLimitSource := "hgb.466.2.2.standard-terms-may-limit-the-shippers-
 abbrev carrierRuleDeviationSource := "hgb.466.3.1.deviation-from-carrier-rules-only-as-freight-law-allows"
 abbrev consumerBarSource := "hgb.466.4.1.consumer-shipper-never-to-his-detriment"
 abbrev foreignLawSource := "hgb.466.5.1.paragraphs-1-to-4-apply-despite-foreign-law-if-both-places-domestic"
+abbrev limitationSource := "hgb.463.1.limitation-follows-section-439"
 
 private def branch (subject : String) (t : Option Tick) (id : String) (sources : List String) (outcome : String)
     (g : Guard) : Branch String :=
@@ -529,6 +530,11 @@ def Order.foreignLawStillApplies (a : Order) : Guard := .all [
   .fact "Der Ort der Übernahme liegt im Inland" a.pickupDomestic [foreignLawSource],
   .fact "Der Ort der Ablieferung liegt im Inland" a.deliveryDomestic [foreignLawSource]]
 
+/-! ### § 463 -/
+
+/-- Verjährung: § 439 gilt entsprechend; die Fristen selbst werden nicht nachgebildet. -/
+def Order.limitation (a : Order) : Guard := a.applies limitationSource
+
 def Order.findings (a : Order) : List (Branch String) :=
   let b := branch a.forwarder a.atTime.tick?
   [b "duty" [dutySource] "Der Spediteur muss die Versendung des Gutes besorgen" a.duty,
@@ -588,6 +594,7 @@ def Order.findings (a : Order) : List (Branch String) :=
    b "pledge-papers" [pledgeRulesSource] "Das Pfandrecht erstreckt sich auf die Begleitpapiere" a.papers,
    b "pledge-threat-recipient" [pledgeRulesSource] "Androhung und Benachrichtigung ergehen an den Empfänger" a.threatToRecipient,
    b "pledge-threat-shipper" [pledgeRulesSource] "Androhung und Benachrichtigung ergehen an den Versender" a.threatToShipper,
+   b "limitation" [limitationSource] "Für die Verjährung der Ansprüche gilt § 439 entsprechend" a.limitation,
    b "successor" [successorSource] "Der Spediteur übt die Rechte der vorhergehenden Frachtführer aus (§ 441 Absatz 1 entsprechend)" a.successor,
    b "transfer" [transferSource] "Forderung und Pfandrecht des Vorgängers gehen auf den nachfolgenden Spediteur über" a.transfer,
    b "deviation-needs-negotiation" [negotiationSource] "Abweichung nur durch im Einzelnen ausgehandelte Vereinbarung" a.deviationNeedsNegotiation,
@@ -685,6 +692,10 @@ theorem agreement_scope_services_names_and_instructions_follow_the_facts :
     base.ownName.established ∧ base.shipperName.established = false ∧ inShipperName.ownName.established = false ∧
     inShipperName.shipperName.established ∧ unauthorisedShipperName.shipperName.established = false ∧
     base.interest.established ∧ base.instructionBreach.established ∧ instructionFollowed.instructionBreach.established = false := by
+  decide +kernel
+
+theorem limitation_follows_section_439_only_for_a_commercial_forwarding_contract :
+    base.limitation.established ∧ notCommercial.limitation.established = false := by
   decide +kernel
 
 theorem shipper_reimburses_without_fault_a_consumer_only_with_fault_and_the_forwarder_share_is_deducted :
