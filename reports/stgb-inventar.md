@@ -10,7 +10,7 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 | `010030` | Rechtsfolgen der Tat | 90 | 11 | 19 | 60 |
 | `010040` | Strafantrag, Ermächtigung, Strafverlangen | 6 | 0 | 3 | 3 |
 | `010050` | Verjährung | 7 | 1 | 6 | 0 |
-| `020010` | Friedensverrat, Hochverrat und Gefährdung des demokratischen Rechtsstaates | 25 | 9 | 0 | 16 |
+| `020010` | Friedensverrat, Hochverrat und Gefährdung des demokratischen Rechtsstaates | 25 | 18 | 3 | 4 |
 | `020020` | Landesverrat und Gefährdung der äußeren Sicherheit | 13 | 0 | 0 | 13 |
 | `020030` | Straftaten gegen ausländische Staaten | 3 | 0 | 0 | 3 |
 | `020040` | Straftaten gegen Verfassungsorgane sowie bei Wahlen und Abstimmungen | 15 | 14 | 0 | 1 |
