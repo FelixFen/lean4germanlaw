@@ -2,16 +2,65 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-182 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 701 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 125 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 125 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+186 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 720 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 128 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 128 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 357 Beweisterme und 943 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 857 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 366 Beweisterme und 972 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 885 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 589 der 701 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 608 der 720 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 77 | 63 |
-| 2 · Besonderer Teil | 406 | 105 | 301 |
+| 2 · Besonderer Teil | 406 | 109 | 297 |
+
+## Menschenraub, Verschleppung, Entziehung Minderjähriger und Kinderhandel nach §§ 234, 234a, 235, 236 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/abduction.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Abduction.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 234 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 234a | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 235 | 10 | 10 | 0 | 0 | als vollständig ausgewiesen |
+| § 236 | 4 | 4 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Modelliert sind § 234 Abs. 1 und 2, § 234a Abs. 1 bis 3 und § 235 Abs. 1 bis 7 mit allen Nummern; kein Satz und keine Nummer dieser Paragraphen ist übersprungen.
+- Von § 236 sind nur Abs. 1 Satz 1 und 2 sowie Abs. 4 Nr. 1 und 2 modelliert; Abs. 2 (Adoptionsvermittlung), Abs. 3 (Versuch) und Abs. 5 (Absehen von Strafe) fehlen.
+- Gewalt, Drohung, List, Bemächtigen, Entziehen oder Vorenthalten, Auslandsbezug, Gefährdung, Entgelt, Gewerbsmäßigkeit, Tod und minder schwerer Fall sind Eingaben und werden nicht hergeleitet. Das Alter geht in Jahren ein; Kind ist unter vierzehn, Minderjährige sind unter achtzehn. Angehörige sind ein Eingabefeld ohne Prüfung des § 11 Abs. 1 Nr. 1.
+- Abs. 7 ist als Verfolgbarkeit modelliert: Strafantrag oder bejahtes besonderes öffentliches Interesse genügen; Antragsberechtigung, Frist und Rücknahme (§§ 77 ff.) werden hier nicht geprüft. Die Qualifikationen des § 235 Abs. 4 und 5 knüpfen im Modell an die vollendete Tat an; der Versuch der Qualifikation, Konkurrenzen und der Rechtsfolgenrahmen von Abs. 4 bei gleichzeitigem Abs. 5 werden nicht entschieden.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-235-parent-guile` | Der Vater lockt das achtjährige Kind mit einer Lüge vom Wohnsitz der Mutter fort und behält es bei sich. | Entziehung Minderjähriger: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 18 | 0 |
+| `stgb-235-parent-no-means` | Der Vater holt das Kind ohne Gewalt, Drohung oder List ab und behält es. | — | 19 | 0 |
+| `stgb-235-stranger-child` | Ein Fremder nimmt das achtjährige Kind ohne Täuschung mit und enthält es den Eltern vor. | Entziehung Minderjähriger: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 18 | 0 |
+| `stgb-235-teen-no-means` | Ein Fremder nimmt die Sechzehnjährige, die freiwillig mitgeht, ohne Gewalt, Drohung oder List bei sich auf. | — | 19 | 0 |
+| `stgb-235-abroad` | Der Vater entzieht das Kind der Mutter, um es ins Ausland zu bringen. | Entziehung zur Verbringung ins Ausland: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 18 | 0 |
+| `stgb-235-abroad-teen` | Der Vater bringt den Fünfzehnjährigen ins Ausland; ein Kind im Sinne der Vorschrift ist er nicht. | — | 19 | 0 |
+| `stgb-235-withheld-abroad` | Der Vater behält das ins Ausland gebrachte Kind dort zurück, nachdem es dorthin verbracht worden ist. | Vorenthalten im Ausland: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 18 | 0 |
+| `stgb-235-attempt-nr2` | Ein Fremder greift nach dem Kind, scheitert aber am Eingreifen der Mutter. | Der Versuch ist strafbar | 18 | 0 |
+| `stgb-235-attempt-nr1` | Der Vater versucht, das Kind mit List fortzulocken, scheitert aber; Versuch nach Nr. 1 ist nicht strafbar. | — | 19 | 0 |
+| `stgb-235-complaint-missing` | Die Mutter stellt keinen Strafantrag; die Behörde bejaht auch kein besonderes öffentliches Interesse. | Entziehung Minderjähriger: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 18 | 0 |
+| `stgb-235-complaint-filed` | Die Mutter stellt rechtzeitig Strafantrag. | Entziehung Minderjähriger: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat ist verfolgbar (Antrag oder besonderes öffentliches Interesse) | 17 | 0 |
+| `stgb-235-public-interest` | Die Mutter stellt keinen Antrag, die Behörde bejaht aber das besondere öffentliche Interesse. | Entziehung Minderjähriger: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat ist verfolgbar (Antrag oder besonderes öffentliches Interesse) | 17 | 0 |
+| `stgb-235-danger` | Der Täter lässt das Kind tagelang in einem kalten Keller; es erleidet eine schwere Gesundheitsschädigung. | Entziehung Minderjähriger: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Entziehung Minderjähriger mit Gefährdung: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 17 | 0 |
+| `stgb-235-gain` | Der Täter entzieht das Kind den Eltern gegen Bezahlung. | Entziehung Minderjähriger: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Entziehung Minderjähriger gegen Entgelt: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 17 | 0 |
+| `stgb-235-death` | Das entzogene Kind stirbt in der Gewalt des Täters. | Entziehung Minderjähriger: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Entziehung Minderjähriger mit Todesfolge: Freiheitsstrafe von 3 Jahren bis 15 Jahren | 17 | 0 |
+| `stgb-235-less-qualified` | Der Täter handelt gegen Entgelt, die Umstände sind außergewöhnlich entlastend. | Entziehung Minderjähriger: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Entziehung Minderjähriger gegen Entgelt: Freiheitsstrafe von 1 Jahr bis 10 Jahren · Minder schwerer Fall des Abs. 4 (sechs Monate bis fünf Jahre) oder des Abs. 5 (ein Jahr bis zehn Jahre) | 16 | 0 |
+| `stgb-234-abduction` | Die Täterin überwältigt ein Opfer, um es in hilfloser Lage auszusetzen. | Menschenraub: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 18 | 0 |
+| `stgb-234-no-purpose` | Die Täterin überwältigt ein Opfer ohne die erforderliche Absicht. | — | 19 | 0 |
+| `stgb-234-less` | Die Täterin gibt das überwältigte Opfer nach kurzer Zeit frei, minder schwerer Fall. | Menschenraub: Freiheitsstrafe von 1 Jahr bis 10 Jahren · Menschenraub, minder schwerer Fall: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 17 | 0 |
+| `stgb-234a-persecution` | Die Täterin täuscht ein Opfer und bringt es in einen Staat, in dem ihm politische Verfolgung droht. | Verschleppung: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 18 | 0 |
+| `stgb-234a-no-danger` | Die Täterin bringt ein Opfer mit List in einen Staat, in dem keine politische Verfolgung droht. | — | 19 | 0 |
+| `stgb-234a-less` | Die Täterin bringt ein Opfer in einen Staat mit geringer Verfolgungsgefahr, minder schwerer Fall. | Verschleppung: Freiheitsstrafe von 1 Jahr bis 15 Jahren · Verschleppung, minder schwerer Fall: Freiheitsstrafe von 3 Monaten bis 5 Jahren | 17 | 0 |
+| `stgb-234a-preparation` | Die Täterin beschafft Papiere für eine Verschleppung. | Verschleppung: Freiheitsstrafe von 1 Jahr bis 15 Jahren · Vorbereitung einer Verschleppung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 17 | 0 |
+| `stgb-236-leaving` | Die Mutter überlässt ihr Kind unter grober Vernachlässigung der Fürsorgepflicht auf Dauer gegen Geld einem Fremden. | Kinderhandel: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 18 | 0 |
+| `stgb-236-no-payment` | Die Mutter überlässt ihr Kind ohne Entgelt auf Dauer einer Bekannten. | — | 19 | 0 |
+| `stgb-236-taking-in` | Das Paar nimmt ein Kind auf Dauer bei sich auf und zahlt dafür Geld. | Kinderhandel (Aufnahme gegen Entgelt): Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 18 | 0 |
+| `stgb-236-commercial` | Der Täter handelt gewerbsmäßig im Kinderhandel. | Kinderhandel: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Kinderhandel, gewerbsmäßig oder als Bande: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 17 | 0 |
+| `stgb-236-danger` | Das Kind gerät durch die Weggabe in die Gefahr einer erheblichen Entwicklungsschädigung. | Kinderhandel: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Kinderhandel mit Entwicklungsgefahr: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 17 | 0 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
 

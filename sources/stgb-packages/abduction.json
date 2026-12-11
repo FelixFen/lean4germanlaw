@@ -1,0 +1,476 @@
+{
+  "schemaVersion": 1,
+  "id": "abduction",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Abduction",
+  "limits": [
+    "Modelliert sind § 234 Abs. 1 und 2, § 234a Abs. 1 bis 3 und § 235 Abs. 1 bis 7 mit allen Nummern; kein Satz und keine Nummer dieser Paragraphen ist übersprungen.",
+    "Von § 236 sind nur Abs. 1 Satz 1 und 2 sowie Abs. 4 Nr. 1 und 2 modelliert; Abs. 2 (Adoptionsvermittlung), Abs. 3 (Versuch) und Abs. 5 (Absehen von Strafe) fehlen.",
+    "Gewalt, Drohung, List, Bemächtigen, Entziehen oder Vorenthalten, Auslandsbezug, Gefährdung, Entgelt, Gewerbsmäßigkeit, Tod und minder schwerer Fall sind Eingaben und werden nicht hergeleitet. Das Alter geht in Jahren ein; Kind ist unter vierzehn, Minderjährige sind unter achtzehn. Angehörige sind ein Eingabefeld ohne Prüfung des § 11 Abs. 1 Nr. 1.",
+    "Abs. 7 ist als Verfolgbarkeit modelliert: Strafantrag oder bejahtes besonderes öffentliches Interesse genügen; Antragsberechtigung, Frist und Rücknahme (§§ 77 ff.) werden hier nicht geprüft. Die Qualifikationen des § 235 Abs. 4 und 5 knüpfen im Modell an die vollendete Tat an; der Versuch der Qualifikation, Konkurrenzen und der Rechtsfolgenrahmen von Abs. 4 bei gleichzeitigem Abs. 5 werden nicht entschieden."
+  ],
+  "sections": [
+    {
+      "paragraph": "234",
+      "xmlDocumentId": "BJNR001270871BJNE041604377",
+      "sha256": "61a3a4693e69fc5a390428497ff26ac18bcc9e4447ffedb3d8719da734e1bfb9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.234.1.1.abduction-to-expose-or-military-service",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer sich einer anderen Person mit Gewalt, durch Drohung mit einem empfindlichen Übel oder durch List bemächtigt, um sie in hilfloser Lage auszusetzen oder dem Dienst in einer militärischen oder militärähnlichen Einrichtung im Ausland zuzuführen, wird mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Abduction.Taking.abduction234",
+            "GermanLegalLean.StGB.Abduction.Taking.means",
+            "GermanLegalLean.StGB.Abduction.qualifiedRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Abduction.Examples.abduction_needs_means_and_purpose"
+          ],
+          "caseIds": [
+            "stgb-234-abduction",
+            "stgb-234-no-purpose"
+          ],
+          "premises": [
+            "Vorsatz, Tatmittel, Alter, Verwandtschaft, Entziehen, Auslandsbezug, Gefährdung, Antrag und Entgelt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.234.2.1.less-serious-case",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen ist die Strafe Freiheitsstrafe von sechs Monaten bis zu fünf Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Abduction.Taking.lessOf",
+            "GermanLegalLean.StGB.Abduction.lessRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Abduction.Examples.abduction_needs_means_and_purpose"
+          ],
+          "caseIds": [
+            "stgb-234-less",
+            "stgb-234-no-purpose"
+          ],
+          "premises": [
+            "Vorsatz, Tatmittel, Alter, Verwandtschaft, Entziehen, Auslandsbezug, Gefährdung, Antrag und Entgelt sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "234a",
+      "xmlDocumentId": "BJNR001270871BJNE041702307",
+      "sha256": "6e852f20979d9ec3751b13a2f9a0dfdbde2e45a960dbb154278d8e86e8d14cf4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.234a.1.1.abduction-to-political-persecution",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einen anderen durch List, Drohung oder Gewalt in ein Gebiet außerhalb des räumlichen Geltungsbereichs dieses Gesetzes verbringt oder veranlaßt, sich dorthin zu begeben, oder davon abhält, von dort zurückzukehren, und dadurch der Gefahr aussetzt, aus politischen Gründen verfolgt zu werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Abduction.Taking.persecution",
+            "GermanLegalLean.StGB.Abduction.persecutionRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Abduction.Examples.deportation_needs_persecution_danger"
+          ],
+          "caseIds": [
+            "stgb-234a-persecution",
+            "stgb-234a-no-danger"
+          ],
+          "premises": [
+            "Vorsatz, Tatmittel, Alter, Verwandtschaft, Entziehen, Auslandsbezug, Gefährdung, Antrag und Entgelt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.234a.2.1.less-serious-case",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen ist die Strafe Freiheitsstrafe von drei Monaten bis zu fünf Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Abduction.Taking.lessOf",
+            "GermanLegalLean.StGB.Abduction.persecutionLessRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Abduction.Examples.deportation_needs_persecution_danger"
+          ],
+          "caseIds": [
+            "stgb-234a-less",
+            "stgb-234a-no-danger"
+          ],
+          "premises": [
+            "Vorsatz, Tatmittel, Alter, Verwandtschaft, Entziehen, Auslandsbezug, Gefährdung, Antrag und Entgelt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.234a.3.1.preparation",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine solche Tat vorbereitet, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Abduction.Taking.preparation",
+            "GermanLegalLean.StGB.Abduction.basicRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Abduction.Examples.deportation_needs_persecution_danger"
+          ],
+          "caseIds": [
+            "stgb-234a-preparation",
+            "stgb-234a-persecution"
+          ],
+          "premises": [
+            "Vorsatz, Tatmittel, Alter, Verwandtschaft, Entziehen, Auslandsbezug, Gefährdung, Antrag und Entgelt sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "235",
+      "xmlDocumentId": "BJNR001270871BJNE041803307",
+      "sha256": "17236df09f26374a21eb6e066d08f39c65c8c4ba95843317d5565a78cd5f690c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.235.1.1.1.minor-by-force-threat-or-guile",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "eine Person unter achtzehn Jahren mit Gewalt, durch Drohung mit einem empfindlichen Übel oder durch List",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Abduction.Taking.nr1",
+            "GermanLegalLean.StGB.Abduction.Taking.means",
+            "GermanLegalLean.StGB.Abduction.basicRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Abduction.Examples.parent_needs_means_for_minor",
+            "GermanLegalLean.StGB.Abduction.Examples.stranger_needs_no_means_but_child"
+          ],
+          "caseIds": [
+            "stgb-235-parent-guile",
+            "stgb-235-parent-no-means",
+            "stgb-235-teen-no-means"
+          ],
+          "premises": [
+            "Vorsatz, Tatmittel, Alter, Verwandtschaft, Entziehen, Auslandsbezug, Gefährdung, Antrag und Entgelt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.235.1.1.2.child-by-non-relative",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "ein Kind, ohne dessen Angehöriger zu sein",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Abduction.Taking.nr2",
+            "GermanLegalLean.StGB.Abduction.basicRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Abduction.Examples.stranger_needs_no_means_but_child",
+            "GermanLegalLean.StGB.Abduction.Examples.parent_needs_means_for_minor"
+          ],
+          "caseIds": [
+            "stgb-235-stranger-child",
+            "stgb-235-teen-no-means",
+            "stgb-235-parent-no-means"
+          ],
+          "premises": [
+            "Vorsatz, Tatmittel, Alter, Verwandtschaft, Entziehen, Auslandsbezug, Gefährdung, Antrag und Entgelt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.235.2.1.1.deprivation-to-take-abroad",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "entzieht, um es in das Ausland zu verbringen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Abduction.Taking.abroad",
+            "GermanLegalLean.StGB.Abduction.basicRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Abduction.Examples.abroad_variants_need_child_and_purpose"
+          ],
+          "caseIds": [
+            "stgb-235-abroad",
+            "stgb-235-abroad-teen"
+          ],
+          "premises": [
+            "Vorsatz, Tatmittel, Alter, Verwandtschaft, Entziehen, Auslandsbezug, Gefährdung, Antrag und Entgelt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.235.2.1.2.withholding-abroad",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "im Ausland vorenthält, nachdem es dorthin verbracht worden ist oder es sich dorthin begeben hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Abduction.Taking.withheld",
+            "GermanLegalLean.StGB.Abduction.basicRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Abduction.Examples.abroad_variants_need_child_and_purpose"
+          ],
+          "caseIds": [
+            "stgb-235-withheld-abroad",
+            "stgb-235-abroad-teen"
+          ],
+          "premises": [
+            "Vorsatz, Tatmittel, Alter, Verwandtschaft, Entziehen, Auslandsbezug, Gefährdung, Antrag und Entgelt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.235.3.1.attempt-punishable",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In den Fällen des Absatzes 1 Nr. 2 und des Absatzes 2 Nr. 1 ist der Versuch strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Abduction.Taking.attempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Abduction.Examples.attempt_only_for_child_and_abroad_cases"
+          ],
+          "caseIds": [
+            "stgb-235-attempt-nr2",
+            "stgb-235-attempt-nr1"
+          ],
+          "premises": [
+            "Vorsatz, Tatmittel, Alter, Verwandtschaft, Entziehen, Auslandsbezug, Gefährdung, Antrag und Entgelt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.235.4.1.1.danger-to-victim",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "das Opfer durch die Tat in die Gefahr des Todes oder einer schweren Gesundheitsschädigung oder einer erheblichen Schädigung der körperlichen oder seelischen Entwicklung bringt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Abduction.Taking.endangerment",
+            "GermanLegalLean.StGB.Abduction.Taking.qualified",
+            "GermanLegalLean.StGB.Abduction.qualifiedRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Abduction.Examples.qualification_death_and_ranges"
+          ],
+          "caseIds": [
+            "stgb-235-danger",
+            "stgb-235-stranger-child"
+          ],
+          "premises": [
+            "Vorsatz, Tatmittel, Alter, Verwandtschaft, Entziehen, Auslandsbezug, Gefährdung, Antrag und Entgelt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.235.4.1.2.for-payment-or-enrichment",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "die Tat gegen Entgelt oder in der Absicht begeht, sich oder einen Dritten zu bereichern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Abduction.Taking.forPayment",
+            "GermanLegalLean.StGB.Abduction.Taking.qualified",
+            "GermanLegalLean.StGB.Abduction.qualifiedRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Abduction.Examples.qualification_death_and_ranges"
+          ],
+          "caseIds": [
+            "stgb-235-gain",
+            "stgb-235-stranger-child"
+          ],
+          "premises": [
+            "Vorsatz, Tatmittel, Alter, Verwandtschaft, Entziehen, Auslandsbezug, Gefährdung, Antrag und Entgelt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.235.5.1.death-caused",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verursacht der Täter durch die Tat den Tod des Opfers, so ist die Strafe Freiheitsstrafe nicht unter drei Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Abduction.Taking.death",
+            "GermanLegalLean.StGB.Abduction.deathRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Abduction.Examples.qualification_death_and_ranges"
+          ],
+          "caseIds": [
+            "stgb-235-death",
+            "stgb-235-stranger-child"
+          ],
+          "premises": [
+            "Vorsatz, Tatmittel, Alter, Verwandtschaft, Entziehen, Auslandsbezug, Gefährdung, Antrag und Entgelt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.235.6.1.less-serious-case",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen des Absatzes 4 ist auf Freiheitsstrafe von sechs Monaten bis zu fünf Jahren, in minder schweren Fällen des Absatzes 5 auf Freiheitsstrafe von einem Jahr bis zu zehn Jahren zu erkennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Abduction.Taking.lessQualified",
+            "GermanLegalLean.StGB.Abduction.Taking.range235",
+            "GermanLegalLean.StGB.Abduction.lessRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Abduction.Examples.qualification_death_and_ranges"
+          ],
+          "caseIds": [
+            "stgb-235-less-qualified",
+            "stgb-235-gain"
+          ],
+          "premises": [
+            "Vorsatz, Tatmittel, Alter, Verwandtschaft, Entziehen, Auslandsbezug, Gefährdung, Antrag und Entgelt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.235.7.1.prosecution-on-complaint",
+          "absatz": "7",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Entziehung Minderjähriger wird in den Fällen der Absätze 1 bis 3 nur auf Antrag verfolgt, es sei denn, daß die Strafverfolgungsbehörde wegen des besonderen öffentlichen Interesses an der Strafverfolgung ein Einschreiten von Amts wegen für geboten hält.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Abduction.Taking.prosecutable",
+            "GermanLegalLean.StGB.Abduction.Taking.punishable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Abduction.Examples.complaint_or_public_interest"
+          ],
+          "caseIds": [
+            "stgb-235-complaint-filed",
+            "stgb-235-complaint-missing",
+            "stgb-235-public-interest"
+          ],
+          "premises": [
+            "Vorsatz, Tatmittel, Alter, Verwandtschaft, Entziehen, Auslandsbezug, Gefährdung, Antrag und Entgelt sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "236",
+      "xmlDocumentId": "BJNR001270871BJNE041905140",
+      "sha256": "4d58d4d2626b4a8a1ffa1c6441bb9a58a288658f88c85cb4873a3030c79817e3",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.236.1.1.leaving-child-for-payment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer sein noch nicht achtzehn Jahre altes Kind oder seinen noch nicht achtzehn Jahre alten Mündel oder Pflegling unter grober Vernachlässigung der Fürsorge- oder Erziehungspflicht einem anderen auf Dauer überlässt und dabei gegen Entgelt oder in der Absicht handelt, sich oder einen Dritten zu bereichern, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Abduction.Taking.leaving",
+            "GermanLegalLean.StGB.Abduction.basicRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Abduction.Examples.trafficking_needs_payment_and_permanence"
+          ],
+          "caseIds": [
+            "stgb-236-leaving",
+            "stgb-236-no-payment"
+          ],
+          "premises": [
+            "Vorsatz, Tatmittel, Alter, Verwandtschaft, Entziehen, Auslandsbezug, Gefährdung, Antrag und Entgelt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.236.1.2.taking-in-child-for-payment",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer in den Fällen des Satzes 1 das Kind, den Mündel oder Pflegling auf Dauer bei sich aufnimmt und dafür ein Entgelt gewährt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Abduction.Taking.takingIn",
+            "GermanLegalLean.StGB.Abduction.basicRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Abduction.Examples.trafficking_needs_payment_and_permanence"
+          ],
+          "caseIds": [
+            "stgb-236-taking-in",
+            "stgb-236-no-payment"
+          ],
+          "premises": [
+            "Vorsatz, Tatmittel, Alter, Verwandtschaft, Entziehen, Auslandsbezug, Gefährdung, Antrag und Entgelt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.236.4.1.1.commercial-or-gang",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "aus Gewinnsucht, gewerbsmäßig oder als Mitglied einer Bande handelt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Abduction.Taking.trafficCommercial",
+            "GermanLegalLean.StGB.Abduction.trafficAggravatedRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Abduction.Examples.trafficking_needs_payment_and_permanence"
+          ],
+          "caseIds": [
+            "stgb-236-commercial",
+            "stgb-236-leaving"
+          ],
+          "premises": [
+            "Vorsatz, Tatmittel, Alter, Verwandtschaft, Entziehen, Auslandsbezug, Gefährdung, Antrag und Entgelt sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.236.4.1.2.danger-to-development",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "das Kind oder die vermittelte Person durch die Tat in die Gefahr einer erheblichen Schädigung der körperlichen oder seelischen Entwicklung bringt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Abduction.Taking.trafficDanger",
+            "GermanLegalLean.StGB.Abduction.trafficAggravatedRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Abduction.Examples.trafficking_needs_payment_and_permanence"
+          ],
+          "caseIds": [
+            "stgb-236-danger",
+            "stgb-236-leaving"
+          ],
+          "premises": [
+            "Vorsatz, Tatmittel, Alter, Verwandtschaft, Entziehen, Auslandsbezug, Gefährdung, Antrag und Entgelt sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}
