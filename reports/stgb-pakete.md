@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-161 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 559 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 111 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 111 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+163 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 570 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 113 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 113 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 321 Beweisterme und 714 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 693 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 327 Beweisterme und 728 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 707 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 454 der 559 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 465 der 570 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 77 | 63 |
-| 2 · Besonderer Teil | 406 | 84 | 322 |
+| 2 · Besonderer Teil | 406 | 86 | 320 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
 
@@ -912,6 +912,38 @@ Für 454 der 559 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-187-online` | Bert Fink verbreitet die Lüge in einem öffentlichen Netzwerk. | Üble Nachrede: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Verleumdung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 3 | 0 |
 | `stgb-194-persecution` | Ein Beitrag im Netz beleidigt einen Verfolgten wegen seiner Verfolgung; kein Antrag nötig. | Beleidigung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Ein Antrag ist nicht erforderlich | 4 | 0 |
 | `stgb-194-official` | Ida Roth beschimpft einen Polizisten im Dienst. | Beleidigung: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt · Auch der Dienstvorgesetzte kann den Antrag stellen | 3 | 0 |
+
+## Versicherungsmissbrauch und Kreditbetrug nach §§ 265, 265b StGB
+
+[Quellenzuordnung](../sources/stgb-packages/insurance-and-credit-fraud.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/InsuranceAndCreditFraud.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 265 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 265b | 9 | 9 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert sind § 265 Abs. 1 und 2 sowie § 265b Abs. 1 (Einleitung, Nr. 1 Buchstabe a und b mit dem Vorteils- und Erheblichkeitsmerkmal, Nr. 2), Abs. 2 Satz 1 und 2 und Abs. 3 Nr. 1 und 2; kein Satz ist übersprungen. Die Rechtsfolge (Freiheitsstrafe bis zu drei Jahren oder Geldstrafe) wird als Strafrahmen im Befund ausgegeben.
+- Versicherung der Sache, Handlung, Absicht der Leistungserlangung, Strafbarkeit nach § 263 (Subsidiarität: ist sie festgestellt, entfällt § 265), Betriebs- und Unternehmensbegriff, Kreditart, Unrichtigkeit oder Unvollständigkeit der Unterlagen oder Angaben, schriftliche Form, Vorteil, Erheblichkeit, Mitteilungspflicht und Freiwilligkeit der tätigen Reue sind Eingaben; sie werden nicht hergeleitet. § 265 Abs. 2 ist als unmittelbares Ansetzen ohne vollendete Handlung geprüft; § 263 selbst wird nicht subsumiert.
+- Bei § 265b Abs. 1 Nr. 2 ist der Vorteil für den Kreditnehmer nicht Voraussetzung (nur Erheblichkeit); die Verschlechterung muss bei der Vorlage nicht mitgeteilt worden sein. Der Antrag auf Kredit eines Betriebs gegenüber einem Kreditgeber, der selbst Betrieb oder Unternehmen ist, wird als eine Eingabe je Merkmal geführt. Die Straflosigkeit nach Abs. 2 wird nur als Folge einer festgestellten Tat nach Abs. 1 ausgegeben; Konkurrenzen mit § 263 und die Strafzumessung werden nicht modelliert.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-265-arson-insured-car` | Der Täter zündet sein vollkaskoversichertes Auto an, um die Versicherungssumme zu erhalten. | Versicherungsmissbrauch: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 1 | 0 |
+| `stgb-265-not-insured` | Der Täter zerstört seine Vase, die nicht versichert ist, und meldet nichts. | — | 2 | 0 |
+| `stgb-265-no-purpose` | Der Täter beschädigt versehentlich seine versicherte Kamera und meldet den Schaden erst danach. | — | 2 | 0 |
+| `stgb-265-fraud-also-punishable` | Der Täter lässt sein versichertes Auto beiseiteschaffen und täuscht die Versicherung über den Diebstahl; die Versicherung zahlt irrtumsbedingt. | — | 2 | 0 |
+| `stgb-265-attempt` | Der Täter schüttet Benzin über sein versichertes Haus und wird beim Anzünden gestört. | Der Versuch des Versicherungsmissbrauchs ist strafbar | 1 | 0 |
+| `stgb-265b-false-balance-sheet` | Der Geschäftsführer legt der Bank eine geschönte Bilanz für einen Betriebsmittelkredit vor. | Kreditbetrug durch unrichtige Unterlagen: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 4 | 0 |
+| `stgb-265b-false-written-statement` | Der Inhaber macht in einem Kreditantrag für seine GmbH schriftlich falsche Angaben zu den Umsätzen. | Kreditbetrug durch unrichtige schriftliche Angaben: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 4 | 0 |
+| `stgb-265b-oral-only` | Der Inhaber beschönigt nur mündlich die Auftragslage; Unterlagen und schriftliche Angaben sind richtig. | — | 5 | 0 |
+| `stgb-265b-concealed-worsening` | Der Geschäftsführer verschweigt bei Vorlage der Bilanz einen inzwischen eingetretenen Großverlust. | Kreditbetrug durch Verschweigen von Verschlechterungen: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 4 | 0 |
+| `stgb-265b-private-loan` | Der Täter beantragt ein Privatdarlehen für ein Auto und beschönigt sein Einkommen. | — | 5 | 0 |
+| `stgb-265b-no-advantage` | Die unrichtige Bilanz verschlechtert die Aussichten des Antragstellers und ist nicht vorteilhaft. | — | 5 | 0 |
+| `stgb-265b-repentance-prevented` | Der Täter widerruft den Antrag und verhindert so die Auszahlung des Kredits freiwillig. | Kreditbetrug durch unrichtige Unterlagen: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Straflosigkeit wegen tätiger Reue: Der Täter verhindert die Leistung | 3 | 0 |
+| `stgb-265b-repentance-effort` | Die Bank zahlt aus eigenem Grund nicht aus; der Täter hatte sich zuvor freiwillig und ernsthaft um die Rücknahme bemüht. | Kreditbetrug durch unrichtige Unterlagen: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Straflosigkeit wegen tätiger Reue: ernsthaftes Bemühen bei unterbliebener Leistung | 3 | 0 |
+| `stgb-265b-no-repentance` | Der Täter bereut innerlich, tut aber nichts und die Bank zahlt aus. | Kreditbetrug durch unrichtige Unterlagen: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 4 | 0 |
 
 ## Vorsatz, Irrtum und Schuldfähigkeit nach §§ 15–21 StGB
 
