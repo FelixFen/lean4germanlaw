@@ -79,6 +79,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 307–314a** Kernenergie- und Sprengstoffexplosion, Missbrauch ionisierender Strahlen, Vorbereitung, Freisetzen ionisierender Strahlen, fehlerhafte Herstellung einer kerntechnischen Anlage, Überschwemmung, gemeingefährliche Vergiftung und tätige Reue
 - **§§ 297, 318–322** Gefährdung von Schiffen, Kraft- und Luftfahrzeugen durch Bannware, Beschädigung wichtiger Anlagen, Baugefährdung, tätige Reue, Führungsaufsicht und Einziehung
 - **§§ 105–108e** Nötigung von Verfassungsorganen, Wahlbehinderung, Wahlfälschung, Fälschung von Wahlunterlagen, Verletzung des Wahlgeheimnisses, Wählernötigung, Wählertäuschung, Wählerbestechung, Nebenfolgen und Bestechlichkeit und Bestechung von Mandatsträgern
+- **§§ 106b, 108f, 109–109k** Störung der Tätigkeit eines Gesetzgebungsorgans, unzulässige Interessenwahrnehmung, Wehrpflichtentziehung, Störpropaganda, Sabotage, Sicherheitsgefährdendes Abbilden und Nachrichtendienste gegen die Bundeswehr, Nebenfolgen und Einziehung
 - **§ 323c** Unterlassene Hilfeleistung mit eigener Gefahr und anderen wichtigen Pflichten als Grenzen, Behinderung von Helfern
 - **§§ 77, 77b, 77d** Strafantrag: Antragsfrist von drei Monaten mit Verschiebung über Wochenende und Feiertage, gesonderte Fristen, Rücknahme
 - **§§ 79–79b** Vollstreckungsverjährung: Fristen nach Strafart und -höhe, lebenslang unverjährbar, zugleich verhängte Strafen, Ruhen und Verlängerung um die Hälfte

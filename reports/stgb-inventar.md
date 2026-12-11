@@ -13,8 +13,8 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 | `020010` | Friedensverrat, Hochverrat und Gefährdung des demokratischen Rechtsstaates | 25 | 0 | 0 | 25 |
 | `020020` | Landesverrat und Gefährdung der äußeren Sicherheit | 13 | 0 | 0 | 13 |
 | `020030` | Straftaten gegen ausländische Staaten | 3 | 0 | 0 | 3 |
-| `020040` | Straftaten gegen Verfassungsorgane sowie bei Wahlen und Abstimmungen | 15 | 12 | 0 | 3 |
-| `020050` | Straftaten gegen die Landesverteidigung | 9 | 0 | 0 | 9 |
+| `020040` | Straftaten gegen Verfassungsorgane sowie bei Wahlen und Abstimmungen | 15 | 14 | 0 | 1 |
+| `020050` | Straftaten gegen die Landesverteidigung | 9 | 9 | 0 | 0 |
 | `020060` | Widerstand gegen die Staatsgewalt | 9 | 2 | 0 | 7 |
 | `020070` | Straftaten gegen die öffentliche Ordnung | 33 | 6 | 3 | 24 |
 | `020080` | Geld- und Wertzeichenfälschung | 10 | 0 | 0 | 10 |
