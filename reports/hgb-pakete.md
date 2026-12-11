@@ -2,11 +2,11 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `hgb-gii-xml-20261204-215503` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/hgb-manifest.json) · [Maschinenlesbarer Bericht](hgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](hgb-pakete-faelle.json.gz)
 
-219 der 663 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 1065 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 219 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 219 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+227 der 663 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 1103 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 227 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 227 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 847 Beweisterme und 1798 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 4257 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 854 Beweisterme und 1863 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 4302 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 1065 der 1065 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 1102 der 1103 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
@@ -14,7 +14,7 @@ Für 1065 der 1065 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | 2 · Handelsgesellschaften und stille Gesellschaft | 74 | 25 | 49 |
 | 3 · Handelsbücher | 182 | 2 | 180 |
 | 4 · Handelsgeschäfte | 150 | 79 | 71 |
-| 5 · Seehandel | 144 | 0 | 144 |
+| 5 · Seehandel | 144 | 8 | 136 |
 
 ## Haftung und Forderungsübergang bei Geschäftserwerb nach § 25 HGB
 
@@ -6227,6 +6227,73 @@ Für 1065 der 1065 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `hgb-former-holder-withdrawn-enforcement-application` | Der Antrag wurde vor der Vollstreckung zurückgenommen. | — | 1 | 0 |
 | `hgb-former-holder-quashed-enforcement-act` | Eine Vollstreckungsmaßnahme wurde wegen fehlender Voraussetzungen aufgehoben. | — | 1 | 0 |
 | `hgb-former-holder-enforcement-cancellation-open` | Die mögliche Aufhebung der Vollstreckung ist nicht abschließend geklärt. | — | 0 | 1 |
+
+## Große Haverei nach §§ 588–595 HGB
+
+[Quellenzuordnung](../sources/hgb-packages/general-average.json) · [Lean-Modul](../GermanLegalLean/Statutes/HGB/GeneralAverage.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 588 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 589 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 590 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 591 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 592 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 593 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 594 | 12 | 12 | 0 | 0 | als vollständig ausgewiesen |
+| § 595 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert werden aus den §§ 588 bis 595 die Regeln des HGB selbst: die Voraussetzungen der Großen Haverei (gemeinsame Gefahr, Anordnung des Kapitäns, vorsätzliche Beschädigung oder Aufopferung oder Aufwendungen) und die gemeinschaftliche Tragung (§ 588 Absatz 1), der Beteiligte nach der Stellung im Zeitpunkt des Havereifalls (§ 588 Absatz 2), die Folgen des Verschuldens (Anwendbarkeit, keine Vergütung, Ersatzanspruch; § 589), die Bemessung der Vergütung bei Aufopferung, Beschädigung, Reparatur, Untergang der Frachtforderung und Kaufpreisvermutung (§ 590), die Beitragspflicht ohne Besatzung und Fahrgäste und der Beitragswert (§ 591), die Verteilung nach dem Verhältnis von Vergütung zu Beitragswerten samt Differenzanspruch, Differenzbeitrag und Haftungsgrenze (§ 592), das Schiffsgläubigerrecht (§ 593), das Pfandrecht an Treibstoff und Ladung mit Vorrang, Rang untereinander, Tag der Entstehung, Erlöschen nach einem Jahr, Erhalt durch Beschlagnahme, Ausübung durch den Reeder und Nichtauslieferung (§ 594) sowie Aufmachung der Dispache (§ 595). Beträge sind ganze Euro (Nat). Der Anteil wird als gesamte Vergütung · Beitragswert / Summe der Beitragswerte mit ganzzahliger Division berechnet; die Rundung nach unten ist eine Vereinfachung (die Summe der Anteile kann bis zu n-1 Euro unter der Vergütung liegen, ein Beispiel steht im Lauf), die Dispache rundet auf Cent. Mit Beitragswerten nach § 591 (Wert zuzüglich Vergütung) kann die Haftungsgrenze des § 592 Absatz 2 rechnerisch nur greifen, wenn der Wert des geretteten Gegenstands vom Beitragswert abweicht (etwa bei einer Frachtforderung, von der dem Verfrachter nur ein Teil verbleibt); dieser Fall ist als Eingabe modelliert. Gefahr, Anordnung, Vorsatz, Rettungszweck, Verschulden, Verkehrswerte, Vergütungsberechtigung, Eigentum des Beitragspflichtigen, Berichtigung oder Sicherstellung, Verschulden des Kapitäns, Anweisung des Reeders, Ort und Bestellung des Dispacheurs sind Eingaben oder Belege und werden nicht hergeleitet. Die Vermutungen in § 590 Absatz 2 Satz 2 und Absatz 4 werden als Gleichheit der eingegebenen Beträge geprüft, ihre Widerlegung wird nicht abgebildet. Die Frist des § 594 Absatz 3 läuft ab dem Havereifall (§ 594 Absatz 2 Satz 4, § 603 Absatz 3); die Verweisungen auf § 600 Absatz 2 (Beschlagnahme), §§ 368 und 495 Absatz 4 und § 585 Absatz 2 werden nur als Eingabe der Rechtsart beziehungsweise der Beschlagnahme abgebildet, deren Inhalt ist nicht Gegenstand dieses Pakets. Der Rang wird paarweise verglichen; die Verwertung der Pfandsache, die Höhe des Ersatzanspruchs nach § 589 Absatz 2 und die Bestellung des Dispacheurs im Einzelnen bleiben außer Betracht.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `hgb-general-average-sacrifice` | Der Kapitän lässt im Sturm Container über Bord werfen. | Die vorsätzliche Beschädigung oder Aufopferung ist Große Haverei · Die Schäden und Aufwendungen werden von den Beteiligten gemeinschaftlich getragen | 1 | 0 |
+| `hgb-general-average-expenses` | Der Kapitän läuft einen Nothafen an und lässt das Schiff schleppen. | Die Aufwendungen zur Errettung sind Große Haverei · Die Schäden und Aufwendungen werden von den Beteiligten gemeinschaftlich getragen | 1 | 0 |
+| `hgb-general-average-no-common-danger` | Das Schiff allein ist bedroht, die Ladung nicht. | — | 3 | 0 |
+| `hgb-general-average-not-ordered` | Ein Matrose wirft eigenmächtig Ladung über Bord. | — | 3 | 0 |
+| `hgb-general-average-not-intentional` | Die Ladung wird im Sturm unbeabsichtigt beschädigt. | — | 3 | 0 |
+| `hgb-general-average-ship-owner` | Die Reederei war beim Havereifall Eigentümerin des Schiffes. | Die Person ist Beteiligter der Großen Haverei | 0 | 0 |
+| `hgb-general-average-buyer-after-casualty` | Der Käufer erwirbt das Schiff erst nach dem Havereifall. | — | 1 | 0 |
+| `hgb-general-average-crew-member` | Ein Matrose verlangt, Beteiligter zu sein. | — | 1 | 0 |
+| `hgb-general-average-fault-participant` | Ein Brand entsteht durch Unachtsamkeit des Ladungsabsenders. | Das Verschulden schließt die Anwendung der Vorschriften über die Große Haverei nicht aus · Der schuldige Beteiligte kann für seinen Schaden keine Vergütung verlangen · Der schuldige Beteiligte ist den Beitragspflichtigen zum Ersatz verpflichtet | 0 | 0 |
+| `hgb-general-average-fault-third` | Ein fremdes Schiff verursacht durch einen Fehler die Gefahr. | Das Verschulden schließt die Anwendung der Vorschriften über die Große Haverei nicht aus | 2 | 0 |
+| `hgb-general-average-fault-no-average` | Der Beteiligte hat die Gefahr verschuldet, die Maßnahme war aber nicht vorsätzlich angeordnet. | — | 3 | 0 |
+| `hgb-general-average-sacrifice-value` | Ein aufgeopferter Container wird mit seinem Verkehrswert vergütet. | Die Aufopferung wird mit dem Verkehrswert bei Reiseende vergütet | 4 | 0 |
+| `hgb-general-average-sacrifice-wrong` | Für den aufgeopferten Container wird nur der Wertverlust verlangt. | — | 5 | 0 |
+| `hgb-general-average-damage` | Eine beschädigte Maschine verliert 30.000 an Wert. | Die Beschädigung wird nach dem Unterschied der Verkehrswerte vergütet | 4 | 0 |
+| `hgb-general-average-repair` | Die Maschine wurde repariert; die Reparatur kostete 29.000. | Die Reparaturkosten gelten als Wertverlust | 4 | 0 |
+| `hgb-general-average-freight` | Der Verfrachter schuldet wegen der Aufopferung 12.000 Fracht nicht. | Der Untergang der Frachtforderung wird mit dem nicht geschuldeten Betrag vergütet | 4 | 0 |
+| `hgb-general-average-purchase` | Die Maschine wurde unmittelbar vor der Reise gekauft; der Rechnungspreis gilt als Verkehrswert. | Die Beschädigung wird nach dem Unterschied der Verkehrswerte vergütet · Der Rechnungspreis gilt als Verkehrswert | 3 | 0 |
+| `hgb-general-average-cargo-contributor` | Der Ladungseigner trägt mit Wert und Vergütung bei. | Der Beteiligte hat einen Beitrag zu leisten · Der Beitrag bemisst sich nach dem Wert des Gegenstands in gemeinsamer Gefahr · Maßgeblich ist der Verkehrswert am Reiseende zuzüglich der Vergütung | 1 | 0 |
+| `hgb-general-average-crew-contributor` | Ein Besatzungsmitglied mit eigener Ladung soll beitragen. | Der Beitrag bemisst sich nach dem Wert des Gegenstands in gemeinsamer Gefahr · Maßgeblich ist der Verkehrswert am Reiseende zuzüglich der Vergütung | 2 | 0 |
+| `hgb-general-average-freight-contributor` | Der Verfrachter trägt mit der Bruttofracht bei. | Der Beteiligte hat einen Beitrag zu leisten · Der Beitrag bemisst sich nach dem Wert des Gegenstands in gemeinsamer Gefahr · Maßgeblich ist die Bruttofracht zuzüglich der Vergütung | 1 | 0 |
+| `hgb-general-average-distribution-claim` | Die aufgeopferte Ladung A verliert 100.000 und trägt nur 30.000 selbst. | Der Anteil bestimmt sich nach dem Verhältnis von Vergütung und Beitragswerten · Der Beteiligte hat Anspruch auf Vergütung in Höhe der Differenz | 2 | 0 |
+| `hgb-general-average-distribution-pay` | Die Reederei trägt 60.000 des Gesamtschadens von 100.000. | Der Anteil bestimmt sich nach dem Verhältnis von Vergütung und Beitragswerten · Der Beteiligte muss in Höhe der Differenz einen Beitrag zahlen | 2 | 0 |
+| `hgb-general-average-distribution-cap` | Der Beitrag der Frachtforderung wird auf den Wert des Geretteten begrenzt. | Der Anteil bestimmt sich nach dem Verhältnis von Vergütung und Beitragswerten · Der Beitrag ist auf den Wert des geretteten Gegenstands begrenzt | 2 | 0 |
+| `hgb-general-average-distribution-wrong-share` | Für Ladung A wird ein um einen Euro zu hoher Anteil verlangt. | Der Beteiligte hat Anspruch auf Vergütung in Höhe der Differenz | 3 | 0 |
+| `hgb-general-average-ship-lien` | Der Ladungseigner verlangt vom Gläubiger der Fracht den Beitrag mit Rechten am Schiff. | Der Vergütungsberechtigte hat die Rechte eines Schiffsgläubigers an dem Schiff | 3 | 0 |
+| `hgb-general-average-cargo-pledge` | Der Ladungseigner nimmt die Ladung des Beitragspflichtigen in Anspruch. | Der Vergütungsberechtigte hat ein Pfandrecht an Treibstoff und Ladung des Beitragspflichtigen · Das Pfandrecht wird für die Vergütungsberechtigten durch den Reeder ausgeübt · Auf die Geltendmachung am der Ladung sind die §§ 368 und 495 Absatz 4 entsprechend anzuwenden | 1 | 0 |
+| `hgb-general-average-ship-against-cargo-owner` | Der Beitrag soll gegen einen Ladungseigner an dem Schiff gesichert werden. | — | 4 | 0 |
+| `hgb-general-average-fuel-pledge-third-party` | Der Treibstoff gehört nicht dem Beitragspflichtigen. | — | 4 | 0 |
+| `hgb-general-average-average-over-older-pledge` | Das Havereipfandrecht trifft auf ein älteres Pfandrecht des Spediteurs. | Das Pfandrecht geht allen anderen Pfandrechten vor, auch früher entstandenen · Die Beitragsforderung gilt zum Zeitpunkt des Havereifalls als entstanden | 2 | 0 |
+| `hgb-general-average-later-average-first` | Das Havereipfandrecht trifft auf ein früher entstandenes Bergungspfandrecht. | Das Pfandrecht der später entstandenen Forderung geht vor · Die Beitragsforderung gilt zum Zeitpunkt des Havereifalls als entstanden | 2 | 0 |
+| `hgb-general-average-simultaneous-average` | Das Havereipfandrecht trifft auf ein am selben Tag entstandenes Bergungspfandrecht. | Pfandrechte gleichzeitig entstandener Forderungen sind gleichberechtigt · Die Beitragsforderung gilt zum Zeitpunkt des Havereifalls als entstanden | 2 | 0 |
+| `hgb-general-average-other-before-average` | Das andere Pfandrecht soll dem Havereipfandrecht vorgehen. | — | 4 | 0 |
+| `hgb-general-average-within-year` | Das Pfandrecht wird innerhalb des Jahres nach dem Havereifall geltend gemacht. | — | 2 | 0 |
+| `hgb-general-average-expired` | Ein Tag nach Ablauf des Jahres ist das Pfandrecht erloschen. | Das Pfandrecht ist ein Jahr nach Entstehung der Forderung erloschen | 1 | 0 |
+| `hgb-general-average-seizure-preserves` | Die Ladung wird rechtzeitig beschlagnahmt und später versteigert. | Die Beschlagnahme innerhalb der Frist erhält das Pfandrecht | 1 | 0 |
+| `hgb-general-average-seizure-too-late` | Die Beschlagnahme erfolgt erst nach Fristablauf. | Das Pfandrecht ist ein Jahr nach Entstehung der Forderung erloschen | 1 | 0 |
+| `hgb-general-average-delivered-unsettled` | Der Kapitän liefert die Ladung vor Zahlung der Beiträge auf Anweisung des Reeders aus. | Der Kapitän darf die Sachen vor Berichtigung oder Sicherstellung der Beiträge nicht ausliefern · Der Kapitän haftet für den durch sein Verschulden entstandenen Schaden · Die Haftung besteht auch bei Anweisung des Reeders | 0 | 0 |
+| `hgb-general-average-delivered-settled` | Die Beiträge sind sichergestellt, der Kapitän liefert aus. | — | 3 | 0 |
+| `hgb-general-average-not-delivered` | Der Kapitän behält die Ladung zurück. | Der Kapitän darf die Sachen vor Berichtigung oder Sicherstellung der Beiträge nicht ausliefern | 2 | 0 |
+| `hgb-general-average-delivered-without-instruction` | Der Kapitän liefert schuldhaft aus eigenem Entschluss aus. | Der Kapitän darf die Sachen vor Berichtigung oder Sicherstellung der Beiträge nicht ausliefern · Der Kapitän haftet für den durch sein Verschulden entstandenen Schaden | 1 | 0 |
+| `hgb-general-average-destination` | Ein Ladungseigner veranlasst die Dispache am Bestimmungsort. | Der Beteiligte darf die Aufmachung der Dispache am maßgeblichen Ort veranlassen · Der Reeder muss die Aufmachung der Dispache unverzüglich veranlassen · Der Reeder ist den Beteiligten für den Schaden aus der Unterlassung verantwortlich · Die Dispache wird durch einen Dispacheur aufgemacht · Der Beteiligte muss dem Dispacheur seine Urkunden zur Verfügung stellen | 0 | 0 |
+| `hgb-general-average-end-port` | Der Bestimmungsort wird nicht erreicht; die Reise endet in Bremerhaven. | Der Beteiligte darf die Aufmachung der Dispache am maßgeblichen Ort veranlassen · Der Reeder muss die Aufmachung der Dispache unverzüglich veranlassen · Der Reeder ist den Beteiligten für den Schaden aus der Unterlassung verantwortlich · Die Dispache wird durch einen Dispacheur aufgemacht · Der Beteiligte muss dem Dispacheur seine Urkunden zur Verfügung stellen | 0 | 0 |
+| `hgb-general-average-wrong-place` | Die Dispache soll am Sitz der Reederei aufgemacht werden. | Die Dispache wird durch einen Dispacheur aufgemacht · Der Beteiligte muss dem Dispacheur seine Urkunden zur Verfügung stellen | 3 | 0 |
+| `hgb-general-average-prompt-reeder` | Der Reeder veranlasst die Dispache unverzüglich. | Der Beteiligte darf die Aufmachung der Dispache am maßgeblichen Ort veranlassen · Der Reeder muss die Aufmachung der Dispache unverzüglich veranlassen · Die Dispache wird durch einen Dispacheur aufgemacht · Der Beteiligte muss dem Dispacheur seine Urkunden zur Verfügung stellen | 1 | 0 |
+| `hgb-general-average-private-expert` | Ein privater Gutachter ohne Bestellung soll die Dispache aufmachen. | Der Beteiligte darf die Aufmachung der Dispache am maßgeblichen Ort veranlassen · Der Reeder muss die Aufmachung der Dispache unverzüglich veranlassen · Der Reeder ist den Beteiligten für den Schaden aus der Unterlassung verantwortlich | 2 | 0 |
 
 ## Erstanmeldung, Statuswechsel und Änderungen einer OHG nach § 106 HGB
 
