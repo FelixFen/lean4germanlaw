@@ -1,0 +1,548 @@
+{
+  "schemaVersion": 1,
+  "id": "sabotage",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Sabotage",
+  "limits": [
+    "Wesentliche Bedeutung der Datenverarbeitung, Erheblichkeit der Störung, Fremdheit und Öffentlichkeit des Betriebs, Nachteilszufügungsabsicht, Vorsatz und Fahrlässigkeit sind Eingaben; die Auslegung dieser Begriffe wird nicht geprüft.",
+    "§ 303b Abs. 1 Nr. 1 verweist auf § 303a Abs. 1: dessen Tatbestand ist hier als eine Eingabe geführt (Paket data-offences); Abs. 5 ist nur als Eingabe 'Vorbereitung im Sinne des § 202c' geführt, der Tatbestand des § 202c gehört nicht zum Paket.",
+    "Die Regelwirkung der Regelbeispiele nach § 303b Abs. 4 und § 316b Abs. 3 kann durch eine Eingabe widerlegt werden; Strafzumessung im Einzelfall, Konkurrenzen und das Strafantragserfordernis (§ 303c) sind nicht geführt. Bei § 316b ist 'verhindert oder stört' als eine Eingabepaarung, bei § 317 'verhindert oder gefährdet' geführt; Gefährdungsgrad wird nicht geprüft.",
+    "Fahrlässigkeit nach § 317 Abs. 3 ist als Eingabe geführt (Sorgfaltspflichtverletzung, Vorhersehbarkeit); beim Versuch wird Vorsatz vorausgesetzt."
+  ],
+  "sections": [
+    {
+      "paragraph": "303b",
+      "xmlDocumentId": "BJNR001270871BJNE056703377",
+      "sha256": "f68da98511d997d996e14fcc7cf48d7f77fad5fc19532b8d2fafd0369e09f3ff",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.303b.1.1.significant-disruption",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine Datenverarbeitung, die für einen anderen von wesentlicher Bedeutung ist, dadurch erheblich stört, dass er",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sabotage.sabotageRange",
+            "GermanLegalLean.StGB.Sabotage.Incident.base",
+            "GermanLegalLean.StGB.Sabotage.Incident.acts",
+            "GermanLegalLean.StGB.Sabotage.Incident.sabotage",
+            "GermanLegalLean.StGB.Sabotage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sabotage.Examples.sabotage_needs_essential_processing_significant_disruption_and_an_act"
+          ],
+          "caseIds": [
+            "stgb-303b-nr1",
+            "stgb-303b-nr2-flood",
+            "stgb-303b-nr2-no-intent",
+            "stgb-303b-nr3-pc",
+            "stgb-303b-not-essential",
+            "stgb-303b-2-own-business"
+          ],
+          "premises": [
+            "Wesentliche Bedeutung, Erheblichkeit, Fremdheit des Betriebs, Öffentlichkeit des Betriebs, Absicht, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.303b.1.1.1.data-alteration",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "eine Tat nach § 303a Abs. 1 begeht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sabotage.Incident.viaNr1",
+            "GermanLegalLean.StGB.Sabotage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sabotage.Examples.sabotage_needs_essential_processing_significant_disruption_and_an_act",
+            "GermanLegalLean.StGB.Sabotage.Examples.input_counts_only_with_intent_to_harm"
+          ],
+          "caseIds": [
+            "stgb-303b-nr1",
+            "stgb-303b-nr2-flood"
+          ],
+          "premises": [
+            "Wesentliche Bedeutung, Erheblichkeit, Fremdheit des Betriebs, Öffentlichkeit des Betriebs, Absicht, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.303b.1.1.2.harmful-input",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Daten (§ 202a Abs. 2) in der Absicht, einem anderen Nachteil zuzufügen, eingibt oder übermittelt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sabotage.Incident.harmfulInput",
+            "GermanLegalLean.StGB.Sabotage.Incident.viaNr2",
+            "GermanLegalLean.StGB.Sabotage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sabotage.Examples.input_counts_only_with_intent_to_harm"
+          ],
+          "caseIds": [
+            "stgb-303b-nr2-flood",
+            "stgb-303b-nr2-no-intent"
+          ],
+          "premises": [
+            "Wesentliche Bedeutung, Erheblichkeit, Fremdheit des Betriebs, Öffentlichkeit des Betriebs, Absicht, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.303b.1.1.3.hardware-attack",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "eine Datenverarbeitungsanlage oder einen Datenträger zerstört, beschädigt, unbrauchbar macht, beseitigt oder verändert",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sabotage.Incident.viaNr3",
+            "GermanLegalLean.StGB.Sabotage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sabotage.Examples.input_counts_only_with_intent_to_harm"
+          ],
+          "caseIds": [
+            "stgb-303b-nr3-pc",
+            "stgb-303b-2-company"
+          ],
+          "premises": [
+            "Wesentliche Bedeutung, Erheblichkeit, Fremdheit des Betriebs, Öffentlichkeit des Betriebs, Absicht, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.303b.2.1.foreign-operation",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Handelt es sich um eine Datenverarbeitung, die für einen fremden Betrieb, ein fremdes Unternehmen oder eine Behörde von wesentlicher Bedeutung ist, ist die Strafe Freiheitsstrafe bis zu fünf Jahren oder Geldstrafe.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sabotage.businessRange",
+            "GermanLegalLean.StGB.Sabotage.Incident.foreignOperation",
+            "GermanLegalLean.StGB.Sabotage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sabotage.Examples.foreign_operation_and_regular_example_raise_the_range"
+          ],
+          "caseIds": [
+            "stgb-303b-2-company",
+            "stgb-303b-2-own-business",
+            "stgb-303b-nr3-pc"
+          ],
+          "premises": [
+            "Wesentliche Bedeutung, Erheblichkeit, Fremdheit des Betriebs, Öffentlichkeit des Betriebs, Absicht, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.303b.3.1.attempt",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sabotage.Incident.attempt303b",
+            "GermanLegalLean.StGB.Sabotage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sabotage.Examples.sabotage_needs_essential_processing_significant_disruption_and_an_act"
+          ],
+          "caseIds": [
+            "stgb-303b-3-attempt",
+            "stgb-303b-nr3-pc"
+          ],
+          "premises": [
+            "Wesentliche Bedeutung, Erheblichkeit, Fremdheit des Betriebs, Öffentlichkeit des Betriebs, Absicht, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.303b.4.1.serious-case",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen des Absatzes 2 ist die Strafe Freiheitsstrafe von sechs Monaten bis zu zehn Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sabotage.seriousRange",
+            "GermanLegalLean.StGB.Sabotage.Incident.serious303b",
+            "GermanLegalLean.StGB.Sabotage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sabotage.Examples.foreign_operation_and_regular_example_raise_the_range"
+          ],
+          "caseIds": [
+            "stgb-303b-4-loss",
+            "stgb-303b-4-gang",
+            "stgb-303b-4-supply",
+            "stgb-303b-4-plain"
+          ],
+          "premises": [
+            "Wesentliche Bedeutung, Erheblichkeit, Fremdheit des Betriebs, Öffentlichkeit des Betriebs, Absicht, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.303b.4.2.regular-examples",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein besonders schwerer Fall liegt in der Regel vor, wenn der Täter",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sabotage.Incident.serious303b",
+            "GermanLegalLean.StGB.Sabotage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sabotage.Examples.foreign_operation_and_regular_example_raise_the_range"
+          ],
+          "caseIds": [
+            "stgb-303b-4-loss",
+            "stgb-303b-4-plain"
+          ],
+          "premises": [
+            "Wesentliche Bedeutung, Erheblichkeit, Fremdheit des Betriebs, Öffentlichkeit des Betriebs, Absicht, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.303b.4.2.1.large-loss",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "einen Vermögensverlust großen Ausmaßes herbeiführt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sabotage.Incident.largeLossExample",
+            "GermanLegalLean.StGB.Sabotage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sabotage.Examples.foreign_operation_and_regular_example_raise_the_range"
+          ],
+          "caseIds": [
+            "stgb-303b-4-loss",
+            "stgb-303b-4-plain"
+          ],
+          "premises": [
+            "Wesentliche Bedeutung, Erheblichkeit, Fremdheit des Betriebs, Öffentlichkeit des Betriebs, Absicht, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.303b.4.2.2.commercial-or-gang",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "gewerbsmäßig oder als Mitglied einer Bande handelt, die sich zur fortgesetzten Begehung von Computersabotage verbunden hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sabotage.Incident.gangExample",
+            "GermanLegalLean.StGB.Sabotage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sabotage.Examples.foreign_operation_and_regular_example_raise_the_range"
+          ],
+          "caseIds": [
+            "stgb-303b-4-gang",
+            "stgb-303b-4-plain"
+          ],
+          "premises": [
+            "Wesentliche Bedeutung, Erheblichkeit, Fremdheit des Betriebs, Öffentlichkeit des Betriebs, Absicht, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.303b.4.2.3.supply-or-security",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": 3,
+          "excerpt": "durch die Tat die Versorgung der Bevölkerung mit lebenswichtigen Gütern oder Dienstleistungen oder die Sicherheit der Bundesrepublik Deutschland beeinträchtigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sabotage.Incident.supplyExample",
+            "GermanLegalLean.StGB.Sabotage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sabotage.Examples.foreign_operation_and_regular_example_raise_the_range"
+          ],
+          "caseIds": [
+            "stgb-303b-4-supply",
+            "stgb-303b-4-plain"
+          ],
+          "premises": [
+            "Wesentliche Bedeutung, Erheblichkeit, Fremdheit des Betriebs, Öffentlichkeit des Betriebs, Absicht, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.303b.5.1.preparation-as-202c",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Vorbereitung einer Straftat nach Absatz 1 gilt § 202c entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sabotage.Incident.prep303b",
+            "GermanLegalLean.StGB.Sabotage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sabotage.Examples.sabotage_needs_essential_processing_significant_disruption_and_an_act"
+          ],
+          "caseIds": [
+            "stgb-303b-5-preparation"
+          ],
+          "premises": [
+            "Wesentliche Bedeutung, Erheblichkeit, Fremdheit des Betriebs, Öffentlichkeit des Betriebs, Absicht, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "316b",
+      "xmlDocumentId": "BJNR001270871BJNE053104307",
+      "sha256": "a503b1b3252f77ce5bfd79b539fe22795ac7b44122e43bb19b9f21276a870afe",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.316b.1.1.disruption",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "dadurch verhindert oder stört, daß er eine dem Betrieb dienende Sache zerstört, beschädigt, beseitigt, verändert oder unbrauchbar macht oder die für den Betrieb bestimmte elektrische Kraft entzieht, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sabotage.publicOperationRange",
+            "GermanLegalLean.StGB.Sabotage.Incident.disruptive",
+            "GermanLegalLean.StGB.Sabotage.Incident.publicDisruption",
+            "GermanLegalLean.StGB.Sabotage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sabotage.Examples.public_operation_needs_a_public_kind_of_enterprise"
+          ],
+          "caseIds": [
+            "stgb-316b-water",
+            "stgb-316b-transport",
+            "stgb-316b-order",
+            "stgb-316b-not-public"
+          ],
+          "premises": [
+            "Wesentliche Bedeutung, Erheblichkeit, Fremdheit des Betriebs, Öffentlichkeit des Betriebs, Absicht, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.316b.1.1.1.postal-or-transport",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "von Unternehmen oder Anlagen, die der öffentlichen Versorgung mit Postdienstleistungen oder dem öffentlichen Verkehr dienen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sabotage.Incident.publicOperation",
+            "GermanLegalLean.StGB.Sabotage.Incident.viaTransport",
+            "GermanLegalLean.StGB.Sabotage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sabotage.Examples.public_operation_needs_a_public_kind_of_enterprise"
+          ],
+          "caseIds": [
+            "stgb-316b-transport",
+            "stgb-316b-not-public"
+          ],
+          "premises": [
+            "Wesentliche Bedeutung, Erheblichkeit, Fremdheit des Betriebs, Öffentlichkeit des Betriebs, Absicht, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.316b.1.1.2.utility-supply",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "einer der öffentlichen Versorgung mit Wasser, Licht, Wärme oder Kraft dienenden Anlage oder eines für die Versorgung der Bevölkerung lebenswichtigen Unternehmens",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sabotage.Incident.publicOperation",
+            "GermanLegalLean.StGB.Sabotage.Incident.viaUtility",
+            "GermanLegalLean.StGB.Sabotage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sabotage.Examples.public_operation_needs_a_public_kind_of_enterprise"
+          ],
+          "caseIds": [
+            "stgb-316b-water"
+          ],
+          "premises": [
+            "Wesentliche Bedeutung, Erheblichkeit, Fremdheit des Betriebs, Öffentlichkeit des Betriebs, Absicht, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.316b.1.1.3.public-order",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "einer der öffentlichen Ordnung oder Sicherheit dienenden Einrichtung oder Anlage",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sabotage.Incident.publicOperation",
+            "GermanLegalLean.StGB.Sabotage.Incident.viaOrder",
+            "GermanLegalLean.StGB.Sabotage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sabotage.Examples.public_operation_needs_a_public_kind_of_enterprise"
+          ],
+          "caseIds": [
+            "stgb-316b-order"
+          ],
+          "premises": [
+            "Wesentliche Bedeutung, Erheblichkeit, Fremdheit des Betriebs, Öffentlichkeit des Betriebs, Absicht, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.316b.2.1.attempt",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sabotage.Incident.attempt316b",
+            "GermanLegalLean.StGB.Sabotage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sabotage.Examples.public_operation_needs_a_public_kind_of_enterprise"
+          ],
+          "caseIds": [
+            "stgb-316b-2-attempt",
+            "stgb-316b-water"
+          ],
+          "premises": [
+            "Wesentliche Bedeutung, Erheblichkeit, Fremdheit des Betriebs, Öffentlichkeit des Betriebs, Absicht, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.316b.3.1.serious-case",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen ist die Strafe Freiheitsstrafe von sechs Monaten bis zu zehn Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sabotage.seriousRange",
+            "GermanLegalLean.StGB.Sabotage.Incident.serious316b",
+            "GermanLegalLean.StGB.Sabotage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sabotage.Examples.public_operation_needs_a_public_kind_of_enterprise"
+          ],
+          "caseIds": [
+            "stgb-316b-3-serious",
+            "stgb-316b-3-plain"
+          ],
+          "premises": [
+            "Wesentliche Bedeutung, Erheblichkeit, Fremdheit des Betriebs, Öffentlichkeit des Betriebs, Absicht, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.316b.3.2.regular-example",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein besonders schwerer Fall liegt in der Regel vor, wenn der Täter durch die Tat die Versorgung der Bevölkerung mit lebenswichtigen Gütern, insbesondere mit Wasser, Licht, Wärme oder Kraft, beeinträchtigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sabotage.Incident.serious316b",
+            "GermanLegalLean.StGB.Sabotage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sabotage.Examples.public_operation_needs_a_public_kind_of_enterprise"
+          ],
+          "caseIds": [
+            "stgb-316b-3-serious",
+            "stgb-316b-3-plain"
+          ],
+          "premises": [
+            "Wesentliche Bedeutung, Erheblichkeit, Fremdheit des Betriebs, Öffentlichkeit des Betriebs, Absicht, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "317",
+      "xmlDocumentId": "BJNR001270871BJNE053303307",
+      "sha256": "6241346b4c88186e3d532ec93463a25cde0115675cf7b2160c852a042304a06c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.317.1.1.telecom-disruption",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer den Betrieb einer öffentlichen Zwecken dienenden Telekommunikationsanlage dadurch verhindert oder gefährdet, daß er eine dem Betrieb dienende Sache zerstört, beschädigt, beseitigt, verändert oder unbrauchbar macht oder die für den Betrieb bestimmte elektrische Kraft entzieht, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sabotage.telecomRange",
+            "GermanLegalLean.StGB.Sabotage.Incident.telecom",
+            "GermanLegalLean.StGB.Sabotage.Incident.telecomIntentional",
+            "GermanLegalLean.StGB.Sabotage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sabotage.Examples.telecom_disruption_is_punishable_even_when_negligent"
+          ],
+          "caseIds": [
+            "stgb-317-cable",
+            "stgb-317-negligent",
+            "stgb-317-private"
+          ],
+          "premises": [
+            "Wesentliche Bedeutung, Erheblichkeit, Fremdheit des Betriebs, Öffentlichkeit des Betriebs, Absicht, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.317.2.1.attempt",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sabotage.Incident.telecomAttempt",
+            "GermanLegalLean.StGB.Sabotage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sabotage.Examples.telecom_disruption_is_punishable_even_when_negligent"
+          ],
+          "caseIds": [
+            "stgb-317-attempt",
+            "stgb-317-cable"
+          ],
+          "premises": [
+            "Wesentliche Bedeutung, Erheblichkeit, Fremdheit des Betriebs, Öffentlichkeit des Betriebs, Absicht, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.317.3.1.negligence",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer die Tat fahrlässig begeht, wird mit Freiheitsstrafe bis zu einem Jahr oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sabotage.negligentRange",
+            "GermanLegalLean.StGB.Sabotage.Incident.telecomNegligent",
+            "GermanLegalLean.StGB.Sabotage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sabotage.Examples.telecom_disruption_is_punishable_even_when_negligent"
+          ],
+          "caseIds": [
+            "stgb-317-negligent",
+            "stgb-317-cable"
+          ],
+          "premises": [
+            "Wesentliche Bedeutung, Erheblichkeit, Fremdheit des Betriebs, Öffentlichkeit des Betriebs, Absicht, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

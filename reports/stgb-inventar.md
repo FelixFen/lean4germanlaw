@@ -36,7 +36,7 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 | `020240` | Insolvenzstraftaten | 5 | 5 | 0 | 0 |
 | `020250` | Strafbarer Eigennutz | 14 | 4 | 0 | 10 |
 | `020260` | Straftaten gegen den Wettbewerb | 6 | 0 | 0 | 6 |
-| `020270` | Sachbeschädigung | 7 | 2 | 1 | 4 |
-| `020280` | Gemeingefährliche Straftaten | 37 | 10 | 1 | 26 |
+| `020270` | Sachbeschädigung | 7 | 3 | 1 | 3 |
+| `020280` | Gemeingefährliche Straftaten | 37 | 12 | 1 | 24 |
 | `020290` | Straftaten gegen die Umwelt | 13 | 0 | 0 | 13 |
 | `020300` | Straftaten im Amt | 25 | 0 | 5 | 20 |

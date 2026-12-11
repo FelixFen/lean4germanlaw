@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-166 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 592 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 114 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 114 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+169 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 614 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 117 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 117 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 335 Beweisterme und 766 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 733 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 340 Beweisterme und 799 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 757 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 487 der 592 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 505 der 614 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 77 | 63 |
-| 2 · Besonderer Teil | 406 | 89 | 317 |
+| 2 · Besonderer Teil | 406 | 92 | 314 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
 
@@ -1521,6 +1521,50 @@ Für 487 der 592 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-251-not-negligent` | Das Opfer stirbt Tage später an einem nicht vorhersehbaren Herzfehler. | Raub: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 4 | 0 |
 | `stgb-252-retention` | Der Ladendieb schlägt den Detektiv nieder, um die Beute zu behalten. | Räuberischer Diebstahl, gleich einem Räuber zu bestrafen: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 4 | 0 |
 | `stgb-252-no-retention-intent` | Der gestellte Dieb schlägt aus Wut zu, die Beute lässt er fallen. | — | 5 | 0 |
+
+## Computersabotage, Störung öffentlicher Betriebe und Störung von Telekommunikationsanlagen nach §§ 303b, 316b, 317 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/sabotage.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Sabotage.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 303b | 12 | 10 | 0 | 0 | als vollständig ausgewiesen |
+| § 316b | 7 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 317 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Wesentliche Bedeutung der Datenverarbeitung, Erheblichkeit der Störung, Fremdheit und Öffentlichkeit des Betriebs, Nachteilszufügungsabsicht, Vorsatz und Fahrlässigkeit sind Eingaben; die Auslegung dieser Begriffe wird nicht geprüft.
+- § 303b Abs. 1 Nr. 1 verweist auf § 303a Abs. 1: dessen Tatbestand ist hier als eine Eingabe geführt (Paket data-offences); Abs. 5 ist nur als Eingabe 'Vorbereitung im Sinne des § 202c' geführt, der Tatbestand des § 202c gehört nicht zum Paket.
+- Die Regelwirkung der Regelbeispiele nach § 303b Abs. 4 und § 316b Abs. 3 kann durch eine Eingabe widerlegt werden; Strafzumessung im Einzelfall, Konkurrenzen und das Strafantragserfordernis (§ 303c) sind nicht geführt. Bei § 316b ist 'verhindert oder stört' als eine Eingabepaarung, bei § 317 'verhindert oder gefährdet' geführt; Gefährdungsgrad wird nicht geprüft.
+- Fahrlässigkeit nach § 317 Abs. 3 ist als Eingabe geführt (Sorgfaltspflichtverletzung, Vorhersehbarkeit); beim Versuch wird Vorsatz vorausgesetzt.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-303b-nr1` | Jonas Wehr löscht rechtswidrig die Auftragsdatenbank, auf die ein Zulieferer angewiesen ist; der Betrieb steht still. | Computersabotage: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Computersabotage durch eine Tat nach § 303a Abs. 1 | 18 | 0 |
+| `stgb-303b-nr2-flood` | Mira Falk überflutet den Shop eines Konkurrenten mit Anfragen, um ihm zu schaden. | Computersabotage: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Computersabotage durch Eingabe oder Übermittlung von Daten in Nachteilszufügungsabsicht | 18 | 0 |
+| `stgb-303b-nr2-no-intent` | Mira Falk spielt versehentlich fehlerhafte Daten ein, ohne jemandem schaden zu wollen. | — | 20 | 0 |
+| `stgb-303b-nr3-pc` | Tom Reuter zerschlägt den Rechner seines Nachbarn, der darauf seine Heimarbeit erledigt. | Computersabotage: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Computersabotage durch Angriff auf Datenverarbeitungsanlage oder Datenträger | 18 | 0 |
+| `stgb-303b-not-essential` | Jonas Wehr löscht Spieldaten auf dem Rechner eines Bekannten; die Datenverarbeitung ist für ihn ohne wesentliche Bedeutung. | — | 20 | 0 |
+| `stgb-303b-2-company` | Eva Lang zerstört den Server eines fremden Unternehmens. | Computersabotage: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Computersabotage durch Angriff auf Datenverarbeitungsanlage oder Datenträger · Computersabotage gegen fremden Betrieb, fremdes Unternehmen oder Behörde: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 17 | 0 |
+| `stgb-303b-2-own-business` | Tom Reuter legt die Bestellsoftware seiner eigenen Firma lahm, auf die ein Kunde angewiesen ist; ein fremder Betrieb ist nicht betroffen. | Computersabotage: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Computersabotage durch Angriff auf Datenverarbeitungsanlage oder Datenträger | 18 | 0 |
+| `stgb-303b-3-attempt` | Der Angriff auf den Server eines Unternehmens scheitert an der Firewall. | Der Versuch der Computersabotage ist strafbar | 19 | 0 |
+| `stgb-303b-4-loss` | Eva Lang legt das Rechenzentrum eines fremden Unternehmens lahm; der Vermögensverlust ist gewaltig. | Computersabotage: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Computersabotage durch Angriff auf Datenverarbeitungsanlage oder Datenträger · Computersabotage gegen fremden Betrieb, fremdes Unternehmen oder Behörde: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall der Computersabotage: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Regelbeispiel: Vermögensverlust großen Ausmaßes | 15 | 0 |
+| `stgb-303b-4-gang` | Eine Bande legt gewerbsmäßig fremde Unternehmen mit Erpressungssoftware lahm. | Computersabotage: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Computersabotage durch Angriff auf Datenverarbeitungsanlage oder Datenträger · Computersabotage gegen fremden Betrieb, fremdes Unternehmen oder Behörde: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall der Computersabotage: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Regelbeispiel: gewerbsmäßig oder als Mitglied einer Bande | 15 | 0 |
+| `stgb-303b-4-supply` | Der Angriff auf das Rechenzentrum eines Versorgers lässt die Versorgung der Bevölkerung ausfallen. | Computersabotage: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Computersabotage durch Angriff auf Datenverarbeitungsanlage oder Datenträger · Computersabotage gegen fremden Betrieb, fremdes Unternehmen oder Behörde: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall der Computersabotage: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Regelbeispiel: Beeinträchtigung der Versorgung oder der Sicherheit | 15 | 0 |
+| `stgb-303b-4-plain` | Eva Lang zerstört den Server eines fremden Unternehmens; es entsteht kein Regelbeispiel. | Computersabotage: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Computersabotage durch Angriff auf Datenverarbeitungsanlage oder Datenträger · Computersabotage gegen fremden Betrieb, fremdes Unternehmen oder Behörde: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 17 | 0 |
+| `stgb-303b-5-preparation` | Jonas Wehr beschafft ein Programm zur Computersabotage. | Vorbereitung nach § 202c (Strafrahmen dort geregelt) | 19 | 0 |
+| `stgb-316b-water` | Paul Bender zerstört eine Pumpe des Wasserwerks; die Versorgung steht. | Störung öffentlicher Betriebe: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Betrieb einer Versorgungsanlage oder eines lebenswichtigen Unternehmens | 18 | 0 |
+| `stgb-316b-transport` | Sven Kurz stiehlt Fahrleitungskupfer der Bahn und stört den Verkehr. | Störung öffentlicher Betriebe: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Betrieb der öffentlichen Post oder des öffentlichen Verkehrs | 18 | 0 |
+| `stgb-316b-order` | Der Täter zerstört die Funkanlage einer Feuerwehrleitstelle. | Störung öffentlicher Betriebe: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Betrieb einer Einrichtung der öffentlichen Ordnung oder Sicherheit | 18 | 0 |
+| `stgb-316b-not-public` | Sven Kurz stiehlt Kabel am Werksbus einer Fabrik; es ist kein öffentlicher Verkehr betroffen. | — | 20 | 0 |
+| `stgb-316b-2-attempt` | Der Anschlag auf die Pumpe scheitert, bevor der Betrieb gestört wird. | Der Versuch der Störung öffentlicher Betriebe ist strafbar | 19 | 0 |
+| `stgb-316b-3-serious` | Pauls Anschlag lässt die Wasserversorgung der Stadt ausfallen. | Störung öffentlicher Betriebe: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Betrieb einer Versorgungsanlage oder eines lebenswichtigen Unternehmens · Besonders schwerer Fall der Störung öffentlicher Betriebe: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 17 | 0 |
+| `stgb-316b-3-plain` | Nur die Verbindung eines Industriebetriebs mit der Bahn ist eine Stunde gestört; die Versorgung ist nicht betroffen. | Störung öffentlicher Betriebe: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Betrieb der öffentlichen Post oder des öffentlichen Verkehrs | 18 | 0 |
+| `stgb-317-cable` | Uwe Haas kappt vorsätzlich ein Kabel des Telefonnetzes; der Betrieb fällt aus. | Störung von Telekommunikationsanlagen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 19 | 0 |
+| `stgb-317-negligent` | Ein Baggerfahrer kappt fahrlässig ein Telefonkabel. | Fahrlässige Störung von Telekommunikationsanlagen: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 19 | 0 |
+| `stgb-317-private` | Uwe Haas kappt die hauseigene Nebenstellenanlage einer Firma, die nicht öffentlichen Zwecken dient. | — | 20 | 0 |
+| `stgb-317-attempt` | Uwe Haas wird beim Ansetzen der Zange gestört, das Kabel bleibt unversehrt. | Der Versuch der Störung von Telekommunikationsanlagen ist strafbar | 19 | 0 |
 
 ## Notwehr und Notstand nach §§ 32–35 StGB
 

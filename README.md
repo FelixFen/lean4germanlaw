@@ -67,6 +67,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§ 266a** Vorenthalten und Veruntreuen von Arbeitsentgelt (Arbeitnehmer- und Arbeitgeberbeiträge, sonstige Lohnteile, besonders schwerer Fall, Absehen von Strafe)
 - **§§ 265, 265b** Versicherungsmissbrauch (subsidiär zu § 263, Versuch) und Kreditbetrug mit tätiger Reue und Begriffsbestimmungen
 - **§§ 201–203** Verletzung der Vertraulichkeit des Wortes, des Briefgeheimnisses und von Privatgeheimnissen (Berufsgeheimnisträger, mitwirkende Personen, Qualifikation)
+- **§§ 303b, 316b, 317** Computersabotage, Störung öffentlicher Betriebe und von Telekommunikationsanlagen mit Versuch, besonders schweren Fällen und Fahrlässigkeit
 - **§ 323c** Unterlassene Hilfeleistung mit eigener Gefahr und anderen wichtigen Pflichten als Grenzen, Behinderung von Helfern
 - **§§ 77, 77b, 77d** Strafantrag: Antragsfrist von drei Monaten mit Verschiebung über Wochenende und Feiertage, gesonderte Fristen, Rücknahme
 - **§§ 79–79b** Vollstreckungsverjährung: Fristen nach Strafart und -höhe, lebenslang unverjährbar, zugleich verhängte Strafen, Ruhen und Verlängerung um die Hälfte
