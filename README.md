@@ -70,6 +70,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 303b, 316b, 317** Computersabotage, Störung öffentlicher Betriebe und von Telekommunikationsanlagen mit Versuch, besonders schweren Fällen und Fahrlässigkeit
 - **§§ 324–326** Gewässer-, Boden- und Luftverunreinigung sowie unerlaubter Umgang mit Abfällen (Befugnis, Versuch, Fahrlässigkeit, Minimalklausel)
 - **§§ 124–126** schwerer Hausfriedensbruch, Landfriedensbruch mit besonders schweren Fällen und Störung des öffentlichen Friedens durch Androhung von Straftaten
+- **§§ 327–330a** unerlaubtes Betreiben von Anlagen, Umgang mit radioaktiven und gefährlichen Stoffen, Gefährdung schutzbedürftiger Gebiete, besonders schwerer Fall und schwere Gefährdung durch Freisetzen von Giften
 - **§ 323c** Unterlassene Hilfeleistung mit eigener Gefahr und anderen wichtigen Pflichten als Grenzen, Behinderung von Helfern
 - **§§ 77, 77b, 77d** Strafantrag: Antragsfrist von drei Monaten mit Verschiebung über Wochenende und Feiertage, gesonderte Fristen, Rücknahme
 - **§§ 79–79b** Vollstreckungsverjährung: Fristen nach Strafart und -höhe, lebenslang unverjährbar, zugleich verhängte Strafen, Ruhen und Verlängerung um die Hälfte

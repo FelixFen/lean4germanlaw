@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-177 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 664 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 123 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 123 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+182 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 701 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 125 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 125 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 351 Beweisterme und 874 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 811 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 357 Beweisterme und 943 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 857 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 552 der 664 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 589 der 701 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 77 | 63 |
-| 2 · Besonderer Teil | 406 | 100 | 306 |
+| 2 · Besonderer Teil | 406 | 105 | 301 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
 
@@ -490,6 +490,73 @@ Für 552 der 664 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-79-3-1-long-prison` | Zwölf Jahre Freiheitsstrafe. | Die Vollstreckungsverjährung endet mit Ablauf des 2040-01-14 | 2 | 0 |
 | `stgb-79-3-2-prison` | Acht Jahre Freiheitsstrafe. | Die Vollstreckungsverjährung endet mit Ablauf des 2035-01-14 | 2 | 0 |
 | `stgb-79-3-4-fine` | Geldstrafe von 90 Tagessätzen. | Die Vollstreckungsverjährung endet mit Ablauf des 2025-05-03 | 2 | 0 |
+
+## Umweltstraftaten, zweiter Teil: Anlagen, radioaktive und gefährliche Stoffe, Schutzgebiete, besonders schwere Fälle und Freisetzen von Giften nach §§ 327 bis 330a StGB
+
+[Quellenzuordnung](../sources/stgb-packages/environmental-offences-2.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/EnvironmentalOffencesTwo.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 327 | 5 | 5 | 0 | 0 | Teilinventar |
+| § 328 | 6 | 6 | 0 | 0 | Teilinventar |
+| § 329 | 10 | 10 | 0 | 0 | Teilinventar |
+| § 330 | 11 | 11 | 0 | 0 | als vollständig ausgewiesen |
+| § 330a | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert sind jeweils die Hauptsätze: § 327 Abs. 1 bis 3 (Abs. 1 Nr. 1 und 2 und Abs. 2 Satz 1 Nr. 1 bis 4 als Code der Anlagenart, ohne eigene Nummer-Aussagen), § 328 Abs. 1 bis 6 (die Nr. 1 und 2 des Abs. 1, Nr. 1 bis 4 des Abs. 2 und Nr. 1 und 2 des Abs. 3 als Codes; die einzelnen Handlungsformen sind zu einer Eingabe zusammengefasst), § 329 Abs. 1 bis 6 (Nr. 1 bis 3 des Abs. 2, Nr. 1 bis 8 des Abs. 3 und Nr. 1 und 2 des Abs. 4 als Codes), § 330 Abs. 1 bis 3 und § 330a Abs. 1 bis 5. Übersprungen sind die Einzel-Nummern der §§ 327 bis 329, weshalb diese Paragraphen nicht vollständig sind; unbenannte besonders schwere Fälle nach § 330 Abs. 1 Satz 1 gehen als Eingabe in das Modell ein.
+- „Ohne die erforderliche Genehmigung“, „entgegen einer vollziehbaren Untersagung“, die Verletzung verwaltungsrechtlicher Pflichten, Anlagenart, Eignung zur Schädigung, Gefährdung, bedeutende Folge, Gewinnsucht, Gefahr und Tod, minder schwerer Fall und die Verschuldensformen (Vorsatz, Fahrlässigkeit, Leichtfertigkeit) sind Eingaben und werden nicht hergeleitet. Die Begriffe der Fachgesetze (Kernenergie, Immissionsschutz, Abfall, Wasser, Naturschutz) werden nicht definiert; § 330 Abs. 1 Satz 2 bezieht sich auf das Grunddelikt der §§ 324 bis 329 nur als Eingabe, ohne die Tatbestände dieses Pakets oder des Pakets zu §§ 324 bis 326 zu prüfen.
+- Die Regelbeispiele des § 330 Abs. 1 Satz 2 werden als Indiz modelliert: ohne Grunddelikt entsteht kein besonders schwerer Fall; eine Widerlegung der Indizwirkung oder ein unbenannter schwerer Fall sind Eingaben. § 330 Abs. 2 tritt zurück, wenn § 330a Abs. 1 bis 3 greift (Eingabe). Der Versuch nach § 328 Abs. 4 schließt Abs. 2 Nr. 4 aus (Abs. 6). Die Strafrahmen stehen als Strafrahmen-Text in den Feststellungen; „nicht unter drei Jahren“ wird als drei bis fünfzehn Jahre abgebildet.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-327-nuclear-no-permit` | Kern betreibt ohne Genehmigung eine kerntechnische Anlage. | Unerlaubtes Betreiben kerntechnischer Anlagen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 4 | 0 |
+| `stgb-327-permit` | Kern betreibt die kerntechnische Anlage mit der erforderlichen Genehmigung. | — | 5 | 0 |
+| `stgb-327-listed-plant` | Kern betreibt ohne Genehmigung eine Abfallentsorgungsanlage. | Unerlaubtes Betreiben genehmigungsbedürftiger Anlagen: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 4 | 0 |
+| `stgb-327-ban-enforceable` | Kern betreibt eine genehmigte Anlage weiter, obwohl der Betrieb vollziehbar untersagt ist. | Unerlaubtes Betreiben genehmigungsbedürftiger Anlagen: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 4 | 0 |
+| `stgb-327-ban-not-enforceable` | Kern betreibt die genehmigte Anlage weiter; die Untersagung ist nicht vollziehbar. | — | 5 | 0 |
+| `stgb-327-eu-plant` | Kern betreibt ohne Genehmigung eine Anlage mit gefährlichen Stoffen in Polen, die Leib und Leben außerhalb gefährdet. | Unerlaubtes Betreiben einer Anlage in einem anderen Mitgliedstaat: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 4 | 0 |
+| `stgb-327-negligent-nuclear` | Kern ändert aus Unachtsamkeit eine kerntechnische Anlage wesentlich ohne Genehmigung. | Fahrlässige Tat nach Abs. 1: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 4 | 0 |
+| `stgb-327-negligent-listed` | Kern betreibt fahrlässig ohne Genehmigung eine Abwasserbehandlungsanlage. | Fahrlässige Tat nach Abs. 2: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 4 | 0 |
+| `stgb-328-nuclear-fuel` | Strahl lagert ohne Genehmigung Kernbrennstoffe. | Unerlaubter Umgang mit Kernbrennstoffen oder radioaktiven Stoffen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 5 | 0 |
+| `stgb-328-radioactive-suitable` | Strahl führt ohne Genehmigung große Mengen strahlender Stoffe aus, die Tod oder schwere Schäden bewirken können. | Unerlaubter Umgang mit Kernbrennstoffen oder radioaktiven Stoffen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 5 | 0 |
+| `stgb-328-radioactive-harmless` | Strahl verwendet ohne Genehmigung eine kleine Menge radioaktiver Stoffe, die nicht zur Schädigung geeignet ist. | — | 6 | 0 |
+| `stgb-328-permit` | Strahl verwendet Kernbrennstoffe mit Genehmigung. | — | 6 | 0 |
+| `stgb-328-delivery-failure` | Strahl liefert Kernbrennstoffe trotz Ablieferungspflicht nicht unverzüglich ab. | Nichtablieferung, Abgabe an Unberechtigte, nukleare Explosion oder Verleiten: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 5 | 0 |
+| `stgb-328-hazardous-plant` | Strahl lagert beim Betrieb einer Anlage unter Pflichtverletzung gefährliche Stoffe und gefährdet das Grundwasser. | Gefährdender Umgang mit Stoffen oder Gütern: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 5 | 0 |
+| `stgb-328-no-endangerment` | Strahl verpackt gefährliche Güter pflichtwidrig, es entsteht aber keine Gefährdung. | — | 6 | 0 |
+| `stgb-328-attempt` | Strahl setzt zur Beförderung ungenehmigter Kernbrennstoffe an, wird aber vorher gestoppt. | Der Versuch ist strafbar | 5 | 0 |
+| `stgb-328-negligent` | Strahl bewahrt aus Nachlässigkeit ohne Genehmigung Kernbrennstoffe auf. | Fahrlässige Tat: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 5 | 0 |
+| `stgb-328-incitement` | Strahl verleitet einen anderen zu einer nuklearen Explosion; Versuch und Fahrlässigkeit sind bei Nr. 4 nicht strafbar. | Versuch und Fahrlässigkeit sind bei Abs. 2 Nr. 4 nicht strafbar | 5 | 0 |
+| `stgb-329-air-ordinance` | Wald betreibt im Smog-Gebiet eine Anlage entgegen der Rechtsverordnung. | Betreiben von Anlagen im Schutzgebiet entgegen einer Rechtsverordnung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 9 | 0 |
+| `stgb-329-air-order` | Wald betreibt im Smog-Gebiet eine Anlage entgegen einer vollziehbaren Anordnung. | Betreiben von Anlagen entgegen einer vollziehbaren Anordnung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 9 | 0 |
+| `stgb-329-vehicle` | Wald fährt im Smog-Gebiet mit einem Kraftfahrzeug; Satz 3 nimmt Fahrzeuge aus. | Die Sätze 1 und 2 gelten nicht für Fahrzeuge | 9 | 0 |
+| `stgb-329-water-area` | Wald baut im Wasserschutzgebiet gewerblich Kies ab, obwohl es untersagt ist. | Verstoß im Wasser- oder Heilquellenschutzgebiet: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 9 | 0 |
+| `stgb-329-public-enterprise` | Wald betreibt in einem öffentlichen Unternehmen im Wasserschutzgebiet verbotswidrig eine Anlage für wassergefährdende Stoffe. | Verstoß im Wasser- oder Heilquellenschutzgebiet: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Auch die Anlage in einem öffentlichen Unternehmen ist betriebliche Anlage | 8 | 0 |
+| `stgb-329-private-plant` | Wald betreibt außerhalb von Gewerbe und Unternehmen privat eine Anlage im Wasserschutzgebiet. | — | 10 | 0 |
+| `stgb-329-nature-reserve` | Wald rodet im Naturschutzgebiet verbotswidrig Wald und beeinträchtigt den Schutzzweck erheblich. | Verstoß im Naturschutzgebiet oder Nationalpark: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 9 | 0 |
+| `stgb-329-nature-trivial` | Wald rodet im Naturschutzgebiet verbotswidrig einen Streifen, der den Schutzzweck nicht erheblich berührt. | — | 10 | 0 |
+| `stgb-329-natura-2000` | Wald schädigt unter Pflichtverletzung einen maßgeblichen Lebensraum im Natura 2000-Gebiet erheblich. | Erhebliche Schädigung in einem Natura 2000-Gebiet: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 9 | 0 |
+| `stgb-329-negligent-water` | Wald betreibt fahrlässig eine Rohrleitung im Wasserschutzgebiet verbotswidrig. | Fahrlässige Tat nach Abs. 1 oder 2: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 9 | 0 |
+| `stgb-329-negligent-nature` | Wald lässt fahrlässig im Naturschutzgebiet Moore entwässern. | Fahrlässige Tat nach Abs. 3: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 9 | 0 |
+| `stgb-329-reckless-natura` | Wald schädigt leichtfertig einen Lebensraumtyp im Natura 2000-Gebiet. | Leichtfertige Tat nach Abs. 4: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 9 | 0 |
+| `stgb-330-greed` | Gift verunreinigt aus Gewinnsucht vorsätzlich ein Gewässer (§ 324). | Besonders schwerer Fall einer Umweltstraftat: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Ein Regelbeispiel für einen besonders schweren Fall liegt vor · Regelbeispiel: Gewinnsucht | 8 | 0 |
+| `stgb-330-irreversible` | Gift verunreinigt vorsätzlich den Boden so, dass der Schaden erst nach Jahrzehnten behebbar ist. | Besonders schwerer Fall einer Umweltstraftat: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Ein Regelbeispiel für einen besonders schweren Fall liegt vor · Regelbeispiel: nicht oder nur schwer behebbare Beeinträchtigung | 8 | 0 |
+| `stgb-330-water-supply` | Gift gefährdet durch eine Verunreinigung die öffentliche Wasserversorgung. | Besonders schwerer Fall einer Umweltstraftat: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Ein Regelbeispiel für einen besonders schweren Fall liegt vor · Regelbeispiel: Gefährdung der öffentlichen Wasserversorgung | 8 | 0 |
+| `stgb-330-species` | Gift schädigt nachhaltig einen Bestand einer streng geschützten Art. | Besonders schwerer Fall einer Umweltstraftat: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Ein Regelbeispiel für einen besonders schweren Fall liegt vor · Regelbeispiel: nachhaltige Schädigung einer streng geschützten Art | 8 | 0 |
+| `stgb-330-no-base-offence` | Gift handelt aus Gewinnsucht, erfüllt aber keinen Tatbestand der §§ 324 bis 329. | — | 11 | 0 |
+| `stgb-330-rebutted` | Gift handelt aus Gewinnsucht, die Indizwirkung ist wegen des geringen Gewichts im Einzelfall widerlegt. | Ein Regelbeispiel für einen besonders schweren Fall liegt vor · Regelbeispiel: Gewinnsucht | 9 | 0 |
+| `stgb-330-danger` | Gift bringt durch Abfallablagerung einen Menschen in die Gefahr einer schweren Gesundheitsschädigung. | Gefahr oder Tod durch eine Umweltstraftat: Gefahr Freiheitsstrafe von 1 Jahr bis 10 Jahren; Tod Freiheitsstrafe von 3 Jahren bis 15 Jahren · Gefahr des Todes oder einer schweren Gesundheitsschädigung: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 9 | 0 |
+| `stgb-330-death` | Gift verursacht durch eine Umweltstraftat den Tod eines Menschen. | Gefahr oder Tod durch eine Umweltstraftat: Gefahr Freiheitsstrafe von 1 Jahr bis 10 Jahren; Tod Freiheitsstrafe von 3 Jahren bis 15 Jahren · Tod eines Menschen verursacht: Freiheitsstrafe von 3 Jahren bis 15 Jahren | 9 | 0 |
+| `stgb-330-poison-priority` | Gift bringt Menschen durch Freisetzen von Giften in Lebensgefahr; § 330a geht § 330 Abs. 2 vor. | Abs. 2 tritt hinter § 330a Abs. 1 bis 3 zurück | 10 | 0 |
+| `stgb-330-minor-danger` | Gift gefährdet einen Menschen, der Fall ist aber minder schwer. | Gefahr oder Tod durch eine Umweltstraftat: Gefahr Freiheitsstrafe von 1 Jahr bis 10 Jahren; Tod Freiheitsstrafe von 3 Jahren bis 15 Jahren · Gefahr des Todes oder einer schweren Gesundheitsschädigung: Freiheitsstrafe von 1 Jahr bis 10 Jahren · Minder schwerer Fall: Gefahr Freiheitsstrafe von 6 Monaten bis 5 Jahren; Tod Freiheitsstrafe von 1 Jahr bis 10 Jahren | 8 | 0 |
+| `stgb-330a-poison` | Dampf setzt Giftgas frei und bringt Anwohner in die Gefahr schwerer Gesundheitsschäden. | Schwere Gefährdung durch Freisetzen von Giften: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 4 | 0 |
+| `stgb-330a-no-danger` | Dampf setzt giftige Stoffe frei, eine Gefahr für Menschen entsteht nicht. | — | 5 | 0 |
+| `stgb-330a-death` | Dampf setzt Gift frei; ein Anwohner stirbt. | Schwere Gefährdung durch Freisetzen von Giften: Freiheitsstrafe von 1 Jahr bis 10 Jahren · Tod eines Menschen verursacht: Freiheitsstrafe von 3 Jahren bis 15 Jahren | 3 | 0 |
+| `stgb-330a-minor` | Dampf setzt Gift frei, der Fall ist wegen geringer Dosis minder schwer. | Schwere Gefährdung durch Freisetzen von Giften: Freiheitsstrafe von 1 Jahr bis 10 Jahren · Minder schwerer Fall: Gefahr Freiheitsstrafe von 6 Monaten bis 5 Jahren; Tod Freiheitsstrafe von 1 Jahr bis 10 Jahren | 3 | 0 |
+| `stgb-330a-negligent-danger` | Dampf setzt vorsätzlich Stoffe frei, führt die Gefahr aber nur fahrlässig herbei. | Fahrlässig verursachte Gefahr: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 4 | 0 |
+| `stgb-330a-reckless` | Dampf handelt leichtfertig und verursacht die Gefahr fahrlässig. | Fahrlässig verursachte Gefahr: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Leichtfertige Handlung und fahrlässige Gefahr: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 3 | 0 |
 
 ## Umweltstraftaten: Gewässer-, Boden- und Luftverunreinigung und unerlaubter Umgang mit Abfällen nach §§ 324 bis 326 StGB
 
