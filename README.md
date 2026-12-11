@@ -80,6 +80,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 297, 318–322** Gefährdung von Schiffen, Kraft- und Luftfahrzeugen durch Bannware, Beschädigung wichtiger Anlagen, Baugefährdung, tätige Reue, Führungsaufsicht und Einziehung
 - **§§ 105–108e** Nötigung von Verfassungsorganen, Wahlbehinderung, Wahlfälschung, Fälschung von Wahlunterlagen, Verletzung des Wahlgeheimnisses, Wählernötigung, Wählertäuschung, Wählerbestechung, Nebenfolgen und Bestechlichkeit und Bestechung von Mandatsträgern
 - **§§ 106b, 108f, 109–109k** Störung der Tätigkeit eines Gesetzgebungsorgans, unzulässige Interessenwahrnehmung, Wehrpflichtentziehung, Störpropaganda, Sabotage, Sicherheitsgefährdendes Abbilden und Nachrichtendienste gegen die Bundeswehr, Nebenfolgen und Einziehung
+- **§§ 126a–132** Gefährdendes Verbreiten personenbezogener Daten, Betreiben krimineller Handelsplattformen, Bildung bewaffneter Gruppen, kriminelle und terroristische Vereinigungen (auch im Ausland), Volksverhetzung, Anleitung zu Straftaten, Gewaltdarstellung, Amtsanmaßung
 - **§ 323c** Unterlassene Hilfeleistung mit eigener Gefahr und anderen wichtigen Pflichten als Grenzen, Behinderung von Helfern
 - **§§ 77, 77b, 77d** Strafantrag: Antragsfrist von drei Monaten mit Verschiebung über Wochenende und Feiertage, gesonderte Fristen, Rücknahme
 - **§§ 79–79b** Vollstreckungsverjährung: Fristen nach Strafart und -höhe, lebenslang unverjährbar, zugleich verhängte Strafen, Ruhen und Verlängerung um die Hälfte
