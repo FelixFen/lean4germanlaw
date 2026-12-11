@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-191 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 745 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 128 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 128 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+197 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 777 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 134 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 134 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 373 Beweisterme und 1024 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 921 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 381 Beweisterme und 1070 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 951 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 633 der 745 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 664 der 777 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 77 | 63 |
-| 2 · Besonderer Teil | 406 | 114 | 292 |
+| 2 · Besonderer Teil | 406 | 120 | 286 |
 
 ## Menschenraub, Verschleppung, Entziehung Minderjähriger und Kinderhandel nach §§ 234, 234a, 235, 236 StGB
 
@@ -509,6 +509,59 @@ Für 633 der 745 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-248b-theft-intent` | Kim Roth will das Auto behalten; die schwerer bedrohte Tat verdrängt § 248b. | — | 5 | 0 |
 | `stgb-248b-bicycle` | Kim Roth nimmt das Fahrrad ihres Bruders ohne Erlaubnis in Gebrauch. | Unbefugter Gebrauch eines Fahrzeugs: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 3 | 0 |
 | `stgb-248b-tram` | Kim Roth fährt unbefugt eine Straßenbahn, die an Gleise gebunden ist. | — | 5 | 0 |
+
+## Vereiteln der Zwangsvollstreckung, Pfandkehr, Pfandleiher, Wucher, Jagd- und Fischwilderei nach §§ 288 bis 293 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/enforcement-and-poaching.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/EnforcementAndPoaching.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 288 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 289 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 290 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 291 | 12 | 11 | 0 | 0 | als vollständig ausgewiesen |
+| § 292 | 10 | 10 | 0 | 0 | als vollständig ausgewiesen |
+| § 293 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert sind §§ 288 bis 293 StGB vollständig; kein Absatz, Satz und keine Nummer dieser Paragraphen ist übersprungen. Titel der Nachbarnormen: § 294 Strafantrag, § 295 Einziehung, § 296 weggefallen, § 297 Gefährdung von Schiffen, Kraft- und Luftfahrzeugen durch Bannware (nicht modelliert).
+- Zwangsvollstreckung, Wegnahme, Berechtigung des Gegners, rechtswidrige Absicht, Zwangslage, Unerfahrenheit, Mangel an Urteilsvermögen, Willensschwäche, Ausbeuten, auffälliges Missverhältnis, Fremdheit des Jagd- und Fischereirechts, Nachtzeit, Schonzeit und weidmännisches Verhalten sind Eingaben und werden nicht hergeleitet; das Missverhältnis wird nicht aus Preisen berechnet. Die Ausbeutungsmerkmale des § 291 sind Alternativen.
+- Die Regelbeispiele des § 291 Abs. 2 und § 292 Abs. 2 setzen im Modell die vollendete Grundtat voraus und führen nicht von selbst zum besonders schweren Fall; dieser ist eine eigene Eingabe. Gegenindizien, die die Regelwirkung entkräften, und die Rechtsfolgenwahl im Einzelfall werden nicht entschieden. Der Strafrahmen folgt nur aus der Eingabe des besonders schweren Falles.
+- Der Strafantrag nach § 288 Abs. 2 und § 289 Abs. 3 ist als Eingabe modelliert; Antragsberechtigung, Frist und Rücknahme (§§ 77 ff., § 294) werden nicht geprüft. § 292 Abs. 3 ist als Ausnahme für befugte Jagdausübende auf befriedeten Flächen des eigenen Jagdbezirks modelliert; die Befriedung nach § 6a BJagdG wird nicht geprüft. Der Versuch der Pfandkehr (§ 289 Abs. 2) ist als unmittelbares Ansetzen eine Eingabe.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-288-debtor` | Der Schuldner verkauft kurz vor der Pfändung sein Auto an einen Bekannten, um den Gläubiger leerlaufen zu lassen; der Gläubiger stellt Strafantrag. | Vereiteln der Zwangsvollstreckung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat ist verfolgbar (Strafantrag gestellt) | 30 | 0 |
+| `stgb-288-no-threat` | Der Schuldner verkauft sein Auto, ohne dass eine Zwangsvollstreckung droht. | — | 32 | 0 |
+| `stgb-288-no-complaint` | Der Gläubiger stellt keinen Strafantrag. | Vereiteln der Zwangsvollstreckung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 31 | 0 |
+| `stgb-289-taking` | Der Schuldner nimmt seine eigene gepfändete Uhr dem Pfandgläubiger heimlich wieder weg; der Pfandgläubiger stellt Antrag. | Pfandkehr: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Pfandkehr ist verfolgbar (Strafantrag gestellt) | 30 | 0 |
+| `stgb-289-attempt` | Der Schuldner dringt in das Pfandlager ein, wird aber vor der Wegnahme gestellt. | Der Versuch der Pfandkehr ist strafbar · Die Pfandkehr ist verfolgbar (Strafantrag gestellt) | 30 | 0 |
+| `stgb-289-no-holder` | Der Eigentümer nimmt die Sache jemandem weg, der kein Pfand- oder Zurückbehaltungsrecht hat. | — | 32 | 0 |
+| `stgb-289-no-complaint` | Der Pfandgläubiger stellt keinen Strafantrag. | Pfandkehr: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 31 | 0 |
+| `stgb-290-pawnbroker` | Der öffentliche Pfandleiher fährt mit dem verpfändeten Motorrad selbst durch die Gegend. | Unbefugter Gebrauch von Pfandsachen: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 31 | 0 |
+| `stgb-290-private` | Der Privatmann leiht sich einen verpfändeten Gegenstand zum eigenen Gebrauch aus. | — | 32 | 0 |
+| `stgb-291-housing` | Der Vermieter lässt sich von einem unerfahrenen Zuzügler eine weit überhöhte Miete versprechen. | Ausbeuten einer Zwangslage oder sonstigen Schwäche · Mietwucher: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Wucher: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 29 | 0 |
+| `stgb-291-credit` | Der Kreditgeber nutzt die Zwangslage des Kreditnehmers für einen auffällig überhöhten Zins aus. | Ausbeuten einer Zwangslage oder sonstigen Schwäche · Kreditwucher: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Wucher: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 29 | 0 |
+| `stgb-291-service` | Der Handwerker verlangt in einer Notlage eine weit überzogene Vergütung für eine Reparatur. | Ausbeuten einer Zwangslage oder sonstigen Schwäche · Leistungswucher: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Wucher: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 29 | 0 |
+| `stgb-291-brokerage` | Der Makler lässt sich für die Vermittlung eine auffällig überhöhte Provision versprechen. | Ausbeuten einer Zwangslage oder sonstigen Schwäche · Vermittlungswucher: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Wucher: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 29 | 0 |
+| `stgb-291-no-disproportion` | Die Miete ist hoch, steht aber in keinem auffälligen Missverhältnis zur Leistung. | Ausbeuten einer Zwangslage oder sonstigen Schwäche | 31 | 0 |
+| `stgb-291-several` | Mehrere wirken zusammen; erst die Summe ihrer Vorteile steht in auffälligem Missverhältnis zu den Gegenleistungen. | Ausbeuten einer Zwangslage oder sonstigen Schwäche · Wucher bei Zusammenwirken mehrerer: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 30 | 0 |
+| `stgb-291-severe` | Der Wucherer bringt das Opfer durch die Tat in wirtschaftliche Not. | Ausbeuten einer Zwangslage oder sonstigen Schwäche · Mietwucher: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Wucher: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Wucher, besonders schwerer Fall: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Regelfall des besonders schweren Falles · Regelbeispiel: wirtschaftliche Not | 26 | 0 |
+| `stgb-291-commercial` | Der Wucherer handelt gewerbsmäßig. | Ausbeuten einer Zwangslage oder sonstigen Schwäche · Mietwucher: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Wucher: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Wucher, besonders schwerer Fall: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Regelfall des besonders schweren Falles · Regelbeispiel: gewerbsmäßig | 26 | 0 |
+| `stgb-291-bill` | Der Wucherer lässt sich die Vorteile durch Wechsel versprechen. | Ausbeuten einer Zwangslage oder sonstigen Schwäche · Mietwucher: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Wucher: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Wucher, besonders schwerer Fall: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Regelfall des besonders schweren Falles · Regelbeispiel: Wechsel | 26 | 0 |
+| `stgb-291-severe-no-offence` | Der Täter handelt gewerbsmäßig, doch es fehlt das auffällige Missverhältnis. | Ausbeuten einer Zwangslage oder sonstigen Schwäche | 31 | 0 |
+| `stgb-292-game` | Der Wilderer erlegt im fremden Revier einen Rehbock. | Verletzung fremden Jagdrechts ohne Befugnis · Jagdwilderei am Wild: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Jagdwilderei: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 29 | 0 |
+| `stgb-292-thing` | Der Wilderer eignet sich im fremden Revier einen Abwurf (Geweih) zu. | Verletzung fremden Jagdrechts ohne Befugnis · Jagdwilderei an jagdrechtlichen Sachen: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Jagdwilderei: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 29 | 0 |
+| `stgb-292-own-hunter-pacified` | Der Pächter erlegt auf einer befriedeten Fläche seines eigenen Jagdbezirks ein Wildschwein. | Die Absätze 1 und 2 gelten nicht für den befugten Jagdausübenden auf befriedeten Flächen | 31 | 0 |
+| `stgb-292-no-right` | Der Jagdberechtigte erlegt Wild im eigenen Revier. | — | 32 | 0 |
+| `stgb-292-severe` | Der Täter wildert in der Nacht mit Schlingen. | Verletzung fremden Jagdrechts ohne Befugnis · Jagdwilderei am Wild: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Jagdwilderei: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Jagdwilderei, besonders schwerer Fall: Freiheitsstrafe von 3 Monaten bis 5 Jahren · Regelfall des besonders schweren Falles · Regelbeispiel: Nachtzeit, Schonzeit, Schlingen, nicht weidmännisch | 26 | 0 |
+| `stgb-292-commercial` | Der Täter wildert gewerbsmäßig. | Verletzung fremden Jagdrechts ohne Befugnis · Jagdwilderei am Wild: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Jagdwilderei: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Jagdwilderei, besonders schwerer Fall: Freiheitsstrafe von 3 Monaten bis 5 Jahren · Regelfall des besonders schweren Falles · Regelbeispiel: gewerbs- oder gewohnheitsmäßig | 26 | 0 |
+| `stgb-292-armed-group` | Drei bewaffnete Täter wildern gemeinschaftlich. | Verletzung fremden Jagdrechts ohne Befugnis · Jagdwilderei am Wild: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Jagdwilderei: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Jagdwilderei, besonders schwerer Fall: Freiheitsstrafe von 3 Monaten bis 5 Jahren · Regelfall des besonders schweren Falles · Regelbeispiel: bewaffnete Gruppe | 26 | 0 |
+| `stgb-292-lone-armed` | Ein einzelner bewaffneter Täter wildert; ein Regelbeispiel der Gruppe liegt nicht vor. | Verletzung fremden Jagdrechts ohne Befugnis · Jagdwilderei am Wild: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Jagdwilderei: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 29 | 0 |
+| `stgb-293-fishing` | Der Angler fischt ohne Erlaubnis im fremden Fischwasser. | Verletzung fremden Fischereirechts · Fischwilderei durch Fischen: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Fischwilderei: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 29 | 0 |
+| `stgb-293-thing` | Der Täter zerstört im fremden Fischwasser eine ausgelegte Reuse. | Verletzung fremden Fischereirechts · Fischwilderei an fischereirechtlichen Sachen: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Fischwilderei: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 29 | 0 |
+| `stgb-293-no-right` | Der Fischereiberechtigte fischt im eigenen Gewässer. | — | 32 | 0 |
 
 ## Vollstreckungsverjährung nach §§ 79–79b StGB
 

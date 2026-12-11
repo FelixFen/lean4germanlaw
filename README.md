@@ -73,6 +73,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 327–330a** unerlaubtes Betreiben von Anlagen, Umgang mit radioaktiven und gefährlichen Stoffen, Gefährdung schutzbedürftiger Gebiete, besonders schwerer Fall und schwere Gefährdung durch Freisetzen von Giften
 - **§§ 234–236** Menschenraub, Verschleppung, Entziehung Minderjähriger (mit Antragserfordernis) und Kinderhandel
 - **§§ 232–233a** Menschenhandel, Zwangsprostitution, Zwangsarbeit, Ausbeutung der Arbeitskraft und Ausbeutung unter Ausnutzung einer Freiheitsberaubung
+- **§§ 288–293** Vereiteln der Zwangsvollstreckung, Pfandkehr, unbefugter Gebrauch von Pfandsachen, Wucher, Jagd- und Fischwilderei
 - **§ 323c** Unterlassene Hilfeleistung mit eigener Gefahr und anderen wichtigen Pflichten als Grenzen, Behinderung von Helfern
 - **§§ 77, 77b, 77d** Strafantrag: Antragsfrist von drei Monaten mit Verschiebung über Wochenende und Feiertage, gesonderte Fristen, Rücknahme
 - **§§ 79–79b** Vollstreckungsverjährung: Fristen nach Strafart und -höhe, lebenslang unverjährbar, zugleich verhängte Strafen, Ruhen und Verlängerung um die Hälfte

@@ -1,0 +1,758 @@
+{
+  "schemaVersion": 1,
+  "id": "enforcement-and-poaching",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.EnforcementAndPoaching",
+  "limits": [
+    "Modelliert sind §§ 288 bis 293 StGB vollständig; kein Absatz, Satz und keine Nummer dieser Paragraphen ist übersprungen. Titel der Nachbarnormen: § 294 Strafantrag, § 295 Einziehung, § 296 weggefallen, § 297 Gefährdung von Schiffen, Kraft- und Luftfahrzeugen durch Bannware (nicht modelliert).",
+    "Zwangsvollstreckung, Wegnahme, Berechtigung des Gegners, rechtswidrige Absicht, Zwangslage, Unerfahrenheit, Mangel an Urteilsvermögen, Willensschwäche, Ausbeuten, auffälliges Missverhältnis, Fremdheit des Jagd- und Fischereirechts, Nachtzeit, Schonzeit und weidmännisches Verhalten sind Eingaben und werden nicht hergeleitet; das Missverhältnis wird nicht aus Preisen berechnet. Die Ausbeutungsmerkmale des § 291 sind Alternativen.",
+    "Die Regelbeispiele des § 291 Abs. 2 und § 292 Abs. 2 setzen im Modell die vollendete Grundtat voraus und führen nicht von selbst zum besonders schweren Fall; dieser ist eine eigene Eingabe. Gegenindizien, die die Regelwirkung entkräften, und die Rechtsfolgenwahl im Einzelfall werden nicht entschieden. Der Strafrahmen folgt nur aus der Eingabe des besonders schweren Falles.",
+    "Der Strafantrag nach § 288 Abs. 2 und § 289 Abs. 3 ist als Eingabe modelliert; Antragsberechtigung, Frist und Rücknahme (§§ 77 ff., § 294) werden nicht geprüft. § 292 Abs. 3 ist als Ausnahme für befugte Jagdausübende auf befriedeten Flächen des eigenen Jagdbezirks modelliert; die Befriedung nach § 6a BJagdG wird nicht geprüft. Der Versuch der Pfandkehr (§ 289 Abs. 2) ist als unmittelbares Ansetzen eine Eingabe."
+  ],
+  "sections": [
+    {
+      "paragraph": "288",
+      "xmlDocumentId": "BJNR001270871BJNE048802307",
+      "sha256": "a7c508b6b9ffb688d163f8ce6ac9f6c15de767ebb34688a30439809fb007e056",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.288.1.1.frustrating-enforcement",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer bei einer ihm drohenden Zwangsvollstreckung in der Absicht, die Befriedigung des Gläubigers zu vereiteln, Bestandteile seines Vermögens veräußert oder beiseite schafft, wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.frustration",
+            "GermanLegalLean.StGB.EnforcementAndPoaching.upToTwoYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.frustration_needs_threat_intent_and_complaint"
+          ],
+          "caseIds": [
+            "stgb-288-debtor",
+            "stgb-288-no-threat"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.288.2.1.prosecution-on-complaint",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Tat wird nur auf Antrag verfolgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.frustrationProsecutable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.frustration_needs_threat_intent_and_complaint"
+          ],
+          "caseIds": [
+            "stgb-288-debtor",
+            "stgb-288-no-complaint"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "289",
+      "xmlDocumentId": "BJNR001270871BJNE048902307",
+      "sha256": "a630eda2e643a839ca90c84d3c0095daa9629a9f036197bf4b87497fb3061993",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.289.1.1.taking-from-holder",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer seine eigene bewegliche Sache oder eine fremde bewegliche Sache zugunsten des Eigentümers derselben dem Nutznießer, Pfandgläubiger oder demjenigen, welchem an der Sache ein Gebrauchs- oder Zurückbehaltungsrecht zusteht, in rechtswidriger Absicht wegnimmt, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.pledgeTaking",
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.pledgeCore",
+            "GermanLegalLean.StGB.EnforcementAndPoaching.upToThreeYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.pledge_taking_needs_holder_and_unlawful_intent"
+          ],
+          "caseIds": [
+            "stgb-289-taking",
+            "stgb-289-no-holder"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.289.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.pledgeAttempt",
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.pledgeCore"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.pledge_taking_needs_holder_and_unlawful_intent"
+          ],
+          "caseIds": [
+            "stgb-289-attempt",
+            "stgb-289-taking"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.289.3.1.prosecution-on-complaint",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Tat wird nur auf Antrag verfolgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.pledgeProsecutable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.pledge_taking_needs_holder_and_unlawful_intent"
+          ],
+          "caseIds": [
+            "stgb-289-taking",
+            "stgb-289-no-complaint"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "290",
+      "xmlDocumentId": "BJNR001270871BJNE049002307",
+      "sha256": "833cee2a437329f96b906b47fc0b9c33b4a9a4bf2afa80f1a20a0b41675ba0ae",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.290.1.unauthorised-use-by-pawnbroker",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Öffentliche Pfandleiher, welche die von ihnen in Pfand genommenen Gegenstände unbefugt in Gebrauch nehmen, werden mit Freiheitsstrafe bis zu einem Jahr oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.pawnbroker",
+            "GermanLegalLean.StGB.EnforcementAndPoaching.upToOneYear"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.pawnbroker_must_be_public_and_unauthorised"
+          ],
+          "caseIds": [
+            "stgb-290-pawnbroker",
+            "stgb-290-private"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "291",
+      "xmlDocumentId": "BJNR001270871BJNE060901307",
+      "sha256": "aec238e06216793cffb63513100832e3f79576a0f9b96887c62151a5616a58f3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.291.1.1.exploiting-weakness",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer die Zwangslage, die Unerfahrenheit, den Mangel an Urteilsvermögen oder die erhebliche Willensschwäche eines anderen dadurch ausbeutet, daß er sich oder einem Dritten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.exploitation",
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.weakness"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.usury_needs_exploitation_and_disproportion"
+          ],
+          "caseIds": [
+            "stgb-291-housing",
+            "stgb-291-no-disproportion"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.291.1.1.1.housing-rental",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "für die Vermietung von Räumen zum Wohnen oder damit verbundene Nebenleistungen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.rental",
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.usuryVia"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.usury_needs_exploitation_and_disproportion"
+          ],
+          "caseIds": [
+            "stgb-291-housing",
+            "stgb-291-credit"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.291.1.1.2.credit",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "für die Gewährung eines Kredits",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.creditPerformance",
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.usuryVia"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.usury_needs_exploitation_and_disproportion"
+          ],
+          "caseIds": [
+            "stgb-291-credit",
+            "stgb-291-housing"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.291.1.1.3.other-service",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "für eine sonstige Leistung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.otherPerformance",
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.usuryVia"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.usury_needs_exploitation_and_disproportion"
+          ],
+          "caseIds": [
+            "stgb-291-service",
+            "stgb-291-housing"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.291.1.1.4.brokerage",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "für die Vermittlung einer der vorbezeichneten Leistungen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.brokering",
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.usuryVia"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.usury_needs_exploitation_and_disproportion"
+          ],
+          "caseIds": [
+            "stgb-291-brokerage",
+            "stgb-291-housing"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.291.1.1.disproportion-and-penalty",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Vermögensvorteile versprechen oder gewähren läßt, die in einem auffälligen Mißverhältnis zu der Leistung oder deren Vermittlung stehen, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.usury",
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.performance",
+            "GermanLegalLean.StGB.EnforcementAndPoaching.upToThreeYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.usury_needs_exploitation_and_disproportion"
+          ],
+          "caseIds": [
+            "stgb-291-housing",
+            "stgb-291-no-disproportion"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.291.1.2.several-participants",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wirken mehrere Personen als Leistende, Vermittler oder in anderer Weise mit und ergibt sich dadurch ein auffälliges Mißverhältnis zwischen sämtlichen Vermögensvorteilen und sämtlichen Gegenleistungen, so gilt Satz 1 für jeden, der die Zwangslage oder sonstige Schwäche des anderen für sich oder einen Dritten zur Erzielung eines übermäßigen Vermögensvorteils ausnutzt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.multiParticipants",
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.usuryAny"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.usury_needs_exploitation_and_disproportion"
+          ],
+          "caseIds": [
+            "stgb-291-several",
+            "stgb-291-no-disproportion"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.291.2.1.especially-serious-case",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen ist die Strafe Freiheitsstrafe von sechs Monaten bis zu zehn Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.usurySevere",
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.range291",
+            "GermanLegalLean.StGB.EnforcementAndPoaching.usurySevereRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.usury_rule_examples_need_offence_and_range"
+          ],
+          "caseIds": [
+            "stgb-291-severe",
+            "stgb-291-severe-no-offence"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.291.2.2.regular-examples",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein besonders schwerer Fall liegt in der Regel vor, wenn der Täter",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.usuryRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.usury_rule_examples_need_offence_and_range"
+          ],
+          "caseIds": [
+            "stgb-291-severe",
+            "stgb-291-severe-no-offence"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.291.2.2.1.economic-hardship",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "durch die Tat den anderen in wirtschaftliche Not bringt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.hardshipExample"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.usury_rule_examples_need_offence_and_range"
+          ],
+          "caseIds": [
+            "stgb-291-severe",
+            "stgb-291-severe-no-offence"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.291.2.2.2.commercial",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "die Tat gewerbsmäßig begeht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.commercialExample"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.usury_rule_examples_need_offence_and_range"
+          ],
+          "caseIds": [
+            "stgb-291-commercial",
+            "stgb-291-severe-no-offence"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.291.2.2.3.bill-of-exchange",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 3,
+          "excerpt": "sich durch Wechsel wucherische Vermögensvorteile versprechen läßt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.billExample"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.usury_rule_examples_need_offence_and_range"
+          ],
+          "caseIds": [
+            "stgb-291-bill",
+            "stgb-291-severe-no-offence"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "292",
+      "xmlDocumentId": "BJNR001270871BJNE049204360",
+      "sha256": "696d8ba73fb4fd031cb954e68734562638dd02a9a4cc9dcd02926f7d10abc501",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.292.1.1.violating-hunting-right",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer unter Verletzung fremden Jagdrechts oder Jagdausübungsrechts",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.huntPreamble",
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.foreignHunt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.hunting_needs_foreign_right_and_no_exemption"
+          ],
+          "caseIds": [
+            "stgb-292-game",
+            "stgb-292-no-right"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.292.1.1.1.pursuing-game",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "dem Wild nachstellt, es fängt, erlegt oder sich oder einem Dritten zueignet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.game"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.hunting_needs_foreign_right_and_no_exemption"
+          ],
+          "caseIds": [
+            "stgb-292-game",
+            "stgb-292-own-hunter-pacified"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.292.1.1.2.things-subject-to-hunting-right",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "eine Sache, die dem Jagdrecht unterliegt, sich oder einem Dritten zueignet, beschädigt oder zerstört",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.huntThing"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.hunting_needs_foreign_right_and_no_exemption"
+          ],
+          "caseIds": [
+            "stgb-292-thing",
+            "stgb-292-game"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.292.1.1.penalty-up-to-three-years",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.hunting",
+            "GermanLegalLean.StGB.EnforcementAndPoaching.upToThreeYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.hunting_needs_foreign_right_and_no_exemption"
+          ],
+          "caseIds": [
+            "stgb-292-game",
+            "stgb-292-no-right"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.292.2.1.especially-serious-case",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen ist die Strafe Freiheitsstrafe von drei Monaten bis zu fünf Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.huntingSevere",
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.range292",
+            "GermanLegalLean.StGB.EnforcementAndPoaching.poachingSevereRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.hunting_rule_examples"
+          ],
+          "caseIds": [
+            "stgb-292-severe",
+            "stgb-292-no-right"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.292.2.2.regular-examples",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein besonders schwerer Fall liegt in der Regel vor, wenn die Tat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.huntingRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.hunting_rule_examples"
+          ],
+          "caseIds": [
+            "stgb-292-severe",
+            "stgb-292-lone-armed"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.292.2.2.1.commercial-or-habitual",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "gewerbs- oder gewohnheitsmäßig",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.commercialHunt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.hunting_rule_examples"
+          ],
+          "caseIds": [
+            "stgb-292-commercial",
+            "stgb-292-game"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.292.2.2.2.night-closed-season-snares",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "zur Nachtzeit, in der Schonzeit, unter Anwendung von Schlingen oder in anderer nicht weidmännischer Weise",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.unsportingHunt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.hunting_rule_examples"
+          ],
+          "caseIds": [
+            "stgb-292-severe",
+            "stgb-292-game"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.292.2.2.3.armed-group",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 3,
+          "excerpt": "von mehreren mit Schußwaffen ausgerüsteten Beteiligten gemeinschaftlich",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.armedGroupHunt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.hunting_rule_examples"
+          ],
+          "caseIds": [
+            "stgb-292-armed-group",
+            "stgb-292-lone-armed"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.292.3.1.authorised-hunters-pacified-land",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Absätze 1 und 2 gelten nicht für die in einem Jagdbezirk zur Ausübung der Jagd befugten Personen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.exempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.hunting_needs_foreign_right_and_no_exemption"
+          ],
+          "caseIds": [
+            "stgb-292-own-hunter-pacified",
+            "stgb-292-game"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "293",
+      "xmlDocumentId": "BJNR001270871BJNE049303307",
+      "sha256": "eecca03920c2276b9e3f076d8bbc318e2ba10d0736f4d03d2d31f3a7f28c402f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.293.1.violating-fishing-right",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer unter Verletzung fremden Fischereirechts oder Fischereiausübungsrechts",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.fishingPreamble",
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.foreignFish"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.fishing_needs_foreign_right"
+          ],
+          "caseIds": [
+            "stgb-293-fishing",
+            "stgb-293-no-right"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.293.1.1.fishing",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "fischt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.fishing"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.fishing_needs_foreign_right"
+          ],
+          "caseIds": [
+            "stgb-293-fishing",
+            "stgb-293-no-right"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.293.1.2.things-subject-to-fishing-right",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "eine Sache, die dem Fischereirecht unterliegt, sich oder einem Dritten zueignet, beschädigt oder zerstört",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.fishingThing"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.fishing_needs_foreign_right"
+          ],
+          "caseIds": [
+            "stgb-293-thing",
+            "stgb-293-fishing"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.293.1.penalty-up-to-two-years",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Act.fishPoaching",
+            "GermanLegalLean.StGB.EnforcementAndPoaching.upToTwoYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementAndPoaching.Examples.fishing_needs_foreign_right"
+          ],
+          "caseIds": [
+            "stgb-293-fishing",
+            "stgb-293-no-right"
+          ],
+          "premises": [
+            "Vorsatz, Zwangsvollstreckung, Berechtigung, Ausbeutungsmerkmale, Missverhältnis, Jagd- und Fischereirecht, Tatmittel und Antrag sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}
