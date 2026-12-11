@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-206 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 814 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 143 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 143 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+211 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 827 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 148 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 148 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 388 Beweisterme und 1126 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 994 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 393 Beweisterme und 1147 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 1021 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 699 der 814 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 712 der 827 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 77 | 63 |
-| 2 · Besonderer Teil | 406 | 129 | 277 |
+| 2 · Besonderer Teil | 406 | 134 | 272 |
 
 ## Menschenraub, Verschleppung, Entziehung Minderjähriger und Kinderhandel nach §§ 234, 234a, 235, 236 StGB
 
@@ -900,6 +900,55 @@ Für 699 der 814 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-145d-3-leniency` | Ein Angeklagter erfindet einen Mittäter, um als Kronzeuge eine Strafmilderung zu erhalten. | Täuschung über Beteiligte: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Vortäuschen, um eine Strafmilderung zu erlangen: Freiheitsstrafe von 3 Monaten bis 5 Jahren | 1 | 0 |
 | `stgb-145d-3-catalogue` | Ein Beschuldigter meldet wahrheitswidrig ein bevorstehendes Drogengeschäft, um nach § 31 BtMG milder bestraft zu werden. | Vortäuschen, um eine Strafmilderung zu erlangen: Freiheitsstrafe von 3 Monaten bis 5 Jahren | 2 | 0 |
 | `stgb-145d-4-less-severe` | Wie zuvor, aber die Falschangabe wird sofort richtiggestellt; minder schwerer Fall. | Vortäuschen, um eine Strafmilderung zu erlangen: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+
+## Personenstandsfälschung, Verletzung der Unterhaltspflicht, Verletzung der Fürsorge- oder Erziehungspflicht, Doppelehe und Beischlaf zwischen Verwandten nach §§ 169 bis 173 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/family-offences.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/FamilyOffences.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 169 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 170 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 171 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 172 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 173 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert sind §§ 169, 170, 171, 172 und 173 StGB; in diesen Paragraphen ist kein Absatz, Satz und keine Nummer übersprungen.
+- Vorsatz, die Tathandlung (Unterschieben, falsche Angabe, Unterdrücken), die Zuständigkeit der Behörde, die gesetzliche Unterhaltspflicht, das Sich-Entziehen, die Gefährdung des Lebensbedarfs (auch hypothetisch ohne fremde Hilfe), die Verwerflichkeit und die Ursächlichkeit für den Schwangerschaftsabbruch nach § 170 Abs. 2, die Fürsorge- oder Erziehungspflicht, gröbliche Verletzung und Gefahrenlage nach § 171, Bestand von Ehe oder Lebenspartnerschaft, Abschluss der neuen Verbindung, leibliche Abstammung und Beischlaf sind Eingaben und werden nicht hergeleitet; die Unterhaltspflicht nach BGB wird nicht geprüft.
+- Das Alter ist als Zahl modelliert: § 171 verlangt ein Alter des Schutzbefohlenen unter 16, § 173 Abs. 3 ein Alter des Täters bei der Tat unter 18. Das Alter des Täters nach § 173 ist nur für Abkömmlinge (Abs. 2 Satz 1) und Geschwister relevant; der Täter nach Abs. 1 ist der Verwandte aufsteigender Linie und wird durch Abs. 3 nicht ausgenommen. Die Straflosigkeit nach Abs. 3 ist als eigener Befund neben dem Tatbestand modelliert; der Tatbestand der Abs. 2 bleibt davon unberührt.
+- Der Versuch nach § 169 Abs. 2 ist als unmittelbares Ansetzen eine Eingabe. Die Antragserfordernisse, die Verjährung und die Rechtsfolgenwahl werden nicht geprüft; der Strafrahmen ist nur als Text im Befund und als Mitigation.Range angegeben. Bei § 172 wird nicht geprüft, ob die frühere Ehe oder Lebenspartnerschaft wirksam besteht oder die neue Ehe wirksam geschlossen wird.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-169-substitution` | Die Mutter schiebt der Familie ein fremdes Kind als eigenes unter. | Personenstandsfälschung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 12 | 0 |
+| `stgb-169-false-declaration` | Der Vater gibt dem Standesamt einen falschen Personenstand des Kindes an. | Personenstandsfälschung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 12 | 0 |
+| `stgb-169-no-authority` | Die falsche Angabe über den Personenstand wird nur gegenüber Nachbarn gemacht. | — | 13 | 0 |
+| `stgb-169-attempt` | Der Täter setzt zur Falschangabe beim Standesamt an, wird aber gestoppt. | Personenstandsfälschung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Der Versuch der Personenstandsfälschung ist strafbar | 11 | 0 |
+| `stgb-170-evasion` | Der Vater zahlt seit Monaten keinen Kindesunterhalt; das Kind ist ohne Hilfe nicht versorgt. | Verletzung der Unterhaltspflicht: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 12 | 0 |
+| `stgb-170-without-help` | Die Großeltern springen ein; ohne sie wäre der Lebensbedarf gefährdet. | Verletzung der Unterhaltspflicht: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 12 | 0 |
+| `stgb-170-no-endangerment` | Der Vater zahlt zu wenig, der Bedarf ist aber auch ohne Hilfe gedeckt. | — | 13 | 0 |
+| `stgb-170-no-duty` | Es besteht keine gesetzliche Unterhaltspflicht. | — | 13 | 0 |
+| `stgb-170-pregnant-abortion` | Der Unterhaltspflichtige verweigert der Schwangeren verwerflich den Unterhalt; sie bricht die Schwangerschaft ab. | Unterhaltsvorenthaltung gegenüber Schwangerer mit Abbruch: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 12 | 0 |
+| `stgb-170-pregnant-no-causation` | Die Schwangere bricht aus anderen Gründen ab. | — | 13 | 0 |
+| `stgb-171-neglect` | Die Mutter vernachlässigt ihr zwölfjähriges Kind gröblich; seine Entwicklung ist erheblich gefährdet. | Verletzung der Fürsorge- oder Erziehungspflicht: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 12 | 0 |
+| `stgb-171-prostitution` | Die Erziehungsberechtigte duldet, dass die Fünfzehnjährige der Prostitution nachgeht. | Verletzung der Fürsorge- oder Erziehungspflicht: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 12 | 0 |
+| `stgb-171-sixteen` | Das Kind ist bereits sechzehn Jahre alt. | — | 13 | 0 |
+| `stgb-171-no-gross-breach` | Die Pflichtverletzung ist nicht gröblich. | — | 13 | 0 |
+| `stgb-171-no-danger` | Das Kind ist nicht gefährdet. | — | 13 | 0 |
+| `stgb-172-bigamy` | Der Verheiratete schließt mit einer weiteren Person die Ehe. | Täter ist verheiratet oder führt eine Lebenspartnerschaft · Doppelehe: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 11 | 0 |
+| `stgb-172-partnership-declaration` | Der in Lebenspartnerschaft Lebende erklärt gegenüber der zuständigen Stelle, mit einer dritten Person eine Lebenspartnerschaft führen zu wollen. | Täter ist verheiratet oder führt eine Lebenspartnerschaft · Doppelte Lebenspartnerschaft: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 11 | 0 |
+| `stgb-172-third-bound` | Der Ledige heiratet eine Person, die bereits verheiratet ist. | Verbindung mit einer gebundenen dritten Person: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 12 | 0 |
+| `stgb-172-not-bound` | Der Ledige heiratet eine ebenfalls ungebundene Person. | — | 13 | 0 |
+| `stgb-172-no-new-bond` | Der Verheiratete schließt keine neue Ehe. | Täter ist verheiratet oder führt eine Lebenspartnerschaft | 12 | 0 |
+| `stgb-173-descendant` | Der Vater vollzieht den Beischlaf mit seiner leiblichen Tochter. | Beischlaf mit leiblichem Abkömmling: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 12 | 0 |
+| `stgb-173-ascendant` | Der erwachsene Sohn vollzieht den Beischlaf mit seiner leiblichen Mutter. | Beischlaf mit leiblichem Verwandten aufsteigender Linie: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 12 | 0 |
+| `stgb-173-ascendant-ended` | Das rechtliche Verwandtschaftsverhältnis ist durch Adoption erloschen, die leibliche Verwandtschaft besteht. | Beischlaf mit leiblichem Verwandten aufsteigender Linie: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 12 | 0 |
+| `stgb-173-siblings` | Leibliche erwachsene Geschwister vollziehen den Beischlaf. | Beischlaf zwischen leiblichen Geschwistern: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 12 | 0 |
+| `stgb-173-minor-descendant` | Die sechzehnjährige Tochter vollzieht den Beischlaf mit ihrem leiblichen Vater. | Beischlaf mit leiblichem Verwandten aufsteigender Linie: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Straflos: Abkömmling oder Geschwister unter achtzehn Jahren | 11 | 0 |
+| `stgb-173-no-intercourse` | Vater und Tochter vollziehen keinen Beischlaf. | — | 13 | 0 |
+| `stgb-173-not-relative` | Der Beischlaf wird mit einer nicht verwandten Person vollzogen. | — | 13 | 0 |
 
 ## Geldstrafe, Zahlungserleichterungen, Ersatzfreiheitsstrafe und Anrechnung nach §§ 40, 42, 43, 51 StGB
 

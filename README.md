@@ -75,6 +75,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 232–233a** Menschenhandel, Zwangsprostitution, Zwangsarbeit, Ausbeutung der Arbeitskraft und Ausbeutung unter Ausnutzung einer Freiheitsberaubung
 - **§§ 288–293** Vereiteln der Zwangsvollstreckung, Pfandkehr, unbefugter Gebrauch von Pfandsachen, Wucher, Jagd- und Fischwilderei
 - **§§ 298–301, 304–305a** Submissionsabsprachen, Bestechlichkeit und Bestechung im geschäftlichen Verkehr und im Gesundheitswesen (mit besonders schweren Fällen und Strafantrag), gemeinschädliche Sachbeschädigung, Zerstörung von Bauwerken und wichtigen Arbeitsmitteln
+- **§§ 169–173** Personenstandsfälschung, Verletzung der Unterhaltspflicht, Verletzung der Fürsorge- oder Erziehungspflicht, Doppelehe und doppelte Lebenspartnerschaft, Beischlaf zwischen Verwandten
 - **§ 323c** Unterlassene Hilfeleistung mit eigener Gefahr und anderen wichtigen Pflichten als Grenzen, Behinderung von Helfern
 - **§§ 77, 77b, 77d** Strafantrag: Antragsfrist von drei Monaten mit Verschiebung über Wochenende und Feiertage, gesonderte Fristen, Rücknahme
 - **§§ 79–79b** Vollstreckungsverjährung: Fristen nach Strafart und -höhe, lebenslang unverjährbar, zugleich verhängte Strafen, Ruhen und Verlängerung um die Hälfte

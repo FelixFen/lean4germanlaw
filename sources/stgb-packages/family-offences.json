@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "id": "family-offences",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.FamilyOffences",
+  "limits": [
+    "Modelliert sind §§ 169, 170, 171, 172 und 173 StGB; in diesen Paragraphen ist kein Absatz, Satz und keine Nummer übersprungen.",
+    "Vorsatz, die Tathandlung (Unterschieben, falsche Angabe, Unterdrücken), die Zuständigkeit der Behörde, die gesetzliche Unterhaltspflicht, das Sich-Entziehen, die Gefährdung des Lebensbedarfs (auch hypothetisch ohne fremde Hilfe), die Verwerflichkeit und die Ursächlichkeit für den Schwangerschaftsabbruch nach § 170 Abs. 2, die Fürsorge- oder Erziehungspflicht, gröbliche Verletzung und Gefahrenlage nach § 171, Bestand von Ehe oder Lebenspartnerschaft, Abschluss der neuen Verbindung, leibliche Abstammung und Beischlaf sind Eingaben und werden nicht hergeleitet; die Unterhaltspflicht nach BGB wird nicht geprüft.",
+    "Das Alter ist als Zahl modelliert: § 171 verlangt ein Alter des Schutzbefohlenen unter 16, § 173 Abs. 3 ein Alter des Täters bei der Tat unter 18. Das Alter des Täters nach § 173 ist nur für Abkömmlinge (Abs. 2 Satz 1) und Geschwister relevant; der Täter nach Abs. 1 ist der Verwandte aufsteigender Linie und wird durch Abs. 3 nicht ausgenommen. Die Straflosigkeit nach Abs. 3 ist als eigener Befund neben dem Tatbestand modelliert; der Tatbestand der Abs. 2 bleibt davon unberührt.",
+    "Der Versuch nach § 169 Abs. 2 ist als unmittelbares Ansetzen eine Eingabe. Die Antragserfordernisse, die Verjährung und die Rechtsfolgenwahl werden nicht geprüft; der Strafrahmen ist nur als Text im Befund und als Mitigation.Range angegeben. Bei § 172 wird nicht geprüft, ob die frühere Ehe oder Lebenspartnerschaft wirksam besteht oder die neue Ehe wirksam geschlossen wird."
+  ],
+  "sections": [
+    {
+      "paragraph": "169",
+      "xmlDocumentId": "BJNR001270871BJNE032703377",
+      "sha256": "1347b21dbac1558a2756d844bfcbdbdbcd7c453bea90ee83c9f55b8b171e7132",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.169.1.1.civil-status-forgery",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer ein Kind unterschiebt oder den Personenstand eines anderen gegenüber einer zur Führung von Personenstandsregistern oder zur Feststellung des Personenstands zuständigen Behörde falsch angibt oder unterdrückt, wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FamilyOffences.Act.civilStatus",
+            "GermanLegalLean.StGB.FamilyOffences.Act.civilStatusActs",
+            "GermanLegalLean.StGB.FamilyOffences.upToTwoYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FamilyOffences.Examples.civil_status_needs_act_and_authority"
+          ],
+          "caseIds": [
+            "stgb-169-substitution",
+            "stgb-169-false-declaration",
+            "stgb-169-no-authority"
+          ],
+          "premises": [
+            "Vorsatz, Personenstandsverhältnisse, Unterhaltspflicht, Gefährdung des Lebensbedarfs, Verwandtschaft, Ehe- oder Partnerschaftsbestand und Alter sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.169.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FamilyOffences.Act.civilStatusAttempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FamilyOffences.Examples.civil_status_needs_act_and_authority"
+          ],
+          "caseIds": [
+            "stgb-169-attempt",
+            "stgb-169-substitution"
+          ],
+          "premises": [
+            "Vorsatz, Personenstandsverhältnisse, Unterhaltspflicht, Gefährdung des Lebensbedarfs, Verwandtschaft, Ehe- oder Partnerschaftsbestand und Alter sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "170",
+      "xmlDocumentId": "BJNR001270871BJNE062501307",
+      "sha256": "631d02a955eb06149e59dba3252b00a2fce30b036de03fe6ac0fff13e6be7d5c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.170.1.1.evading-maintenance",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer sich einer gesetzlichen Unterhaltspflicht entzieht, so daß der Lebensbedarf des Unterhaltsberechtigten gefährdet ist oder ohne die Hilfe anderer gefährdet wäre, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FamilyOffences.Act.maintenanceEvasion",
+            "GermanLegalLean.StGB.FamilyOffences.upToThreeYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FamilyOffences.Examples.maintenance_needs_duty_evasion_and_endangerment"
+          ],
+          "caseIds": [
+            "stgb-170-evasion",
+            "stgb-170-without-help",
+            "stgb-170-no-endangerment",
+            "stgb-170-no-duty"
+          ],
+          "premises": [
+            "Vorsatz, Personenstandsverhältnisse, Unterhaltspflicht, Gefährdung des Lebensbedarfs, Verwandtschaft, Ehe- oder Partnerschaftsbestand und Alter sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.170.2.1.withholding-from-pregnant",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einer Schwangeren zum Unterhalt verpflichtet ist und ihr diesen Unterhalt in verwerflicher Weise vorenthält und dadurch den Schwangerschaftsabbruch bewirkt, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FamilyOffences.Act.pregnantMaintenance",
+            "GermanLegalLean.StGB.FamilyOffences.upToFiveYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FamilyOffences.Examples.maintenance_needs_duty_evasion_and_endangerment"
+          ],
+          "caseIds": [
+            "stgb-170-pregnant-abortion",
+            "stgb-170-pregnant-no-causation"
+          ],
+          "premises": [
+            "Vorsatz, Personenstandsverhältnisse, Unterhaltspflicht, Gefährdung des Lebensbedarfs, Verwandtschaft, Ehe- oder Partnerschaftsbestand und Alter sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "171",
+      "xmlDocumentId": "BJNR001270871BJNE062601307",
+      "sha256": "8a42a10f5adfbb7ad5d28b07b7708bcca92537671698cd3531bbb80f2d2b3991",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.171.1.neglect-of-duty",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer seine Fürsorge- oder Erziehungspflicht gegenüber einer Person unter sechzehn Jahren gröblich verletzt und dadurch den Schutzbefohlenen in die Gefahr bringt, in seiner körperlichen oder psychischen Entwicklung erheblich geschädigt zu werden, einen kriminellen Lebenswandel zu führen oder der Prostitution nachzugehen, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FamilyOffences.Act.dutyNeglect",
+            "GermanLegalLean.StGB.FamilyOffences.upToThreeYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FamilyOffences.Examples.duty_neglect_needs_under_sixteen_and_danger"
+          ],
+          "caseIds": [
+            "stgb-171-neglect",
+            "stgb-171-prostitution",
+            "stgb-171-sixteen",
+            "stgb-171-no-gross-breach",
+            "stgb-171-no-danger"
+          ],
+          "premises": [
+            "Vorsatz, Personenstandsverhältnisse, Unterhaltspflicht, Gefährdung des Lebensbedarfs, Verwandtschaft, Ehe- oder Partnerschaftsbestand und Alter sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "172",
+      "xmlDocumentId": "BJNR001270871BJNE033304308",
+      "sha256": "9d9e537f98afa57711dbd064732fa2ad6fe09cbc6de25de1329c6b55b4330450",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.172.1.married-person",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe wird bestraft, wer verheiratet ist oder eine Lebenspartnerschaft führt und",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FamilyOffences.Act.bondIntro",
+            "GermanLegalLean.StGB.FamilyOffences.upToThreeYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FamilyOffences.Examples.bigamy_needs_bond_and_new_union"
+          ],
+          "caseIds": [
+            "stgb-172-bigamy",
+            "stgb-172-not-bound"
+          ],
+          "premises": [
+            "Vorsatz, Personenstandsverhältnisse, Unterhaltspflicht, Gefährdung des Lebensbedarfs, Verwandtschaft, Ehe- oder Partnerschaftsbestand und Alter sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.172.1.1.marriage-with-third",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "mit einer dritten Person eine Ehe schließt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FamilyOffences.Act.bigamyMarriage"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FamilyOffences.Examples.bigamy_needs_bond_and_new_union"
+          ],
+          "caseIds": [
+            "stgb-172-bigamy",
+            "stgb-172-no-new-bond"
+          ],
+          "premises": [
+            "Vorsatz, Personenstandsverhältnisse, Unterhaltspflicht, Gefährdung des Lebensbedarfs, Verwandtschaft, Ehe- oder Partnerschaftsbestand und Alter sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.172.1.2.partnership-declaration",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "gemäß § 1 Absatz 1 des Lebenspartnerschaftsgesetzes gegenüber der für die Begründung der Lebenspartnerschaft zuständigen Stelle erklärt, mit einer dritten Person eine Lebenspartnerschaft führen zu wollen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FamilyOffences.Act.bigamyPartnership"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FamilyOffences.Examples.bigamy_needs_bond_and_new_union"
+          ],
+          "caseIds": [
+            "stgb-172-partnership-declaration",
+            "stgb-172-no-new-bond"
+          ],
+          "premises": [
+            "Vorsatz, Personenstandsverhältnisse, Unterhaltspflicht, Gefährdung des Lebensbedarfs, Verwandtschaft, Ehe- oder Partnerschaftsbestand und Alter sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.172.2.third-party-bound",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer mit einer dritten Person, die verheiratet ist oder eine Lebenspartnerschaft führt, die Ehe schließt oder gemäß § 1 Absatz 1 des Lebenspartnerschaftsgesetzes gegenüber der für die Begründung der Lebenspartnerschaft zuständigen Stelle erklärt, mit dieser dritten Person eine Lebenspartnerschaft führen zu wollen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FamilyOffences.Act.thirdBoundCase",
+            "GermanLegalLean.StGB.FamilyOffences.Act.bigamy"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FamilyOffences.Examples.bigamy_needs_bond_and_new_union"
+          ],
+          "caseIds": [
+            "stgb-172-third-bound",
+            "stgb-172-not-bound"
+          ],
+          "premises": [
+            "Vorsatz, Personenstandsverhältnisse, Unterhaltspflicht, Gefährdung des Lebensbedarfs, Verwandtschaft, Ehe- oder Partnerschaftsbestand und Alter sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "173",
+      "xmlDocumentId": "BJNR001270871BJNE033502307",
+      "sha256": "de657cb4c8725c20da337b00b02053b95522fc87e39275d30d746e243448f7b2",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.173.1.1.with-descendant",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer mit einem leiblichen Abkömmling den Beischlaf vollzieht, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FamilyOffences.Act.withDescendant",
+            "GermanLegalLean.StGB.FamilyOffences.Act.intercourseWith",
+            "GermanLegalLean.StGB.FamilyOffences.Act.incestPunishable",
+            "GermanLegalLean.StGB.FamilyOffences.upToThreeYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FamilyOffences.Examples.incest_needs_relation_and_adult_actor"
+          ],
+          "caseIds": [
+            "stgb-173-descendant",
+            "stgb-173-no-intercourse"
+          ],
+          "premises": [
+            "Vorsatz, Personenstandsverhältnisse, Unterhaltspflicht, Gefährdung des Lebensbedarfs, Verwandtschaft, Ehe- oder Partnerschaftsbestand und Alter sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.173.2.1.with-ascendant",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer mit einem leiblichen Verwandten aufsteigender Linie den Beischlaf vollzieht, wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft; dies gilt auch dann, wenn das Verwandtschaftsverhältnis erloschen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FamilyOffences.Act.withAscendant",
+            "GermanLegalLean.StGB.FamilyOffences.upToTwoYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FamilyOffences.Examples.incest_needs_relation_and_adult_actor"
+          ],
+          "caseIds": [
+            "stgb-173-ascendant",
+            "stgb-173-ascendant-ended",
+            "stgb-173-not-relative"
+          ],
+          "premises": [
+            "Vorsatz, Personenstandsverhältnisse, Unterhaltspflicht, Gefährdung des Lebensbedarfs, Verwandtschaft, Ehe- oder Partnerschaftsbestand und Alter sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.173.2.2.siblings",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ebenso werden leibliche Geschwister bestraft, die miteinander den Beischlaf vollziehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FamilyOffences.Act.withSibling"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FamilyOffences.Examples.incest_needs_relation_and_adult_actor"
+          ],
+          "caseIds": [
+            "stgb-173-siblings",
+            "stgb-173-not-relative"
+          ],
+          "premises": [
+            "Vorsatz, Personenstandsverhältnisse, Unterhaltspflicht, Gefährdung des Lebensbedarfs, Verwandtschaft, Ehe- oder Partnerschaftsbestand und Alter sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.173.3.1.minors-exempt",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Abkömmlinge und Geschwister werden nicht nach dieser Vorschrift bestraft, wenn sie zur Zeit der Tat noch nicht achtzehn Jahre alt waren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FamilyOffences.Act.minorExempt",
+            "GermanLegalLean.StGB.FamilyOffences.Act.underEighteen",
+            "GermanLegalLean.StGB.FamilyOffences.Act.incestPunishable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FamilyOffences.Examples.incest_needs_relation_and_adult_actor"
+          ],
+          "caseIds": [
+            "stgb-173-minor-descendant",
+            "stgb-173-ascendant"
+          ],
+          "premises": [
+            "Vorsatz, Personenstandsverhältnisse, Unterhaltspflicht, Gefährdung des Lebensbedarfs, Verwandtschaft, Ehe- oder Partnerschaftsbestand und Alter sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

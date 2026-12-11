@@ -21,7 +21,7 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 | `020090` | Falsche uneidliche Aussage und Meineid | 11 | 4 | 0 | 7 |
 | `020100` | Falsche Verdächtigung | 2 | 0 | 0 | 2 |
 | `020110` | Straftaten, welche sich auf Religion und Weltanschauung beziehen | 4 | 0 | 0 | 4 |
-| `020120` | Straftaten gegen den Personenstand, die Ehe und die Familie | 5 | 0 | 0 | 5 |
+| `020120` | Straftaten gegen den Personenstand, die Ehe und die Familie | 5 | 5 | 0 | 0 |
 | `020130` | Straftaten gegen die sexuelle Selbstbestimmung | 32 | 0 | 0 | 32 |
 | `020140` | Beleidigung | 13 | 3 | 1 | 9 |
 | `020150` | Verletzung des persönlichen Lebens- und Geheimbereichs | 11 | 2 | 2 | 7 |
