@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-169 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 614 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 117 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 117 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+173 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 644 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 120 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 120 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 340 Beweisterme und 799 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 757 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 346 Beweisterme und 844 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 784 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 505 der 614 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 533 der 644 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 77 | 63 |
-| 2 · Besonderer Teil | 406 | 92 | 314 |
+| 2 · Besonderer Teil | 406 | 96 | 310 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
 
@@ -490,6 +490,53 @@ Für 505 der 614 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-79-3-1-long-prison` | Zwölf Jahre Freiheitsstrafe. | Die Vollstreckungsverjährung endet mit Ablauf des 2040-01-14 | 2 | 0 |
 | `stgb-79-3-2-prison` | Acht Jahre Freiheitsstrafe. | Die Vollstreckungsverjährung endet mit Ablauf des 2035-01-14 | 2 | 0 |
 | `stgb-79-3-4-fine` | Geldstrafe von 90 Tagessätzen. | Die Vollstreckungsverjährung endet mit Ablauf des 2025-05-03 | 2 | 0 |
+
+## Umweltstraftaten: Gewässer-, Boden- und Luftverunreinigung und unerlaubter Umgang mit Abfällen nach §§ 324 bis 326 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/environmental-offences.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/EnvironmentalOffences.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 324 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 324a | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 325 | 10 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| § 326 | 12 | 11 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Modelliert sind § 324 Abs. 1 bis 3, § 324a Abs. 1 (Satz 1 mit Nr. 1 und 2) bis 3, § 325 Abs. 1 bis 7 (Abs. 6 mit Nr. 1 und 2 als Code 1/2) und von § 326 Abs. 1 Satz 1 (die Abfallarten Nr. 1 bis 4 als Code 1 bis 4), Abs. 2 bis 6. Übersprungen sind die Buchstaben a und b der Nr. 4 in § 326 Abs. 1 (nachhaltige Verunreinigung von Gewässer, Luft oder Boden gegenüber Gefährdung eines Tier- oder Pflanzenbestands) und die einzelnen Handlungsformen (Sammeln, Befördern, Behandeln usw.), die zu einer Eingabe zusammengefasst sind; § 326 ist deshalb nicht vollständig. Unterlassungstäterschaft (§ 13) und die Einziehung nach § 330 werden nicht geprüft.
+- „Unbefugt“ (behördliche Erlaubnis, Genehmigung, Einwilligung), „unter Verletzung verwaltungsrechtlicher Pflichten“, Verunreinigung oder nachteilige Veränderung, Eignung zur Schädigung, bedeutender Umfang, Betriebsgelände, Anlage, Schadstoffeigenschaft, Abfallart, geringe Menge und die Verschuldensformen (Vorsatz, Fahrlässigkeit, Leichtfertigkeit) sind Eingaben und werden nicht hergeleitet. Gewässer, Boden und Abfall werden nicht definiert.
+- Der Versuch ist für Täter ohne Befugnis modelliert, deren Tat sonst nicht vollendet ist; § 326 Abs. 6 (offensichtlich ausgeschlossene schädliche Einwirkungen wegen geringer Menge) schließt im Modell die Strafbarkeit nach Abs. 1 und 2 und den Versuch aus, nicht Abs. 3. § 325 Abs. 3 ist subsidiär zu Abs. 2 (Tatbestandsseite). Abs. 7 wird als Ausschluss des Abs. 1 (auch für Abs. 4) modelliert. Rechtsfolgen sind als Strafrahmen im Text der Feststellung abgebildet.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-324-pollution` | Brandt leitet Altöl in den Dorfbach; das Wasser wird verunreinigt. | Gewässerverunreinigung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-324-permit` | Brandt leitet gereinigtes Abwasser mit wasserrechtlicher Erlaubnis ein; er handelt nicht unbefugt. | — | 3 | 0 |
+| `stgb-324-no-change` | Brandt entnimmt dem Teich Wasser; Eigenschaften des Gewässers ändern sich nicht nachteilig. | — | 3 | 0 |
+| `stgb-324-negligent` | Brandt lässt aus Unachtsamkeit Diesel aus einem Tank in den Teich laufen. | Fahrlässige Gewässerverunreinigung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-324-attempt` | Brandt beginnt, Chemikalien in den Bach zu kippen, wird aber gestoppt, bevor etwas ins Wasser gelangt. | Der Versuch der Gewässerverunreinigung ist strafbar | 2 | 0 |
+| `stgb-324a-soil-contamination` | Die Agrar GmbH lässt unter Verstoß gegen Auflagen Pflanzenschutzmittel versickern, die das Grundwasser schädigen können und den Boden großflächig verunreinigen. | Bodenverunreinigung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Der Boden wird in einer zur Schädigung geeigneten Weise verunreinigt · Der Boden wird in bedeutendem Umfang verunreinigt | 2 | 0 |
+| `stgb-324a-no-breach` | Weiss bringt Material mit behördlicher Genehmigung und ohne Pflichtverletzung in den Boden ein. | — | 5 | 0 |
+| `stgb-324a-attempt` | Weiss setzt zum Ausbringen verbotener Stoffe an, das Vorhaben scheitert vor dem Einbringen. | Der Versuch der Bodenverunreinigung ist strafbar | 4 | 0 |
+| `stgb-324a-negligent` | Weiss lässt aus Nachlässigkeit Gülle in bedeutendem Umfang in den Boden eindringen. | Fahrlässige Bodenverunreinigung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 4 | 0 |
+| `stgb-325-plant-emission` | Lang betreibt eine Anlage und stößt unter Verstoß gegen Auflagen Dämpfe aus, die Anwohner außerhalb des Werksgeländes gefährden. | Luftverunreinigung beim Betrieb einer Anlage: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 9 | 0 |
+| `stgb-325-attempt` | Lang setzt zum unzulässigen Betrieb der Anlage an; es kommt noch nicht zu Luftveränderungen. | Der Versuch nach Abs. 1 ist strafbar | 9 | 0 |
+| `stgb-325-site-emission` | Lang setzt in bedeutendem Umfang gesundheitsschädliche Schadstoffe außerhalb des Betriebsgeländes frei. | Freisetzen von Schadstoffen außerhalb des Betriebsgeländes: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Der Stoff ist ein Schadstoff · Der Stoff ist geeignet, Gesundheit, Tiere, Pflanzen oder Sachen zu schädigen | 7 | 0 |
+| `stgb-325-no-plant` | Lang verbrennt außerhalb einer Anlage unter Verstoß gegen Pflichten in bedeutendem Umfang Schadstoffe; § 325 Abs. 3 greift, Abs. 1 und 2 nicht. | Freisetzen von Schadstoffen in die Luft: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Der Stoff ist ein Schadstoff · Der Stoff ist geeignet, nachhaltig Gewässer, Luft oder Boden zu verunreinigen | 7 | 0 |
+| `stgb-325-no-breach` | Lang hält die behördlichen Auflagen ein; trotz Emissionen fehlt die Verletzung verwaltungsrechtlicher Pflichten. | — | 10 | 0 |
+| `stgb-325-negligent` | Lang lässt aus Unachtsamkeit Filter ausfallen; die Anlage emittiert geeignete Stoffe. | Fahrlässige Tat nach Abs. 1 oder 2: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 9 | 0 |
+| `stgb-325-reckless` | Lang verbrennt leichtfertig außerhalb einer Anlage Abfall, der Schadstoffe in bedeutendem Umfang freisetzt. | Leichtfertige Tat nach Abs. 3: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Der Stoff ist ein Schadstoff · Der Stoff ist geeignet, nachhaltig Gewässer, Luft oder Boden zu verunreinigen | 7 | 0 |
+| `stgb-325-vehicle` | Der Lkw eines Spediteurs stößt Abgase aus; Abs. 7 nimmt Kraftfahrzeuge von Abs. 1 aus. | Abs. 1 gilt nicht für Fahrzeuge | 9 | 0 |
+| `stgb-326-toxic-waste` | Roth lagert giftige Abfälle auf einem Waldgrundstück ohne zugelassene Anlage. | Unerlaubter Umgang mit gefährlichen Abfällen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Umgang außerhalb einer zugelassenen Anlage oder unter wesentlicher Abweichung vom Verfahren · Giftige oder krankheitserregende Abfälle | 9 | 0 |
+| `stgb-326-carcinogenic` | Roth entsorgt krebserzeugende Abfälle abweichend vom zugelassenen Verfahren. | Unerlaubter Umgang mit gefährlichen Abfällen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Umgang außerhalb einer zugelassenen Anlage oder unter wesentlicher Abweichung vom Verfahren · Krebserzeugende, fortpflanzungsgefährdende oder erbgutverändernde Abfälle | 9 | 0 |
+| `stgb-326-explosive` | Roth lagert explosionsgefährliche Abfälle in einer Scheune. | Unerlaubter Umgang mit gefährlichen Abfällen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Umgang außerhalb einer zugelassenen Anlage oder unter wesentlicher Abweichung vom Verfahren · Explosionsgefährliche, selbstentzündliche oder radioaktive Abfälle | 9 | 0 |
+| `stgb-326-environmental-volume` | Roth kippt große Mengen Bauschutt mit Schadstoffen, die den Boden nachhaltig verunreinigen können, in einen Steinbruch. | Unerlaubter Umgang mit gefährlichen Abfällen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Umgang außerhalb einer zugelassenen Anlage oder unter wesentlicher Abweichung vom Verfahren · Nach Art, Beschaffenheit oder Menge umweltgefährdende Abfälle | 9 | 0 |
+| `stgb-326-permit` | Roth lagert die Abfälle mit behördlicher Genehmigung und handelt damit nicht unbefugt. | — | 12 | 0 |
+| `stgb-326-small-quantity` | Roth entsorgt eine kleine Menge Abfall, bei der schädliche Einwirkungen offensichtlich ausgeschlossen sind; § 326 Abs. 6. | Die Tat ist wegen der geringen Menge nicht strafbar | 11 | 0 |
+| `stgb-326-shipment` | Roth verbringt verbotswidrig giftige Abfälle ins Ausland. | Verbringen von Abfällen entgegen Verbot oder ohne Genehmigung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 11 | 0 |
+| `stgb-326-radioactive` | Roth liefert radioaktive Abfälle pflichtwidrig nicht ab. | Nichtabliefern radioaktiver Abfälle: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 11 | 0 |
+| `stgb-326-attempt` | Roth setzt zum Ablagern giftiger Abfälle an, wird aber vorher aufgehalten. | Der Versuch nach Abs. 1 oder 2 ist strafbar | 11 | 0 |
+| `stgb-326-negligent` | Roth lagert fahrlässig giftige Abfälle außerhalb einer Anlage und liefert radioaktive Abfälle fahrlässig nicht ab. | Fahrlässige Tat nach Abs. 1 oder 2: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Fahrlässige Tat nach Abs. 3: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 10 | 0 |
 
 ## Erpressung, räuberische Erpressung und Hehlerei nach §§ 253, 255, 259 StGB
 
