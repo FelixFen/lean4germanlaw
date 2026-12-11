@@ -33,7 +33,7 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 | `020210` | Begünstigung und Hehlerei | 8 | 3 | 2 | 3 |
 | `020220` | Betrug und Untreue | 13 | 2 | 2 | 9 |
 | `020230` | Urkundenfälschung | 17 | 2 | 0 | 15 |
-| `020240` | Insolvenzstraftaten | 5 | 0 | 0 | 5 |
+| `020240` | Insolvenzstraftaten | 5 | 5 | 0 | 0 |
 | `020250` | Strafbarer Eigennutz | 14 | 4 | 0 | 10 |
 | `020260` | Straftaten gegen den Wettbewerb | 6 | 0 | 0 | 6 |
 | `020270` | Sachbeschädigung | 7 | 2 | 1 | 4 |
