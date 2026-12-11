@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-149 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 490 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 100 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 100 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+151 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 497 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 102 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 102 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 296 Beweisterme und 627 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 611 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 302 Beweisterme und 640 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 628 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 386 der 490 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 393 der 497 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 77 | 63 |
-| 2 · Besonderer Teil | 406 | 72 | 334 |
+| 2 · Besonderer Teil | 406 | 74 | 332 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
 
@@ -751,6 +751,42 @@ Für 386 der 490 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-216-mercy` | Tötung auf ausdrückliches und ernstliches Verlangen eines Schwerkranken. | Tötung auf Verlangen: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 3 | 0 |
 | `stgb-222-driver` | Eine Autofahrerin übersieht ein Kind; es stirbt. | Fahrlässige Tötung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 3 | 0 |
 | `stgb-212-no-intent` | Der Vorsatz ist nicht nachweisbar und Fahrlässigkeit ist nicht festgestellt. | — | 4 | 0 |
+
+## Erpresserischer Menschenraub und Geiselnahme nach §§ 239a, 239b StGB
+
+[Quellenzuordnung](../sources/stgb-packages/hostage-taking.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/HostageTaking.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 239a | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 239b | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert sind § 239a Abs. 1 bis 4 und § 239b Abs. 1 und 2 vollständig; kein Satz ist übersprungen.
+- Entführen, Bemächtigen, die Stabilisierung der Bemächtigungslage (Abgrenzung zum bloßen Nötigungsmittel im Zwei-Personen-Verhältnis), Erpressungs- und Nötigungsabsicht, Ausnutzen der geschaffenen Lage, minder schwerer Fall, Tod, leichtfertige Verursachung, Zurückgelangenlassen, Verzicht auf die Leistung und ernsthaftes Bemühen sind Eingaben; sie werden nicht hergeleitet. Erpressung (§ 253) und schwere Körperverletzung (§ 226) werden nicht geprüft.
+- Die Dauer der angedrohten Freiheitsentziehung wird in Tagen eingegeben; über eine Woche heißt mehr als sieben Tage. Versuch, Rücktritt, Konkurrenzen und das Verhältnis der Erpressungs- zur sonstigen Nötigungsabsicht (Spezialität) werden nicht modelliert; § 239a und § 239b können im Modell nebeneinander festgestellt sein.
+- Die Milderung nach Abs. 4 ist eine Kannvorschrift; das Modell zeigt nur den möglichen gemilderten Rahmen nach § 49 Abs. 1. Für den Todesfall wird die lebenslange Alternative (3 bis 15 Jahre) gemildert, die zeitige Alternative (nicht unter zehn Jahren) bleibt in der Rahmenangabe unberücksichtigt. Abs. 2 (minder schwerer Fall) und Abs. 3 werden als getrennte Folgen geprüft, ohne ihr Verhältnis zueinander zu entscheiden.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-239a-kidnapping` | Der Täter entführt die Tochter eines Unternehmers, um vom Vater Lösegeld zu erpressen. | Erpresserischer Menschenraub: Freiheitsstrafe von 5 Jahren bis 15 Jahren | 9 | 0 |
+| `stgb-239a-two-person-stable` | Der Täter sperrt sein Opfer im Auto ein und fordert von dessen Familie Geld; die Lage ist stabilisiert. | Erpresserischer Menschenraub: Freiheitsstrafe von 5 Jahren bis 15 Jahren | 9 | 0 |
+| `stgb-239a-two-person-mere-means` | Der Täter hält der Kassiererin kurz ein Messer an den Hals, um die Kasse zu leeren; die Bemächtigung ist bloßes Nötigungsmittel. | — | 10 | 0 |
+| `stgb-239a-exploit-situation` | Der Täter entführt eine Frau aus Rache und fordert erst danach von ihrer Familie Lösegeld. | Erpresserischer Menschenraub: Freiheitsstrafe von 5 Jahren bis 15 Jahren | 9 | 0 |
+| `stgb-239a-less-severe` | Der Täter hält das Opfer kurz in einer Wohnung fest und gibt es nach einer halben Stunde frei, minder schwerer Fall. | Erpresserischer Menschenraub: Freiheitsstrafe von 5 Jahren bis 15 Jahren · Erpresserischer Menschenraub, minder schwerer Fall: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 8 | 0 |
+| `stgb-239a-death-reckless` | Das gefesselte Opfer erstickt, weil der Täter die Knebelung trotz erkennbarer Gefahr belässt. | Erpresserischer Menschenraub: Freiheitsstrafe von 5 Jahren bis 15 Jahren · Erpresserischer Menschenraub mit Todesfolge: lebenslange Freiheitsstrafe oder Freiheitsstrafe nicht unter zehn Jahren | 8 | 0 |
+| `stgb-239a-death-not-reckless` | Das Opfer stirbt durch einen völlig unvorhersehbaren Blitzschlag auf dem Weg zum Versteck. | Erpresserischer Menschenraub: Freiheitsstrafe von 5 Jahren bis 15 Jahren | 9 | 0 |
+| `stgb-239a-release-waiver` | Der Täter lässt das Opfer frei und verzichtet auf das Lösegeld. | Erpresserischer Menschenraub: Freiheitsstrafe von 5 Jahren bis 15 Jahren · Milderung nach § 49 Abs. 1 möglich: Freiheitsstrafe von 2 Jahren bis 11 Jahren und 3 Monaten | 8 | 0 |
+| `stgb-239a-release-no-waiver` | Der Täter lässt das Opfer erst nach Zahlung des Lösegelds frei. | Erpresserischer Menschenraub: Freiheitsstrafe von 5 Jahren bis 15 Jahren | 9 | 0 |
+| `stgb-239a-effort-without-actor` | Das Opfer befreit sich selbst; der Täter hatte zuvor ernsthaft versucht, es freizulassen, und auf das Geld verzichtet. | Erpresserischer Menschenraub: Freiheitsstrafe von 5 Jahren bis 15 Jahren · Milderung nach § 49 Abs. 1 möglich: Freiheitsstrafe von 2 Jahren bis 11 Jahren und 3 Monaten | 8 | 0 |
+| `stgb-239b-coercion` | Der Täter entführt einen Zeugen und droht, ihn zu töten, wenn er nicht seine Aussage ändert. | Geiselnahme: Freiheitsstrafe von 5 Jahren bis 15 Jahren | 9 | 0 |
+| `stgb-239b-deprivation-over-week` | Der Täter bemächtigt sich der Frau und droht, sie zwei Wochen einzusperren, damit der Mann das Haus verlässt. | Geiselnahme: Freiheitsstrafe von 5 Jahren bis 15 Jahren | 9 | 0 |
+| `stgb-239b-deprivation-under-week` | Der Täter droht, den Entführten nur drei Tage einzusperren. | — | 10 | 0 |
+| `stgb-239b-death` | Der entführte Zeuge erstickt, weil der Täter die Knebelung trotz erkennbarer Gefahr belässt. | Geiselnahme: Freiheitsstrafe von 5 Jahren bis 15 Jahren · Geiselnahme mit Todesfolge: lebenslange Freiheitsstrafe oder Freiheitsstrafe nicht unter zehn Jahren | 8 | 0 |
+| `stgb-239b-release` | Der Täter lässt den entführten Zeugen frei und verzichtet auf die Forderung. | Geiselnahme: Freiheitsstrafe von 5 Jahren bis 15 Jahren · Milderung nach § 49 Abs. 1 möglich: Freiheitsstrafe von 2 Jahren bis 11 Jahren und 3 Monaten | 8 | 0 |
+| `stgb-239b-less-severe` | Der Täter bedroht einen entführten Mitarbeiter schwer, die Umstände sind außergewöhnlich entlastend. | Geiselnahme: Freiheitsstrafe von 5 Jahren bis 15 Jahren · Geiselnahme, minder schwerer Fall: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 8 | 0 |
+| `stgb-239b-effort` | Der Geisel entkommt von selbst; der Täter hatte sich ernsthaft um die Freilassung bemüht und auf die Forderung verzichtet. | Geiselnahme: Freiheitsstrafe von 5 Jahren bis 15 Jahren · Milderung nach § 49 Abs. 1 möglich: Freiheitsstrafe von 2 Jahren bis 11 Jahren und 3 Monaten | 8 | 0 |
 
 ## Beleidigung, üble Nachrede, Verleumdung und Strafantrag nach §§ 185, 186, 187, 194 StGB
 
