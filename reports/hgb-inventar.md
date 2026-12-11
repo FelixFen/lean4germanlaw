@@ -19,7 +19,7 @@ Geprüfter Normenstand `hgb-gii-xml-20261204-215503` mit 814 XML-Datensätzen un
 | `020030` | Stille Gesellschaft | 7 | 7 | 0 | 0 |
 | `030010` | Vorschriften für alle Kaufleute | 27 | 2 | 0 | 25 |
 | `030020` | Ergänzende Vorschriften für Kapitalgesellschaften (Aktiengesellschaften, Kommanditgesellschaften auf Aktien und Gesellschaften mit beschränkter Haftung) sowie bestimmte Personenhandelsgesellschaften | 90 | 0 | 0 | 90 |
-| `030030` | Ergänzende Vorschriften für eingetragene Genossenschaften | 4 | 0 | 0 | 4 |
+| `030030` | Ergänzende Vorschriften für eingetragene Genossenschaften | 4 | 3 | 1 | 0 |
 | `030040` | Ergänzende Vorschriften für bestimmte Unternehmen | 59 | 0 | 0 | 59 |
 | `030050` | Privates Rechnungslegungsgremium; Rechnungslegungsbeirat | 2 | 0 | 0 | 2 |
 | `040010` | Allgemeine Vorschriften | 30 | 30 | 0 | 0 |

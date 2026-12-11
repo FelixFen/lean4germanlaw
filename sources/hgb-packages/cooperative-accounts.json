@@ -1,0 +1,865 @@
+{
+  "schemaVersion": 1,
+  "id": "cooperative-accounts",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.CooperativeAccounts",
+  "limits": [
+    "Modelliert werden die Aufstellungspflicht und die Fristen (fünf Monate, vier Monate bei Kapitalmarktorientierung, gerechnet ab Beginn des auf den Abschlussstichtag folgenden Geschäftsjahrs mit addMonthsClip) nach § 336 Absatz 1, die Liste der entsprechend anzuwendenden Vorschriften der §§ 264 bis 289f und 325 bis 329 samt Ausnahmen (§ 277 Absatz 3 Satz 1, § 285 Nummer 17), die Erleichterungen für Kleinstgenossenschaften nach § 336 Absatz 2 Satz 3, die Besonderheiten der Bilanz nach § 337 (Geschäftsguthaben, Rückstände, Mindestkapital, Ergebnisrücklagen, Aufführung der Rücklagenbewegungen, Kleinstgenossenschaften), die Pflichtangaben im Anhang nach § 338 und die Offenlegung nach § 339 (Übermittlung, Bestätigungsvermerk, geänderte Fassung, Antrag für das Ordnungsgeldverfahren). Die Merkmale der §§ 264d, 267a und 327a sowie Posten, Beträge und Angaben werden als Belege eingegeben und nicht hergeleitet. Nicht modelliert sind § 336 Absatz 2 Satz 2 (Vorschriften des Geschäftszweigs) und Absatz 3 (Rechtsverordnung); § 336 ist daher nicht vollständig inventarisiert. Der Verweis des § 336 Absatz 2 Nummer 3 auf § 9 Absatz 3 und 4 des Genossenschaftsgesetzes sowie der Inhalt der entsprechend angewendeten Vorschriften werden nicht geprüft. Die Frist wird ab dem Tag nach dem Abschlussstichtag gerechnet; die Unverzüglichkeit nach der Generalversammlung und der Tag der Generalversammlung bleiben Belege. Die Höhe des Ordnungsgeldes und das Verfahren nach §§ 335, 335a werden nicht abgebildet."
+  ],
+  "sections": [
+    {
+      "paragraph": "336",
+      "xmlDocumentId": "BJNR002190897BJNE013209360",
+      "sha256": "ff1edd443004f5c4b413c707677a91bef550e49fd399e6e45c6999a240ab1dec",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "hgb.336.1.1.board-extends-accounts-by-notes-and-prepares-management-report",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Vorstand einer Genossenschaft hat den Jahresabschluß (§ 242) um einen Anhang zu erweitern, der mit der Bilanz und der Gewinn- und Verlustrechnung eine Einheit bildet, sowie einen Lagebericht aufzustellen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Draft.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Draft.duty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.preparation_deadline_is_five_months_or_four_for_capital_market"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-draft-in-time",
+            "hgb-cooperative-accounts-draft-too-late",
+            "hgb-cooperative-accounts-draft-capital-market-in-time",
+            "hgb-cooperative-accounts-draft-capital-market-late",
+            "hgb-cooperative-accounts-draft-debt-only"
+          ],
+          "premises": [
+            "Kapitalmarktorientierung, Begebung ausschließlich von Schuldtiteln nach § 327a, Aufstellung durch den Vorstand sowie Anhang und Lagebericht werden als Belege eingegeben; der Tag der Aufstellung und der Abschlussstichtag sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.336.1.2.accounts-and-report-prepared-in-first-five-months",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Jahresabschluß und der Lagebericht sind in den ersten fünf Monaten des Geschäftsjahrs für das vergangene Geschäftsjahr aufzustellen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.withinMonths",
+            "GermanLegalLean.HGB.CooperativeAccounts.Draft.shortDeadlineApplies",
+            "GermanLegalLean.HGB.CooperativeAccounts.Draft.fiveMonths"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.preparation_deadline_is_five_months_or_four_for_capital_market"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-draft-in-time",
+            "hgb-cooperative-accounts-draft-too-late",
+            "hgb-cooperative-accounts-draft-capital-market-in-time",
+            "hgb-cooperative-accounts-draft-capital-market-late",
+            "hgb-cooperative-accounts-draft-debt-only"
+          ],
+          "premises": [
+            "Kapitalmarktorientierung, Begebung ausschließlich von Schuldtiteln nach § 327a, Aufstellung durch den Vorstand sowie Anhang und Lagebericht werden als Belege eingegeben; der Tag der Aufstellung und der Abschlussstichtag sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.336.1.3.four-months-for-capital-market-cooperatives",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Ist die Genossenschaft kapitalmarktorientiert im Sinne des § 264d und begibt sie nicht ausschließlich die von § 327a erfassten Schuldtitel, beträgt die Frist nach Satz 2 vier Monate",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.withinMonths",
+            "GermanLegalLean.HGB.CooperativeAccounts.Draft.shortDeadlineApplies",
+            "GermanLegalLean.HGB.CooperativeAccounts.Draft.fourMonths"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.preparation_deadline_is_five_months_or_four_for_capital_market"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-draft-in-time",
+            "hgb-cooperative-accounts-draft-too-late",
+            "hgb-cooperative-accounts-draft-capital-market-in-time",
+            "hgb-cooperative-accounts-draft-capital-market-late",
+            "hgb-cooperative-accounts-draft-debt-only"
+          ],
+          "premises": [
+            "Kapitalmarktorientierung, Begebung ausschließlich von Schuldtiteln nach § 327a, Aufstellung durch den Vorstand sowie Anhang und Lagebericht werden als Belege eingegeben; der Tag der Aufstellung und der Abschlussstichtag sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.336.2.1.1.section-264-parts-apply",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "§ 264 Absatz 1 Satz 4 erster Halbsatz und Absatz 1a, 2",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Provision.nr1",
+            "GermanLegalLean.HGB.CooperativeAccounts.Application.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Application.applies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.named_provisions_apply_except_277_3_sentence_1_and_285_17"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-application-285-16",
+            "hgb-cooperative-accounts-application-285-17-excluded",
+            "hgb-cooperative-accounts-application-277-3-sentence-1",
+            "hgb-cooperative-accounts-application-264-1a",
+            "hgb-cooperative-accounts-application-289f-4",
+            "hgb-cooperative-accounts-application-325-2a"
+          ],
+          "premises": [
+            "Die entsprechend anzuwendende Vorschrift wird nach Paragraph, Absatz, Satz, Halbsatz und Nummer bezeichnet; die Merkmale einer Kleinstkapitalgesellschaft nach § 267a Absatz 1 werden als Beleg eingegeben."
+          ]
+        },
+        {
+          "id": "hgb.336.2.1.2.sections-265-to-289e-apply-except-277-3-and-285-17",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "die §§ 265 bis 289e, mit Ausnahme von § 277 Absatz 3 Satz 1 und § 285 Nummer 17",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Provision.nr2",
+            "GermanLegalLean.HGB.CooperativeAccounts.Application.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Application.applies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.named_provisions_apply_except_277_3_sentence_1_and_285_17"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-application-285-16",
+            "hgb-cooperative-accounts-application-285-17-excluded",
+            "hgb-cooperative-accounts-application-277-3-sentence-1",
+            "hgb-cooperative-accounts-application-264-1a",
+            "hgb-cooperative-accounts-application-289f-4",
+            "hgb-cooperative-accounts-application-325-2a"
+          ],
+          "premises": [
+            "Die entsprechend anzuwendende Vorschrift wird nach Paragraph, Absatz, Satz, Halbsatz und Nummer bezeichnet; die Merkmale einer Kleinstkapitalgesellschaft nach § 267a Absatz 1 werden als Beleg eingegeben."
+          ]
+        },
+        {
+          "id": "hgb.336.2.1.3.section-289f-4-applies-under-cooperative-act",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "§ 289f Absatz 4 nach Maßgabe des § 9 Absatz 3 und 4 des Genossenschaftsgesetzes",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Provision.nr3",
+            "GermanLegalLean.HGB.CooperativeAccounts.Application.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Application.applies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.named_provisions_apply_except_277_3_sentence_1_and_285_17"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-application-285-16",
+            "hgb-cooperative-accounts-application-285-17-excluded",
+            "hgb-cooperative-accounts-application-277-3-sentence-1",
+            "hgb-cooperative-accounts-application-264-1a",
+            "hgb-cooperative-accounts-application-289f-4",
+            "hgb-cooperative-accounts-application-325-2a"
+          ],
+          "premises": [
+            "Die entsprechend anzuwendende Vorschrift wird nach Paragraph, Absatz, Satz, Halbsatz und Nummer bezeichnet; die Merkmale einer Kleinstkapitalgesellschaft nach § 267a Absatz 1 werden als Beleg eingegeben."
+          ]
+        },
+        {
+          "id": "hgb.336.2.3.micro-cooperatives-use-micro-reliefs-of-337-4-and-338-4",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Genossenschaften, die die Merkmale für Kleinstkapitalgesellschaften nach § 267a Absatz 1 erfüllen (Kleinstgenossenschaften), dürfen auch die Erleichterungen für Kleinstkapitalgesellschaften nach näherer Maßgabe des § 337 Absatz 4 und § 338 Absatz 4 anwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Application.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Application.relieved"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.named_provisions_apply_except_277_3_sentence_1_and_285_17"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-application-285-16",
+            "hgb-cooperative-accounts-application-285-17-excluded",
+            "hgb-cooperative-accounts-application-277-3-sentence-1",
+            "hgb-cooperative-accounts-application-264-1a",
+            "hgb-cooperative-accounts-application-289f-4",
+            "hgb-cooperative-accounts-application-325-2a"
+          ],
+          "premises": [
+            "Die entsprechend anzuwendende Vorschrift wird nach Paragraph, Absatz, Satz, Halbsatz und Nummer bezeichnet; die Merkmale einer Kleinstkapitalgesellschaft nach § 267a Absatz 1 werden als Beleg eingegeben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "337",
+      "xmlDocumentId": "BJNR002190897BJNE013303360",
+      "sha256": "71e4b91b8d4c05ccc7751ef2d5aeecdba2a792132bb5514bf20fec8463887ad9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.337.1.1.member-credits-instead-of-subscribed-capital",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "An Stelle des gezeichneten Kapitals ist der Betrag der Geschäftsguthaben der Mitglieder auszuweisen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.credits"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.balance_shows_credits_result_reserves_and_arrears_correctly"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-balance-arrears-in-credits",
+            "hgb-cooperative-accounts-balance-arrears-outside-credits",
+            "hgb-cooperative-accounts-balance-subscribed-capital"
+          ],
+          "premises": [
+            "Ausweis, Vermerke und Betrag der Posten werden als Belege eingegeben; die Berechnung der Posten selbst wird nicht geprüft."
+          ]
+        },
+        {
+          "id": "hgb.337.1.2.credits-of-leaving-members-stated-separately",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dabei ist der Betrag der Geschäftsguthaben der mit Ablauf des Geschäftsjahrs ausgeschiedenen Mitglieder gesondert anzugeben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.leaving"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.balance_shows_credits_result_reserves_and_arrears_correctly"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-balance-arrears-in-credits",
+            "hgb-cooperative-accounts-balance-arrears-outside-credits",
+            "hgb-cooperative-accounts-balance-subscribed-capital"
+          ],
+          "premises": [
+            "Ausweis, Vermerke und Betrag der Posten werden als Belege eingegeben; die Berechnung der Posten selbst wird nicht geprüft."
+          ]
+        },
+        {
+          "id": "hgb.337.1.3.arrears-shown-as-credits-appear-as-asset-item",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Werden rückständige fällige Einzahlungen auf Geschäftsanteile in der Bilanz als Geschäftsguthaben ausgewiesen, so ist der entsprechende Betrag auf der Aktivseite unter der Bezeichnung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.arrearsAsset"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.balance_shows_credits_result_reserves_and_arrears_correctly"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-balance-arrears-in-credits",
+            "hgb-cooperative-accounts-balance-arrears-outside-credits",
+            "hgb-cooperative-accounts-balance-subscribed-capital"
+          ],
+          "premises": [
+            "Ausweis, Vermerke und Betrag der Posten werden als Belege eingegeben; die Berechnung der Posten selbst wird nicht geprüft."
+          ]
+        },
+        {
+          "id": "hgb.337.1.4.arrears-not-shown-as-credits-noted-at-credits",
+          "absatz": "1",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Werden rückständige fällige Einzahlungen nicht als Geschäftsguthaben ausgewiesen, so ist der Betrag bei dem Posten \"Geschäftsguthaben\" zu vermerken",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.arrearsNote"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.balance_shows_credits_result_reserves_and_arrears_correctly"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-balance-arrears-in-credits",
+            "hgb-cooperative-accounts-balance-arrears-outside-credits",
+            "hgb-cooperative-accounts-balance-subscribed-capital"
+          ],
+          "premises": [
+            "Ausweis, Vermerke und Betrag der Posten werden als Belege eingegeben; die Berechnung der Posten selbst wird nicht geprüft."
+          ]
+        },
+        {
+          "id": "hgb.337.1.5.arrears-at-nominal-value",
+          "absatz": "1",
+          "satz": 5,
+          "nummer": null,
+          "excerpt": "In beiden Fällen ist der Betrag mit dem Nennwert anzusetzen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.nominal"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.balance_shows_credits_result_reserves_and_arrears_correctly"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-balance-arrears-in-credits",
+            "hgb-cooperative-accounts-balance-arrears-outside-credits",
+            "hgb-cooperative-accounts-balance-subscribed-capital"
+          ],
+          "premises": [
+            "Ausweis, Vermerke und Betrag der Posten werden als Belege eingegeben; die Berechnung der Posten selbst wird nicht geprüft."
+          ]
+        },
+        {
+          "id": "hgb.337.1.6.statutory-minimum-capital-stated-separately",
+          "absatz": "1",
+          "satz": 6,
+          "nummer": null,
+          "excerpt": "Ein in der Satzung bestimmtes Mindestkapital ist gesondert anzugeben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.minimum"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.balance_shows_credits_result_reserves_and_arrears_correctly"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-balance-arrears-in-credits",
+            "hgb-cooperative-accounts-balance-arrears-outside-credits",
+            "hgb-cooperative-accounts-balance-subscribed-capital"
+          ],
+          "premises": [
+            "Ausweis, Vermerke und Betrag der Posten werden als Belege eingegeben; die Berechnung der Posten selbst wird nicht geprüft."
+          ]
+        },
+        {
+          "id": "hgb.337.2.1.result-reserves-instead-of-profit-reserves",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "An Stelle der Gewinnrücklagen sind die Ergebnisrücklagen auszuweisen und wie folgt aufzugliedern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.reserves"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.balance_shows_credits_result_reserves_and_arrears_correctly"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-balance-arrears-in-credits",
+            "hgb-cooperative-accounts-balance-arrears-outside-credits",
+            "hgb-cooperative-accounts-balance-subscribed-capital"
+          ],
+          "premises": [
+            "Ausweis, Vermerke und Betrag der Posten werden als Belege eingegeben; die Berechnung der Posten selbst wird nicht geprüft."
+          ]
+        },
+        {
+          "id": "hgb.337.2.1.1.legal-reserve",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Gesetzliche Rücklage",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.reserves",
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.legalReserveItem"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.balance_shows_credits_result_reserves_and_arrears_correctly"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-balance-arrears-in-credits",
+            "hgb-cooperative-accounts-balance-arrears-outside-credits",
+            "hgb-cooperative-accounts-balance-subscribed-capital"
+          ],
+          "premises": [
+            "Ausweis, Vermerke und Betrag der Posten werden als Belege eingegeben; die Berechnung der Posten selbst wird nicht geprüft."
+          ]
+        },
+        {
+          "id": "hgb.337.2.1.2.other-result-reserves-with-note",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "andere Ergebnisrücklagen; die Ergebnisrücklage nach § 73 Abs. 3 des Genossenschaftsgesetzes und die Beträge, die aus dieser Ergebnisrücklage an ausgeschiedene Mitglieder auszuzahlen sind, müssen vermerkt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.reserves",
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.otherReserveItem"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.balance_shows_credits_result_reserves_and_arrears_correctly"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-balance-arrears-in-credits",
+            "hgb-cooperative-accounts-balance-arrears-outside-credits",
+            "hgb-cooperative-accounts-balance-subscribed-capital"
+          ],
+          "premises": [
+            "Ausweis, Vermerke und Betrag der Posten werden als Belege eingegeben; die Berechnung der Posten selbst wird nicht geprüft."
+          ]
+        },
+        {
+          "id": "hgb.337.3.1.amounts-placed-by-assembly-from-prior-profit",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Die Beträge, welche die Generalversammlung aus dem Bilanzgewinn des Vorjahrs eingestellt hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Place.stated",
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.placed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.balance_shows_credits_result_reserves_and_arrears_correctly"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-balance-arrears-in-credits",
+            "hgb-cooperative-accounts-balance-arrears-outside-credits",
+            "hgb-cooperative-accounts-balance-subscribed-capital"
+          ],
+          "premises": [
+            "Ausweis, Vermerke und Betrag der Posten werden als Belege eingegeben; die Berechnung der Posten selbst wird nicht geprüft."
+          ]
+        },
+        {
+          "id": "hgb.337.3.2.amounts-placed-from-annual-surplus",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "die Beträge, die aus dem Jahresüberschuß des Geschäftsjahrs eingestellt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Place.stated",
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.placed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.balance_shows_credits_result_reserves_and_arrears_correctly"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-balance-arrears-in-credits",
+            "hgb-cooperative-accounts-balance-arrears-outside-credits",
+            "hgb-cooperative-accounts-balance-subscribed-capital"
+          ],
+          "premises": [
+            "Ausweis, Vermerke und Betrag der Posten werden als Belege eingegeben; die Berechnung der Posten selbst wird nicht geprüft."
+          ]
+        },
+        {
+          "id": "hgb.337.3.3.amounts-withdrawn-for-the-year",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "die Beträge, die für das Geschäftsjahr entnommen werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Place.stated",
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.placed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.balance_shows_credits_result_reserves_and_arrears_correctly"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-balance-arrears-in-credits",
+            "hgb-cooperative-accounts-balance-arrears-outside-credits",
+            "hgb-cooperative-accounts-balance-subscribed-capital"
+          ],
+          "premises": [
+            "Ausweis, Vermerke und Betrag der Posten werden als Belege eingegeben; die Berechnung der Posten selbst wird nicht geprüft."
+          ]
+        },
+        {
+          "id": "hgb.337.4.1.micro-cooperatives-show-credits-and-legal-reserve-as-davon",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kleinstgenossenschaften, die von der Erleichterung für Kleinstkapitalgesellschaften nach § 266 Absatz 1 Satz 4 Gebrauch machen, haben den Betrag der Geschäftsguthaben der Mitglieder sowie die gesetzliche Rücklage in der Bilanz im Passivposten A Eigenkapital wie folgt auszuweisen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Balance.microEquity"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.balance_shows_credits_result_reserves_and_arrears_correctly"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-balance-arrears-in-credits",
+            "hgb-cooperative-accounts-balance-arrears-outside-credits",
+            "hgb-cooperative-accounts-balance-subscribed-capital"
+          ],
+          "premises": [
+            "Ausweis, Vermerke und Betrag der Posten werden als Belege eingegeben; die Berechnung der Posten selbst wird nicht geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "338",
+      "xmlDocumentId": "BJNR002190897BJNE013407360",
+      "sha256": "79e1556923a9cebe2ab2ca25186c3655bd4518b1f3d347a4b2dbb62610c134c7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.338.1.1.notes-state-member-numbers",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Anhang sind auch Angaben zu machen über die Zahl der im Laufe des Geschäftsjahrs eingetretenen oder ausgeschiedenen sowie die Zahl der am Schluß des Geschäftsjahrs der Genossenschaft angehörenden Mitglieder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Notes.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Notes.members"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.notes_state_members_organs_and_receivables_and_micro_cooperatives_may_omit_them"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-notes-complete",
+            "hgb-cooperative-accounts-notes-micro-omitted",
+            "hgb-cooperative-accounts-notes-incomplete"
+          ],
+          "premises": [
+            "Die Angaben im Anhang werden als Belege eingegeben; ihre inhaltliche Richtigkeit wird nicht geprüft."
+          ]
+        },
+        {
+          "id": "hgb.338.1.2.notes-state-changes-in-credits-and-liability-sums",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ferner sind der Gesamtbetrag, um welchen in diesem Jahr die Geschäftsguthaben sowie die Haftsummen der Mitglieder sich vermehrt oder vermindert haben, und der Betrag der Haftsummen anzugeben, für welche am Jahresschluß alle Mitglieder zusammen aufzukommen haben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Notes.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Notes.credits"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.notes_state_members_organs_and_receivables_and_micro_cooperatives_may_omit_them"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-notes-complete",
+            "hgb-cooperative-accounts-notes-micro-omitted",
+            "hgb-cooperative-accounts-notes-incomplete"
+          ],
+          "premises": [
+            "Die Angaben im Anhang werden als Belege eingegeben; ihre inhaltliche Richtigkeit wird nicht geprüft."
+          ]
+        },
+        {
+          "id": "hgb.338.2.1.1.notes-name-audit-association",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Name und Anschrift des zuständigen Prüfungsverbandes, dem die Genossenschaft angehört",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Notes.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Notes.association"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.notes_state_members_organs_and_receivables_and_micro_cooperatives_may_omit_them"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-notes-complete",
+            "hgb-cooperative-accounts-notes-micro-omitted",
+            "hgb-cooperative-accounts-notes-incomplete"
+          ],
+          "premises": [
+            "Die Angaben im Anhang werden als Belege eingegeben; ihre inhaltliche Richtigkeit wird nicht geprüft."
+          ]
+        },
+        {
+          "id": "hgb.338.2.1.2.notes-name-board-and-supervisory-members",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "alle Mitglieder des Vorstands und des Aufsichtsrats, auch wenn sie im Geschäftsjahr oder später ausgeschieden sind, mit dem Familiennamen und mindestens einem ausgeschriebenen Vornamen; ein etwaiger Vorsitzender des Aufsichtsrats ist als solcher zu bezeichnen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Notes.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Notes.organs"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.notes_state_members_organs_and_receivables_and_micro_cooperatives_may_omit_them"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-notes-complete",
+            "hgb-cooperative-accounts-notes-micro-omitted",
+            "hgb-cooperative-accounts-notes-incomplete"
+          ],
+          "premises": [
+            "Die Angaben im Anhang werden als Belege eingegeben; ihre inhaltliche Richtigkeit wird nicht geprüft."
+          ]
+        },
+        {
+          "id": "hgb.338.3.1.only-receivables-against-organ-members-instead-of-285-9",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "An Stelle der in § 285 Nr. 9 vorgeschriebenen Angaben über die an Mitglieder von Organen geleisteten Bezüge, Vorschüsse und Kredite sind lediglich die Forderungen anzugeben, die der Genossenschaft gegen Mitglieder des Vorstands oder Aufsichtsrats zustehen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Notes.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Notes.receivables"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.notes_state_members_organs_and_receivables_and_micro_cooperatives_may_omit_them"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-notes-complete",
+            "hgb-cooperative-accounts-notes-micro-omitted",
+            "hgb-cooperative-accounts-notes-incomplete"
+          ],
+          "premises": [
+            "Die Angaben im Anhang werden als Belege eingegeben; ihre inhaltliche Richtigkeit wird nicht geprüft."
+          ]
+        },
+        {
+          "id": "hgb.338.3.2.receivables-may-be-summed-per-organ",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Beträge dieser Forderungen können für jedes Organ in einer Summe zusammengefaßt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Notes.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Notes.receivables",
+            "GermanLegalLean.HGB.CooperativeAccounts.Notes.grouped"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.notes_state_members_organs_and_receivables_and_micro_cooperatives_may_omit_them"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-notes-complete",
+            "hgb-cooperative-accounts-notes-micro-omitted",
+            "hgb-cooperative-accounts-notes-incomplete"
+          ],
+          "premises": [
+            "Die Angaben im Anhang werden als Belege eingegeben; ihre inhaltliche Richtigkeit wird nicht geprüft."
+          ]
+        },
+        {
+          "id": "hgb.338.4.1.micro-cooperatives-may-omit-notes-if-stated-under-balance-sheet",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kleinstgenossenschaften brauchen den Jahresabschluss nicht um einen Anhang zu erweitern, wenn sie unter der Bilanz angeben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Notes.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Notes.microOmission"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.notes_state_members_organs_and_receivables_and_micro_cooperatives_may_omit_them"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-notes-complete",
+            "hgb-cooperative-accounts-notes-micro-omitted",
+            "hgb-cooperative-accounts-notes-incomplete"
+          ],
+          "premises": [
+            "Die Angaben im Anhang werden als Belege eingegeben; ihre inhaltliche Richtigkeit wird nicht geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "339",
+      "xmlDocumentId": "BJNR002190897BJNE013510360",
+      "sha256": "0f03b5f23d8cf1fea69e93acfa4c89a8f69b78c57db76cb06607e3eba8b6ab96",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.339.1.1.board-transmits-to-company-register-within-twelve-months",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Vorstand hat unverzüglich nach der Generalversammlung über den Jahresabschluß, jedoch spätestens vor Ablauf des zwölften Monats des dem Abschlussstichtag nachfolgenden Geschäftsjahrs, den festgestellten Jahresabschluß, den Lagebericht, die Erklärungen nach § 264 Absatz 2 Satz 3 und § 289 Absatz 1 Satz 5 und den Bericht des Aufsichtsrats in deutscher Sprache der das Unternehmensregister führenden Stelle elektronisch zur Einstellung in das Unternehmensregister zu übermitteln",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.withinMonths",
+            "GermanLegalLean.HGB.CooperativeAccounts.Disclosure.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Disclosure.transmitted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.disclosure_is_due_within_twelve_months_with_the_certificate_and_fines_need_an_application"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-disclosure-in-time",
+            "hgb-cooperative-accounts-disclosure-late",
+            "hgb-cooperative-accounts-disclosure-refusal-unsigned",
+            "hgb-cooperative-accounts-disclosure-audit-open"
+          ],
+          "premises": [
+            "Elektronische Übermittlung, deutsche Sprache, Vollständigkeit, Unverzüglichkeit nach der Generalversammlung und die Angaben zum Bestätigungsvermerk werden als Belege eingegeben; der Tag der Übermittlung und der Abschlussstichtag sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.339.1.2.audit-certificate-transmitted-with-accounts-refusal-noted-and-signed",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "so ist dieser mit dem Jahresabschluß zu übermitteln; hat der Prüfungsverband die Bestätigung des Jahresabschlusses versagt, so muß dies auf dem übermittelten Jahresabschluß vermerkt und der Vermerk vom Prüfungsverband unterschrieben sein",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Disclosure.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Disclosure.certificate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.disclosure_is_due_within_twelve_months_with_the_certificate_and_fines_need_an_application"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-disclosure-in-time",
+            "hgb-cooperative-accounts-disclosure-late",
+            "hgb-cooperative-accounts-disclosure-refusal-unsigned",
+            "hgb-cooperative-accounts-disclosure-audit-open"
+          ],
+          "premises": [
+            "Elektronische Übermittlung, deutsche Sprache, Vollständigkeit, Unverzüglichkeit nach der Generalversammlung und die Angaben zum Bestätigungsvermerk werden als Belege eingegeben; der Tag der Übermittlung und der Abschlussstichtag sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.339.1.3.audit-certificate-transmitted-without-delay-after-audit",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Ist die Prüfung des Jahresabschlusses im Zeitpunkt der Übermittlung der Unterlagen nach Satz 1 nicht abgeschlossen, so ist der Bestätigungsvermerk oder der Vermerk über seine Versagung unverzüglich nach Abschluß der Prüfung zu übermitteln",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Disclosure.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Disclosure.laterCertificate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.disclosure_is_due_within_twelve_months_with_the_certificate_and_fines_need_an_application"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-disclosure-in-time",
+            "hgb-cooperative-accounts-disclosure-late",
+            "hgb-cooperative-accounts-disclosure-refusal-unsigned",
+            "hgb-cooperative-accounts-disclosure-audit-open"
+          ],
+          "premises": [
+            "Elektronische Übermittlung, deutsche Sprache, Vollständigkeit, Unverzüglichkeit nach der Generalversammlung und die Angaben zum Bestätigungsvermerk werden als Belege eingegeben; der Tag der Übermittlung und der Abschlussstichtag sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.339.1.4.amended-version-transmitted",
+          "absatz": "1",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Wird der Jahresabschluß oder der Lagebericht nach der Übermittlung geändert, so ist auch die geänderte Fassung zu übermitteln",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Disclosure.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Disclosure.amendment"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.disclosure_is_due_within_twelve_months_with_the_certificate_and_fines_need_an_application"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-disclosure-in-time",
+            "hgb-cooperative-accounts-disclosure-late",
+            "hgb-cooperative-accounts-disclosure-refusal-unsigned",
+            "hgb-cooperative-accounts-disclosure-audit-open"
+          ],
+          "premises": [
+            "Elektronische Übermittlung, deutsche Sprache, Vollständigkeit, Unverzüglichkeit nach der Generalversammlung und die Angaben zum Bestätigungsvermerk werden als Belege eingegeben; der Tag der Übermittlung und der Abschlussstichtag sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.339.2.1.sections-325-and-326-to-329-apply",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 325 Absatz 2a, 2b, 4 und 6 sowie die §§ 326 bis 329 sind entsprechend anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Provision.disclosure",
+            "GermanLegalLean.HGB.CooperativeAccounts.Application.scope",
+            "GermanLegalLean.HGB.CooperativeAccounts.Application.applies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.named_provisions_apply_except_277_3_sentence_1_and_285_17"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-application-285-16",
+            "hgb-cooperative-accounts-application-285-17-excluded",
+            "hgb-cooperative-accounts-application-277-3-sentence-1",
+            "hgb-cooperative-accounts-application-264-1a",
+            "hgb-cooperative-accounts-application-289f-4",
+            "hgb-cooperative-accounts-application-325-2a"
+          ],
+          "premises": [
+            "Die entsprechend anzuwendende Vorschrift wird nach Paragraph, Absatz, Satz, Halbsatz und Nummer bezeichnet; die Merkmale einer Kleinstkapitalgesellschaft nach § 267a Absatz 1 werden als Beleg eingegeben."
+          ]
+        },
+        {
+          "id": "hgb.339.3.1.fine-proceedings-against-board-members-on-application",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die §§ 335 und 335a finden mit den Maßgaben entsprechende Anwendung, dass sich das Ordnungsgeldverfahren gegen die Mitglieder des Vorstands der Genossenschaft richtet und nur auf Antrag des Prüfungsverbandes, dem die Genossenschaft angehört, oder eines Mitglieds, Gläubigers oder Arbeitnehmers der Genossenschaft durchzuführen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Applicant.entitled",
+            "GermanLegalLean.HGB.CooperativeAccounts.Fine.admissible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.disclosure_is_due_within_twelve_months_with_the_certificate_and_fines_need_an_application"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-fine-board",
+            "hgb-cooperative-accounts-fine-cooperative",
+            "hgb-cooperative-accounts-fine-cooperative-no-application",
+            "hgb-cooperative-accounts-fine-other-applicant"
+          ],
+          "premises": [
+            "Die Pflichtverletzung nach § 339 Absatz 1, der Antragsteller und die Antragstellung werden als Belege eingegeben; Ordnungsgeld und Verfahren nach §§ 335, 335a werden nicht berechnet."
+          ]
+        },
+        {
+          "id": "hgb.339.3.2.fine-proceedings-may-also-run-against-the-cooperative",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Ordnungsgeldverfahren kann auch gegen die Genossenschaft durchgeführt werden, für die die Mitglieder des Vorstands die in Absatz 1 genannten Pflichten zu erfüllen haben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Applicant.entitled",
+            "GermanLegalLean.HGB.CooperativeAccounts.Fine.admissible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CooperativeAccounts.Examples.disclosure_is_due_within_twelve_months_with_the_certificate_and_fines_need_an_application"
+          ],
+          "caseIds": [
+            "hgb-cooperative-accounts-fine-board",
+            "hgb-cooperative-accounts-fine-cooperative",
+            "hgb-cooperative-accounts-fine-cooperative-no-application",
+            "hgb-cooperative-accounts-fine-other-applicant"
+          ],
+          "premises": [
+            "Die Pflichtverletzung nach § 339 Absatz 1, der Antragsteller und die Antragstellung werden als Belege eingegeben; Ordnungsgeld und Verfahren nach §§ 335, 335a werden nicht berechnet."
+          ]
+        }
+      ]
+    }
+  ]
+}
