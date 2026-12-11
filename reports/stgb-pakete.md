@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-146 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 471 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 97 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 97 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+147 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 474 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 98 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 98 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 287 Beweisterme und 595 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 587 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 290 Beweisterme und 601 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 595 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 368 der 471 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 370 der 474 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 77 | 63 |
-| 2 · Besonderer Teil | 406 | 69 | 337 |
+| 2 · Besonderer Teil | 406 | 70 | 336 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
 
@@ -820,6 +820,31 @@ Für 368 der 471 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-19-birthday-unknown` | Das Geburtsdatum des Täters ist nicht festgestellt. | — | 2 | 1 |
 | `stgb-20-psychosis` | Die Täterin kann im akuten Wahn das Unrecht der Tat nicht einsehen. | Der Täter handelt wegen einer seelischen Störung ohne Schuld | 2 | 0 |
 | `stgb-21-diminished` | Die Steuerungsfähigkeit der Täterin ist durch Alkohol erheblich vermindert, aber nicht aufgehoben. | Die Strafe kann wegen erheblich verminderter Schuldfähigkeit nach § 49 Abs. 1 gemildert werden | 2 | 0 |
+
+## Vollrausch nach § 323a StGB
+
+[Quellenzuordnung](../sources/stgb-packages/intoxication.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Intoxication.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 323a | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert sind § 323a Abs. 1 bis 3 vollständig.
+- Rausch, Vorsatz oder Fahrlässigkeit beim Sichversetzen, Rechtswidrigkeit der Rauschtat, Schuldunfähigkeit (§ 20) beziehungsweise deren Nichtausschließbarkeit sowie das Antragserfordernis der Rauschtat sind Eingaben; sie werden nicht hergeleitet. Die Rauschtat selbst wird nicht auf ihre Tatbestandsmerkmale geprüft.
+- Die Deckelung nach Abs. 2 wird nur über die Höchstdauer der Freiheitsstrafe der Rauschtat gebildet (Minimum über maxMonths); Geldstrafe und Mindeststrafen der Rauschtat bleiben unberücksichtigt. Die Frage, ob die Rauschtat objektive Bedingung der Strafbarkeit ist, und Konkurrenzen werden nicht geprüft.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-323a-1-drunk` | Bruno trinkt sich vorsätzlich in einen Rausch, verletzt im Rausch Paul und ist dabei schuldunfähig. | Vollrausch: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Vollrausch, Strafrahmen durch die Rauschtat gedeckelt: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Vollrausch ist verfolgbar: Antrag nicht erforderlich oder gestellt | 0 | 0 |
+| `stgb-323a-1-not-excludable` | Bruno trinkt sich fahrlässig in einen Rausch und schlägt jemanden; seine Schuldunfähigkeit ist nicht auszuschließen. | Vollrausch: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Vollrausch, Strafrahmen durch die Rauschtat gedeckelt: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Vollrausch ist verfolgbar: Antrag nicht erforderlich oder gestellt | 0 | 0 |
+| `stgb-323a-1-culpable` | Bruno ist trotz Alkohol schuldfähig; er wird wegen der Tat selbst bestraft, nicht nach § 323a. | — | 3 | 0 |
+| `stgb-323a-1-no-intoxicant` | Bruno ist übermüdet und handelt im Dämmerzustand; ein Rauschmittel hat er nicht genommen. | — | 3 | 0 |
+| `stgb-323a-1-lawful-deed` | Bruno wehrt im Rausch einen Angriff in Notwehr ab; die Tat ist nicht rechtswidrig. | — | 3 | 0 |
+| `stgb-323a-2-capped` | Die Rauschtat ist ein Hausfriedensbruch mit Höchststrafe von einem Jahr; der Vollrausch ist darauf gedeckelt. | Vollrausch: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Vollrausch, Strafrahmen durch die Rauschtat gedeckelt: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Vollrausch ist verfolgbar: Antrag nicht erforderlich oder gestellt | 0 | 0 |
+| `stgb-323a-3-no-complaint` | Die Rauschtat ist ein Antragsdelikt; es fehlt der Strafantrag. | Vollrausch: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Vollrausch, Strafrahmen durch die Rauschtat gedeckelt: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 1 | 0 |
+| `stgb-323a-3-complaint` | Die Rauschtat ist ein Antragsdelikt; der Verletzte hat Strafantrag gestellt. | Vollrausch: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Vollrausch, Strafrahmen durch die Rauschtat gedeckelt: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Vollrausch ist verfolgbar: Antrag nicht erforderlich oder gestellt | 0 | 0 |
 
 ## Freiheitsberaubung, Nötigung und Bedrohung nach §§ 239–241 StGB
 

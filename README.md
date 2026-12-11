@@ -59,6 +59,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§ 265a** Erschleichen von Leistungen mit Subsidiarität, Versuch und Antrag nach §§ 247, 248a
 - **§§ 267, 268** Urkundenfälschung und Fälschung technischer Aufzeichnungen mit Versuch, Regelbeispielen und gewerbsmäßiger Bandenbegehung
 - **§§ 306–306d** Brandstiftung, schwere und besonders schwere Brandstiftung, Brandstiftung mit Todesfolge, fahrlässige Brandstiftung
+- **§ 323a** Vollrausch mit Deckelung durch die Rauschtat und Antragserfordernis
 - **§ 323c** Unterlassene Hilfeleistung mit eigener Gefahr und anderen wichtigen Pflichten als Grenzen, Behinderung von Helfern
 - **§§ 77, 77b, 77d** Strafantrag: Antragsfrist von drei Monaten mit Verschiebung über Wochenende und Feiertage, gesonderte Fristen, Rücknahme
 - **§§ 79–79b** Vollstreckungsverjährung: Fristen nach Strafart und -höhe, lebenslang unverjährbar, zugleich verhängte Strafen, Ruhen und Verlängerung um die Hälfte

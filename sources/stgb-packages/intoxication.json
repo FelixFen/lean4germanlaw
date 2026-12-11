@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "intoxication",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Intoxication",
+  "limits": [
+    "Modelliert sind § 323a Abs. 1 bis 3 vollständig.",
+    "Rausch, Vorsatz oder Fahrlässigkeit beim Sichversetzen, Rechtswidrigkeit der Rauschtat, Schuldunfähigkeit (§ 20) beziehungsweise deren Nichtausschließbarkeit sowie das Antragserfordernis der Rauschtat sind Eingaben; sie werden nicht hergeleitet. Die Rauschtat selbst wird nicht auf ihre Tatbestandsmerkmale geprüft.",
+    "Die Deckelung nach Abs. 2 wird nur über die Höchstdauer der Freiheitsstrafe der Rauschtat gebildet (Minimum über maxMonths); Geldstrafe und Mindeststrafen der Rauschtat bleiben unberücksichtigt. Die Frage, ob die Rauschtat objektive Bedingung der Strafbarkeit ist, und Konkurrenzen werden nicht geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "323a",
+      "xmlDocumentId": "BJNR001270871BJNE054002307",
+      "sha256": "b8d6a1abe8cf553693955af86bce2f0ddac0b70d9c347d8fef362b2c1f9cf3d6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.323a.1.1.intoxication-offence",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer sich vorsätzlich oder fahrlässig durch alkoholische Getränke oder andere berauschende Mittel in einen Rausch versetzt, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft, wenn er in diesem Zustand eine rechtswidrige Tat begeht und ihretwegen nicht bestraft werden kann, weil er infolge des Rausches schuldunfähig war oder weil dies nicht auszuschließen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Intoxication.Deed.abs1",
+            "GermanLegalLean.StGB.Intoxication.abs1Range",
+            "GermanLegalLean.StGB.Intoxication.Deed.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Intoxication.Examples.offence_needs_every_element_and_incapacity_or_its_non_exclusion"
+          ],
+          "caseIds": [
+            "stgb-323a-1-drunk",
+            "stgb-323a-1-not-excludable",
+            "stgb-323a-1-culpable",
+            "stgb-323a-1-no-intoxicant",
+            "stgb-323a-1-lawful-deed"
+          ],
+          "premises": [
+            "Rausch, Schuldunfähigkeit, Rauschtat, Antragserfordernis und Strafrahmen der Rauschtat sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.323a.2.1.cap-by-intoxicated-deed",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Strafe darf nicht schwerer sein als die Strafe, die für die im Rausch begangene Tat angedroht ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Intoxication.cap",
+            "GermanLegalLean.StGB.Intoxication.Deed.range",
+            "GermanLegalLean.StGB.Intoxication.Deed.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Intoxication.Examples.penalty_is_capped_by_the_intoxicated_deed"
+          ],
+          "caseIds": [
+            "stgb-323a-2-capped",
+            "stgb-323a-1-drunk"
+          ],
+          "premises": [
+            "Rausch, Schuldunfähigkeit, Rauschtat, Antragserfordernis und Strafrahmen der Rauschtat sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.323a.3.1.complaint-as-for-intoxicated-deed",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Tat wird nur auf Antrag, mit Ermächtigung oder auf Strafverlangen verfolgt, wenn die Rauschtat nur auf Antrag, mit Ermächtigung oder auf Strafverlangen verfolgt werden könnte",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Intoxication.Deed.prosecutable",
+            "GermanLegalLean.StGB.Intoxication.Deed.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Intoxication.Examples.complaint_is_needed_only_if_the_intoxicated_deed_needs_one"
+          ],
+          "caseIds": [
+            "stgb-323a-3-no-complaint",
+            "stgb-323a-3-complaint",
+            "stgb-323a-1-drunk"
+          ],
+          "premises": [
+            "Rausch, Schuldunfähigkeit, Rauschtat, Antragserfordernis und Strafrahmen der Rauschtat sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}
