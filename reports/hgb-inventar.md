@@ -14,7 +14,7 @@ Geprüfter Normenstand `hgb-gii-xml-20261204-215503` mit 814 XML-Datensätzen un
 | `010070` | Handelsvertreter | 22 | 22 | 0 | 0 |
 | `010080` | Handelsmakler | 12 | 12 | 0 | 0 |
 | `010090` | Bußgeldvorschriften | 1 | 1 | 0 | 0 |
-| `020010` | Offene Handelsgesellschaft | 48 | 18 | 0 | 30 |
+| `020010` | Offene Handelsgesellschaft | 48 | 32 | 1 | 15 |
 | `020020` | Kommanditgesellschaft | 19 | 0 | 0 | 19 |
 | `020030` | Stille Gesellschaft | 7 | 7 | 0 | 0 |
 | `030010` | Vorschriften für alle Kaufleute | 27 | 2 | 0 | 25 |
