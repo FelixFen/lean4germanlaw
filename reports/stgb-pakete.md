@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-173 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 644 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 120 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 120 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+177 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 664 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 123 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 123 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 346 Beweisterme und 844 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 784 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 351 Beweisterme und 874 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 811 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 533 der 644 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 552 der 664 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 77 | 63 |
-| 2 · Besonderer Teil | 406 | 96 | 310 |
+| 2 · Besonderer Teil | 406 | 100 | 306 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
 
@@ -1501,6 +1501,54 @@ Für 533 der 644 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-6-8-subsidy` | Subventionsbetrug im Ausland. | Das deutsche Strafrecht gilt für den Subventionsbetrug im Ausland | 7 | 0 |
 | `stgb-6-other` | Eine andere Nummer des § 6, etwa Geldfälschung. | Das deutsche Strafrecht gilt für die Auslandstat nach einer anderen Nummer des § 6 | 7 | 0 |
 | `stgb-6-unlisted` | Eine nicht aufgeführte Tat im Ausland; es bleibt bei § 7. | — | 8 | 0 |
+
+## Straftaten gegen die öffentliche Ordnung nach §§ 124, 125, 125a, 126 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/public-order.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/PublicOrder.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 124 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 125 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 125a | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 126 | 7 | 7 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Zusammenrottung, Öffentlichkeit, Absicht der Gewalttätigkeit, Beteiligung, Einwirken, Eignung zur Störung des öffentlichen Friedens, Androhung, Vortäuschen und Wissen des Täters sind Eingaben; die Auslegung dieser Begriffe, etwa wann eine Menge gewaltbereit ist, wird nicht geprüft.
+- § 125 Abs. 2 ist über die Rechtmäßigkeit der Diensthandlung und den Irrtum nach § 113 Abs. 3, 4 abgebildet; ob die Handlung selbst nach § 113 oder § 114 strafbar ist, ist eine Eingabe, die Tatbestände dieser Vorschriften gehören zum Paket resisting-officers. Eine Subsidiaritätsklausel enthält § 125 Abs. 1 im geltenden Wortlaut nicht; Konkurrenzen sind nicht geführt.
+- § 126 Abs. 1 ist als Liste geführt: die Art der angedrohten Tat ist eine Eingabe (Nummer 1 bis 8 oder keine); einzeln modelliert sind die Nummern 1, 3, 4, 6 und 7, die Nummern 2, 5 und 8 sind nur über die Gesamtliste erfasst. Ob die in den Nummern genannten Verweisungen erfüllt sind, wird nicht geprüft.
+- Die Regelwirkung des § 125a kann durch eine Eingabe widerlegt werden; die Strafzumessung im Einzelfall ist nicht geführt.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-124-storming` | Eine Menschenmenge rottet sich öffentlich zusammen und dringt in der Absicht, mit vereinten Kräften Gewalt auszuüben, in das Rathaus ein; Kai Lorenz ist dabei. | Schwerer Hausfriedensbruch: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 18 | 0 |
+| `stgb-124-no-violence-intent` | Die Menge zieht öffentlich in die Geschäftsräume einer Bank, um zu protestieren; niemand hat die Absicht, Gewalt zu üben. | — | 19 | 0 |
+| `stgb-124-bystander` | Kai Lorenz sieht dem Eindringen der Menge nur vom Gehweg aus zu und nimmt nicht teil. | — | 19 | 0 |
+| `stgb-125-violence` | Max Brandt wirft aus einer Menge heraus Pflastersteine auf Polizisten und Schaufenster. | Landfriedensbruch: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Beteiligung an Gewalttätigkeiten aus einer Menschenmenge | 17 | 0 |
+| `stgb-125-threat` | Aus einer Menschenmenge heraus bedroht Max Brandt Passanten mit Prügeln. | Landfriedensbruch: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Beteiligung an Bedrohungen mit Gewalttätigkeit aus einer Menschenmenge | 17 | 0 |
+| `stgb-125-influence` | Eva Lenz hetzt die gewaltbereite Menge mit dem Megafon auf, wirft aber selbst nichts. | Landfriedensbruch: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Einwirken auf die Menschenmenge, um ihre Gewaltbereitschaft zu fördern | 17 | 0 |
+| `stgb-125-bystander` | Max Brandt steht neben der Menge, in der Gewalt ausbricht, ohne sich zu beteiligen oder einzuwirken. | — | 19 | 0 |
+| `stgb-125-not-from-crowd` | Max Brandt schlägt allein ein Schaufenster ein; die Tat geht nicht von einer Menschenmenge aus. | — | 19 | 0 |
+| `stgb-125-2-enforcement` | Aus der Menge heraus wird Gewalt gegen Polizisten bei einer rechtmäßigen Räumung geübt. | Landfriedensbruch: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Beteiligung an Gewalttätigkeiten aus einer Menschenmenge · Landfriedensbruch gegen eine rechtmäßige Vollstreckungshandlung (§ 113 Abs. 3, 4 sinngemäß) | 16 | 0 |
+| `stgb-125-2-unlawful-act` | Die Polizeimaßnahme war rechtswidrig; die Gewalt gegen die Polizisten ist deshalb kein Landfriedensbruch. | Beteiligung an Gewalttätigkeiten aus einer Menschenmenge | 18 | 0 |
+| `stgb-125-2-avoidable-mistake` | Nora Voss hält die rechtmäßige Räumung für rechtswidrig, der Irrtum war vermeidbar; die Strafbarkeit bleibt. | Landfriedensbruch: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Beteiligung an Gewalttätigkeiten aus einer Menschenmenge · Landfriedensbruch gegen eine rechtmäßige Vollstreckungshandlung (§ 113 Abs. 3, 4 sinngemäß) | 16 | 0 |
+| `stgb-125-2-attack` | Aus der Menge heraus wird ein Polizist bei einer rechtmäßigen Festnahme tätlich angegriffen. | Landfriedensbruch: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Beteiligung an Gewalttätigkeiten aus einer Menschenmenge · Landfriedensbruch durch tätlichen Angriff bei einer Vollstreckungshandlung (§ 114) | 16 | 0 |
+| `stgb-125a-firearm` | Max Brandt führt in der gewalttätigen Menge eine Pistole bei sich. | Landfriedensbruch: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Beteiligung an Gewalttätigkeiten aus einer Menschenmenge · Besonders schwerer Fall des Landfriedensbruchs: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Regelbeispiel: Schußwaffe bei sich geführt | 15 | 0 |
+| `stgb-125a-weapon` | Max Brandt führt in der gewalttätigen Menge ein Messer bei sich. | Landfriedensbruch: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Beteiligung an Gewalttätigkeiten aus einer Menschenmenge · Besonders schwerer Fall des Landfriedensbruchs: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Regelbeispiel: andere Waffe oder gefährliches Werkzeug bei sich geführt | 15 | 0 |
+| `stgb-125a-weapon-rebutted` | Max Brandt trägt ein Taschenmesser unbemerkt in der Tasche; die Regelwirkung entfällt. | Landfriedensbruch: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Beteiligung an Gewalttätigkeiten aus einer Menschenmenge · Regelbeispiel: andere Waffe oder gefährliches Werkzeug bei sich geführt | 16 | 0 |
+| `stgb-125a-danger` | Ein Steinwurf aus der Menge bringt einen Polizisten in Lebensgefahr. | Landfriedensbruch: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Beteiligung an Gewalttätigkeiten aus einer Menschenmenge · Besonders schwerer Fall des Landfriedensbruchs: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Regelbeispiel: Gefahr des Todes oder einer schweren Gesundheitsschädigung | 15 | 0 |
+| `stgb-125a-plunder` | Die Menge plündert Läden und richtet bedeutenden Schaden an fremden Sachen an. | Landfriedensbruch: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Beteiligung an Gewalttätigkeiten aus einer Menschenmenge · Besonders schwerer Fall des Landfriedensbruchs: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Regelbeispiel: Plündern oder bedeutender Sachschaden | 15 | 0 |
+| `stgb-125a-plain` | Max Brandt wirft einen Stein auf ein Schaufenster; es liegt keines der Regelbeispiele vor. | Landfriedensbruch: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Beteiligung an Gewalttätigkeiten aus einer Menschenmenge | 17 | 0 |
+| `stgb-126-homicide` | Tim Ernst kündigt in einem öffentlichen Chat an, Politiker zu ermorden, und stört damit den öffentlichen Frieden. | Androhung von Straftaten: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Androhung von Mord, Totschlag, Völkermord, Verbrechen gegen die Menschlichkeit oder Kriegsverbrechen | 17 | 0 |
+| `stgb-126-bodily-harm` | Tim Ernst droht öffentlich damit, Fans des Gegners schwer zu verletzen. | Androhung von Straftaten: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Androhung einer gefährlichen oder schweren Körperverletzung | 17 | 0 |
+| `stgb-126-robbery` | Tim Ernst droht öffentlich einen Raubüberfall auf eine Bank an. | Androhung von Straftaten: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Androhung von Raub oder räuberischer Erpressung | 17 | 0 |
+| `stgb-126-arson` | Tim Ernst droht öffentlich damit, einen Bahnhof in Brand zu setzen. | Androhung von Straftaten: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Androhung eines gemeingefährlichen Verbrechens | 17 | 0 |
+| `stgb-126-riot-threat` | Tim Ernst droht öffentlich damit, bei der Demonstration mit Waffen in die Menge zu gehen. | Androhung von Straftaten: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Androhung eines besonders schweren Falls des Landfriedensbruchs | 17 | 0 |
+| `stgb-126-unsuitable` | Tim Ernst droht seinem Mitbewohner im Streit mit Mord; die Äußerung ist nicht geeignet, den öffentlichen Frieden zu stören. | — | 19 | 0 |
+| `stgb-126-not-listed` | Tim Ernst droht öffentlich mit einer Ohrfeige; das ist keine in Absatz 1 genannte Tat. | — | 19 | 0 |
+| `stgb-126-2-pretending` | Lea Mohr behauptet wider besseres Wissen öffentlich, ein Anschlag auf den Bahnhof stehe unmittelbar bevor. | Vortäuschen einer bevorstehenden Tat: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 18 | 0 |
+| `stgb-126-2-honest` | Lea Mohr warnt öffentlich vor einem Anschlag, den sie für wahr hält; sie handelt nicht wider besseres Wissen. | — | 19 | 0 |
 
 ## Widerstand gegen und tätlicher Angriff auf Vollstreckungsbeamte nach §§ 113, 114 StGB
 
