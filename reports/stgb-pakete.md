@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-160 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 547 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 111 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 111 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+161 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 559 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 111 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 111 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 315 Beweisterme und 698 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 678 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 321 Beweisterme und 714 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 693 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 442 der 547 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 454 der 559 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 77 | 63 |
-| 2 · Besonderer Teil | 406 | 83 | 323 |
+| 2 · Besonderer Teil | 406 | 84 | 322 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
 
@@ -1673,3 +1673,35 @@ Für 442 der 547 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-303-graffiti` | Max Lutz sprüht dauerhaft ein Graffiti auf eine fremde Hauswand. | Veränderung des Erscheinungsbildes: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
 | `stgb-303-graffiti-temporary` | Max Lutz zeichnet mit Kreide, der nächste Regen wäscht es ab. | — | 6 | 0 |
 | `stgb-303c-public-interest` | Die Staatsanwaltschaft bejaht das besondere öffentliche Interesse an der Scheibe. | Sachbeschädigung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 5 | 0 |
+
+## Vorenthalten und Veruntreuen von Arbeitsentgelt nach § 266a StGB
+
+[Quellenzuordnung](../sources/stgb-packages/wage-withholding.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/WageWithholding.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 266a | 12 | 12 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Modelliert sind § 266a Abs. 1 bis 3, Abs. 4 Satz 1 und Satz 2 Nr. 1, Abs. 5 sowie Abs. 6 Satz 1 und 2. Abs. 4 Satz 2 Nr. 2 bis 5 (Belege, Bande, Amtsträger) und Abs. 6 Satz 3 (entsprechende Anwendung auf Abs. 3) sind übersprungen; der Abschnitt ist deshalb nicht vollständig.
+- Arbeitgebereigenschaft, Fälligkeit, Zahlungsmöglichkeit, Unrichtigkeit der Angaben, Mitteilungspflicht, Einbehalt, Gewerbs-, Eigennutz- und Ausmaßmerkmale sowie Mitteilung, Darlegung und Nachentrichtung sind Eingaben und werden nicht hergeleitet; die Abgrenzung von Beiträgen und Arbeitsentgelt, Scheinselbständigkeit und die Zurechnung bei Vertretern (§ 14) werden nicht geprüft.
+- Die fehlende Zahlungsmöglichkeit zur Fälligkeit ist als ungeschriebenes Merkmal des Vorenthaltens nach Abs. 1 angenommen (Unterlassungsdelikt); bei Abs. 2 wird sie nicht geprüft. Der Satz 'Absehen von Strafe' (Abs. 6 Satz 1) ist als Kann-Befugnis des Gerichts festgestellt, nicht als Rechtsfolge; Abs. 6 gilt im Modell nur für Abs. 1 und 2.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-266a-unpaid-wages` | Der Arbeitgeber zahlt keinen Lohn und führt die Arbeitnehmerbeiträge trotzdem nicht ab; die Beiträge sind fällig. | Vorenthalten von Arbeitnehmerbeiträgen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 8 | 0 |
+| `stgb-266a-wages-paid` | Der Arbeitgeber zahlt den vollen Lohn, behält die Arbeitnehmeranteile ein und führt sie nicht ab. | Vorenthalten von Arbeitnehmerbeiträgen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 8 | 0 |
+| `stgb-266a-cannot-pay` | Der Arbeitgeber ist zur Fälligkeit zahlungsunfähig und hat keine Mittel mehr, die Beiträge zu zahlen. | — | 9 | 0 |
+| `stgb-266a-false-statements` | Der Arbeitgeber meldet Beschäftigte unvollständig an; die Arbeitgeberanteile werden nicht gezahlt. | Vorenthalten von Arbeitgeberbeiträgen durch unrichtige Angaben: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 8 | 0 |
+| `stgb-266a-silence` | Der Arbeitgeber verschweigt der Einzugsstelle pflichtwidrig die Beschäftigung eines Minijobbers; Arbeitgeberanteile fehlen. | Vorenthalten von Arbeitgeberbeiträgen durch pflichtwidriges Unterlassen der Mitteilung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 8 | 0 |
+| `stgb-266a-no-deception` | Die Arbeitgeberanteile werden nicht gezahlt, die Beschäftigten sind aber ordnungsgemäß gemeldet; es fehlt Täuschung oder Schweigen. | — | 9 | 0 |
+| `stgb-266a-withheld-third` | Der Arbeitgeber behält Beiträge zur betrieblichen Altersversorgung ein, zahlt sie nicht aus und sagt den Beschäftigten nichts. | Veruntreuen einbehaltener Lohnteile: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 8 | 0 |
+| `stgb-266a-employee-informed` | Der Arbeitgeber behält Teile ein, zahlt sie nicht weiter, unterrichtet die Beschäftigten aber rechtzeitig. | — | 9 | 0 |
+| `stgb-266a-income-tax` | Der Arbeitgeber behält Lohnsteuer ein und zahlt sie nicht ab; § 266a Abs. 3 erfasst sie nicht. | Einbehaltene Lohnsteuer fällt nicht unter Abs. 3 | 8 | 0 |
+| `stgb-266a-homework-client` | Der Auftraggeber eines Heimarbeiters führt die Beiträge nicht ab; er ist kein Arbeitgeber, steht ihm aber gleich. | Vorenthalten von Arbeitnehmerbeiträgen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Der Täter steht dem Arbeitgeber gleich | 7 | 0 |
+| `stgb-266a-large-scale` | Der Arbeitgeber enthält aus grobem Eigennutz Beiträge in großem Ausmaß vor. | Vorenthalten von Arbeitnehmerbeiträgen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 7 | 0 |
+| `stgb-266a-small-scale` | Der Arbeitgeber handelt aus Eigennutz, das Ausmaß ist aber nicht groß; kein Regelbeispiel. | Vorenthalten von Arbeitnehmerbeiträgen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 8 | 0 |
+| `stgb-266a-notified-in-time` | Der Arbeitgeber teilt rechtzeitig schriftlich die Höhe mit und legt seine ernsthaften Bemühungen dar, zahlt aber nicht nach. | Vorenthalten von Arbeitnehmerbeiträgen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Das Gericht kann von Strafe absehen | 7 | 0 |
+| `stgb-266a-notified-and-paid` | Wie zuvor; die Beiträge werden innerhalb der von der Einzugsstelle gesetzten Frist nachentrichtet. | Vorenthalten von Arbeitnehmerbeiträgen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Das Gericht kann von Strafe absehen · Der Täter wird insoweit nicht bestraft | 6 | 0 |
+| `stgb-266a-no-reason` | Der Arbeitgeber teilt die Höhe mit, legt aber nicht dar, warum er nicht zahlen kann. | Vorenthalten von Arbeitnehmerbeiträgen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 8 | 0 |

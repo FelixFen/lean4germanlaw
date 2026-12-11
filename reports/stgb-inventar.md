@@ -31,7 +31,7 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 | `020190` | Diebstahl und Unterschlagung | 11 | 5 | 2 | 4 |
 | `020200` | Raub und Erpressung | 8 | 6 | 0 | 2 |
 | `020210` | Begünstigung und Hehlerei | 8 | 3 | 2 | 3 |
-| `020220` | Betrug und Untreue | 13 | 2 | 2 | 9 |
+| `020220` | Betrug und Untreue | 13 | 2 | 3 | 8 |
 | `020230` | Urkundenfälschung | 17 | 2 | 0 | 15 |
 | `020240` | Insolvenzstraftaten | 5 | 5 | 0 | 0 |
 | `020250` | Strafbarer Eigennutz | 14 | 4 | 0 | 10 |

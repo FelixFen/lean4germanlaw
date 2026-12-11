@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "id": "wage-withholding",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.WageWithholding",
+  "limits": [
+    "Modelliert sind § 266a Abs. 1 bis 3, Abs. 4 Satz 1 und Satz 2 Nr. 1, Abs. 5 sowie Abs. 6 Satz 1 und 2. Abs. 4 Satz 2 Nr. 2 bis 5 (Belege, Bande, Amtsträger) und Abs. 6 Satz 3 (entsprechende Anwendung auf Abs. 3) sind übersprungen; der Abschnitt ist deshalb nicht vollständig.",
+    "Arbeitgebereigenschaft, Fälligkeit, Zahlungsmöglichkeit, Unrichtigkeit der Angaben, Mitteilungspflicht, Einbehalt, Gewerbs-, Eigennutz- und Ausmaßmerkmale sowie Mitteilung, Darlegung und Nachentrichtung sind Eingaben und werden nicht hergeleitet; die Abgrenzung von Beiträgen und Arbeitsentgelt, Scheinselbständigkeit und die Zurechnung bei Vertretern (§ 14) werden nicht geprüft.",
+    "Die fehlende Zahlungsmöglichkeit zur Fälligkeit ist als ungeschriebenes Merkmal des Vorenthaltens nach Abs. 1 angenommen (Unterlassungsdelikt); bei Abs. 2 wird sie nicht geprüft. Der Satz 'Absehen von Strafe' (Abs. 6 Satz 1) ist als Kann-Befugnis des Gerichts festgestellt, nicht als Rechtsfolge; Abs. 6 gilt im Modell nur für Abs. 1 und 2."
+  ],
+  "sections": [
+    {
+      "paragraph": "266a",
+      "xmlDocumentId": "BJNR001270871BJNE056405123",
+      "sha256": "df150cef0d4f63282205b76f1c229e0a6f2a43191bdae11031241df4e04be5e3",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.266a.1.1.employee-contributions",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer als Arbeitgeber der Einzugsstelle Beiträge des Arbeitnehmers zur Sozialversicherung einschließlich der Arbeitsförderung, unabhängig davon, ob Arbeitsentgelt gezahlt wird, vorenthält, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.WageWithholding.Employer.abs1",
+            "GermanLegalLean.StGB.WageWithholding.Employer.status",
+            "GermanLegalLean.StGB.WageWithholding.basicRange",
+            "GermanLegalLean.StGB.WageWithholding.Employer.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.WageWithholding.Examples.contributions_are_due_whether_or_not_wages_are_paid"
+          ],
+          "caseIds": [
+            "stgb-266a-unpaid-wages",
+            "stgb-266a-wages-paid",
+            "stgb-266a-cannot-pay",
+            "stgb-266a-homework-client"
+          ],
+          "premises": [
+            "Arbeitgebereigenschaft, Fälligkeit, Zahlungsmöglichkeit, Angaben gegenüber der Einzugsstelle, Einbehalt, Ausmaß sowie Mitteilung und Nachentrichtung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.266a.2.1.1.false-statements",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "über sozialversicherungsrechtlich erhebliche Tatsachen unrichtige oder unvollständige Angaben macht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.WageWithholding.Employer.abs2Info",
+            "GermanLegalLean.StGB.WageWithholding.Employer.abs2Common",
+            "GermanLegalLean.StGB.WageWithholding.Employer.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.WageWithholding.Examples.employer_shares_need_false_info_or_culpable_silence"
+          ],
+          "caseIds": [
+            "stgb-266a-false-statements",
+            "stgb-266a-no-deception"
+          ],
+          "premises": [
+            "Arbeitgebereigenschaft, Fälligkeit, Zahlungsmöglichkeit, Angaben gegenüber der Einzugsstelle, Einbehalt, Ausmaß sowie Mitteilung und Nachentrichtung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.266a.2.1.2.culpable-silence",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "pflichtwidrig über sozialversicherungsrechtlich erhebliche Tatsachen in Unkenntnis lässt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.WageWithholding.Employer.abs2Silence",
+            "GermanLegalLean.StGB.WageWithholding.Employer.abs2Common",
+            "GermanLegalLean.StGB.WageWithholding.Employer.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.WageWithholding.Examples.employer_shares_need_false_info_or_culpable_silence"
+          ],
+          "caseIds": [
+            "stgb-266a-silence",
+            "stgb-266a-no-deception"
+          ],
+          "premises": [
+            "Arbeitgebereigenschaft, Fälligkeit, Zahlungsmöglichkeit, Angaben gegenüber der Einzugsstelle, Einbehalt, Ausmaß sowie Mitteilung und Nachentrichtung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.266a.3.1.withheld-wage-parts",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer als Arbeitgeber sonst Teile des Arbeitsentgelts, die er für den Arbeitnehmer an einen anderen zu zahlen hat, dem Arbeitnehmer einbehält, sie jedoch an den anderen nicht zahlt und es unterlässt, den Arbeitnehmer spätestens im Zeitpunkt der Fälligkeit oder unverzüglich danach über das Unterlassen der Zahlung an den anderen zu unterrichten, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.WageWithholding.Employer.abs3",
+            "GermanLegalLean.StGB.WageWithholding.basicRange",
+            "GermanLegalLean.StGB.WageWithholding.Employer.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.WageWithholding.Examples.withheld_parts_need_silence_and_exclude_income_tax"
+          ],
+          "caseIds": [
+            "stgb-266a-withheld-third",
+            "stgb-266a-employee-informed"
+          ],
+          "premises": [
+            "Arbeitgebereigenschaft, Fälligkeit, Zahlungsmöglichkeit, Angaben gegenüber der Einzugsstelle, Einbehalt, Ausmaß sowie Mitteilung und Nachentrichtung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.266a.3.2.income-tax-excluded",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Satz 1 gilt nicht für Teile des Arbeitsentgelts, die als Lohnsteuer einbehalten werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.WageWithholding.Employer.taxExcluded",
+            "GermanLegalLean.StGB.WageWithholding.Employer.abs3",
+            "GermanLegalLean.StGB.WageWithholding.Employer.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.WageWithholding.Examples.withheld_parts_need_silence_and_exclude_income_tax"
+          ],
+          "caseIds": [
+            "stgb-266a-income-tax",
+            "stgb-266a-withheld-third"
+          ],
+          "premises": [
+            "Arbeitgebereigenschaft, Fälligkeit, Zahlungsmöglichkeit, Angaben gegenüber der Einzugsstelle, Einbehalt, Ausmaß sowie Mitteilung und Nachentrichtung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.266a.4.1.serious-case",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen der Absätze 1 und 2 ist die Strafe Freiheitsstrafe von sechs Monaten bis zu zehn Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.WageWithholding.Employer.serious",
+            "GermanLegalLean.StGB.WageWithholding.Employer.basic",
+            "GermanLegalLean.StGB.WageWithholding.seriousRange",
+            "GermanLegalLean.StGB.WageWithholding.Employer.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.WageWithholding.Examples.serious_case_needs_gross_selfishness_and_large_scale"
+          ],
+          "caseIds": [
+            "stgb-266a-large-scale",
+            "stgb-266a-small-scale"
+          ],
+          "premises": [
+            "Arbeitgebereigenschaft, Fälligkeit, Zahlungsmöglichkeit, Angaben gegenüber der Einzugsstelle, Einbehalt, Ausmaß sowie Mitteilung und Nachentrichtung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.266a.4.2.1.gross-selfishness-large-scale",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "aus grobem Eigennutz in großem Ausmaß Beiträge vorenthält",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.WageWithholding.Employer.grossExample",
+            "GermanLegalLean.StGB.WageWithholding.Employer.serious",
+            "GermanLegalLean.StGB.WageWithholding.Employer.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.WageWithholding.Examples.serious_case_needs_gross_selfishness_and_large_scale"
+          ],
+          "caseIds": [
+            "stgb-266a-large-scale",
+            "stgb-266a-small-scale"
+          ],
+          "premises": [
+            "Arbeitgebereigenschaft, Fälligkeit, Zahlungsmöglichkeit, Angaben gegenüber der Einzugsstelle, Einbehalt, Ausmaß sowie Mitteilung und Nachentrichtung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.266a.5.1.employer-equivalents",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Dem Arbeitgeber stehen der Auftraggeber eines Heimarbeiters, Hausgewerbetreibenden oder einer Person, die im Sinne des Heimarbeitsgesetzes diesen gleichgestellt ist, sowie der Zwischenmeister gleich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.WageWithholding.Employer.equivalent",
+            "GermanLegalLean.StGB.WageWithholding.Employer.status",
+            "GermanLegalLean.StGB.WageWithholding.Employer.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.WageWithholding.Examples.homework_clients_count_as_employers"
+          ],
+          "caseIds": [
+            "stgb-266a-homework-client",
+            "stgb-266a-wages-paid"
+          ],
+          "premises": [
+            "Arbeitgebereigenschaft, Fälligkeit, Zahlungsmöglichkeit, Angaben gegenüber der Einzugsstelle, Einbehalt, Ausmaß sowie Mitteilung und Nachentrichtung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.266a.6.1.court-may-waive",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "kann das Gericht von einer Bestrafung nach dieser Vorschrift absehen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.WageWithholding.Employer.waiver",
+            "GermanLegalLean.StGB.WageWithholding.Employer.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.WageWithholding.Examples.waiver_needs_notice_and_reason_and_impunity_needs_payment"
+          ],
+          "caseIds": [
+            "stgb-266a-notified-in-time",
+            "stgb-266a-no-reason"
+          ],
+          "premises": [
+            "Arbeitgebereigenschaft, Fälligkeit, Zahlungsmöglichkeit, Angaben gegenüber der Einzugsstelle, Einbehalt, Ausmaß sowie Mitteilung und Nachentrichtung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.266a.6.1.1.amount-notified",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Höhe der vorenthaltenen Beiträge mitteilt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.WageWithholding.Employer.waiver",
+            "GermanLegalLean.StGB.WageWithholding.Employer.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.WageWithholding.Examples.waiver_needs_notice_and_reason_and_impunity_needs_payment"
+          ],
+          "caseIds": [
+            "stgb-266a-notified-in-time",
+            "stgb-266a-cannot-pay"
+          ],
+          "premises": [
+            "Arbeitgebereigenschaft, Fälligkeit, Zahlungsmöglichkeit, Angaben gegenüber der Einzugsstelle, Einbehalt, Ausmaß sowie Mitteilung und Nachentrichtung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.266a.6.1.2.reason-explained",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "darlegt, warum die fristgemäße Zahlung nicht möglich ist, obwohl er sich darum ernsthaft bemüht hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.WageWithholding.Employer.waiver",
+            "GermanLegalLean.StGB.WageWithholding.Employer.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.WageWithholding.Examples.waiver_needs_notice_and_reason_and_impunity_needs_payment"
+          ],
+          "caseIds": [
+            "stgb-266a-notified-in-time",
+            "stgb-266a-no-reason"
+          ],
+          "premises": [
+            "Arbeitgebereigenschaft, Fälligkeit, Zahlungsmöglichkeit, Angaben gegenüber der Einzugsstelle, Einbehalt, Ausmaß sowie Mitteilung und Nachentrichtung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.266a.6.2.paid-later-no-punishment",
+          "absatz": "6",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "werden die Beiträge dann nachträglich innerhalb der von der Einzugsstelle bestimmten angemessenen Frist entrichtet, wird der Täter insoweit nicht bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.WageWithholding.Employer.paidLater",
+            "GermanLegalLean.StGB.WageWithholding.Employer.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.WageWithholding.Examples.waiver_needs_notice_and_reason_and_impunity_needs_payment"
+          ],
+          "caseIds": [
+            "stgb-266a-notified-and-paid",
+            "stgb-266a-notified-in-time"
+          ],
+          "premises": [
+            "Arbeitgebereigenschaft, Fälligkeit, Zahlungsmöglichkeit, Angaben gegenüber der Einzugsstelle, Einbehalt, Ausmaß sowie Mitteilung und Nachentrichtung sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

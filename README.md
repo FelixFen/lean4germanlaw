@@ -64,6 +64,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 239a, 239b** erpresserischer Menschenraub und Geiselnahme mit stabilisierter Bemächtigungslage, Todesfolge und tätiger Reue
 - **§§ 284–287** unerlaubtes Glücksspiel, Beteiligung, Einziehung und unerlaubte Lotterie oder Ausspielung
 - **§§ 283–283d** Bankrott (Krise, Bankrotthandlungen, objektive Strafbarkeitsbedingung, Fahrlässigkeit), besonders schwerer Fall, Verletzung der Buchführungspflicht, Gläubiger- und Schuldnerbegünstigung
+- **§ 266a** Vorenthalten und Veruntreuen von Arbeitsentgelt (Arbeitnehmer- und Arbeitgeberbeiträge, sonstige Lohnteile, besonders schwerer Fall, Absehen von Strafe)
 - **§ 323c** Unterlassene Hilfeleistung mit eigener Gefahr und anderen wichtigen Pflichten als Grenzen, Behinderung von Helfern
 - **§§ 77, 77b, 77d** Strafantrag: Antragsfrist von drei Monaten mit Verschiebung über Wochenende und Feiertage, gesonderte Fristen, Rücknahme
 - **§§ 79–79b** Vollstreckungsverjährung: Fristen nach Strafart und -höhe, lebenslang unverjährbar, zugleich verhängte Strafen, Ruhen und Verlängerung um die Hälfte
