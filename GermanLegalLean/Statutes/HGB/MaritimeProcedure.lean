@@ -32,9 +32,9 @@ structure Interim where
   /-- Antrag des Bergers im Sinne des § 574 Absatz 1. -/
   applicationBySalvor : Evidence := .unknown
   courtOfMainAction : Evidence := .unknown
+  /-- Ob der konkret beantragte Betrag billig und gerecht ist; Betrag und Bedingungen setzt das Gericht fest. -/
   amountEquitable : Evidence := .unknown
-  conditionsRegulated : Evidence := .unknown
-  /-- Verfügungsgrund nach den §§ 935, 940 ZPO. -/
+  /-- Verfügungsgrund nach den §§ 935, 940 ZPO; dient nur der Fallbeschreibung, kein Guard liest es (Satz 2). -/
   zpoGrounds : Evidence := .unknown
   pinnedVersionApplies : Evidence := .unknown
   deriving Repr
@@ -51,13 +51,15 @@ def Interim.competent (a : Interim) : Guard := .all [
 def Interim.salvageClaim (a : Interim) : Guard :=
   .check "Es geht um Bergelohn oder Sondervergütung" (a.demand == .salvageReward || a.demand == .specialCompensation)
 
-def Interim.payment (a : Interim) : Guard := .all [
-  a.competent, a.salvageClaim,
-  .fact "Der Abschlag ist ein billiger und gerechter Betrag" a.amountEquitable [paymentSource]]
+/-- Billigkeit und Bedingungen sind Inhalt der gerichtlichen Festsetzung, keine Voraussetzung der Verfügung. -/
+def Interim.payment (a : Interim) : Guard := .all [a.competent, a.salvageClaim]
 
-def Interim.conditions (a : Interim) : Guard := .all [
-  a.competent, a.salvageClaim,
-  .fact "Die Bedingungen der Leistung sind geregelt" a.conditionsRegulated [conditionsSource]]
+/-- Eigene Aussage zur Höhe: Ein überhöhter Antrag schließt die Verfügung nicht aus, nur die beantragte Höhe. -/
+def Interim.amount (a : Interim) : Guard := .all [
+  a.payment,
+  .fact "Der beantragte Abschlag ist ein billiger und gerechter Betrag" a.amountEquitable [paymentSource]]
+
+def Interim.conditions (a : Interim) : Guard := .all [a.competent, a.salvageClaim]
 
 /-- Die Verfügungsgründe der §§ 935, 940 ZPO werden bewusst nicht geprüft (Satz 2). -/
 def Interim.withoutGrounds (a : Interim) : Guard := .all [a.payment, a.scope withoutGroundsSource]
@@ -68,6 +70,8 @@ def Interim.findings (a : Interim) : List (Branch String) :=
      "Das Gericht der Hauptsache kann auf Antrag des Bergers eine einstweilige Verfügung erlassen" a.competent,
    b "payment" [paymentSource]
      "Der Schuldner kann zu einer Abschlagszahlung in billiger Höhe verpflichtet werden" a.payment,
+   b "amount" [paymentSource]
+     "Der Abschlag ist in der beantragten Höhe festsetzbar" a.amount,
    b "conditions" [conditionsSource]
      "Die Verfügung kann die Bedingungen der Leistung regeln" a.conditions,
    b "without-grounds" [withoutGroundsSource]
@@ -95,7 +99,7 @@ structure Service where
   addressee : Addressee
   /-- Der Kläger ist Schiffsgläubiger. -/
   shipCreditor : Evidence := .unknown
-  /-- Klage oder Arrestverfahren betrifft das Schiff, auf dem zugestellt wird. -/
+  /-- Der Empfänger ist Kapitän beziehungsweise Schiffer des Schiffes, auf das sich Klage oder Arrest beziehen. -/
   concernsThisShip : Evidence := .unknown
   pinnedVersionApplies : Evidence := .unknown
   deriving Repr
@@ -103,7 +107,7 @@ structure Service where
 def Service.scope (a : Service) (source : String) : Guard := .all [
   .check "Die Partei ist bezeichnet" (!a.party.isEmpty),
   .fact "Der ausgewiesene HGB-Stand gilt für den geprüften Zeitpunkt" a.pinnedVersionApplies [source],
-  .fact "Das Verfahren betrifft das Schiff, auf dem zugestellt wird" a.concernsThisShip [source]]
+  .fact "Der Empfänger ist Kapitän beziehungsweise Schiffer des Schiffes, auf das sich Klage oder Arrest beziehen" a.concernsThisShip [source]]
 
 def Service.actionServable (a : Service) : Guard := .all [
   a.scope actionSource,
@@ -125,9 +129,9 @@ def Service.onMaster (a : Service) : Guard := .all [
 def Service.findings (a : Service) : List (Branch String) :=
   let b := branch a.party a.atTime.tick?
   [b "action" [actionSource]
-     "Die Klage des Schiffsgläubigers kann dem Kapitän zugestellt werden" a.actionServable,
+     "Die Klage des Schiffsgläubigers kann dem Kapitän beziehungsweise Schiffer zugestellt werden" a.actionServable,
    b "arrest" [arrestSource]
-     "Das Urteil oder der Beschluss im Arrestverfahren kann dem Kapitän zugestellt werden" a.arrestServable,
+     "Das Urteil oder der Beschluss im Arrestverfahren kann dem Kapitän beziehungsweise Schiffer zugestellt werden" a.arrestServable,
    b "addressee" [addresseeSource]
      "Die Zustellung an den Kapitän, bei Binnenschiffen an den Schiffer, ist zulässig" a.onMaster]
 
@@ -137,7 +141,7 @@ def evaluation : Moment := ⟨date("2026-12-10"), 0⟩
 
 def interim : Interim :=
   { salvor := "Nordsee Bergung GmbH", debtor := "Hanse Reederei GmbH", atTime := evaluation, demand := .salvageReward,
-    applicationBySalvor := .yes, courtOfMainAction := .yes, amountEquitable := .yes, conditionsRegulated := .yes,
+    applicationBySalvor := .yes, courtOfMainAction := .yes, amountEquitable := .yes,
     zpoGrounds := .no, pinnedVersionApplies := .yes }
 
 theorem interim_order_needs_salvor_application_and_competent_court :
@@ -145,8 +149,11 @@ theorem interim_order_needs_salvor_application_and_competent_court :
     ({ interim with applicationBySalvor := .no } : Interim).competent.established false ∧
     ({ interim with courtOfMainAction := .no } : Interim).payment.established false ∧
     ({ interim with demand := .other } : Interim).payment.established false ∧
-    !({ interim with amountEquitable := .unknown } : Interim).payment.established ∧
-    ({ interim with amountEquitable := .no } : Interim).payment.established false := by decide +kernel
+    interim.amount.established ∧
+    !({ interim with amountEquitable := .unknown } : Interim).amount.established ∧
+    ({ interim with amountEquitable := .no } : Interim).amount.established false ∧
+    ({ interim with amountEquitable := .no } : Interim).payment.established ∧
+    ({ interim with amountEquitable := .no } : Interim).conditions.established := by decide +kernel
 
 theorem interim_order_does_not_depend_on_zpo_grounds :
     interim.withoutGrounds.established ∧
@@ -155,11 +162,16 @@ theorem interim_order_does_not_depend_on_zpo_grounds :
     ({ interim with demand := .specialCompensation } : Interim).withoutGrounds.established ∧
     ({ interim with demand := .salvageCosts } : Interim).withoutGrounds.established false := by decide +kernel
 
+/-- Satz 2 allgemein: Der Verfügungsgrund ändert das Ergebnis für keinen Beleg. -/
+theorem interim_order_ignores_zpo_grounds_for_every_evidence (a : Interim) (e : Evidence) :
+    ({ a with zpoGrounds := e } : Interim).withoutGrounds.established = a.withoutGrounds.established := rfl
+
 def action : Service :=
   { party := "Werft Elbe AG", atTime := evaluation, document := .enforcementAction, vessel := .seaShip,
     addressee := .master, shipCreditor := .yes, concernsThisShip := .yes, pinnedVersionApplies := .yes }
 def arrestOrder : Service := { action with document := .arrestOrder, shipCreditor := .unknown }
 def inland : Service := { action with vessel := .inlandVessel, addressee := .skipper }
+def inlandArrest : Service := { inland with document := .arrestOrder, shipCreditor := .unknown }
 
 theorem service_goes_to_master_or_inland_skipper_for_ship_proceedings :
     action.onMaster.established ∧ arrestOrder.onMaster.established ∧ arrestOrder.arrestServable.established ∧
@@ -169,15 +181,17 @@ theorem service_goes_to_master_or_inland_skipper_for_ship_proceedings :
     ({ action with addressee := .owner } : Service).onMaster.established false ∧
     ({ action with shipCreditor := .no } : Service).actionServable.established false ∧
     ({ action with document := .other } : Service).onMaster.established false ∧
-    !({ action with concernsThisShip := .unknown } : Service).onMaster.established := by decide +kernel
+    !({ action with concernsThisShip := .unknown } : Service).onMaster.established ∧
+    ({ action with concernsThisShip := .no } : Service).onMaster.established false ∧
+    inlandArrest.onMaster.established := by decide +kernel
 
 private def interimCase (id description : String) (a : Interim) : PackageCase :=
   ⟨"hgb-maritime-procedure-" ++ id, description, a.findings, a.atTime.tick?, [],
-    ["Geprüft sind die Voraussetzungen der einstweiligen Verfügung des Bergers nach § 618. Ob der Betrag billig ist, wird als Beleg eingegeben; die Verfügungsgründe der §§ 935, 940 ZPO werden nicht verlangt."]⟩
+    ["Geprüft sind die Voraussetzungen der einstweiligen Verfügung des Bergers nach § 618. Betrag und Bedingungen setzt das Gericht fest; ob der beantragte Betrag billig ist, ist eine eigene Aussage zur Höhe und wird als Beleg eingegeben. Die Verfügungsgründe der §§ 935, 940 ZPO werden nicht verlangt."]⟩
 
 private def serviceCase (id description : String) (a : Service) : PackageCase :=
   ⟨"hgb-maritime-procedure-" ++ id, description, a.findings, a.atTime.tick?, [],
-    ["Geprüft ist allein, ob an den Kapitän oder Schiffer zugestellt werden darf (§ 619). Die Wirksamkeit der Zustellung im Übrigen bleibt offen."]⟩
+    ["Geprüft ist allein, ob an den Kapitän oder Schiffer zugestellt werden darf (§ 619). Widerlegt heißt nur, dass der Sonderweg des § 619 nicht trägt; die Zustellung nach den allgemeinen Regeln der ZPO bleibt möglich. Die Wirksamkeit der Zustellung im Übrigen bleibt offen."]⟩
 
 def cases : List PackageCase := [
   interimCase "salvor-interim-payment" "Der Berger beantragt beim Gericht der Hauptsache einen billigen Abschlag auf den Bergelohn samt Zahlungsbedingungen." interim,
@@ -193,6 +207,8 @@ def cases : List PackageCase := [
     { interim with courtOfMainAction := .no },
   interimCase "amount-open" "Ob der verlangte Abschlag billig und gerecht ist, ist offen."
     { interim with amountEquitable := .unknown },
+  interimCase "amount-excessive" "Der Berger verlangt einen überhöhten Abschlag; das Gericht kann einen niedrigeren, billigen Betrag festsetzen."
+    { interim with amountEquitable := .no },
   serviceCase "action-on-master" "Die Duldungsklage eines Schiffsgläubigers wird dem Kapitän des Seeschiffs zugestellt." action,
   serviceCase "arrest-order-on-master" "Ein Arrestbeschluss in das Schiff wird dem Kapitän zugestellt." arrestOrder,
   serviceCase "inland-skipper" "Die Klage betrifft ein Binnenschiff und wird dem Schiffer zugestellt." inland,
@@ -200,10 +216,13 @@ def cases : List PackageCase := [
     { action with addressee := .skipper },
   serviceCase "not-a-ship-creditor" "Der Kläger ist kein Schiffsgläubiger."
     { action with shipCreditor := .no },
-  serviceCase "owner-addressee" "Zugestellt wird dem Eigentümer statt dem Kapitän."
+  serviceCase "owner-addressee" "Zugestellt wird dem Eigentümer statt dem Kapitän; § 619 trägt nicht, die allgemeinen Zustellungsregeln der ZPO bleiben anwendbar."
     { action with addressee := .owner },
   serviceCase "other-ship-open" "Ob das Verfahren das Schiff betrifft, auf dem zugestellt wird, ist offen."
-    { action with concernsThisShip := .unknown }
+    { action with concernsThisShip := .unknown },
+  serviceCase "other-ship-master" "Zugestellt wird dem Kapitän eines anderen Schiffes als dem, auf das sich die Klage bezieht."
+    { action with concernsThisShip := .no },
+  serviceCase "inland-arrest-on-skipper" "Ein Arrestbeschluss in ein Binnenschiff wird dem Schiffer zugestellt." inlandArrest
 ]
 
 end Examples

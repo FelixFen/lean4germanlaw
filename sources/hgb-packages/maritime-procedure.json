@@ -4,7 +4,7 @@
   "normSet": "hgb-gii-xml-20261204-215503",
   "leanModule": "GermanLegalLean.Statutes.HGB.MaritimeProcedure",
   "limits": [
-    "Modelliert werden die Voraussetzungen der einstweiligen Verfügung des Bergers auf eine Abschlagszahlung nach § 618 (Antrag des Bergers, Zuständigkeit des Hauptsachegerichts, Anspruch auf Bergelohn oder Sondervergütung, billiger Betrag, Regelung der Bedingungen) und die Zulässigkeit der Zustellung von Duldungsklage und Arrestentscheidung an den Kapitän beziehungsweise bei Binnenschiffen an den Schiffer nach § 619. Die Billigkeit des Betrags, die Eigenschaft als Berger nach § 574 Absatz 1 und als Schiffsgläubiger, die örtliche und sachliche Zuständigkeit und der Bezug des Verfahrens zum Schiff werden als Belege eingegeben und nicht hergeleitet. Die Verfügungsgründe der §§ 935, 940 ZPO werden nach § 618 Satz 2 nicht verlangt. Ermessen des Gerichts, Glaubhaftmachung, Vollziehung und die Wirksamkeit der Zustellung im Übrigen werden nicht modelliert."
+    "Modelliert werden die Voraussetzungen der einstweiligen Verfügung des Bergers auf eine Abschlagszahlung nach § 618 (Antrag des Bergers, Zuständigkeit des Hauptsachegerichts, Anspruch auf Bergelohn oder Sondervergütung); Betrag und Bedingungen setzt das Gericht fest und bedingen die Zulässigkeit nicht, die Billigkeit des beantragten Betrags ist eine eigene Aussage zur Höhe, und die Zulässigkeit der Zustellung von Duldungsklage und Arrestentscheidung an den Kapitän beziehungsweise bei Binnenschiffen an den Schiffer nach § 619. Die Billigkeit des Betrags, die Eigenschaft als Berger nach § 574 Absatz 1 und als Schiffsgläubiger, die örtliche und sachliche Zuständigkeit und ob der Empfänger Kapitän oder Schiffer des betroffenen Schiffes ist, werden als Belege eingegeben und nicht hergeleitet. Die Verfügungsgründe der §§ 935, 940 ZPO werden nach § 618 Satz 2 nicht verlangt. Ermessen des Gerichts, Glaubhaftmachung, Vollziehung und die Wirksamkeit der Zustellung im Übrigen werden nicht modelliert. Ist § 619 widerlegt, entfällt nur dieser Sonderweg; die Zustellung nach den allgemeinen Regeln der ZPO bleibt möglich."
   ],
   "sections": [
     {
@@ -34,7 +34,8 @@
             "hgb-maritime-procedure-other-claim",
             "hgb-maritime-procedure-no-salvor-application",
             "hgb-maritime-procedure-wrong-court",
-            "hgb-maritime-procedure-amount-open"
+            "hgb-maritime-procedure-amount-open",
+            "hgb-maritime-procedure-amount-excessive"
           ],
           "premises": [
             "Antrag des Bergers, Zuständigkeit des Hauptsachegerichts, Billigkeit des Betrags und Regelung der Bedingungen werden als Belege eingegeben."
@@ -49,7 +50,8 @@
           "status": "modeled",
           "leanRules": [
             "GermanLegalLean.HGB.MaritimeProcedure.Interim.salvageClaim",
-            "GermanLegalLean.HGB.MaritimeProcedure.Interim.payment"
+            "GermanLegalLean.HGB.MaritimeProcedure.Interim.payment",
+            "GermanLegalLean.HGB.MaritimeProcedure.Interim.amount"
           ],
           "leanTheorems": [
             "GermanLegalLean.HGB.MaritimeProcedure.Examples.interim_order_needs_salvor_application_and_competent_court"
@@ -61,7 +63,8 @@
             "hgb-maritime-procedure-other-claim",
             "hgb-maritime-procedure-no-salvor-application",
             "hgb-maritime-procedure-wrong-court",
-            "hgb-maritime-procedure-amount-open"
+            "hgb-maritime-procedure-amount-open",
+            "hgb-maritime-procedure-amount-excessive"
           ],
           "premises": [
             "Antrag des Bergers, Zuständigkeit des Hauptsachegerichts, Billigkeit des Betrags und Regelung der Bedingungen werden als Belege eingegeben."
@@ -88,7 +91,8 @@
             "hgb-maritime-procedure-other-claim",
             "hgb-maritime-procedure-no-salvor-application",
             "hgb-maritime-procedure-wrong-court",
-            "hgb-maritime-procedure-amount-open"
+            "hgb-maritime-procedure-amount-open",
+            "hgb-maritime-procedure-amount-excessive"
           ],
           "premises": [
             "Antrag des Bergers, Zuständigkeit des Hauptsachegerichts, Billigkeit des Betrags und Regelung der Bedingungen werden als Belege eingegeben."
@@ -105,7 +109,8 @@
             "GermanLegalLean.HGB.MaritimeProcedure.Interim.withoutGrounds"
           ],
           "leanTheorems": [
-            "GermanLegalLean.HGB.MaritimeProcedure.Examples.interim_order_does_not_depend_on_zpo_grounds"
+            "GermanLegalLean.HGB.MaritimeProcedure.Examples.interim_order_does_not_depend_on_zpo_grounds",
+            "GermanLegalLean.HGB.MaritimeProcedure.Examples.interim_order_ignores_zpo_grounds_for_every_evidence"
           ],
           "caseIds": [
             "hgb-maritime-procedure-salvor-interim-payment",
@@ -114,7 +119,8 @@
             "hgb-maritime-procedure-other-claim",
             "hgb-maritime-procedure-no-salvor-application",
             "hgb-maritime-procedure-wrong-court",
-            "hgb-maritime-procedure-amount-open"
+            "hgb-maritime-procedure-amount-open",
+            "hgb-maritime-procedure-amount-excessive"
           ],
           "premises": [
             "Antrag des Bergers, Zuständigkeit des Hauptsachegerichts, Billigkeit des Betrags und Regelung der Bedingungen werden als Belege eingegeben."
@@ -149,7 +155,9 @@
             "hgb-maritime-procedure-skipper-on-sea-ship",
             "hgb-maritime-procedure-not-a-ship-creditor",
             "hgb-maritime-procedure-owner-addressee",
-            "hgb-maritime-procedure-other-ship-open"
+            "hgb-maritime-procedure-other-ship-open",
+            "hgb-maritime-procedure-other-ship-master",
+            "hgb-maritime-procedure-inland-arrest-on-skipper"
           ],
           "premises": [
             "Dass der Kläger Schiffsgläubiger ist und das Verfahren das Schiff betrifft, wird als Beleg eingegeben."
@@ -176,7 +184,9 @@
             "hgb-maritime-procedure-skipper-on-sea-ship",
             "hgb-maritime-procedure-not-a-ship-creditor",
             "hgb-maritime-procedure-owner-addressee",
-            "hgb-maritime-procedure-other-ship-open"
+            "hgb-maritime-procedure-other-ship-open",
+            "hgb-maritime-procedure-other-ship-master",
+            "hgb-maritime-procedure-inland-arrest-on-skipper"
           ],
           "premises": [
             "Dass der Kläger Schiffsgläubiger ist und das Verfahren das Schiff betrifft, wird als Beleg eingegeben."
@@ -203,7 +213,9 @@
             "hgb-maritime-procedure-skipper-on-sea-ship",
             "hgb-maritime-procedure-not-a-ship-creditor",
             "hgb-maritime-procedure-owner-addressee",
-            "hgb-maritime-procedure-other-ship-open"
+            "hgb-maritime-procedure-other-ship-open",
+            "hgb-maritime-procedure-other-ship-master",
+            "hgb-maritime-procedure-inland-arrest-on-skipper"
           ],
           "premises": [
             "Dass der Kläger Schiffsgläubiger ist und das Verfahren das Schiff betrifft, wird als Beleg eingegeben."
