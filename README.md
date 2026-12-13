@@ -87,6 +87,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 91a–97b** Anwendungsbereich und Begriffsbestimmungen des Staatsschutzes, Nebenfolgen und Einziehung, Staatsgeheimnis, Landesverrat, Offenbaren und Preisgabe von Staatsgeheimnissen, landesverräterische Ausspähung, Verrat illegaler Geheimnisse
 - **§§ 98–104a** landesverräterische und geheimdienstliche Agententätigkeit, friedensgefährdende Beziehungen, landesverräterische Fälschung, Nebenfolgen und Einziehung, Angriff gegen Organe und Vertreter ausländischer Staaten, Verletzung von Flaggen und Hoheitszeichen, Voraussetzungen der Strafverfolgung
 - **§§ 155–165** eidesgleiche Bekräftigungen, Aussagenotstand, Berichtigung einer falschen Angabe, versuchte Anstiftung zur Falschaussage, Verleitung zur Falschaussage, internationale Gerichte, falsche Verdächtigung und Bekanntgabe der Verurteilung
+- **§§ 201a–206** Verletzung des höchstpersönlichen Lebensbereichs durch Bildaufnahmen, Abfangen von Daten, Vorbereiten des Ausspähens und Abfangens, Datenhehlerei, Verwertung fremder Geheimnisse, Strafantrag, Verletzung des Post- und Fernmeldegeheimnisses
 - **§ 323c** Unterlassene Hilfeleistung mit eigener Gefahr und anderen wichtigen Pflichten als Grenzen, Behinderung von Helfern
 - **§§ 77, 77b, 77d** Strafantrag: Antragsfrist von drei Monaten mit Verschiebung über Wochenende und Feiertage, gesonderte Fristen, Rücknahme
 - **§§ 79–79b** Vollstreckungsverjährung: Fristen nach Strafart und -höhe, lebenslang unverjährbar, zugleich verhängte Strafen, Ruhen und Verlängerung um die Hälfte
