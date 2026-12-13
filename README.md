@@ -89,6 +89,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 155–165** eidesgleiche Bekräftigungen, Aussagenotstand, Berichtigung einer falschen Angabe, versuchte Anstiftung zur Falschaussage, Verleitung zur Falschaussage, internationale Gerichte, falsche Verdächtigung und Bekanntgabe der Verurteilung
 - **§§ 201a–206** Verletzung des höchstpersönlichen Lebensbereichs durch Bildaufnahmen, Abfangen von Daten, Vorbereiten des Ausspähens und Abfangens, Datenhehlerei, Verwertung fremder Geheimnisse, Strafantrag, Verletzung des Post- und Fernmeldegeheimnisses
 - **§§ 166–168, 218–219b** Beschimpfung von Bekenntnissen, Störung der Religionsausübung und einer Bestattungsfeier, Störung der Totenruhe, Schwangerschaftsabbruch (Straflosigkeit und Rechtfertigung nach § 218a, ärztliche Feststellung und Pflichten, Beratung), Inverkehrbringen von Mitteln zum Abbruch
+- **§§ 221–231** Aussetzung, Misshandlung von Schutzbefohlenen, Verstümmelung weiblicher Genitalien, Körperverletzung mit Todesfolge, Einwilligung, Beteiligung an einer Schlägerei
 - **§ 323c** Unterlassene Hilfeleistung mit eigener Gefahr und anderen wichtigen Pflichten als Grenzen, Behinderung von Helfern
 - **§§ 77, 77b, 77d** Strafantrag: Antragsfrist von drei Monaten mit Verschiebung über Wochenende und Feiertage, gesonderte Fristen, Rücknahme
 - **§§ 79–79b** Vollstreckungsverjährung: Fristen nach Strafart und -höhe, lebenslang unverjährbar, zugleich verhängte Strafen, Ruhen und Verlängerung um die Hälfte

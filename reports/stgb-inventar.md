@@ -25,8 +25,8 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 | `020130` | Straftaten gegen die sexuelle Selbstbestimmung | 32 | 0 | 0 | 32 |
 | `020140` | Beleidigung | 13 | 3 | 1 | 9 |
 | `020150` | Verletzung des persönlichen Lebens- und Geheimbereichs | 11 | 7 | 4 | 0 |
-| `020160` | Straftaten gegen das Leben | 17 | 10 | 1 | 6 |
-| `020170` | Straftaten gegen die körperliche Unversehrtheit | 10 | 4 | 1 | 5 |
+| `020160` | Straftaten gegen das Leben | 17 | 11 | 1 | 5 |
+| `020170` | Straftaten gegen die körperliche Unversehrtheit | 10 | 9 | 1 | 0 |
 | `020180` | Straftaten gegen die persönliche Freiheit | 20 | 7 | 7 | 6 |
 | `020190` | Diebstahl und Unterschlagung | 11 | 5 | 2 | 4 |
 | `020200` | Raub und Erpressung | 8 | 6 | 0 | 2 |
