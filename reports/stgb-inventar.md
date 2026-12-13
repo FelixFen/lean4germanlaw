@@ -20,12 +20,12 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 | `020080` | Geld- und Wertzeichenfälschung | 10 | 0 | 0 | 10 |
 | `020090` | Falsche uneidliche Aussage und Meineid | 11 | 10 | 0 | 1 |
 | `020100` | Falsche Verdächtigung | 2 | 1 | 1 | 0 |
-| `020110` | Straftaten, welche sich auf Religion und Weltanschauung beziehen | 4 | 0 | 0 | 4 |
+| `020110` | Straftaten, welche sich auf Religion und Weltanschauung beziehen | 4 | 4 | 0 | 0 |
 | `020120` | Straftaten gegen den Personenstand, die Ehe und die Familie | 5 | 5 | 0 | 0 |
 | `020130` | Straftaten gegen die sexuelle Selbstbestimmung | 32 | 0 | 0 | 32 |
 | `020140` | Beleidigung | 13 | 3 | 1 | 9 |
 | `020150` | Verletzung des persönlichen Lebens- und Geheimbereichs | 11 | 7 | 4 | 0 |
-| `020160` | Straftaten gegen das Leben | 17 | 5 | 0 | 12 |
+| `020160` | Straftaten gegen das Leben | 17 | 10 | 1 | 6 |
 | `020170` | Straftaten gegen die körperliche Unversehrtheit | 10 | 4 | 1 | 5 |
 | `020180` | Straftaten gegen die persönliche Freiheit | 20 | 7 | 7 | 6 |
 | `020190` | Diebstahl und Unterschlagung | 11 | 5 | 2 | 4 |
