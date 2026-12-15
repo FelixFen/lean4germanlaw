@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "id": "complaint-deadlines",
+  "normSet": "kschg-gii-xml-20260506174759",
+  "leanModule": "GermanLegalLean.Statutes.KSchG.ComplaintDeadlines",
+  "limits": [
+    "Ticks sind abstrakte Nat-Tage: Zugang, Klage, Bekanntgabe, Hindernisbehebung, Antrag und Verhandlungsschluss werden als Tageszahlen eingegeben; die Umrechnung in Kalendertage, die Wochenfrist nach §§ 187 ff. BGB und Zustellungsregeln sind nicht modelliert und bleiben Prämissen.",
+    "Für § 5 Abs. 3 werden zwei getrennte Nat-Uhren geführt (Tage für die Zweiwochenfrist ab Behebung des Hindernisses, Monate für die Sechsmonatsfrist ab Ende der versäumten Frist); eine Kalenderumrechnung zwischen Tagen und Monaten findet nicht statt.",
+    "Ob die Kündigung der Zustimmung einer Behörde bedarf, wann die Bekanntgabe erfolgte, ob ein Arbeitnehmer trotz aller zumutbaren Sorgfalt verhindert war und ob eine Frau ohne eigenes Vertreten erst nach Fristablauf von der Schwangerschaft Kenntnis erlangte, sind Evidence- bzw. Tick-Eingaben (§§ 4, 5 Abs. 1).",
+    "Ob der Antrag mit der Klageerhebung verbunden ist bzw. auf die eingereichte Klage Bezug nimmt und die begründenden Tatsachen samt Glaubhaftmachungsmitteln angibt, ist eine Evidence-Eingabe (§ 5 Abs. 2); die Glaubhaftmachung wird nicht geprüft.",
+    "Ob das Arbeitsgericht das Verfahren zunächst auf den Antrag beschränkt und durch Zwischenurteil entscheidet, ist eine Evidence-Eingabe (§ 5 Abs. 4); § 5 Abs. 5 (Entscheidung des Landesarbeitsgerichts) ist nicht modelliert.",
+    "Neue Gründe nach § 6, ihre Geltendmachung nach Ablauf der Klagefrist und der Schluss der mündlichen Verhandlung erster Instanz sind Evidence- bzw. Tick-Eingaben; der Hinweis des Arbeitsgerichts (§ 6 Satz 2) ist nicht modelliert.",
+    "§ 7 wird als Verneinung einer rechtzeitigen Geltendmachung nach § 4 oder einer nachträglichen Zulassung nach § 5 modelliert; das Erlöschen eines § 2-Vorbehalts wird als Rechtsfolge mitgeführt, aber nicht gesondert geprüft.",
+    "Ob ein Fall des § 2 vorliegt und die gerichtliche Feststellung der sozialen Ungerechtfertigtheit der Änderung (§ 8) sind Evidence-Eingaben; die materielle Kündigungsschutzprüfung (§§ 1 bis 3) und der Einspruch beim Betriebsrat (§ 4 Satz 3) sind nicht Teil des Pakets."
+  ],
+  "sections": [
+    {
+      "paragraph": "4",
+      "xmlDocumentId": "BJNR004990951BJNE000801308",
+      "sha256": "bd3015777dabf7d4ae6575df778068005368dd5bf8e46f052967784ab80a9d9a",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.4.1.action-within-three-weeks",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Will ein Arbeitnehmer geltend machen, dass eine Kündigung sozial ungerechtfertigt oder aus anderen Gründen rechtsunwirksam ist, so muss er innerhalb von drei Wochen nach Zugang der schriftlichen Kündigung Klage beim Arbeitsgericht auf Feststellung erheben, dass das Arbeitsverhältnis durch die Kündigung nicht aufgelöst ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.timelyAction",
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Examples.timely_action_within_three_weeks"
+          ],
+          "caseIds": [
+            "kschg-4-timely-action",
+            "kschg-4-late-deemed-effective"
+          ],
+          "premises": [
+            "Die drei Wochen sind als 21-Tage-Check klageTick ≤ effektiverFristbeginnTick + 21 modelliert; ohne eingetragene Bekanntgabe ist der Zugang der Fristbeginn.",
+            "Zugang der schriftlichen Kündigung und Klageerhebung sind als Nat-Tage eingegeben; Kalenderumrechnung und Zustellungsregeln sind Prämissen."
+          ]
+        },
+        {
+          "id": "kschg.4.1.behoerde-frist-start",
+          "absatz": null,
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Soweit die Kündigung der Zustimmung einer Behörde bedarf, läuft die Frist zur Anrufung des Arbeitsgerichts erst von der Bekanntgabe der Entscheidung der Behörde an den Arbeitnehmer ab.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.effectiveStartTick",
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.authorityTriggeredStart",
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Examples.authority_approval_shifts_frist_start"
+          ],
+          "caseIds": [
+            "kschg-4-behoerde-start",
+            "kschg-4-timely-action"
+          ],
+          "premises": [
+            "Evidence: Die Kündigung bedarf der Zustimmung einer Behörde.",
+            "startTick gibt die Bekanntgabe der Behördenentscheidung an den Arbeitnehmer als Nat-Tag an; der effektive Fristbeginn ist das Maximum aus Zugang und diesem Tick.",
+            "Entscheidung und Bekanntgabe der Behörde sind als Prämissen eingegeben; eine Prüfung der Zustimmungsbedürftigkeit findet nicht statt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "5",
+      "xmlDocumentId": "BJNR004990951BJNE000903308",
+      "sha256": "5fe067bcffff7f9a5e9acd62072fbb8812fa6b5b39366389d10b714de7d29a53",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.5.1.late-admission-prevented",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "War ein Arbeitnehmer nach erfolgter Kündigung trotz Anwendung aller ihm nach Lage der Umstände zuzumutenden Sorgfalt verhindert, die Klage innerhalb von drei Wochen nach Zugang der schriftlichen Kündigung zu erheben, so ist auf seinen Antrag die Klage nachträglich zuzulassen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.preventedGround",
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.lateAdmissionAfterPrevention",
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Examples.late_admission_after_prevention"
+          ],
+          "caseIds": [
+            "kschg-5-prevented-late-admission",
+            "kschg-5-pregnancy-late-admission"
+          ],
+          "premises": [
+            "Evidence: Der Arbeitnehmer war nach erfolgter Kündigung trotz Anwendung aller ihm nach Lage der Umstände zuzumutenden Sorgfalt verhindert, die Klage innerhalb von drei Wochen zu erheben.",
+            "Der Zweig setzt zugleich den mit der Klage verbundenen Antrag (§ 5 Abs. 2) und die Antragsfristen des § 5 Abs. 3 voraus."
+          ]
+        },
+        {
+          "id": "kschg.5.1.pregnancy-knowledge",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Gleiches gilt, wenn eine Frau von ihrer Schwangerschaft aus einem von ihr nicht zu vertretenden Grund erst nach Ablauf der Frist des § 4 Satz 1 Kenntnis erlangt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.pregnancyGround",
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.lateAdmissionAfterPregnancy",
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Examples.pregnancy_knowledge_late_admission"
+          ],
+          "caseIds": [
+            "kschg-5-pregnancy-late-admission",
+            "kschg-5-prevented-late-admission"
+          ],
+          "premises": [
+            "Evidence: Eine Frau erlangte von ihrer Schwangerschaft aus einem von ihr nicht zu vertretenden Grund erst nach Ablauf der Frist des § 4 Satz 1 Kenntnis.",
+            "Der Zweig setzt zugleich den mit der Klage verbundenen Antrag (§ 5 Abs. 2) und die Antragsfristen des § 5 Abs. 3 voraus."
+          ]
+        },
+        {
+          "id": "kschg.5.2.application-with-action",
+          "absatz": "2",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Mit dem Antrag ist die Klageerhebung zu verbinden; ist die Klage bereits eingereicht, so ist auf sie im Antrag Bezug zu nehmen. Der Antrag muß ferner die Angabe der die nachträgliche Zulassung begründenden Tatsachen und der Mittel für deren Glaubhaftmachung enthalten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.applicationWithAction",
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.lateAdmission",
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Examples.application_must_be_combined_with_action"
+          ],
+          "caseIds": [
+            "kschg-5-prevented-late-admission",
+            "kschg-5-late-application"
+          ],
+          "premises": [
+            "Evidence: Der Antrag ist mit der Klageerhebung verbunden oder nimmt auf die bereits eingereichte Klage Bezug und enthält die Angabe der die nachträgliche Zulassung begründenden Tatsachen und der Mittel für deren Glaubhaftmachung.",
+            "Die Glaubhaftmachung selbst wird nicht geprüft."
+          ]
+        },
+        {
+          "id": "kschg.5.3.two-weeks-and-six-months",
+          "absatz": "3",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Der Antrag ist nur innerhalb von zwei Wochen nach Behebung des Hindernisses zulässig. Nach Ablauf von sechs Monaten, vom Ende der versäumten Frist an gerechnet, kann der Antrag nicht mehr gestellt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.applicationTimely",
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Examples.application_within_two_weeks_and_six_months"
+          ],
+          "caseIds": [
+            "kschg-5-prevented-late-admission",
+            "kschg-5-late-application"
+          ],
+          "premises": [
+            "Zwei getrennte Nat-Uhren: antragTick ≤ hindernisBehobenTick + 14 für die Zweiwochenfrist nach Behebung des Hindernisses (Satz 1) und antragMonth ≤ fristEndeMonth + 6 für die Sechsmonatsfrist ab Ende der versäumten Frist (Satz 2).",
+            "Hindernisbehebung, Antragstellung und Ende der versäumten Frist sind als Tages- bzw. Monatszahlen eingegeben; eine Kalenderumrechnung findet nicht statt."
+          ]
+        },
+        {
+          "id": "kschg.5.4.joint-procedure-interim-judgment",
+          "absatz": "4",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Das Arbeitsgericht kann das Verfahren zunächst auf die Verhandlung und Entscheidung über den Antrag beschränken. In diesem Fall ergeht die Entscheidung durch Zwischenurteil, das wie ein Endurteil angefochten werden kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.jointProcedureInterim",
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Examples.joint_procedure_and_interim_judgment"
+          ],
+          "caseIds": [
+            "kschg-5-joint-interim-judgment",
+            "kschg-5-prevented-late-admission"
+          ],
+          "premises": [
+            "Evidence: Das Arbeitsgericht beschränkt das Verfahren zunächst auf die Verhandlung und Entscheidung über den Antrag.",
+            "Der Zweig setzt eine nachträgliche Zulassung nach § 5 Abs. 1 bis 3 voraus, deren Verfahren nach Absatz 4 Satz 1 mit dem Verfahren über die Klage zu verbinden ist.",
+            "§ 5 Abs. 5 ist nicht modelliert."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "6",
+      "xmlDocumentId": "BJNR004990951BJNE001001308",
+      "sha256": "1eddc2c30666b40c7c386b663cdc6db070380a84d338a05c107c83e695d5a04b",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.6.1.extended-invocation-new-grounds",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat ein Arbeitnehmer innerhalb von drei Wochen nach Zugang der schriftlichen Kündigung im Klagewege geltend gemacht, dass eine rechtswirksame Kündigung nicht vorliege, so kann er sich in diesem Verfahren bis zum Schluss der mündlichen Verhandlung erster Instanz zur Begründung der Unwirksamkeit der Kündigung auch auf innerhalb der Klagefrist nicht geltend gemachte Gründe berufen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.extendedInvocation",
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Examples.extended_invocation_new_grounds"
+          ],
+          "caseIds": [
+            "kschg-6-extended-new-grounds",
+            "kschg-4-timely-action"
+          ],
+          "premises": [
+            "Evidence: Der Arbeitnehmer beruft sich in diesem Verfahren bis zum Schluss der mündlichen Verhandlung erster Instanz auch auf innerhalb der Klagefrist nicht geltend gemachte Gründe.",
+            "Der Zweig setzt eine innerhalb von drei Wochen erhobene Klage (21-Tage-Check des § 4) voraus; newGroundsAfterDeadline und newGroundsTick ≤ verhandlungsSchlussTick sind als Bool- bzw. Tick-Eingaben geprüft.",
+            "Ein Hinweis des Arbeitsgerichts nach Satz 2 ist nicht modelliert."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "7",
+      "xmlDocumentId": "BJNR004990951BJNE001101308",
+      "sha256": "4b16098275cef1f520095ac68457c265938114f61373869f82b887c717ac2e5f",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.7.1.deemed-effective-if-not-timely",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird die Rechtsunwirksamkeit einer Kündigung nicht rechtzeitig geltend gemacht (§ 4 Satz 1, §§ 5 und 6), so gilt die Kündigung als von Anfang an rechtswirksam; ein vom Arbeitnehmer nach § 2 erklärter Vorbehalt erlischt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.timelyAssertion",
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.deemedEffective",
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Examples.deemed_effective_if_not_timely"
+          ],
+          "caseIds": [
+            "kschg-4-late-deemed-effective",
+            "kschg-4-timely-action"
+          ],
+          "premises": [
+            "Modelliert als Verneinung (deny) einer rechtzeitigen Geltendmachung: weder fristgerechte Klage nach § 4 noch nachträgliche Zulassung nach § 5.",
+            "Das Erlöschen eines vom Arbeitnehmer nach § 2 erklärten Vorbehalts wird als Rechtsfolge mitgeführt, aber nicht gesondert geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "8",
+      "xmlDocumentId": "BJNR004990951BJNE001200311",
+      "sha256": "df5d83dba8b1e2b10429b887dd7a02e76acb22cfcbd05e24b27bdbf3df1c52dc",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.8.1.restoration-of-conditions",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Stellt das Gericht im Falle des § 2 fest, daß die Änderung der Arbeitsbedingungen sozial ungerechtfertigt ist, so gilt die Änderungskündigung als von Anfang an rechtsunwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.restoration",
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Klage.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.ComplaintDeadlines.Examples.restoration_when_court_finds_socially_unjustified"
+          ],
+          "caseIds": [
+            "kschg-8-restoration",
+            "kschg-4-timely-action"
+          ],
+          "premises": [
+            "Evidence: Das Gericht stellt im Falle des § 2 fest, dass die Änderung der Arbeitsbedingungen sozial ungerechtfertigt ist.",
+            "Ob ein Fall des § 2 vorliegt und die materielle Prüfung der sozialen Ungerechtfertigtheit sind Prämissen."
+          ]
+        }
+      ]
+    }
+  ]
+}

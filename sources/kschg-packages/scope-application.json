@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "id": "scope-application",
+  "normSet": "kschg-gii-xml-20260506174759",
+  "leanModule": "GermanLegalLean.Statutes.KSchG.ScopeApplication",
+  "limits": [
+    "Viertelmodell: quarterWeight ordnet Wochenarbeitszeiten zu: höchstens 20 Stunden = 2 Viertel (0,5), höchstens 30 Stunden = 3 Viertel (0,75), sonst 4 Viertel (1,0). Die weeklyHours-Listen enthalten nur Arbeitnehmer ausschließlich der zu ihrer Berufsbildung Beschäftigten; Vollzeit wird mit vier Vierteln angesetzt. Feinere Teilzeitgrade, unregelmäßige Arbeitszeiten und die wechselnde regelmäßige Zahl („in der Regel“) sind Prämissen (Evidence regularCountEstablished).",
+    "Die Schwellen ≤20 Viertel (≤5) und ≤40 Viertel (≤10) gelten nur im Viertelmodell und bei ausgeschlossenen Auszubildenden. Die dynamische Zählregel des § 23 Abs. 1 Satz 3 („bis zur Beschäftigung von in der Regel zehn Arbeitnehmern nicht zu berücksichtigen“) wird statisch über gewichtete Viertel und das Bool-Prämissenfeld employmentStartedAfter2003 abgebildet, nicht als fortlaufende Zählsequenz.",
+    "Ausnahmen der §§ 4 bis 7 und des § 13 Abs. 1 Satz 1 und 2 sind eine Evidence-Prämisse (exceptionApplies); diese Vorschriften selbst sind nicht Teil des Pakets.",
+    "§ 23 Abs. 1 Satz 1 (allgemeine Geltung für Betriebe und Verwaltungen, vorbehaltlich § 24) und § 24 Abs. 1 (allgemeine Anwendung auf Besatzungen) sind keine eigenen Aussagen dieses Pakets (10-Aussagen-Teilmenge); Betriebs-/Verwaltungs- und Besatzungs-/Reisetatbestände der modellierten Absätze sind Evidence-Prämissen der jeweiligen Branches. § 24 Abs. 5 (Dritter Abschnitt für Seeschiffbesatzungen, Seebetriebsrat, EU-Flagge) ist nicht modelliert.",
+    "§ 23 Abs. 2 wird als Alternative „privatrechtlicher Betrieb“ oder „öffentlich geführter Betrieb mit wirtschaftlichen Zwecken“ mit Evidence-Prämissen modelliert; die genaue Reichweite des „soweit“ ist Prämisse.",
+    "Alle Ticks sind abstrakte Tageszählungen ohne Kalenderumrechnung: drei Wochen = 21 Ticks, sechs Wochen = 42 Ticks, Reiseverlängerung = voyageEndTick + 3, Inkrafttreten = Verkündungstick + 1. Monatslängen, Wochenenden, Zugang im Einzelnen und die Ersetzung der Dreiwochenfrist durch § 24 Abs. 4 Satz 4 in §§ 5, 6 sind Prämissen bzw. nicht gesondert modelliert. Der Modus (an Land / während der Fahrt / Gefangenschaft) ist die Enum-Prämisse CrewDeadlineMode, der auslösende Tatbestand eine Evidence-Prämisse.",
+    "§ 25a Satz 2 (Rechtsverordnungen für Berlin) ist kein eigener Branch; modelliert ist Satz 1 mit der Berlin-Evidence-Prämisse. § 25 und § 26 sind ein-sätzige, unnummerierte Paragraphen und vollständig inventarisiert; §§ 23 und 24 sind teilweise inventarisiert."
+  ],
+  "sections": [
+    {
+      "paragraph": "23",
+      "xmlDocumentId": "BJNR004990951BJNE002805360",
+      "sha256": "4e3a17b8ad61173fdb733fc24a53004432dfe1bb2e59b6f47237ad9bb0171852",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.23.1.kleinbetrieb-five-or-fewer",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Vorschriften des Ersten Abschnitts gelten mit Ausnahme der §§ 4 bis 7 und des § 13 Abs. 1 Satz 1 und 2 nicht für Betriebe und Verwaltungen, in denen in der Regel fünf oder weniger Arbeitnehmer ausschließlich der zu ihrer Berufsbildung Beschäftigten beschäftigt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.ScopeApplication.quarterWeight",
+            "GermanLegalLean.KSchG.ScopeApplication.weightedQuarters",
+            "GermanLegalLean.KSchG.ScopeApplication.firstSectionExempt",
+            "GermanLegalLean.KSchG.ScopeApplication.Facts.kleinbetriebExempt",
+            "GermanLegalLean.KSchG.ScopeApplication.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.ScopeApplication.Examples.quarter_weights_and_thresholds",
+            "GermanLegalLean.KSchG.ScopeApplication.Examples.kleinbetrieb_and_parttime_boundary"
+          ],
+          "caseIds": [
+            "kschg-23-kleinbetrieb-five",
+            "kschg-23-larger-business"
+          ],
+          "premises": [
+            "Die Liste weeklyHours enthält nur Arbeitnehmer ausschließlich der zu ihrer Berufsbildung Beschäftigten.",
+            "Die regelmäßige Beschäftigtenzahl (in der Regel) ist als Evidence-Prämisse festgestellt."
+          ]
+        },
+        {
+          "id": "kschg.23.1.post-2003-ten-or-fewer",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "In Betrieben und Verwaltungen, in denen in der Regel zehn oder weniger Arbeitnehmer ausschließlich der zu ihrer Berufsbildung Beschäftigten beschäftigt werden, gelten die Vorschriften des Ersten Abschnitts mit Ausnahme der §§ 4 bis 7 und des § 13 Abs. 1 Satz 1 und 2 nicht für Arbeitnehmer, deren Arbeitsverhältnis nach dem 31. Dezember 2003 begonnen hat; diese Arbeitnehmer sind bei der Feststellung der Zahl der beschäftigten Arbeitnehmer nach Satz 2 bis zur Beschäftigung von in der Regel zehn Arbeitnehmern nicht zu berücksichtigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.ScopeApplication.tenOrFewer",
+            "GermanLegalLean.KSchG.ScopeApplication.post2003ExclusionComputable",
+            "GermanLegalLean.KSchG.ScopeApplication.Facts.post2003Excluded",
+            "GermanLegalLean.KSchG.ScopeApplication.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.ScopeApplication.Examples.quarter_weights_and_thresholds",
+            "GermanLegalLean.KSchG.ScopeApplication.Examples.post2003_exclusion_and_exceptions"
+          ],
+          "caseIds": [
+            "kschg-23-post-2003-ten",
+            "kschg-23-post-2003-exception"
+          ],
+          "premises": [
+            "employmentStartedAfter2003 ist ein Bool-Prämissenfeld (Beginn nach dem 31. Dezember 2003).",
+            "Die regelmäßige Beschäftigtenzahl (in der Regel) und der Ausschluss der Auszubildenden sind Evidence-Prämissen.",
+            "Die Ausnahme der §§ 4 bis 7 oder des § 13 Abs. 1 Satz 1 und 2 ist eine Evidence-Prämisse (exceptionApplies) und wird verneint.",
+            "Die Zählregel des Satzes 3 Halbsatz 2 wird nur statisch (≤40 Viertel) abgebildet."
+          ]
+        },
+        {
+          "id": "kschg.23.1.parttime-weighting",
+          "absatz": "1",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Bei der Feststellung der Zahl der beschäftigten Arbeitnehmer nach den Sätzen 2 und 3 sind teilzeitbeschäftigte Arbeitnehmer mit einer regelmäßigen wöchentlichen Arbeitszeit von nicht mehr als 20 Stunden mit 0,5 und nicht mehr als 30 Stunden mit 0,75 zu berücksichtigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.ScopeApplication.quarterWeight",
+            "GermanLegalLean.KSchG.ScopeApplication.weightedQuarters",
+            "GermanLegalLean.KSchG.ScopeApplication.Facts.parttimeWeighting",
+            "GermanLegalLean.KSchG.ScopeApplication.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.ScopeApplication.Examples.quarter_weights_and_thresholds",
+            "GermanLegalLean.KSchG.ScopeApplication.Examples.kleinbetrieb_and_parttime_boundary"
+          ],
+          "caseIds": [
+            "kschg-23-parttime-boundary",
+            "kschg-23-kleinbetrieb-five"
+          ],
+          "premises": [
+            "quarterWeight bildet 0,5 als 2 Viertel und 0,75 als 3 Viertel ab; Vollzeit wird mit 4 Vierteln angesetzt (Prämisse).",
+            "Die regelmäßigen Wochenarbeitszeiten sind festgestellt (Evidence-Prämisse)."
+          ]
+        },
+        {
+          "id": "kschg.23.2.third-section-scope",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschriften des Dritten Abschnitts gelten für Betriebe und Verwaltungen des privaten Rechts sowie für Betriebe, die von einer öffentlichen Verwaltung geführt werden, soweit sie wirtschaftliche Zwecke verfolgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.ScopeApplication.Facts.thirdSectionScope",
+            "GermanLegalLean.KSchG.ScopeApplication.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.ScopeApplication.Examples.third_section_scope"
+          ],
+          "caseIds": [
+            "kschg-23-kleinbetrieb-five",
+            "kschg-24-voyage-crew-timely"
+          ],
+          "premises": [
+            "Privatrechtlicher Betrieb oder öffentlich geführter Betrieb und wirtschaftliche Zwecke sind Evidence-Prämissen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "24",
+      "xmlDocumentId": "BJNR004990951BJNE002903126",
+      "sha256": "2ca47d4eea90a077bbe706b7d8955634379600313982924c2cebc3cfe1bef838",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.24.2.ship-fleet-as-establishment",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Als Betrieb im Sinne dieses Gesetzes gilt jeweils die Gesamtheit der Seeschiffe oder der Binnenschiffe eines Schifffahrtsbetriebs oder der Luftfahrzeuge eines Luftverkehrsbetriebs.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.ScopeApplication.Facts.shipFleetAsEstablishment",
+            "GermanLegalLean.KSchG.ScopeApplication.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.ScopeApplication.Examples.crew_fleet_voyage_and_deadlines"
+          ],
+          "caseIds": [
+            "kschg-24-voyage-crew-timely",
+            "kschg-25-industrial-dispute"
+          ],
+          "premises": [
+            "Die Gesamtheit der Schiffe oder Luftfahrzeuge eines Betriebs ist eine Evidence-Prämisse."
+          ]
+        },
+        {
+          "id": "kschg.24.3.six-month-voyage-extension",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Dauert die erste Reise eines Besatzungsmitglieds eines Seeschiffes oder eines Binnenschiffes länger als sechs Monate, so verlängert sich die Sechsmonatsfrist des § 1 Absatz 1 bis drei Tage nach Beendigung dieser Reise.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.ScopeApplication.voyageExtendsSixMonth",
+            "GermanLegalLean.KSchG.ScopeApplication.voyageExtensionEnd",
+            "GermanLegalLean.KSchG.ScopeApplication.Facts.voyageExtension",
+            "GermanLegalLean.KSchG.ScopeApplication.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.ScopeApplication.Examples.crew_fleet_voyage_and_deadlines"
+          ],
+          "caseIds": [
+            "kschg-24-voyage-crew-timely",
+            "kschg-24-captivity-deadline-late"
+          ],
+          "premises": [
+            "Die erste Reise eines Besatzungsmitglieds ist eine Evidence-Prämisse; die Reisedauer in Monaten (voyageMonths) und der Endtick sind Nat-Prämissen."
+          ]
+        },
+        {
+          "id": "kschg.24.4.crew-action-deadlines",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Klage nach § 4 ist binnen drei Wochen zu erheben, nachdem die Kündigung dem Besatzungsmitglied an Land zugegangen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.ScopeApplication.CrewDeadlineMode",
+            "GermanLegalLean.KSchG.ScopeApplication.deadlineDays",
+            "GermanLegalLean.KSchG.ScopeApplication.crewActionTimely",
+            "GermanLegalLean.KSchG.ScopeApplication.Facts.crewDeadlines",
+            "GermanLegalLean.KSchG.ScopeApplication.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.ScopeApplication.Examples.crew_fleet_voyage_and_deadlines"
+          ],
+          "caseIds": [
+            "kschg-24-voyage-crew-timely",
+            "kschg-24-captivity-deadline-late"
+          ],
+          "premises": [
+            "Der auslösende Tatbestand (Zugang an Land, Zugang während der Fahrt/Dienstende, Gefangenschaft/Freilassung) ist eine Evidence-Prämisse; der Modus wählt 21 oder 42 abstrakte Tage.",
+            "Start- und Klageticks sind abstrakte Tageszählungen; die übrigen Sätze des Absatzes 4 werden über die Modi abgebildet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "25",
+      "xmlDocumentId": "BJNR004990951BJNE003000311",
+      "sha256": "cfb9aeb5b3bfe5ba9b891e36031a24d428b4eb83549ee723d082ca3f83fa2cf8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "kschg.25.1.industrial-dispute-exclusion",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschriften dieses Gesetzes finden keine Anwendung auf Kündigungen und Entlassungen, die lediglich als Maßnahmen in wirtschaftlichen Kämpfen zwischen Arbeitgebern und Arbeitnehmern vorgenommen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.ScopeApplication.Facts.industrialDisputeExclusion",
+            "GermanLegalLean.KSchG.ScopeApplication.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.ScopeApplication.Examples.industrial_berlin_and_entry_into_force"
+          ],
+          "caseIds": [
+            "kschg-25-industrial-dispute",
+            "kschg-23-kleinbetrieb-five"
+          ],
+          "premises": [
+            "Die lediglich als Arbeitskampfmaßnahme vorgenommene Kündigung oder Entlassung ist eine Evidence-Prämisse."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "25a",
+      "xmlDocumentId": "BJNR004990951BJNE003200314",
+      "sha256": "1e9b14a54c3a140e2a84e821a81ce14c09ab697927d0d408e358dfae63baf11a",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.25a.1.berlin-clause",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Dieses Gesetz gilt nach Maßgabe des § 13 Abs. 1 des Dritten Überleitungsgesetzes auch im Land Berlin.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.ScopeApplication.Facts.berlinClause",
+            "GermanLegalLean.KSchG.ScopeApplication.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.ScopeApplication.Examples.industrial_berlin_and_entry_into_force"
+          ],
+          "caseIds": [
+            "kschg-25a-26-berlin-in-force",
+            "kschg-23-kleinbetrieb-five"
+          ],
+          "premises": [
+            "Die Berlin-Eigenschaft nach Maßgabe des § 13 Abs. 1 des Dritten Überleitungsgesetzes ist eine Evidence-Prämisse (berlin)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "26",
+      "xmlDocumentId": "BJNR004990951BJNE003100311",
+      "sha256": "f5321f7d5624fa5cf5196c9888a63dc79d56104a15f9e5f66607a55436d50c82",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "kschg.26.1.entry-into-force",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Dieses Gesetz tritt am Tag nach seiner Verkündung in Kraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.ScopeApplication.entryIntoForceTick",
+            "GermanLegalLean.KSchG.ScopeApplication.Facts.entryIntoForce",
+            "GermanLegalLean.KSchG.ScopeApplication.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.ScopeApplication.Examples.industrial_berlin_and_entry_into_force"
+          ],
+          "caseIds": [
+            "kschg-25a-26-berlin-in-force",
+            "kschg-23-larger-business"
+          ],
+          "premises": [
+            "Verkündungs- und Stichtag sind abstrakte Nat-Ticks; der Verkündungstag selbst ist nicht in Kraft."
+          ]
+        }
+      ]
+    }
+  ]
+}

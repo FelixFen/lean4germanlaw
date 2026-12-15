@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "id": "scope-and-goals",
+  "normSet": "agg-gii-xml-20260506175555",
+  "leanModule": "GermanLegalLean.Statutes.AGG.ScopeAndGoals",
+  "limits": [
+    "Die sechs Gründe des § 1 werden als Nummerncode 1 bis 6 und die Felder des § 2 Abs. 1 als Nummerncode 1 bis 8 erfasst. Nur Nr. 1, 2 und 8 sind einzeln als Aussage modelliert; Nr. 3 bis 7 sind nicht einzeln benannt, die Feldliste ist daher nur als Bereich 1 bis 8 modelliert und die Inventur für § 2 ist unvollständig.",
+    "Ob eine Benachteiligung aus dem Grund vorliegt, ist als Gegenstand unterstellt und nicht gesondert als Evidence erfasst. Ob eine Kündigung, eine Leistung nach dem Sozialgesetzbuch oder betriebliche Altersvorsorge vorliegt, ist eine festgestellte Einstufung (Evidence); bei unknown bleibt die Unzulässigkeit offen.",
+    "Rechtfertigungen (§§ 8 ff., 20 AGG), die Benachteiligung selbst und § 2 Abs. 3 Satz 2 sind nicht modelliert; § 2 Abs. 3 wird nur als Grundsatzast mit benanntem Gegenstand und gelistetem Grund abgebildet."
+  ],
+  "sections": [
+    {
+      "paragraph": "1",
+      "xmlDocumentId": "BJNR189710006BJNE000100000",
+      "sha256": "fed6f97d950a8a743e6d56eb2f90caf8ae29b2897a467f074b4c1abf40f0bb01",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "agg.1.1.prevent-or-eliminate-disadvantage",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ziel des Gesetzes ist, Benachteiligungen aus Gründen der Rasse oder wegen der ethnischen Herkunft, des Geschlechts, der Religion oder Weltanschauung, einer Behinderung, des Alters oder der sexuellen Identität zu verhindern oder zu beseitigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.ScopeAndGoals.groundName",
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.groundListed",
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.goal",
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.ScopeAndGoals.Examples.ground_names_cover_the_six_grounds_of_section_1",
+            "GermanLegalLean.AGG.ScopeAndGoals.Examples.hiring_access_with_listed_ground_is_inadmissible"
+          ],
+          "caseIds": [
+            "agg-scope-hiring-access",
+            "agg-scope-boundary"
+          ],
+          "premises": [
+            "Der Benachteiligungsgrund ist als Code 1 bis 6 festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2",
+      "xmlDocumentId": "BJNR189710006BJNE000200000",
+      "sha256": "9730b44f116088904cdf17c4878670c42abaf370f8bc639af567414683c25eb2",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "agg.2.1.1.inadmissible-in-listed-fields",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Benachteiligungen aus einem in § 1 genannten Grund sind nach Maßgabe dieses Gesetzes unzulässig in Bezug auf:",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.inadmissible",
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.fieldListed",
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.ScopeAndGoals.Examples.hiring_access_with_listed_ground_is_inadmissible",
+            "GermanLegalLean.AGG.ScopeAndGoals.Examples.employment_and_goods_fields_are_listed_too",
+            "GermanLegalLean.AGG.ScopeAndGoals.Examples.ground_code_seven_and_field_nine_are_outside_the_lists"
+          ],
+          "caseIds": [
+            "agg-scope-hiring-access",
+            "agg-scope-employment-conditions",
+            "agg-scope-goods-services-housing",
+            "agg-scope-boundary"
+          ],
+          "premises": [
+            "Grundcode 1 bis 6, Feldnummer 1 bis 8 und die Einstufung als keine Kündigung, keine Leistung nach dem Sozialgesetzbuch und keine betriebliche Altersvorsorge sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.2.1.1.access-to-work-field",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Bedingungen, einschließlich Auswahlkriterien und Einstellungsbedingungen, für den Zugang zu unselbstständiger und selbstständiger Erwerbstätigkeit",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.inAccessField",
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.inadmissible",
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.ScopeAndGoals.Examples.hiring_access_with_listed_ground_is_inadmissible"
+          ],
+          "caseIds": [
+            "agg-scope-hiring-access"
+          ],
+          "premises": [
+            "Grundcode, Feldnummer 1 und die Einstufung als keine Kündigung, keine Leistung nach dem Sozialgesetzbuch und keine betriebliche Altersvorsorge sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.2.1.2.employment-conditions-field",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "die Beschäftigungs- und Arbeitsbedingungen einschließlich Arbeitsentgelt und Entlassungsbedingungen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.inEmploymentField",
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.inadmissible",
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.ScopeAndGoals.Examples.employment_and_goods_fields_are_listed_too"
+          ],
+          "caseIds": [
+            "agg-scope-employment-conditions"
+          ],
+          "premises": [
+            "Grundcode, Feldnummer 2 und die Einstufung als keine Kündigung, keine Leistung nach dem Sozialgesetzbuch und keine betriebliche Altersvorsorge sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.2.1.8.goods-services-housing-field",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 8,
+          "excerpt": "den Zugang zu und die Versorgung mit Gütern und Dienstleistungen, die der Öffentlichkeit zur Verfügung stehen, einschließlich von Wohnraum",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.inGoodsField",
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.inadmissible",
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.ScopeAndGoals.Examples.employment_and_goods_fields_are_listed_too"
+          ],
+          "caseIds": [
+            "agg-scope-goods-services-housing"
+          ],
+          "premises": [
+            "Grundcode, Feldnummer 8 und die Einstufung als keine Kündigung, keine Leistung nach dem Sozialgesetzbuch und keine betriebliche Altersvorsorge sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.2.2.1.sgb-benefits-other-regime",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für Leistungen nach dem Sozialgesetzbuch gelten § 33c des Ersten Buches Sozialgesetzbuch und § 19a des Vierten Buches Sozialgesetzbuch.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.sgbRegime",
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.inadmissible",
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.ScopeAndGoals.Examples.dismissal_sgb_and_pension_are_governed_by_the_other_regime"
+          ],
+          "caseIds": [
+            "agg-scope-sgb-benefit"
+          ],
+          "premises": [
+            "Die Einstufung als Leistung nach dem Sozialgesetzbuch ist festgestellt."
+          ]
+        },
+        {
+          "id": "agg.2.2.2.occupational-pension-other-regime",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Für die betriebliche Altersvorsorge gilt das Betriebsrentengesetz.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.pensionRegime",
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.ScopeAndGoals.Examples.dismissal_sgb_and_pension_are_governed_by_the_other_regime"
+          ],
+          "caseIds": [
+            "agg-scope-occupational-pension"
+          ],
+          "premises": [
+            "Die Einstufung als betriebliche Altersvorsorge ist festgestellt."
+          ]
+        },
+        {
+          "id": "agg.2.3.1.other-prohibitions-unaffected",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Geltung sonstiger Benachteiligungsverbote oder Gebote der Gleichbehandlung wird durch dieses Gesetz nicht berührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.otherProhibitionsUnaffected",
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.groundListed",
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.ScopeAndGoals.Examples.other_prohibitions_unaffected_requires_a_listed_ground",
+            "GermanLegalLean.AGG.ScopeAndGoals.Examples.hiring_access_with_listed_ground_is_inadmissible"
+          ],
+          "caseIds": [
+            "agg-scope-hiring-access",
+            "agg-scope-boundary"
+          ],
+          "premises": [
+            "Gegenstand und Grundcode sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.2.4.1.dismissals-only-dismissal-protection",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für Kündigungen gelten ausschließlich die Bestimmungen zum allgemeinen und besonderen Kündigungsschutz.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.dismissalRegime",
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.inadmissible",
+            "GermanLegalLean.AGG.ScopeAndGoals.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.ScopeAndGoals.Examples.dismissal_sgb_and_pension_are_governed_by_the_other_regime",
+            "GermanLegalLean.AGG.ScopeAndGoals.Examples.unknown_classification_leaves_inadmissibility_open"
+          ],
+          "caseIds": [
+            "agg-scope-dismissal"
+          ],
+          "premises": [
+            "Die Einstufung als Kündigung ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}
