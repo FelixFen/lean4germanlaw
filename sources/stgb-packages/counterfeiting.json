@@ -1,0 +1,1293 @@
+{
+  "schemaVersion": 1,
+  "id": "counterfeiting",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Counterfeiting",
+  "limits": [
+    "Modelliert sind §§ 146 bis 152b StGB (146, 147, 148, 149, 150, 151, 152, 152a, 152b); weggefallene Paragraphen der Gruppe gibt es nicht. Jeder Satz und jede Nummer dieser Paragraphen hat eine Aussage (inventoryComplete). § 152c ist nicht erfasst.",
+    "Vorsatz, Absicht des Inverkehrbringens oder Verwendens, Gegenstand (Geld, Wertpapier, Wertzeichen, Zahlungskarte), inländische oder fremde Herkunft, Falschheit, Handlungsalternativen, Gewerbsmäßigkeit, Bandenmitgliedschaft, Rücktritt, Täuschungszweck und minder schwerer Fall sind Eingaben (`Evidence`) mit Voreinstellung unbekannt und werden nicht hergeleitet; eine unbekannte oder bestrittene Tatsache stellt keinen Befund fest. Strafrahmen sind als `Mitigation.Range` ausgegeben. Die Gesamtwürdigung des minder schweren Falls (§§ 146 Abs. 3, 152b Abs. 3) ist Eingabe `lesser` auf der Grundlage des erfüllten Absatzes.",
+    "§§ 146, 152b: Gewerbsmäßigkeit und Bandenmitgliedschaft (§ 146 Abs. 2, § 152a Abs. 3, § 152b Abs. 2) sind Eingaben; der Bezug der Bande auf die fortgesetzte Begehung gerade dieser Taten ist im Eingabetext der Bandenmitgliedschaft mitgedacht und nicht eigens geprüft. Der Versuch der Verbrechen nach § 146 und § 152b (§ 23 Abs. 1) ist nicht modelliert; modelliert ist die ausdrückliche Versuchsstrafbarkeit nach § 147 Abs. 2, § 148 Abs. 3 und § 152a Abs. 2 mit Tatentschluss, unmittelbarem Ansetzen und festgestelltem Fehlen der Vollendung (offene Vollendung ergibt keinen Versuchsbefund) und mit festgestelltem Fehlen der vorrangigen Vollendungsstrafbarkeit nach § 146 beziehungsweise § 147.",
+    "§ 147 Abs. 1 ist subsidiär modelliert („abgesehen von den Fällen des § 146“): Der Befund verlangt, dass § 146 Abs. 1 festgestellt nicht vorliegt (alle drei Nummern widerlegt); ist § 146 offen, entsteht kein Befund. § 148 Abs. 1 Nr. 1 und 2 verlangen die Absicht, die Wertzeichen als echt zu verwenden oder in Verkehr zu bringen (`absUse`); Absatz 2 verlangt, dass das Wertzeichen bereits verwendet, der Entwertungsvermerk beseitigt und das Zeichen als gültig verwendet oder in Verkehr gebracht wird.",
+    "§ 149: Die Vorbereitung verlangt eines der Fälschungsmittel (Nr. 1 bis 3) und eine Handlung des Herstellens, Verschaffens, Feilhaltens, Verwahrens oder Überlassens sowie die Eingabe, ob die Fälschung Geld (Strafrahmen bis fünf Jahre oder Geldstrafe) oder nur Wertzeichen (bis zwei Jahre oder Geldstrafe) betrifft. Die tätige Reue nach Absatz 2 verlangt Freiwilligkeit, Aufgabe der Tat, Abwenden der Gefahr oder Verhindern der Vollendung und das Beseitigen der Fälschungsmittel; Absatz 3 ersetzt die Nr. 1 durch das freiwillige und ernsthafte Bemühen, wenn die Gefahr ohne Zutun des Täters abgewendet wird, verlangt aber weiterhin Nr. 2. Die Strafbarkeit nach Absatz 1 verlangt festgestellt, dass keine der beiden Ausnahmen vorliegt; bei offener tätiger Reue entsteht kein Strafbarkeitsbefund.",
+    "§ 150 ist als zwingende Einziehungsfolge modelliert (Straftat nach dem Abschnitt begangen und Gegenstand ist Falschgeld, falsches oder entwertetes Wertzeichen oder Fälschungsmittel); die Einziehung selbst und das Verfahren (§§ 73 ff.) sind nicht modelliert. § 151 stellt die Wertpapiere nach Nr. 1 bis 5 dem Geld gleich, wenn sie durch Druck und Papierart besonders gesichert sind; § 152 ist als Herkunftsmerkmal (inländisch oder fremdes Währungsgebiet) für Geld, Wertpapier und Wertzeichen modelliert, ohne dass die Währungsgebietszuordnung hergeleitet wird; ist die Herkunft offen, entsteht kein Befund.",
+    "§§ 152a, 152b: Der Täuschungszweck im Rechtsverkehr, die besondere Sicherung durch Ausgestaltung oder Codierung (§ 152a Abs. 4), bei § 152b zusätzlich die Garantiefunktion (Abs. 4 Nr. 1), und die Handlungen (Nachmachen, Verfälschen oder das Verschaffen, Feilhalten, Überlassen und Gebrauchen falscher Instrumente) sind Eingaben. § 152a Abs. 5 und § 152b Abs. 5 sind wörtlich als Vorbereitungsbefund (Fälschungsmittel und Handlung nach § 149, Bezug auf Wertzeichen beziehungsweise auf Geld) und als Verweis auf die Einziehung nach § 150 gelesen; die Strafrahmen der entsprechenden Anwendung des § 149 und die tätige Reue sind dort nicht gesondert ausgegeben."
+  ],
+  "sections": [
+    {
+      "paragraph": "146",
+      "xmlDocumentId": "BJNR001270871BJNE030304377",
+      "sha256": "710a3d228ff476dbaeab0543099d644de56b52a0c87bcd8a6cd3a9b3b16eb977",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.146.1.1.1.making-or-falsifying-money-with-intent-to-circulate",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Geld in der Absicht nachmacht, daß es als echt in Verkehr gebracht oder daß ein solches Inverkehrbringen ermöglicht werde, oder Geld in dieser Absicht so verfälscht, daß der Anschein eines höheren Wertes hervorgerufen wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.n1_146",
+            "GermanLegalLean.StGB.Counterfeiting.Act.cash",
+            "GermanLegalLean.StGB.Counterfeiting.Act.origin"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.money_forgery_needs_intent_the_aim_to_circulate_and_the_object"
+          ],
+          "caseIds": [
+            "stgb-146-make",
+            "stgb-146-falsify",
+            "stgb-146-commercial",
+            "stgb-146-no-aim",
+            "stgb-146-procure"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.146.1.1.2.procuring-or-offering-false-money",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "falsches Geld in dieser Absicht sich verschafft oder feilhält",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.n2_146"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.money_forgery_needs_intent_the_aim_to_circulate_and_the_object"
+          ],
+          "caseIds": [
+            "stgb-146-procure",
+            "stgb-146-make",
+            "stgb-146-no-aim"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.146.1.1.3.circulating-false-money-as-genuine",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "falsches Geld, das er unter den Voraussetzungen der Nummern 1 oder 2 nachgemacht, verfälscht oder sich verschafft hat, als echt in Verkehr bringt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.n3_146"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.money_forgery_needs_intent_the_aim_to_circulate_and_the_object"
+          ],
+          "caseIds": [
+            "stgb-146-circulate",
+            "stgb-146-make",
+            "stgb-146-no-aim"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.146.1.1.punishment-for-counterfeiting-money",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe nicht unter einem Jahr wird bestraft, wer",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.abs1_146",
+            "GermanLegalLean.StGB.Counterfeiting.oneYearUp",
+            "GermanLegalLean.StGB.Counterfeiting.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.money_forgery_needs_intent_the_aim_to_circulate_and_the_object"
+          ],
+          "caseIds": [
+            "stgb-146-make",
+            "stgb-146-falsify",
+            "stgb-146-procure",
+            "stgb-146-no-aim"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.146.2.1.commercial-or-gang-counterfeiting",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Handelt der Täter gewerbsmäßig oder als Mitglied einer Bande, die sich zur fortgesetzten Begehung einer Geldfälschung verbunden hat, so ist die Strafe Freiheitsstrafe nicht unter zwei Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.abs2_146",
+            "GermanLegalLean.StGB.Counterfeiting.Act.group",
+            "GermanLegalLean.StGB.Counterfeiting.twoYearsUp"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.money_forgery_needs_intent_the_aim_to_circulate_and_the_object"
+          ],
+          "caseIds": [
+            "stgb-146-commercial",
+            "stgb-146-band",
+            "stgb-146-less-serious-group",
+            "stgb-146-make",
+            "stgb-146-no-aim"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.146.3.1.less-serious-case-of-paragraph-1",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen des Absatzes 1 ist auf Freiheitsstrafe von drei Monaten bis zu fünf Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.mild1_146",
+            "GermanLegalLean.StGB.Counterfeiting.Act.minor",
+            "GermanLegalLean.StGB.Counterfeiting.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.money_forgery_needs_intent_the_aim_to_circulate_and_the_object"
+          ],
+          "caseIds": [
+            "stgb-146-less-serious",
+            "stgb-146-less-serious-group",
+            "stgb-146-make",
+            "stgb-146-no-aim"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.146.3.1.less-serious-case-of-paragraph-2",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in minder schweren Fällen des Absatzes 2 auf Freiheitsstrafe von einem Jahr bis zu zehn Jahren zu erkennen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.mild2_146",
+            "GermanLegalLean.StGB.Counterfeiting.Act.minor",
+            "GermanLegalLean.StGB.Counterfeiting.oneToTen"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.money_forgery_needs_intent_the_aim_to_circulate_and_the_object"
+          ],
+          "caseIds": [
+            "stgb-146-less-serious-group",
+            "stgb-146-make",
+            "stgb-146-no-aim"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "147",
+      "xmlDocumentId": "BJNR001270871BJNE030402307",
+      "sha256": "14ad999313b2115fcb9b38f8f21008f548130e326b6486d66a365918a4a31365",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.147.1.1.circulating-false-money-as-genuine",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer, abgesehen von den Fällen des § 146, falsches Geld als echt in Verkehr bringt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.abs1_147",
+            "GermanLegalLean.StGB.Counterfeiting.Act.vors",
+            "GermanLegalLean.StGB.Counterfeiting.Act.cash"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.circulating_false_money_is_subsidiary_to_the_forgery_and_the_attempt_is_punishable"
+          ],
+          "caseIds": [
+            "stgb-147-pass",
+            "stgb-147-forger",
+            "stgb-147-attempt"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.147.1.1.punishment-for-circulating-false-money",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.abs1_147",
+            "GermanLegalLean.StGB.Counterfeiting.fiveYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.circulating_false_money_is_subsidiary_to_the_forgery_and_the_attempt_is_punishable"
+          ],
+          "caseIds": [
+            "stgb-147-pass",
+            "stgb-147-forger",
+            "stgb-147-attempt"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.147.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.attempt147",
+            "GermanLegalLean.StGB.Counterfeiting.Act.attempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.circulating_false_money_is_subsidiary_to_the_forgery_and_the_attempt_is_punishable"
+          ],
+          "caseIds": [
+            "stgb-147-attempt",
+            "stgb-147-pass",
+            "stgb-147-forger"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "148",
+      "xmlDocumentId": "BJNR001270871BJNE030502307",
+      "sha256": "d97d678272bd4a374a05fef303733e809a4696e9ec6095d16b66b9296759aff3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.148.1.1.1.making-or-falsifying-official-stamps",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "amtliche Wertzeichen in der Absicht nachmacht, daß sie als echt verwendet oder in Verkehr gebracht werden oder daß ein solches Verwenden oder Inverkehrbringen ermöglicht werde, oder amtliche Wertzeichen in dieser Absicht so verfälscht, daß der Anschein eines höheren Wertes hervorgerufen wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.n1_148",
+            "GermanLegalLean.StGB.Counterfeiting.Act.stampObj"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.official_stamps_need_the_aim_to_use_or_the_cancellation_removed"
+          ],
+          "caseIds": [
+            "stgb-148-make",
+            "stgb-148-cancelled",
+            "stgb-148-not-removed",
+            "stgb-148-no-aim",
+            "stgb-148-procure"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.148.1.1.2.procuring-false-official-stamps",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "falsche amtliche Wertzeichen in dieser Absicht sich verschafft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.n2_148"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.official_stamps_need_the_aim_to_use_or_the_cancellation_removed"
+          ],
+          "caseIds": [
+            "stgb-148-procure",
+            "stgb-148-make",
+            "stgb-148-no-aim"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.148.1.1.3.using-or-circulating-false-official-stamps",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "falsche amtliche Wertzeichen als echt verwendet, feilhält oder in Verkehr bringt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.n3_148"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.official_stamps_need_the_aim_to_use_or_the_cancellation_removed"
+          ],
+          "caseIds": [
+            "stgb-148-use",
+            "stgb-148-make",
+            "stgb-148-no-aim"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.148.1.1.punishment-for-forging-official-stamps",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe wird bestraft, wer",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.abs1_148",
+            "GermanLegalLean.StGB.Counterfeiting.fiveYearsOrFine",
+            "GermanLegalLean.StGB.Counterfeiting.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.official_stamps_need_the_aim_to_use_or_the_cancellation_removed"
+          ],
+          "caseIds": [
+            "stgb-148-make",
+            "stgb-148-procure",
+            "stgb-148-use",
+            "stgb-148-no-aim",
+            "stgb-148-attempt"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.148.2.1.using-cancelled-stamps-again",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer bereits verwendete amtliche Wertzeichen, an denen das Entwertungszeichen beseitigt worden ist, als gültig verwendet oder in Verkehr bringt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.abs2_148"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.official_stamps_need_the_aim_to_use_or_the_cancellation_removed"
+          ],
+          "caseIds": [
+            "stgb-148-cancelled",
+            "stgb-148-make",
+            "stgb-148-no-aim"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.148.2.1.punishment-for-using-cancelled-stamps",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu einem Jahr oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.abs2_148",
+            "GermanLegalLean.StGB.Counterfeiting.oneYearOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.official_stamps_need_the_aim_to_use_or_the_cancellation_removed"
+          ],
+          "caseIds": [
+            "stgb-148-cancelled",
+            "stgb-148-make",
+            "stgb-148-no-aim"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.148.3.1.attempt-punishable",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.attempt",
+            "GermanLegalLean.StGB.Counterfeiting.Act.abs1_148"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.official_stamps_need_the_aim_to_use_or_the_cancellation_removed"
+          ],
+          "caseIds": [
+            "stgb-148-attempt",
+            "stgb-148-make",
+            "stgb-148-no-aim"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "149",
+      "xmlDocumentId": "BJNR001270871BJNE030603377",
+      "sha256": "418955698554bda0a43b434cf1892d2f884108e4e5f5eb2c8f735b94ac61063b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.149.1.1.1.devices-suitable-for-the-forgery",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Platten, Formen, Drucksätze, Druckstöcke, Negative, Matrizen, Computerprogramme oder ähnliche Vorrichtungen, die ihrer Art nach zur Begehung der Tat geeignet sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.n1_149",
+            "GermanLegalLean.StGB.Counterfeiting.Act.core149"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.preparing_a_forgery_is_punishable_unless_the_offender_withdraws_voluntarily"
+          ],
+          "caseIds": [
+            "stgb-149-plates",
+            "stgb-149-stamps",
+            "stgb-149-withdrawal",
+            "stgb-149-paper",
+            "stgb-149-hologram"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.149.1.1.2.paper-resembling-security-paper",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Papier, das einer solchen Papierart gleicht oder zum Verwechseln ähnlich ist, die zur Herstellung von Geld oder amtlichen Wertzeichen bestimmt und gegen Nachahmung besonders gesichert ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.n2_149",
+            "GermanLegalLean.StGB.Counterfeiting.Act.core149"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.preparing_a_forgery_is_punishable_unless_the_offender_withdraws_voluntarily"
+          ],
+          "caseIds": [
+            "stgb-149-paper",
+            "stgb-149-plates",
+            "stgb-149-stamps"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.149.1.1.3.holograms-and-security-components",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "Hologramme oder andere Bestandteile, die der Sicherung gegen Fälschung dienen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.n3_149",
+            "GermanLegalLean.StGB.Counterfeiting.Act.core149"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.preparing_a_forgery_is_punishable_unless_the_offender_withdraws_voluntarily"
+          ],
+          "caseIds": [
+            "stgb-149-hologram",
+            "stgb-149-plates",
+            "stgb-149-stamps"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.149.1.1.preparing-a-forgery-by-handling-the-means",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine Fälschung von Geld oder Wertzeichen vorbereitet, indem er",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.prep149",
+            "GermanLegalLean.StGB.Counterfeiting.Act.core149",
+            "GermanLegalLean.StGB.Counterfeiting.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.preparing_a_forgery_is_punishable_unless_the_offender_withdraws_voluntarily"
+          ],
+          "caseIds": [
+            "stgb-149-plates",
+            "stgb-149-stamps",
+            "stgb-149-paper",
+            "stgb-149-no-device"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.149.1.1.punishment-for-preparing-counterfeiting-of-money",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird, wenn er eine Geldfälschung vorbereitet, mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.high149",
+            "GermanLegalLean.StGB.Counterfeiting.Act.punish149",
+            "GermanLegalLean.StGB.Counterfeiting.fiveYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.preparing_a_forgery_is_punishable_unless_the_offender_withdraws_voluntarily"
+          ],
+          "caseIds": [
+            "stgb-149-plates",
+            "stgb-149-paper",
+            "stgb-149-hologram",
+            "stgb-149-stamps",
+            "stgb-149-no-device"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.149.1.1.punishment-for-preparing-other-forgery",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sonst mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.low149",
+            "GermanLegalLean.StGB.Counterfeiting.Act.punish149",
+            "GermanLegalLean.StGB.Counterfeiting.twoYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.preparing_a_forgery_is_punishable_unless_the_offender_withdraws_voluntarily"
+          ],
+          "caseIds": [
+            "stgb-149-stamps",
+            "stgb-149-plates",
+            "stgb-149-paper"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.149.2.1.no-punishment-after-voluntary-withdrawal",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach Absatz 1 wird nicht bestraft, wer freiwillig",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.exempt2_149"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.preparing_a_forgery_is_punishable_unless_the_offender_withdraws_voluntarily"
+          ],
+          "caseIds": [
+            "stgb-149-withdrawal",
+            "stgb-149-plates",
+            "stgb-149-stamps"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.149.2.1.1.giving-up-and-averting-danger-or-completion",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Ausführung der vorbereiteten Tat aufgibt und eine von ihm verursachte Gefahr, daß andere die Tat weiter vorbereiten oder sie ausführen, abwendet oder die Vollendung der Tat verhindert",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.n1_149_2"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.preparing_a_forgery_is_punishable_unless_the_offender_withdraws_voluntarily"
+          ],
+          "caseIds": [
+            "stgb-149-withdrawal",
+            "stgb-149-not-disposed",
+            "stgb-149-plates",
+            "stgb-149-stamps"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.149.2.1.2.destroying-or-surrendering-the-means",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "die Fälschungsmittel, soweit sie noch vorhanden und zur Fälschung brauchbar sind, vernichtet, unbrauchbar macht, ihr Vorhandensein einer Behörde anzeigt oder sie dort abliefert",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.n2_149_2"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.preparing_a_forgery_is_punishable_unless_the_offender_withdraws_voluntarily"
+          ],
+          "caseIds": [
+            "stgb-149-withdrawal",
+            "stgb-149-effort",
+            "stgb-149-plates",
+            "stgb-149-stamps"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.149.3.1.earnest-effort-where-the-danger-is-averted-otherwise",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird ohne Zutun des Täters die Gefahr, daß andere die Tat weiter vorbereiten oder sie ausführen, abgewendet oder die Vollendung der Tat verhindert, so genügt an Stelle der Voraussetzungen des Absatzes 2 Nr. 1 das freiwillige und ernsthafte Bemühen des Täters, dieses Ziel zu erreichen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.abs3_149",
+            "GermanLegalLean.StGB.Counterfeiting.Act.exempt149"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.preparing_a_forgery_is_punishable_unless_the_offender_withdraws_voluntarily"
+          ],
+          "caseIds": [
+            "stgb-149-effort",
+            "stgb-149-plates",
+            "stgb-149-stamps"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "150",
+      "xmlDocumentId": "BJNR001270871BJNE030705123",
+      "sha256": "c643193e03f350ede9fd9d7ec7496fe0626089bd6bb0c7de75e032d35e5985b5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.150.1.confiscation-of-false-money-stamps-and-means",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist eine Straftat nach diesem Abschnitt begangen worden, so werden das falsche Geld, die falschen oder entwerteten Wertzeichen und die in § 149 bezeichneten Fälschungsmittel eingezogen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.confiscation150"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.preparing_a_forgery_is_punishable_unless_the_offender_withdraws_voluntarily"
+          ],
+          "caseIds": [
+            "stgb-150-confiscate",
+            "stgb-150-no-offence"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "151",
+      "xmlDocumentId": "BJNR001270871BJNE030804360",
+      "sha256": "cff4c61a7f1a9e8fcb245ae81cc0e5037d398632085edf1ad1dd4fce298142ed",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.151.1.securities-equal-to-money-if-specially-secured",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "stehen folgende Wertpapiere gleich, wenn sie durch Druck und Papierart gegen Nachahmung besonders gesichert sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.security151"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.securities_equal_money_only_if_secured_and_foreign_money_is_covered"
+          ],
+          "caseIds": [
+            "stgb-151-share",
+            "stgb-151-bond",
+            "stgb-151-fund",
+            "stgb-151-unsecured"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.151.1.1.bearer-and-order-bonds-of-a-total-issue",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Inhaber- sowie solche Orderschuldverschreibungen, die Teile einer Gesamtemission sind, wenn in den Schuldverschreibungen die Zahlung einer bestimmten Geldsumme versprochen wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.n1_151"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.securities_equal_money_only_if_secured_and_foreign_money_is_covered"
+          ],
+          "caseIds": [
+            "stgb-151-bond",
+            "stgb-151-share",
+            "stgb-151-unsecured"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.151.1.2.shares",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Aktien",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.n2_151"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.securities_equal_money_only_if_secured_and_foreign_money_is_covered"
+          ],
+          "caseIds": [
+            "stgb-151-share",
+            "stgb-151-unsecured",
+            "stgb-151-bond"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.151.1.3.fund-units",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "von Kapitalverwaltungsgesellschaften ausgegebene Anteilscheine",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.n3_151"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.securities_equal_money_only_if_secured_and_foreign_money_is_covered"
+          ],
+          "caseIds": [
+            "stgb-151-fund",
+            "stgb-151-share",
+            "stgb-151-unsecured"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.151.1.4.coupons-and-certificates",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "Zins-, Gewinnanteil- und Erneuerungsscheine zu Wertpapieren der in den Nummern 1 bis 3 bezeichneten Art sowie Zertifikate über Lieferung solcher Wertpapiere",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.n4_151"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.securities_equal_money_only_if_secured_and_foreign_money_is_covered"
+          ],
+          "caseIds": [
+            "stgb-151-coupon",
+            "stgb-151-share",
+            "stgb-151-unsecured"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.151.1.5.travellers-cheques",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 5,
+          "excerpt": "Reiseschecks",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.n5_151"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.securities_equal_money_only_if_secured_and_foreign_money_is_covered"
+          ],
+          "caseIds": [
+            "stgb-151-cheque",
+            "stgb-151-share",
+            "stgb-151-unsecured"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "152",
+      "xmlDocumentId": "BJNR001270871BJNE030902307",
+      "sha256": "6c9b47c787acd3b1268d5112f4d93dda04d2224d2c1af37f6da0811c44159757",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.152.1.sections-146-to-151-apply-to-foreign-money",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die §§ 146 bis 151 sind auch auf Geld, Wertzeichen und Wertpapiere eines fremden Währungsgebiets anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.applies152",
+            "GermanLegalLean.StGB.Counterfeiting.Act.origin"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.securities_equal_money_only_if_secured_and_foreign_money_is_covered"
+          ],
+          "caseIds": [
+            "stgb-152-foreign",
+            "stgb-152-domestic",
+            "stgb-152-unknown"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "152a",
+      "xmlDocumentId": "BJNR001270871BJNE056007360",
+      "sha256": "37996961a7431ebf82949559ec1001c153cbcd0a9d320fb564ffb9890121eec5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.152a.1.1.deception-in-legal-relations",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer zur Täuschung im Rechtsverkehr oder, um eine solche Täuschung zu ermöglichen,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.purpose152a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.payment_cards_need_deception_and_security_and_guarantee_cards_are_punished_more_heavily"
+          ],
+          "caseIds": [
+            "stgb-152a-make",
+            "stgb-152a-use",
+            "stgb-152a-commercial",
+            "stgb-152a-no-deception"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.152a.1.1.1.making-or-falsifying-payment-instruments",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "inländische oder ausländische Zahlungskarten, Schecks, Wechsel oder andere körperliche unbare Zahlungsinstrumente nachmacht oder verfälscht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.n1_152a",
+            "GermanLegalLean.StGB.Counterfeiting.Act.make152a",
+            "GermanLegalLean.StGB.Counterfeiting.Act.abs4_152a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.payment_cards_need_deception_and_security_and_guarantee_cards_are_punished_more_heavily"
+          ],
+          "caseIds": [
+            "stgb-152a-make",
+            "stgb-152a-commercial",
+            "stgb-152a-stamps",
+            "stgb-152a-no-deception",
+            "stgb-152a-use"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.152a.1.1.2.procuring-or-using-false-payment-instruments",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "solche falschen Karten, Schecks, Wechsel oder anderen körperlichen unbaren Zahlungsinstrumente sich oder einem anderen verschafft, feilhält, einem anderen überlässt oder gebraucht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.n2_152a",
+            "GermanLegalLean.StGB.Counterfeiting.Act.deal152a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.payment_cards_need_deception_and_security_and_guarantee_cards_are_punished_more_heavily"
+          ],
+          "caseIds": [
+            "stgb-152a-use",
+            "stgb-152a-make",
+            "stgb-152a-no-deception"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.152a.1.1.punishment-for-forging-payment-instruments",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.abs1_152a",
+            "GermanLegalLean.StGB.Counterfeiting.fiveYearsOrFine",
+            "GermanLegalLean.StGB.Counterfeiting.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.payment_cards_need_deception_and_security_and_guarantee_cards_are_punished_more_heavily"
+          ],
+          "caseIds": [
+            "stgb-152a-make",
+            "stgb-152a-use",
+            "stgb-152a-commercial",
+            "stgb-152a-no-deception",
+            "stgb-152a-attempt"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.152a.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.attempt152a",
+            "GermanLegalLean.StGB.Counterfeiting.Act.attempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.payment_cards_need_deception_and_security_and_guarantee_cards_are_punished_more_heavily"
+          ],
+          "caseIds": [
+            "stgb-152a-attempt",
+            "stgb-152a-make",
+            "stgb-152a-no-deception"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.152a.3.1.commercial-or-gang-forgery-of-payment-instruments",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Handelt der Täter gewerbsmäßig oder als Mitglied einer Bande, die sich zur fortgesetzten Begehung von Straftaten nach Absatz 1 verbunden hat, so ist die Strafe Freiheitsstrafe von sechs Monaten bis zu zehn Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.abs3_152a",
+            "GermanLegalLean.StGB.Counterfeiting.Act.group",
+            "GermanLegalLean.StGB.Counterfeiting.sixMonthsToTen"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.payment_cards_need_deception_and_security_and_guarantee_cards_are_punished_more_heavily"
+          ],
+          "caseIds": [
+            "stgb-152a-commercial",
+            "stgb-152a-make",
+            "stgb-152a-no-deception"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.152a.4.1.payment-instruments-specially-secured",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zahlungskarten und andere körperliche unbare Zahlungsinstrumente im Sinne des Absatzes 1 sind nur solche, die durch Ausgestaltung oder Codierung besonders gegen Nachahmung gesichert sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.abs4_152a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.payment_cards_need_deception_and_security_and_guarantee_cards_are_punished_more_heavily"
+          ],
+          "caseIds": [
+            "stgb-152a-make",
+            "stgb-152a-no-deception",
+            "stgb-152a-use",
+            "stgb-152a-unsecured"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.152a.5.1.preparation-of-stamp-forgery-and-confiscation",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 149, soweit er sich auf die Fälschung von Wertzeichen bezieht, und § 150 gelten entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.abs5_152a",
+            "GermanLegalLean.StGB.Counterfeiting.Act.core149",
+            "GermanLegalLean.StGB.Counterfeiting.Act.confiscation150"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.payment_cards_need_deception_and_security_and_guarantee_cards_are_punished_more_heavily"
+          ],
+          "caseIds": [
+            "stgb-152a-stamps",
+            "stgb-152a-make"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "152b",
+      "xmlDocumentId": "BJNR001270871BJNE064602360",
+      "sha256": "e10ac18c5c3a97a5c54cc11b85f67994a3cf53944392b6a649d24e21454ce380",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.152b.1.1.forging-payment-cards-with-guarantee-function",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine der in § 152a Abs. 1 bezeichneten Handlungen in Bezug auf Zahlungskarten mit Garantiefunktion begeht, wird mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.abs1_152b",
+            "GermanLegalLean.StGB.Counterfeiting.Act.make152a",
+            "GermanLegalLean.StGB.Counterfeiting.Act.deal152a",
+            "GermanLegalLean.StGB.Counterfeiting.Act.purpose152a",
+            "GermanLegalLean.StGB.Counterfeiting.oneToTen",
+            "GermanLegalLean.StGB.Counterfeiting.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.payment_cards_need_deception_and_security_and_guarantee_cards_are_punished_more_heavily"
+          ],
+          "caseIds": [
+            "stgb-152b-credit-card",
+            "stgb-152b-gang",
+            "stgb-152b-less-serious",
+            "stgb-152b-no-guarantee",
+            "stgb-152b-unsecured"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.152b.2.1.commercial-or-gang-forgery-of-guarantee-cards",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Handelt der Täter gewerbsmäßig oder als Mitglied einer Bande, die sich zur fortgesetzten Begehung von Straftaten nach Absatz 1 verbunden hat, so ist die Strafe Freiheitsstrafe nicht unter zwei Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.abs2_152b",
+            "GermanLegalLean.StGB.Counterfeiting.Act.group",
+            "GermanLegalLean.StGB.Counterfeiting.twoYearsUp"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.payment_cards_need_deception_and_security_and_guarantee_cards_are_punished_more_heavily"
+          ],
+          "caseIds": [
+            "stgb-152b-gang",
+            "stgb-152b-less-serious-gang",
+            "stgb-152b-credit-card",
+            "stgb-152b-no-guarantee"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.152b.3.1.less-serious-case-of-paragraph-1",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen des Absatzes 1 ist auf Freiheitsstrafe von drei Monaten bis zu fünf Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.mild1_152b",
+            "GermanLegalLean.StGB.Counterfeiting.Act.minor",
+            "GermanLegalLean.StGB.Counterfeiting.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.payment_cards_need_deception_and_security_and_guarantee_cards_are_punished_more_heavily"
+          ],
+          "caseIds": [
+            "stgb-152b-less-serious",
+            "stgb-152b-less-serious-gang",
+            "stgb-152b-credit-card",
+            "stgb-152b-no-guarantee"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.152b.3.1.less-serious-case-of-paragraph-2",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in minder schweren Fällen des Absatzes 2 auf Freiheitsstrafe von einem Jahr bis zu zehn Jahren zu erkennen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.mild2_152b",
+            "GermanLegalLean.StGB.Counterfeiting.Act.minor",
+            "GermanLegalLean.StGB.Counterfeiting.oneToTen"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.payment_cards_need_deception_and_security_and_guarantee_cards_are_punished_more_heavily"
+          ],
+          "caseIds": [
+            "stgb-152b-less-serious-gang",
+            "stgb-152b-credit-card",
+            "stgb-152b-no-guarantee"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.152b.4.1.payment-cards-with-guarantee-function",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zahlungskarten mit Garantiefunktion im Sinne des Absatzes 1 sind Kreditkarten und sonstige Karten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.abs4_152b"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.payment_cards_need_deception_and_security_and_guarantee_cards_are_punished_more_heavily"
+          ],
+          "caseIds": [
+            "stgb-152b-credit-card",
+            "stgb-152b-gang",
+            "stgb-152b-less-serious",
+            "stgb-152b-no-guarantee",
+            "stgb-152b-unsecured"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.152b.4.1.1.enables-guaranteed-payment",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die es ermöglichen, den Aussteller im Zahlungsverkehr zu einer garantierten Zahlung zu veranlassen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.n1_152b_4"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.payment_cards_need_deception_and_security_and_guarantee_cards_are_punished_more_heavily"
+          ],
+          "caseIds": [
+            "stgb-152b-credit-card",
+            "stgb-152b-gang",
+            "stgb-152b-less-serious",
+            "stgb-152b-no-guarantee"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.152b.4.1.2.specially-secured-against-imitation",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "durch Ausgestaltung oder Codierung besonders gegen Nachahmung gesichert sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.n2_152b_4"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.payment_cards_need_deception_and_security_and_guarantee_cards_are_punished_more_heavily"
+          ],
+          "caseIds": [
+            "stgb-152b-credit-card",
+            "stgb-152b-no-guarantee",
+            "stgb-152b-gang",
+            "stgb-152b-unsecured"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.152b.5.1.preparation-of-money-forgery-and-confiscation",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 149, soweit er sich auf die Fälschung von Geld bezieht, und § 150 gelten entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Counterfeiting.Act.abs5_152b",
+            "GermanLegalLean.StGB.Counterfeiting.Act.core149",
+            "GermanLegalLean.StGB.Counterfeiting.Act.confiscation150"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Counterfeiting.Examples.payment_cards_need_deception_and_security_and_guarantee_cards_are_punished_more_heavily"
+          ],
+          "caseIds": [
+            "stgb-152b-prep",
+            "stgb-152b-credit-card"
+          ],
+          "premises": [
+            "Vorsatz, Absicht des Inverkehrbringens, Gegenstand und Herkunft, Gewerbsmäßigkeit oder Bande, Rücktritt und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}
