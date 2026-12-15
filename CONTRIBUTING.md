@@ -163,9 +163,28 @@ hinzu, zum Beispiel `python3 scripts/verify_hgb.py --inventory`,
 
 `scripts/verify.sh` führt unter anderem den Build, die Axiomprüfung,
 die Paketfälle, den Quellenabgleich und die BGB-Inventur aus und
-schreibt versionierte Berichte neu nach `reports/`. Geänderte
-Berichtsdateien gehören zum Pull Request, damit der Stand
-nachvollziehbar bleibt.
+schreibt versionierte Berichte neu nach `reports/`. Für BGB-Beiträge
+gehören geänderte BGB-Berichte zum Pull Request. Die CI prüft die
+weiteren Normpakete mit `bash scripts/verify_additional_statutes.sh`.
+
+### HGB-Quellen und Berichte zusammenführen
+
+Ein HGB-PR enthält das Lean-Paket, die Quellenakte und den Eintrag im
+Paketregister. Die PR-Prüfung erzeugt die HGB-Berichte und den
+Explorer-Index aus dem geprüften Stand. Wenn mehrere HGB-PRs
+zusammenkommen, übernimmt der Merge die jeweiligen Quellenakten,
+Module und Registereinträge. Anschließend wird die Berichtsfassung
+auf dem gemeinsamen Stand erzeugt.
+
+```bash
+bash scripts/verify.sh --statute hgb
+python3 scripts/cartography.py --render
+```
+
+Der integrierte Commit enthält die erzeugten `reports/hgb-*`,
+`web/data/visualization-index.json` und die aktualisierte Kartographie.
+Auf `work` prüft die CI die eingecheckten Berichte gegen die neu
+erzeugten Dateien. [Issue #135](https://github.com/lukaskawerau/lean4germanlaw/issues/135)
 
 Es gelten:
 
