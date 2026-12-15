@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "id": "verwalter-rechnung",
+  "normSet": "weg-gii-xml-20260506174720",
+  "leanModule": "GermanLegalLean.Statutes.WEG.VerwalterRechnung",
+  "limits": [
+    "Kalender- und Fristberechnung nach §§ 187 ff. BGB ist nicht modelliert. Die Kalenderjahre in § 28 sind Nat-Indizes; Wirtschaftsplan, Jahresabrechnung und Vermögensbericht werden über die Gleichheit des betroffenen Kalenderjahres mit dem Bezugs- beziehungsweise abgelaufenen Kalenderjahr geprüft. Monats- und Jahresabstände bei Bestellung, Wiederbestellung und Vertragsende sind als festgestellte Nat-Felder erfasst, ohne Datumsarithmetik.",
+    "Die Wiederbestellung ist nur zulässig, wenn der Beschluss frühestens ein Jahr vor Ablauf der Bestellungszeit gefasst wird; modelliert ist monateVorAblauf <= 12 und jahreVorAblauf <= 1. Ein Beschluss 13 Monate vor Ablauf ist daher zu früh und wird widerlegt.",
+    "Qualitative Merkmale wie ordnungsmäßige Verwaltung, untergeordnete Bedeutung, erhebliche Verpflichtungen, Erforderlichkeit zur Fristwahrung oder Nachteilsabwendung sowie die notwendigen rechtlichen, kaufmännischen und technischen Kenntnisse sind als Evidence-Prämissen festgestellt und werden nicht aus dem Sachverhalt abgeleitet.",
+    "Nur die in den Aussagen bezeichneten Sätze sind modelliert. Nicht Teil des Pakets sind unter anderem § 26 Abs. 4 und 5, § 26a Abs. 2, § 27 Abs. 2, § 28 Abs. 1 Satz 1 und Abs. 3 sowie § 29 Abs. 1 und Abs. 2 Satz 2; Beschlussfähigkeit, Mehrheiten und Formvorschriften sind nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "26",
+      "xmlDocumentId": "BJNR001750951BJNE003803360",
+      "sha256": "0fd13b8ddae2a5f2401a96e9452f3b14b302d916e2c3d2431356f06246187df3",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.26.1.bestellung-und-abberufung-beschliessen",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Über die Bestellung und Abberufung des Verwalters beschließen die Wohnungseigentümer.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Appointment.eigentuemerBeschliessen",
+            "GermanLegalLean.WEG.VerwalterRechnung.Appointment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Examples.eigentuemer_beschliessen_und_fuenf_jahre_grenze"
+          ],
+          "caseIds": [
+            "weg-26-bestellung-5-jahre",
+            "weg-26-kein-eigentuemer-beschluss"
+          ],
+          "premises": [
+            "Der Verwalter ist bezeichnet.",
+            "Die Wohnungseigentümer haben über Bestellung und Abberufung beschlossen."
+          ]
+        },
+        {
+          "id": "weg.26.2.bestellung-hoechstens-fuenf-jahre",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Bestellung kann auf höchstens fünf Jahre vorgenommen werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Appointment.hoechstensFuenfJahre",
+            "GermanLegalLean.WEG.VerwalterRechnung.Appointment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Examples.eigentuemer_beschliessen_und_fuenf_jahre_grenze",
+            "GermanLegalLean.WEG.VerwalterRechnung.Examples.erste_bestellung_drei_jahre_grenze"
+          ],
+          "caseIds": [
+            "weg-26-bestellung-5-jahre",
+            "weg-26-bestellung-6-jahre",
+            "weg-26-erste-bestellung-3-jahre"
+          ],
+          "premises": [
+            "Die Bestellungsdauer in Jahren ist festgestellt und beträgt höchstens fünf."
+          ]
+        },
+        {
+          "id": "weg.26.2.erste-bestellung-hoechstens-drei-jahre",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "im Fall der ersten Bestellung nach der Begründung von Wohnungseigentum aber auf höchstens drei Jahre",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Appointment.ersteBestellungHoechstensDreiJahre",
+            "GermanLegalLean.WEG.VerwalterRechnung.Appointment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Examples.erste_bestellung_drei_jahre_grenze"
+          ],
+          "caseIds": [
+            "weg-26-erste-bestellung-3-jahre",
+            "weg-26-erste-bestellung-4-jahre"
+          ],
+          "premises": [
+            "Ob eine erste Bestellung nach der Begründung von Wohnungseigentum vorliegt, ist festgestellt.",
+            "Die Bestellungsdauer in Jahren ist festgestellt."
+          ]
+        },
+        {
+          "id": "weg.26.2.wiederbestellung-fruehestens-ein-jahr-vor-ablauf",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die wiederholte Bestellung ist zulässig; sie bedarf eines erneuten Beschlusses der Wohnungseigentümer, der frühestens ein Jahr vor Ablauf der Bestellungszeit gefasst werden kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Appointment.wiederbestellungRechtzeitig",
+            "GermanLegalLean.WEG.VerwalterRechnung.Appointment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Examples.wiederbestellung_fruehestens_ein_jahr_vor_ablauf"
+          ],
+          "caseIds": [
+            "weg-26-wiederbestellung-12-monate",
+            "weg-26-wiederbestellung-13-monate",
+            "weg-26-bestellung-5-jahre"
+          ],
+          "premises": [
+            "Ein erneuter Beschluss der Wohnungseigentümer ist festgestellt.",
+            "Die Monate und Jahre vor Ablauf der Bestellungszeit beim Beschluss sind festgestellt; zwölf Monate sind zulässig, dreizehn Monate sind zu früh."
+          ]
+        },
+        {
+          "id": "weg.26.3.jederzeit-abberufbar",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verwalter kann jederzeit abberufen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Recall.jederzeitAbberufbar",
+            "GermanLegalLean.WEG.VerwalterRechnung.Recall.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Examples.abberufung_jederzeit_und_vertrag_sechs_monate"
+          ],
+          "caseIds": [
+            "weg-26-abberufung-vertrag-6-monate",
+            "weg-26-vertrag-7-monate"
+          ],
+          "premises": [
+            "Die bezeichnete Person ist Verwalter."
+          ]
+        },
+        {
+          "id": "weg.26.3.vertrag-endet-sechs-monate-nach-abberufung",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein Vertrag mit dem Verwalter endet spätestens sechs Monate nach dessen Abberufung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Recall.vertragEndetNachAbberufung",
+            "GermanLegalLean.WEG.VerwalterRechnung.Recall.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Examples.abberufung_jederzeit_und_vertrag_sechs_monate"
+          ],
+          "caseIds": [
+            "weg-26-abberufung-vertrag-6-monate",
+            "weg-26-vertrag-7-monate"
+          ],
+          "premises": [
+            "Die Monate vom Vertragsende nach der Abberufung sind festgestellt und betragen höchstens sechs."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "26a",
+      "xmlDocumentId": "BJNR001750951BJNE008202125",
+      "sha256": "dd168469419b9c2188e547bc73f432803831bde7790fcaefd43c5bd8ad7f799b",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.26a.1.zertifizierter-verwalter-durch-pruefung",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Als zertifizierter Verwalter darf sich bezeichnen, wer vor einer Industrie- und Handelskammer durch eine Prüfung nachgewiesen hat, dass er über die für die Tätigkeit als Verwalter notwendigen rechtlichen, kaufmännischen und technischen Kenntnisse verfügt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Certified.zertifiziert",
+            "GermanLegalLean.WEG.VerwalterRechnung.Certified.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Examples.zertifizierter_verwalter_durch_pruefung"
+          ],
+          "caseIds": [
+            "weg-26a-zertifiziert",
+            "weg-26a-ohne-pruefung"
+          ],
+          "premises": [
+            "Die Prüfung vor einer Industrie- und Handelskammer ist nachgewiesen.",
+            "Die notwendigen rechtlichen, kaufmännischen und technischen Kenntnisse sind nachgewiesen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "27",
+      "xmlDocumentId": "BJNR001750951BJNE003903360",
+      "sha256": "2556b2c4f180145a752c5c1a021c93df5ca0f0ccea41e3e587cc67c0f7c94a9d",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.27.1.verwalter-untergeordnete-bedeutung",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "untergeordnete Bedeutung haben und nicht zu erheblichen Verpflichtungen führen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Measure.untergeordnet",
+            "GermanLegalLean.WEG.VerwalterRechnung.Measure.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Examples.verwalter_massnahmen_grenzen"
+          ],
+          "caseIds": [
+            "weg-27-untergeordnet",
+            "weg-27-erhebliche-verpflichtungen"
+          ],
+          "premises": [
+            "Die Maßnahme ordnungsmäßiger Verwaltung ist festgestellt.",
+            "Die Maßnahme hat untergeordnete Bedeutung und führt nicht zu erheblichen Verpflichtungen."
+          ]
+        },
+        {
+          "id": "weg.27.1.verwalter-fristwahrung-oder-nachteilsabwendung",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "zur Wahrung einer Frist oder zur Abwendung eines Nachteils erforderlich sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Measure.fristOderNachteil",
+            "GermanLegalLean.WEG.VerwalterRechnung.Measure.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Examples.verwalter_massnahmen_grenzen"
+          ],
+          "caseIds": [
+            "weg-27-fristwahrung",
+            "weg-27-erhebliche-verpflichtungen"
+          ],
+          "premises": [
+            "Die Maßnahme ordnungsmäßiger Verwaltung ist festgestellt.",
+            "Die Maßnahme ist zur Wahrung einer Frist oder zur Abwendung eines Nachteils erforderlich."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "28",
+      "xmlDocumentId": "BJNR001750951BJNE004002360",
+      "sha256": "af0141029bc5a8008b8fd08b4855be88bfb6baf8f585dea0e35ea4f4f26ca65e",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.28.1.wirtschaftsplan-fuer-ein-kalenderjahr",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Zu diesem Zweck hat der Verwalter jeweils für ein Kalenderjahr einen Wirtschaftsplan aufzustellen, der darüber hinaus die voraussichtlichen Einnahmen und Ausgaben enthält.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Accounting.wirtschaftsplanKalenderjahr",
+            "GermanLegalLean.WEG.VerwalterRechnung.Accounting.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Examples.rechnung_kalenderjahre"
+          ],
+          "caseIds": [
+            "weg-28-kalenderjahr",
+            "weg-28-falsches-kalenderjahr"
+          ],
+          "premises": [
+            "Das Kalenderjahr des Wirtschaftsplans und das Bezugskalenderjahr sind als Nat-Indizes festgestellt und gleich.",
+            "Der Verwalter hat den Wirtschaftsplan aufgestellt."
+          ]
+        },
+        {
+          "id": "weg.28.2.jahresabrechnung-nach-ablauf-des-kalenderjahres",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach Ablauf des Kalenderjahres beschließen die Wohnungseigentümer über die Einforderung von Nachschüssen oder die Anpassung der beschlossenen Vorschüsse. Zu diesem Zweck hat der Verwalter eine Abrechnung über den Wirtschaftsplan (Jahresabrechnung) aufzustellen, die darüber hinaus die Einnahmen und Ausgaben enthält.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Accounting.jahresabrechnungNachAblauf",
+            "GermanLegalLean.WEG.VerwalterRechnung.Accounting.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Examples.rechnung_kalenderjahre"
+          ],
+          "caseIds": [
+            "weg-28-kalenderjahr",
+            "weg-28-falsches-kalenderjahr"
+          ],
+          "premises": [
+            "Das Kalenderjahr der Jahresabrechnung und das abgelaufene Kalenderjahr sind als Nat-Indizes festgestellt und gleich.",
+            "Der Verwalter hat die Jahresabrechnung aufgestellt."
+          ]
+        },
+        {
+          "id": "weg.28.4.vermoegensbericht-nach-ablauf-eines-kalenderjahres",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verwalter hat nach Ablauf eines Kalenderjahres einen Vermögensbericht zu erstellen, der den Stand der in Absatz 1 Satz 1 bezeichneten Rücklagen und eine Aufstellung des wesentlichen Gemeinschaftsvermögens enthält.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Accounting.vermoegensberichtNachAblauf",
+            "GermanLegalLean.WEG.VerwalterRechnung.Accounting.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Examples.rechnung_kalenderjahre"
+          ],
+          "caseIds": [
+            "weg-28-kalenderjahr"
+          ],
+          "premises": [
+            "Das Kalenderjahr des Vermögensberichts und das abgelaufene Kalenderjahr sind als Nat-Indizes festgestellt und gleich.",
+            "Der Verwalter hat den Vermögensbericht erstellt und jedem Wohnungseigentümer zur Verfügung gestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "29",
+      "xmlDocumentId": "BJNR001750951BJNE004102360",
+      "sha256": "1092e2ff35dc0c992f63708baf53a36d9eada757a00e5f8e1a8bc3fa04e66fa7",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.29.2.beirat-unterstuetzt-und-ueberwacht-verwalter",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verwaltungsbeirat unterstützt und überwacht den Verwalter bei der Durchführung seiner Aufgaben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Board.unterstuetztUeberwacht",
+            "GermanLegalLean.WEG.VerwalterRechnung.Board.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Examples.beirat_aufgaben_und_haftung"
+          ],
+          "caseIds": [
+            "weg-29-beirat",
+            "weg-29-entgeltliches-mitglied"
+          ],
+          "premises": [
+            "Der Verwaltungsbeirat unterstützt und überwacht den Verwalter bei der Durchführung seiner Aufgaben."
+          ]
+        },
+        {
+          "id": "weg.29.3.unentgeltlich-nur-vorsatz-und-grobe-fahrlaessigkeit",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind Mitglieder des Verwaltungsbeirats unentgeltlich tätig, haben sie nur Vorsatz und grobe Fahrlässigkeit zu vertreten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Board.unentgeltlicheHaftung",
+            "GermanLegalLean.WEG.VerwalterRechnung.Board.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VerwalterRechnung.Examples.beirat_aufgaben_und_haftung"
+          ],
+          "caseIds": [
+            "weg-29-beirat",
+            "weg-29-entgeltliches-mitglied"
+          ],
+          "premises": [
+            "Die Mitglieder des Verwaltungsbeirats sind unentgeltlich tätig."
+          ]
+        }
+      ]
+    }
+  ]
+}

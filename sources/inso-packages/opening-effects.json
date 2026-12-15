@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "id": "opening-effects",
+  "normSet": "inso-gii-xml-20261204215518",
+  "leanModule": "GermanLegalLean.Statutes.InsO.OpeningEffects",
+  "limits": [
+    "Gesetzliche Statusfragen sind Evidence-Prämissen und werden nicht aus anderen Angaben abgeleitet: Eröffnung und Ablehnung des Insolvenzverfahrens, Abweisung nach § 26, Abweisung mangels Masse und Auflösung des Schuldners, Eintragung im Register, Eintragung als Eigentümer eines Grundstücks, eingetragene Rechte und befürchtete Benachteiligung der Insolvenzgläubiger, Bekanntheit von Grundstücken oder Rechten beim Insolvenzgericht, Eintragung von Schiffen, Schiffsbauwerken oder Luftfahrzeugen in die genannten Register, Rechtskraft einer Aufhebung sowie die Vornahme einer Rechtshandlung durch den Insolvenzverwalter oder ihm gegenüber.",
+    "Wochen- und Monatsangaben werden getrennt gegen die im zitierten Text genannten Zahlen geprüft; es findet keine Umrechnung zwischen Wochen und Monaten und keine Berechnung von Kalendertagen statt.",
+    "Nicht Teil des Pakets sind der Katalog des Eröffnungsbeschlussinhalts in § 27 Abs. 2, der Hinweis auf elektronische Zustellung in § 28 Abs. 4, die Bezeichnungspflicht in § 28 Abs. 2 Satz 2, der mögliche Verzicht auf den Berichtstermin in § 29 Abs. 2 Satz 2, die aufgehobene Vorschrift in § 30 Abs. 3, der Antrag des Insolvenzverwalters in § 32 Abs. 2 Satz 2, die Löschung von Eintragungen nach § 32 Abs. 3 sowie die Bekanntmachung der Aufhebung in § 34 Abs. 3 Satz 1 und 2. Modelliert sind nur die in den Aussagen zitierten Sätze und Nummern.",
+    "§ 33 wird nur als entsprechende Geltung des § 32 für die genannten Register modelliert; die Ersetzung von Grundbuchamt durch Registergericht und von Grundstücken durch Schiffe, Schiffsbauwerke und Luftfahrzeuge wird nicht als gesonderte Eintragungsprüfung ausgeführt."
+  ],
+  "sections": [
+    {
+      "paragraph": "27",
+      "xmlDocumentId": "BJNR286600994BJNE002905125",
+      "sha256": "655da30116b08cc289b9e15d0d79cb587c35d2783b5a6895e6215eee0d63fb00",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.27.1.1.administrator-appointed",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird das Insolvenzverfahren eröffnet, so ernennt das Insolvenzgericht einen Insolvenzverwalter.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.administratorAppointed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningEffects.Examples.administrator_appointed_when_opened_and_named"
+          ],
+          "caseIds": [
+            "inso-opening-complete",
+            "inso-unknown-opening-order"
+          ],
+          "premises": [
+            "Das Insolvenzverfahren ist eröffnet und ein Insolvenzverwalter ist benannt."
+          ]
+        },
+        {
+          "id": "inso.27.3.1.noon-fallback-if-hour-missing",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Stunde der Eröffnung nicht angegeben, so gilt als Zeitpunkt der Eröffnung die Mittagsstunde des Tages, an dem der Beschluß erlassen worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningEffects.openingHourOrNoon",
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.noonFallback"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningEffects.Examples.opening_hour_fallback_is_noon"
+          ],
+          "caseIds": [
+            "inso-opening-complete",
+            "inso-opening-hour-given"
+          ],
+          "premises": [
+            "Die Stunde der Eröffnung ist nicht angegeben; eine ausdrücklich angegebene Stunde ist als Option festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "28",
+      "xmlDocumentId": "BJNR286600994BJNE003001125",
+      "sha256": "fc3c4aaedd1f23da358919350e9d60595e599c6c732bf7d144438828d3f23144",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.28.1.1.claim-filing-deadline-bounds",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Frist ist auf einen Zeitraum von mindestens zwei Wochen und höchstens drei Monaten festzusetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.claimFilingDeadlineWithinBounds"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningEffects.Examples.claim_filing_deadline_bounds"
+          ],
+          "caseIds": [
+            "inso-opening-complete",
+            "inso-claim-deadline-too-short",
+            "inso-claim-deadline-too-many-months"
+          ],
+          "premises": [
+            "Die Anmeldefrist ist getrennt in Wochen und Monaten so festgestellt, wie sie im Eröffnungsbeschluss festgesetzt ist; eine Umrechnung findet nicht statt."
+          ]
+        },
+        {
+          "id": "inso.28.1.2.claims-filing-invitation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Eröffnungsbeschluß sind die Gläubiger aufzufordern, ihre Forderungen innerhalb einer bestimmten Frist unter Beachtung des § 174 beim Insolvenzverwalter anzumelden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.claimsFilingInvitation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningEffects.Examples.claims_invitation_and_security_notification"
+          ],
+          "caseIds": [
+            "inso-opening-complete",
+            "inso-unknown-opening-order"
+          ],
+          "premises": [
+            "Die Aufforderung zur Forderungsanmeldung ist im Eröffnungsbeschluss festgestellt."
+          ]
+        },
+        {
+          "id": "inso.28.2.1.notify-security-rights",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Eröffnungsbeschluß sind die Gläubiger aufzufordern, dem Verwalter unverzüglich mitzuteilen, welche Sicherungsrechte sie an beweglichen Sachen oder an Rechten des Schuldners in Anspruch nehmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.notifySecurityRights"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningEffects.Examples.claims_invitation_and_security_notification"
+          ],
+          "caseIds": [
+            "inso-opening-complete",
+            "inso-unknown-opening-order"
+          ],
+          "premises": [
+            "Die Aufforderung zur unverzüglichen Mitteilung von Sicherungsrechten ist im Eröffnungsbeschluss festgestellt."
+          ]
+        },
+        {
+          "id": "inso.28.2.2.liability-for-culpable-omission",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Wer die Mitteilung schuldhaft unterläßt oder verzögert, haftet für den daraus entstehenden Schaden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.notifySecurityRights",
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.liabilityForCulpableOmission"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningEffects.Examples.claims_invitation_and_security_notification"
+          ],
+          "caseIds": [
+            "inso-opening-complete",
+            "inso-unknown-opening-order"
+          ],
+          "premises": [
+            "Die Mitteilung wurde schuldhaft unterlassen oder verzögert; das Verschulden ist festgestellt."
+          ]
+        },
+        {
+          "id": "inso.28.3.1.pay-administrator-not-debtor",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Eröffnungsbeschluß sind die Personen, die Verpflichtungen gegenüber dem Schuldner haben, aufzufordern, nicht mehr an den Schuldner zu leisten, sondern an den Verwalter.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.payAdministratorNotDebtor"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningEffects.Examples.payment_to_administrator_not_debtor"
+          ],
+          "caseIds": [
+            "inso-opening-complete",
+            "inso-unknown-opening-order"
+          ],
+          "premises": [
+            "Die Aufforderung, nicht mehr an den Schuldner, sondern an den Verwalter zu leisten, ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "29",
+      "xmlDocumentId": "BJNR286600994BJNE003101311",
+      "sha256": "b3f757d1f9d5980908a3a25264f0e0c5688fcd89946abcba3856a968792162a4",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.29.1.1.report-meeting-deadline",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "der Termin soll nicht über sechs Wochen und darf nicht über drei Monate hinaus angesetzt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.reportMeetingDeadlineWithinBounds"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningEffects.Examples.report_meeting_deadline_bounds"
+          ],
+          "caseIds": [
+            "inso-opening-complete",
+            "inso-report-deadline-too-late"
+          ],
+          "premises": [
+            "Der Berichtstermin ist getrennt in Wochen und Monaten festgestellt, wie er angesetzt ist."
+          ]
+        },
+        {
+          "id": "inso.29.1.2.examination-meeting-window",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der Zeitraum zwischen dem Ablauf der Anmeldefrist und dem Prüfungstermin soll mindestens eine Woche und höchstens zwei Monate betragen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.examinationMeetingWindowWithinBounds"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningEffects.Examples.examination_meeting_window_bounds"
+          ],
+          "caseIds": [
+            "inso-opening-complete",
+            "inso-examination-window-out-of-bounds"
+          ],
+          "premises": [
+            "Der Zeitraum zwischen Ablauf der Anmeldefrist und dem Prüfungstermin ist getrennt in Wochen und Monaten festgestellt."
+          ]
+        },
+        {
+          "id": "inso.29.2.1.meetings-may-be-combined",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Termine können verbunden werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.meetingsMayBeCombined"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningEffects.Examples.meetings_may_be_combined"
+          ],
+          "caseIds": [
+            "inso-opening-complete",
+            "inso-meetings-not-combined"
+          ],
+          "premises": [
+            "Berichtstermin und Prüfungstermin sind verbunden oder nicht verbunden."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "30",
+      "xmlDocumentId": "BJNR286600994BJNE003203311",
+      "sha256": "47fa6004157812c8539e8d33e1b319711153a0148d025c68d467b8e65fe2a0c5",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.30.1.1.public-notice-of-opening-order",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Geschäftsstelle des Insolvenzgerichts hat den Eröffnungsbeschluß sofort öffentlich bekanntzumachen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.publiclyAnnounced"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningEffects.Examples.public_notice_and_special_service"
+          ],
+          "caseIds": [
+            "inso-opening-complete",
+            "inso-unknown-opening-order"
+          ],
+          "premises": [
+            "Die Pflicht und Ausführung der sofortigen öffentlichen Bekanntmachung sind festgestellt."
+          ]
+        },
+        {
+          "id": "inso.30.2.1.special-service",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Den Gläubigern und Schuldnern des Schuldners und dem Schuldner selbst ist der Beschluß besonders zuzustellen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.speciallyServed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningEffects.Examples.public_notice_and_special_service"
+          ],
+          "caseIds": [
+            "inso-opening-complete",
+            "inso-unknown-opening-order"
+          ],
+          "premises": [
+            "Die besondere Zustellung an die genannten Personen ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "31",
+      "xmlDocumentId": "BJNR286600994BJNE003305126",
+      "sha256": "26b952e422e73f4e18f4cc3a777a99b7e563b7107db37178173f2e9b567e83f7",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.31.1.1.register-transmission-opening",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "im Falle der Eröffnung des Insolvenzverfahrens eine Ausfertigung des Eröffnungsbeschlusses",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.registerTransmissionOpening"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningEffects.Examples.register_transmission_on_opening_and_dismissal"
+          ],
+          "caseIds": [
+            "inso-opening-complete",
+            "inso-dismissal-for-insufficient-assets"
+          ],
+          "premises": [
+            "Der Schuldner ist im genannten Register eingetragen und das Insolvenzverfahren ist eröffnet."
+          ]
+        },
+        {
+          "id": "inso.31.1.2.register-transmission-dismissal",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "im Falle der Abweisung des Eröffnungsantrags mangels Masse eine Ausfertigung des abweisenden Beschlusses",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.registerTransmissionDismissal"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningEffects.Examples.register_transmission_on_opening_and_dismissal"
+          ],
+          "caseIds": [
+            "inso-dismissal-for-insufficient-assets",
+            "inso-unknown-opening-order"
+          ],
+          "premises": [
+            "Der Schuldner ist im genannten Register eingetragen, der Eröffnungsantrag ist mangels Masse abgewiesen, und der Schuldner wird durch die Abweisung mangels Masse aufgelöst."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "32",
+      "xmlDocumentId": "BJNR286600994BJNE003400000",
+      "sha256": "f66f90b9272a4d5f616cea3364834b62459ec9568d9929a274d786aff9fd9af8",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.32.1.1.land-register-entry-owned-land",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "bei Grundstücken, als deren Eigentümer der Schuldner eingetragen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.landRegisterEntryOwnedLand"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningEffects.Examples.land_register_entry_and_court_request"
+          ],
+          "caseIds": [
+            "inso-opening-complete",
+            "inso-land-register-court-unknown"
+          ],
+          "premises": [
+            "Das Insolvenzverfahren ist eröffnet und der Schuldner ist als Eigentümer eines Grundstücks eingetragen."
+          ]
+        },
+        {
+          "id": "inso.32.1.2.land-register-entry-rights-risk",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "bei den für den Schuldner eingetragenen Rechten an Grundstücken und an eingetragenen Rechten, wenn nach der Art des Rechts und den Umständen zu befürchten ist, daß ohne die Eintragung die Insolvenzgläubiger benachteiligt würden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.landRegisterEntryRightsRisk"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningEffects.Examples.land_register_entry_and_court_request"
+          ],
+          "caseIds": [
+            "inso-opening-complete",
+            "inso-land-register-court-unknown"
+          ],
+          "premises": [
+            "Das Insolvenzverfahren ist eröffnet, Rechte sind für den Schuldner eingetragen, und ohne Eintragung ist eine Benachteiligung der Insolvenzgläubiger zu befürchten."
+          ]
+        },
+        {
+          "id": "inso.32.2.1.court-requests-entry-ex-officio",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit dem Insolvenzgericht solche Grundstücke oder Rechte bekannt sind, hat es das Grundbuchamt von Amts wegen um die Eintragung zu ersuchen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.courtRequestsEntryExOfficio",
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.landRegisterEntryOwnedLand",
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.landRegisterEntryRightsRisk"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningEffects.Examples.land_register_entry_and_court_request"
+          ],
+          "caseIds": [
+            "inso-opening-complete",
+            "inso-land-register-court-unknown"
+          ],
+          "premises": [
+            "Solche Grundstücke oder Rechte sind dem Insolvenzgericht bekannt, und entweder ist der Schuldner als Eigentümer eingetragen oder eingetragene Rechte mit befürchteter Benachteiligung liegen vor."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "33",
+      "xmlDocumentId": "BJNR286600994BJNE003500000",
+      "sha256": "e7ff6a9f244ce39a7004d1e3b1a0fdd3e27a8c11d40db184e9e8d14b3b85bf8c",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.33.1.1.ships-and-aircraft-registers",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Eintragung der Eröffnung des Insolvenzverfahrens in das Schiffsregister, das Schiffsbauregister und das Register für Pfandrechte an Luftfahrzeugen gilt § 32 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.shipsAndAircraftRegisters"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningEffects.Examples.ships_and_aircraft_registers_corresponding"
+          ],
+          "caseIds": [
+            "inso-opening-complete",
+            "inso-unknown-opening-order"
+          ],
+          "premises": [
+            "Das Insolvenzverfahren ist eröffnet und ein Schiff, Schiffsbauwerk oder Luftfahrzeug ist in eines der genannten Register eingetragen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "34",
+      "xmlDocumentId": "BJNR286600994BJNE003601301",
+      "sha256": "0dfc4f038f41a16241b1b6cb2d9c6d323f17a094f3a9e397dee712dce6901632",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.34.1.1.appeal-against-rejection",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird die Eröffnung des Insolvenzverfahrens abgelehnt, so steht dem Antragsteller und, wenn die Abweisung des Antrags nach § 26 erfolgt, dem Schuldner die sofortige Beschwerde zu.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.appealAgainstRejectionApplicant",
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.appealAgainstRejectionDebtorUnder26"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningEffects.Examples.appeal_against_rejection"
+          ],
+          "caseIds": [
+            "inso-dismissal-for-insufficient-assets",
+            "inso-rejection-applicant-only"
+          ],
+          "premises": [
+            "Die Eröffnung ist abgelehnt; für die Schuldnerbeschwerde ist die Abweisung nach § 26 festgestellt."
+          ]
+        },
+        {
+          "id": "inso.34.2.1.debtor-appeal-against-opening",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird das Insolvenzverfahren eröffnet, so steht dem Schuldner die sofortige Beschwerde zu.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.debtorAppealAgainstOpening"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningEffects.Examples.debtor_appeal_and_administrator_acts_survive"
+          ],
+          "caseIds": [
+            "inso-opening-complete",
+            "inso-dismissal-for-insufficient-assets"
+          ],
+          "premises": [
+            "Das Insolvenzverfahren ist eröffnet und der Schuldner ist bezeichnet."
+          ]
+        },
+        {
+          "id": "inso.34.3.1.administrator-acts-survive-revocation",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Wirkungen der Rechtshandlungen, die vom Insolvenzverwalter oder ihm gegenüber vorgenommen worden sind, werden durch die Aufhebung nicht berührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningEffects.OpeningCase.administratorActsSurviveRevocation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningEffects.Examples.debtor_appeal_and_administrator_acts_survive"
+          ],
+          "caseIds": [
+            "inso-revocation-administrator-act",
+            "inso-unknown-opening-order"
+          ],
+          "premises": [
+            "Eine den Eröffnungsbeschluss aufhebende Entscheidung ist rechtskräftig, und die Rechtshandlung wurde vom Insolvenzverwalter oder ihm gegenüber vorgenommen."
+          ]
+        }
+      ]
+    }
+  ]
+}

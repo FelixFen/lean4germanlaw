@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "id": "managing-directors",
+  "normSet": "gmbh-gii-xml-20261202215516",
+  "leanModule": "GermanLegalLean.Statutes.GmbHG.ManagingDirectors",
+  "limits": [
+    "§ 6 Abs. 2: Natürlichkeit und unbeschränkte Geschäftsfähigkeit, Einwilligungsvorbehalt nach Nummer 1, Berufverbot samt Übereinstimmung mit dem Unternehmensgegenstand nach Nummer 2 und die Verurteilung nach Nummer 3 sind festgestellte Evidence-Prämissen. Freiheitsstrafe in Jahren und Jahre seit der Rechtskraft sind Nat-Zählungen; die nicht einzurechnende Verwahrungszeit ist eine Evidence-Prämisse mit Nat-Abzug.",
+    "Als unbestimmte Rechtsbegriffe gehen als Evidence-Prämissen ein: vorsätzliche oder grob fahrlässige Überlassung und Obliegenheitsverletzung durch die eingesetzte Person (§ 6 Abs. 5), Führungslosigkeit (§ 35 Abs. 1), abweichende Bestimmung im Gesellschaftsvertrag (§ 35 Abs. 2), festgesetzte interne Beschränkung (§ 37 Abs. 1), Geltendmachung gegenüber Dritten (§ 37 Abs. 2), Entschädigungsvorbehalt, wichtiger Grund sowie grobe Pflichtverletzung oder Unfähigkeit (§ 38), vorübergehende Verhinderung (§ 38 Abs. 3), Sorgfalt eines ordentlichen Geschäftsmannes, Obliegenheitsverletzung, Schaden, Verstöße gegen §§ 30 und 33, Befolgung eines Gesellschafterbeschlusses und Gläubigerbedürftigkeit (§ 43). Sie werden nicht selbst aus dem Gesetzestext gewertet.",
+    "Nicht als eigene Aussagen modelliert sind § 6 Abs. 2 Sätze 3 und 4 (Auslandsentsprechungen), § 6 Abs. 3 Satz 1 und Abs. 4, § 35 Abs. 2 Sätze 2 bis 4 und Abs. 3, § 37 Abs. 2 Satz 2 (Aufzählung), § 38 Abs. 2 Satz 2 als eigene Aussage (grobe Pflichtverletzung oder Unfähigkeit ist Evidence-Prämisse des wichtigen Grundes nach Satz 1), § 38 Abs. 3 Sätze 2 bis 4 und § 43 Abs. 3 Satz 2 (§ 9b Abs. 1). Die Paragrapheninventare sind deshalb nicht vollständig.",
+    "Die fünfjährige Verjährung nach § 43 Abs. 4 und die Fünfjahresfrist nach § 6 Abs. 2 Nr. 3 werden in vollen Nat-Jahren gezählt; Kalendertage, Stichtage und Verjährungsbeginn unterjähriger Zeiträume sind nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "6",
+      "xmlDocumentId": "BJNR004770892BJNE000806360",
+      "sha256": "5d311dd9bce41e7e1ad4919afd526e73fa066e4e6365e576ff969c539fa5d5fd",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.6.1.1.at-least-one-director",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Gesellschaft muß einen oder mehrere Geschäftsführer haben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.companyDirectorRule",
+            "GermanLegalLean.GmbHG.ManagingDirectors.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.Examples.eligibility_and_entrusting_cases",
+            "GermanLegalLean.GmbHG.ManagingDirectors.Examples.representation_cases"
+          ],
+          "caseIds": [
+            "gmbh-md-eligible-sole"
+          ],
+          "premises": [
+            "Die Zahl der Geschäftsführer ist als Nat festgestellt und beträgt mindestens eins."
+          ]
+        },
+        {
+          "id": "gmbh.6.2.1.natural-fully-capable-only",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Geschäftsführer kann nur eine natürliche, unbeschränkt geschäftsfähige Person sein.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.appointableRule",
+            "GermanLegalLean.GmbHG.ManagingDirectors.excludedRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.Examples.eligibility_and_entrusting_cases"
+          ],
+          "caseIds": [
+            "gmbh-md-eligible-sole",
+            "gmbh-md-excluded-nr1"
+          ],
+          "premises": [
+            "Die Kandidatin ist eine natürliche, unbeschränkt geschäftsfähige Person."
+          ]
+        },
+        {
+          "id": "gmbh.6.2.2.no1.guardianship-reservation-exclusion",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "als Betreuter bei der Besorgung seiner Vermögensangelegenheiten ganz oder teilweise einem Einwilligungsvorbehalt (§ 1825 des Bürgerlichen Gesetzbuchs) unterliegt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.appointableRule",
+            "GermanLegalLean.GmbHG.ManagingDirectors.excludedRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.Examples.eligibility_and_entrusting_cases"
+          ],
+          "caseIds": [
+            "gmbh-md-eligible-sole",
+            "gmbh-md-excluded-nr1"
+          ],
+          "premises": [
+            "Ob ein Einwilligungsvorbehalt nach § 1825 BGB besteht, ist als Evidence festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.6.2.2.no2.professional-ban-matching-purpose",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "aufgrund eines gerichtlichen Urteils oder einer vollziehbaren Entscheidung einer Verwaltungsbehörde einen Beruf, einen Berufszweig, ein Gewerbe oder einen Gewerbezweig nicht ausüben darf, sofern der Unternehmensgegenstand ganz oder teilweise mit dem Gegenstand des Verbots übereinstimmt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.appointableRule",
+            "GermanLegalLean.GmbHG.ManagingDirectors.excludedRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.Examples.eligibility_and_entrusting_cases"
+          ],
+          "caseIds": [
+            "gmbh-md-eligible-sole"
+          ],
+          "premises": [
+            "Berufverbot und Übereinstimmung des Unternehmensgegenstands mit dem Verbotsgegenstand sind als Evidence festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.6.2.2.no3.conviction-exclusion",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 3,
+          "excerpt": "wegen einer oder mehrerer vorsätzlich begangener Straftaten a)des Unterlassens der Stellung des Antrags auf Eröffnung des Insolvenzverfahrens (Insolvenzverschleppung),b)nach den §§ 283 bis 283d des Strafgesetzbuchs (Insolvenzstraftaten),c)der falschen Angaben nach § 82 dieses Gesetzes oder § 399 des Aktiengesetzes,d)der unrichtigen Darstellung nach § 400 des Aktiengesetzes, § 331 des Handelsgesetzbuchs, § 346 des Umwandlungsgesetzes oder § 17 des Publizitätsgesetzes odere)nach den §§ 263 bis 264a oder den §§ 265b bis 266a des Strafgesetzbuchs zu einer Freiheitsstrafe von mindestens einem Jahrverurteilt worden ist; dieser Ausschluss gilt für die Dauer von fünf Jahren seit der Rechtskraft des Urteils",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.appointableRule",
+            "GermanLegalLean.GmbHG.ManagingDirectors.excludedRule",
+            "GermanLegalLean.GmbHG.ManagingDirectors.Facts.effectiveYearsSinceJudgment"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.Examples.eligibility_and_entrusting_cases"
+          ],
+          "caseIds": [
+            "gmbh-md-eligible-sole"
+          ],
+          "premises": [
+            "Verurteilung nach Nummer 3, Strafdauer in Jahren, Jahre seit Rechtskraft und nicht einzurechnende Verwahrungszeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.6.3.2.appointment-in-contract-or-third-section",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Bestellung erfolgt entweder im Gesellschaftsvertrag oder nach Maßgabe der Bestimmungen des dritten Abschnitts.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.appointableRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.Examples.eligibility_and_entrusting_cases"
+          ],
+          "caseIds": [
+            "gmbh-md-eligible-sole"
+          ],
+          "premises": [
+            "Die Bestellung erfolgt im Gesellschaftsvertrag oder nach dem dritten Abschnitt."
+          ]
+        },
+        {
+          "id": "gmbh.6.5.1.entrustment-to-ineligible-liability",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gesellschafter, die vorsätzlich oder grob fahrlässig einer Person, die nicht Geschäftsführer sein kann, die Führung der Geschäfte überlassen, haften der Gesellschaft solidarisch für den Schaden, der dadurch entsteht, dass diese Person die ihr gegenüber der Gesellschaft bestehenden Obliegenheiten verletzt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.entrustLiabilityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.Examples.eligibility_and_entrusting_cases"
+          ],
+          "caseIds": [
+            "gmbh-md-excluded-nr1"
+          ],
+          "premises": [
+            "Überlassung an eine nicht zur Geschäftsführung berufene Person, Vorsatz oder grobe Fahrlässigkeit, Obliegenheitsverletzung und Schaden sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "35",
+      "xmlDocumentId": "BJNR004770892BJNE003902140",
+      "sha256": "2e76aee06561b2c09a81fe650155da0f295d916372c4b7fac051de1ec9d70306",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.35.1.1.representation-by-directors",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Gesellschaft wird durch die Geschäftsführer gerichtlich und außergerichtlich vertreten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.representationRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.Examples.representation_cases"
+          ],
+          "caseIds": [
+            "gmbh-md-eligible-sole"
+          ],
+          "premises": [
+            "Mindestens ein Geschäftsführer ist bestellt."
+          ]
+        },
+        {
+          "id": "gmbh.35.1.2.leaderless-shareholder-representation",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Hat eine Gesellschaft keinen Geschäftsführer (Führungslosigkeit), wird die Gesellschaft für den Fall, dass ihr gegenüber Willenserklärungen abgegeben oder Schriftstücke zugestellt werden, durch die Gesellschafter vertreten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.leaderlessRepresentationRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.Examples.representation_cases"
+          ],
+          "caseIds": [
+            "gmbh-md-leaderless-open"
+          ],
+          "premises": [
+            "Die Gesellschaft hat keinen Geschäftsführer; Führungslosigkeit ist festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.35.2.1.joint-representation-by-default",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind mehrere Geschäftsführer bestellt, sind sie alle nur gemeinschaftlich zur Vertretung der Gesellschaft befugt, es sei denn, dass der Gesellschaftsvertrag etwas anderes bestimmt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.jointRepresentationRule",
+            "GermanLegalLean.GmbHG.ManagingDirectors.singleRepresentationRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.Examples.representation_cases"
+          ],
+          "caseIds": [
+            "gmbh-md-joint-representation",
+            "gmbh-md-single-representation"
+          ],
+          "premises": [
+            "Die Zahl der Geschäftsführer ist als Nat festgestellt; ob der Gesellschaftsvertrag etwas anderes bestimmt, ist Evidence."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "37",
+      "xmlDocumentId": "BJNR004770892BJNE004201140",
+      "sha256": "15223d3eb8fef41e02e000b52d3fe548b548cc7b9c58cb355cd486c516b547c5",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.37.1.1.internal-representation-limits",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Geschäftsführer sind der Gesellschaft gegenüber verpflichtet, die Beschränkungen einzuhalten, welche für den Umfang ihrer Befugnis, die Gesellschaft zu vertreten, durch den Gesellschaftsvertrag oder, soweit dieser nicht ein anderes bestimmt, durch die Beschlüsse der Gesellschafter festgesetzt sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.internalLimitRule",
+            "GermanLegalLean.GmbHG.ManagingDirectors.thirdPartyLimitRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.Examples.limits_and_revocation_cases"
+          ],
+          "caseIds": [
+            "gmbh-md-third-party-limit"
+          ],
+          "premises": [
+            "Eine Beschränkung der Vertretungsbefugnis durch Gesellschaftsvertrag oder Gesellschafterbeschluss ist festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.37.2.1.limit-ineffective-against-third-parties",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gegen dritte Personen hat eine Beschränkung der Befugnis der Geschäftsführer, die Gesellschaft zu vertreten, keine rechtliche Wirkung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.thirdPartyLimitRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.Examples.limits_and_revocation_cases"
+          ],
+          "caseIds": [
+            "gmbh-md-third-party-limit"
+          ],
+          "premises": [
+            "Die interne Beschränkung wird gegenüber einer dritten Person geltend gemacht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "38",
+      "xmlDocumentId": "BJNR004770892BJNE004302360",
+      "sha256": "3deafc73a50cd4a4c77e28327cb8592b5d21fd7071c7791abc0c95b561d94424",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.38.1.1.revocation-at-any-time",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Bestellung der Geschäftsführer ist zu jeder Zeit widerruflich, unbeschadet der Entschädigungsansprüche aus bestehenden Verträgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.revocationAnytimeRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.Examples.limits_and_revocation_cases"
+          ],
+          "caseIds": [
+            "gmbh-md-eligible-sole"
+          ],
+          "premises": [
+            "Entschädigungsansprüche aus bestehenden Verträgen bleiben vom Widerruf unberührt; eine vertragliche Beschränkung des Widerrufs liegt nicht vor."
+          ]
+        },
+        {
+          "id": "gmbh.38.2.1.restriction-to-important-grounds",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Gesellschaftsvertrag kann die Zulässigkeit des Widerrufs auf den Fall beschränkt werden, daß wichtige Gründe denselben notwendig machen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.revocationAnytimeRule",
+            "GermanLegalLean.GmbHG.ManagingDirectors.revocationRestrictedRule",
+            "GermanLegalLean.GmbHG.ManagingDirectors.revocationBlockedRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.Examples.limits_and_revocation_cases"
+          ],
+          "caseIds": [
+            "gmbh-md-eligible-sole",
+            "gmbh-md-revocation-blocked",
+            "gmbh-md-provisional-restricted"
+          ],
+          "premises": [
+            "Die vertragliche Beschränkung auf wichtige Gründe, das Vorliegen eines wichtigen Grundes sowie grobe Pflichtverletzung oder Unfähigkeit sind als Evidence festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.38.3.1.provisional-revocation-request",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Geschäftsführer hat das Recht, um den Widerruf seiner Bestellung zu ersuchen, wenn er wegen Mutterschutz, Elternzeit, der Pflege eines Familienangehörigen oder Krankheit seinen mit der Bestellung verbundenen Pflichten vorübergehend nicht nachkommen kann und mindestens ein weiterer Geschäftsführer bestellt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.provisionalRevocationRequestRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.Examples.limits_and_revocation_cases"
+          ],
+          "caseIds": [
+            "gmbh-md-provisional-restricted"
+          ],
+          "premises": [
+            "Vorübergehende Verhinderung aus einem der genannten Gründe ist festgestellt; mindestens ein weiterer Geschäftsführer ist bestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "43",
+      "xmlDocumentId": "BJNR004770892BJNE004901140",
+      "sha256": "de0b7c44dad5b93e678662a1383d05c7a080e07ab495f7a567955a293b07d044",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.43.1.1.duty-of-a-prudent-businessperson",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Geschäftsführer haben in den Angelegenheiten der Gesellschaft die Sorgfalt eines ordentlichen Geschäftsmannes anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.careCompliedRule",
+            "GermanLegalLean.GmbHG.ManagingDirectors.liabilityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.Examples.liability_cases"
+          ],
+          "caseIds": [
+            "gmbh-md-eligible-sole",
+            "gmbh-md-liability-creditor"
+          ],
+          "premises": [
+            "Ob die Sorgfalt eines ordentlichen Geschäftsmannes angewandt wurde, ist als Evidence festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.43.2.1.breach-of-duty-liability",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Geschäftsführer, welche ihre Obliegenheiten verletzen, haften der Gesellschaft solidarisch für den entstandenen Schaden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.liabilityRule",
+            "GermanLegalLean.GmbHG.ManagingDirectors.resolutionCreditorRule",
+            "GermanLegalLean.GmbHG.ManagingDirectors.limitationRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.Examples.liability_cases"
+          ],
+          "caseIds": [
+            "gmbh-md-liability-creditor"
+          ],
+          "premises": [
+            "Obliegenheitsverletzung und entstandener Schaden sind als Evidence festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.43.3.1.capital-maintenance-and-own-share-liability",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Insbesondere sind sie zum Ersatz verpflichtet, wenn den Bestimmungen des § 30 zuwider Zahlungen aus dem zur Erhaltung des Stammkapitals erforderlichen Vermögen der Gesellschaft gemacht oder den Bestimmungen des § 33 zuwider eigene Geschäftsanteile der Gesellschaft erworben worden sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.specialLiabilityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.Examples.liability_cases"
+          ],
+          "caseIds": [
+            "gmbh-md-liability-creditor"
+          ],
+          "premises": [
+            "Zahlung entgegen § 30 oder Erwerb eigener Geschäftsanteile entgegen § 33 ist als Evidence festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.43.3.3.resolution-does-not-remove-creditor-need-liability",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Soweit der Ersatz zur Befriedigung der Gläubiger der Gesellschaft erforderlich ist, wird die Verpflichtung der Geschäftsführer dadurch nicht aufgehoben, daß dieselben in Befolgung eines Beschlusses der Gesellschafter gehandelt haben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.resolutionCreditorRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.Examples.liability_cases"
+          ],
+          "caseIds": [
+            "gmbh-md-liability-creditor"
+          ],
+          "premises": [
+            "Befolgung eines Gesellschafterbeschlusses, Obliegenheitsverletzung, Schaden und Erforderlichkeit des Ersatzes zur Gläubigerbefriedigung sind festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.43.4.1.five-year-limitation",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Ansprüche auf Grund der vorstehenden Bestimmungen verjähren in fünf Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.liabilityRule",
+            "GermanLegalLean.GmbHG.ManagingDirectors.limitationRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.ManagingDirectors.Examples.liability_cases"
+          ],
+          "caseIds": [
+            "gmbh-md-liability-creditor"
+          ],
+          "premises": [
+            "Die seit der Pflichtverletzung vergangene Zeit ist als Nat-Jahre festgestellt und beträgt weniger als fünf."
+          ]
+        }
+      ]
+    }
+  ]
+}

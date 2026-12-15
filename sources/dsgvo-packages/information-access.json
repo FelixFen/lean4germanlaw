@@ -1,0 +1,683 @@
+{
+  "schemaVersion": 1,
+  "id": "information-access",
+  "normSet": "dsgvo-oj-l119-fmx4-20160504",
+  "leanModule": "GermanLegalLean.Statutes.DSGVO.InformationAndAccess",
+  "limits": [
+    "Fristmodell als explizite Vereinfachung, kein Kalenderrecht: ein Monat wird als 30 Ticks (Nat) gerechnet, eine Verlängerung um zwei Monate als höchstens weitere 60 Ticks bis insgesamt 90 Ticks; konkrete Kalenderdaten, Wochenenden, Feiertage, Monatsenden und die Berechnung des Fristbeginns werden nicht modelliert.",
+    "Alle Evidence- und Bool-Felder sind festgestellte Eingaben: Komplexität oder Vielzahl der Anträge, offenkundig unbegründeter oder exzessiver Charakter, die Erteilung einzelner Kataloginformationen und die einschlägigen Verarbeitungsgrundlagen werden als Prämissen des Falls eingegeben und inhaltlich nicht geprüft.",
+    "Nicht als Guards modelliert sind unter anderem Art. 12 Abs. 2 und Abs. 6 bis 8, Art. 13 Abs. 1 lit. b, e und f, Abs. 2 lit. a, e und f sowie Abs. 3 und 4, Art. 14 Abs. 1 lit. a bis c, e und f, Abs. 2 lit. a bis e und g, Abs. 3 lit. b und c, Abs. 4 und Abs. 5 lit. b bis d sowie Art. 15 Abs. 2, Abs. 3 Satz 1 und 3 und Abs. 4.",
+    "Die Aussagen zu Art. 12 Abs. 5 Satz 1 (Unentgeltlichkeit), Art. 14 Abs. 5 lit. a (bereits verfügbare Informationen), Art. 15 Abs. 1 lit. h (automatisierte Entscheidungsfindung) und Art. 15 Abs. 3 Satz 2 (Entgelt für weitere Kopien) sind nur Prämissen ohne eigenen Guard; insbesondere steuert Art. 14 Abs. 5 lit. a den Notice14-Guard nicht als Ausnahme.",
+    "Die Berichtigung ABl. L 314 vom 22.11.2016, S. 72 ist nicht Teil der archivierten FMX4-Manifestation dieses Normenstands und wird daher nicht modelliert."
+  ],
+  "sections": [
+    {
+      "article": "12",
+      "articleIdentifier": "012",
+      "sha256": "23e0fe4db056cee41f8d17c979c73925e3441573fd9b24d94081e70d1de3b03a",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "dsgvo.art12.1.transparent-form",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "in präziser, transparenter, verständlicher und leicht zugänglicher Form in einer klaren und einfachen Sprache zu übermitteln",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.TransparentForm.transparentForm",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.transparent_form_for_children"
+          ],
+          "caseIds": [
+            "information-access-transparent-child-form",
+            "information-access-timely-response"
+          ],
+          "premises": [
+            "Die präzise, transparente, verständliche und leicht zugängliche Form in klarer und einfacher Sprache sowie gegebenenfalls die Eignung für Kinder sind festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art12.3.one-month-deadline",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "in jedem Fall aber innerhalb eines Monats nach Eingang des Antrags zur Verfügung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Request.answeredWithinOneMonth",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.answered_within_one_month_boundary"
+          ],
+          "caseIds": [
+            "information-access-timely-response",
+            "information-access-one-month-exceeded"
+          ],
+          "premises": [
+            "Eingangs- und Antwortzeitpunkt sind als Ticks im vereinfachten Fristmodell (ein Monat = 30 Ticks) festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art12.3.extension-two-months",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Diese Frist kann um weitere zwei Monate verlängert werden, wenn dies unter Berücksichtigung der Komplexität und der Anzahl von Anträgen erforderlich ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Request.extensionLawful",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.lawful_extension_up_to_ninety_ticks"
+          ],
+          "caseIds": [
+            "information-access-lawful-extension",
+            "information-access-extension-answer-too-late"
+          ],
+          "premises": [
+            "Die Erforderlichkeit wegen Komplexität oder Vielzahl der Anträge und die Antwort innerhalb von insgesamt 90 Ticks sind festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art12.3.extension-notice-within-one-month",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Der Verantwortliche unterrichtet die betroffene Person innerhalb eines Monats nach Eingang des Antrags über eine Fristverlängerung, zusammen mit den Gründen für die Verzögerung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Request.extensionLawful",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.lawful_extension_up_to_ninety_ticks"
+          ],
+          "caseIds": [
+            "information-access-lawful-extension",
+            "information-access-late-extension-notice"
+          ],
+          "premises": [
+            "Der Zeitpunkt der Verlängerungsmitteilung ist als Tick im vereinfachten Fristmodell (ein Monat = 30 Ticks) festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art12.4.no-action-reasons-within-one-month",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "so unterrichtet er die betroffene Person ohne Verzögerung, spätestens aber innerhalb eines Monats nach Eingang des Antrags über die Gründe hierfür",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.inactionNoticeLawful",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.no_action_notice_within_one_month"
+          ],
+          "caseIds": [
+            "information-access-no-action-notice",
+            "information-access-excessive-refusal"
+          ],
+          "premises": [
+            "Das Nichtstun, die Gründe hierfür, die Rechtsbehelfsmöglichkeiten und der Unterrichtungstick sind festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art12.5.free-of-charge",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Informationen gemäß den Artikeln 13 und 14 sowie alle Mitteilungen und Maßnahmen gemäß den Artikeln 15 bis 22 und Artikel 34 werden unentgeltlich zur Verfügung gestellt.",
+          "status": "premise",
+          "leanRules": [],
+          "leanTheorems": [],
+          "caseIds": [],
+          "premises": [
+            "Die Unentgeltlichkeit wird als Prämisse einbezogen; ein Entgelt ist nur unter den Voraussetzungen des Art. 12 Abs. 5 lit. a in einem eigenen Guard modelliert."
+          ]
+        },
+        {
+          "id": "dsgvo.art12.5.a-fee-for-manifestly-unfounded-or-excessive",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": "a",
+          "excerpt": "ein angemessenes Entgelt verlangen, bei dem die Verwaltungskosten für die Unterrichtung oder die Mitteilung oder die Durchführung der beantragten Maßnahme berücksichtigt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Request.feeOrRefusalJustified",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.excessive_fee_or_refusal_requires_manifest_excess"
+          ],
+          "caseIds": [
+            "information-access-excessive-fee",
+            "information-access-timely-response"
+          ],
+          "premises": [
+            "Der offenkundig unbegründete oder exzessive Charakter des Antrags und die Verlangung eines Entgelts sind festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art12.5.b-refusal-for-manifestly-unfounded-or-excessive",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": "b",
+          "excerpt": "sich weigern, aufgrund des Antrags tätig zu werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Request.feeOrRefusalJustified",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.excessive_fee_or_refusal_requires_manifest_excess"
+          ],
+          "caseIds": [
+            "information-access-excessive-refusal",
+            "information-access-timely-response"
+          ],
+          "premises": [
+            "Der offenkundig unbegründete oder exzessive Charakter des Antrags und die Verweigerung der Tätigkeit sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "article": "13",
+      "articleIdentifier": "013",
+      "sha256": "f246bc9968d8f03ce5f1d048dcc2884e54e19840b5949601ce41c08d3147cd37",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "dsgvo.art13.1.collection-intro",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Werden personenbezogene Daten bei der betroffenen Person erhoben, so teilt der Verantwortliche der betroffenen Person zum Zeitpunkt der Erhebung dieser Daten Folgendes mit",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Notice13.notice13Complete",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.collection_notice_requires_purposes_and_conditional_items"
+          ],
+          "caseIds": [
+            "information-access-collection-notice-complete",
+            "information-access-collection-notice-incomplete-purposes"
+          ],
+          "premises": [
+            "Die Erhebung bei der betroffenen Person und die Mitteilung zum Zeitpunkt der Erhebung sind festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art13.1.a-controller-identity",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": "a",
+          "excerpt": "den Namen und die Kontaktdaten des Verantwortlichen sowie gegebenenfalls seines Vertreters",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Notice13.notice13Complete",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.collection_notice_requires_purposes_and_conditional_items"
+          ],
+          "caseIds": [
+            "information-access-collection-notice-complete",
+            "information-access-collection-notice-incomplete-purposes"
+          ],
+          "premises": [
+            "Name und Kontaktdaten des Verantwortlichen sowie gegebenenfalls seines Vertreters sind mitgeteilt."
+          ]
+        },
+        {
+          "id": "dsgvo.art13.1.c-purposes-and-legal-basis",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": "c",
+          "excerpt": "die Zwecke, für die die personenbezogenen Daten verarbeitet werden sollen, sowie die Rechtsgrundlage für die Verarbeitung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Notice13.notice13Complete",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.collection_notice_requires_purposes_and_conditional_items"
+          ],
+          "caseIds": [
+            "information-access-collection-notice-complete",
+            "information-access-collection-notice-incomplete-purposes"
+          ],
+          "premises": [
+            "Die Verarbeitungszwecke und die Rechtsgrundlage sind mitgeteilt."
+          ]
+        },
+        {
+          "id": "dsgvo.art13.1.d-legitimate-interests",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": "d",
+          "excerpt": "die berechtigten Interessen, die von dem Verantwortlichen oder einem Dritten verfolgt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Notice13.notice13Complete",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.collection_notice_requires_purposes_and_conditional_items"
+          ],
+          "caseIds": [
+            "information-access-collection-notice-complete",
+            "information-access-collection-notice-incomplete-purposes"
+          ],
+          "premises": [
+            "Die Verarbeitung beruht auf Artikel 6 Absatz 1 Buchstabe f und die verfolgten berechtigten Interessen sind mitgeteilt; anderenfalls ist diese Angabe als-check im Guard nicht erforderlich."
+          ]
+        },
+        {
+          "id": "dsgvo.art13.2.b-existence-of-rights",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": "b",
+          "excerpt": "das Bestehen eines Rechts auf Auskunft seitens des Verantwortlichen über die betreffenden personenbezogenen Daten sowie auf Berichtigung oder Löschung oder auf Einschränkung der Verarbeitung oder eines Widerspruchsrechts gegen die Verarbeitung sowie des Rechts auf Datenübertragbarkeit",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Notice13.notice13Complete",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.collection_notice_requires_purposes_and_conditional_items"
+          ],
+          "caseIds": [
+            "information-access-collection-notice-complete",
+            "information-access-collection-notice-incomplete-purposes"
+          ],
+          "premises": [
+            "Das Bestehen der in Art. 13 Abs. 2 lit. b genannten Rechte ist mitgeteilt."
+          ]
+        },
+        {
+          "id": "dsgvo.art13.2.c-withdrawal-right",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": "c",
+          "excerpt": "das Bestehen eines Rechts, die Einwilligung jederzeit zu widerrufen, ohne dass die Rechtmäßigkeit der aufgrund der Einwilligung bis zum Widerruf erfolgten Verarbeitung berührt wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Notice13.notice13Complete",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.collection_notice_requires_purposes_and_conditional_items"
+          ],
+          "caseIds": [
+            "information-access-collection-notice-complete",
+            "information-access-collection-notice-incomplete-purposes"
+          ],
+          "premises": [
+            "Die Verarbeitung beruht auf Einwilligung nach Artikel 6 Absatz 1 Buchstabe a oder Artikel 9 Absatz 2 Buchstabe a und das Widerrufsrecht ist mitgeteilt; anderenfalls ist diese Angabe als-check im Guard nicht erforderlich."
+          ]
+        },
+        {
+          "id": "dsgvo.art13.2.d-complaint-right",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": "d",
+          "excerpt": "das Bestehen eines Beschwerderechts bei einer Aufsichtsbehörde",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Notice13.notice13Complete",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.collection_notice_requires_purposes_and_conditional_items"
+          ],
+          "caseIds": [
+            "information-access-collection-notice-complete",
+            "information-access-collection-notice-incomplete-purposes"
+          ],
+          "premises": [
+            "Das Bestehen eines Beschwerderechts bei einer Aufsichtsbehörde ist mitgeteilt."
+          ]
+        }
+      ]
+    },
+    {
+      "article": "14",
+      "articleIdentifier": "014",
+      "sha256": "e812a32912f65eefb5323cb60724faf043d3a3a391768217b4bf5ec9c7cf6da4",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "dsgvo.art14.1.d-categories-of-data",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": "d",
+          "excerpt": "die Kategorien personenbezogener Daten, die verarbeitet werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Notice14.notice14Complete",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.third_party_notice_within_one_month"
+          ],
+          "caseIds": [
+            "information-access-third-party-notice",
+            "information-access-third-party-late"
+          ],
+          "premises": [
+            "Die Daten wurden nicht bei der betroffenen Person erhoben und die Kategorien der personenbezogenen Daten sind mitgeteilt."
+          ]
+        },
+        {
+          "id": "dsgvo.art14.2.f-source-of-data",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": "f",
+          "excerpt": "aus welcher Quelle die personenbezogenen Daten stammen und gegebenenfalls ob sie aus öffentlich zugänglichen Quellen stammen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Notice14.notice14Complete",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.third_party_notice_within_one_month"
+          ],
+          "caseIds": [
+            "information-access-third-party-notice",
+            "information-access-third-party-late"
+          ],
+          "premises": [
+            "Die Quelle der personenbezogenen Daten und gegebenenfalls ihr öffentlicher Ursprung sind mitgeteilt."
+          ]
+        },
+        {
+          "id": "dsgvo.art14.3.a-information-within-one-month",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": "a",
+          "excerpt": "innerhalb einer angemessenen Frist nach Erlangung der personenbezogenen Daten, längstens jedoch innerhalb eines Monats",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Notice14.notice14Complete",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.third_party_notice_within_one_month"
+          ],
+          "caseIds": [
+            "information-access-third-party-notice",
+            "information-access-third-party-late"
+          ],
+          "premises": [
+            "Erlangungs- und Erteilungszeitpunkt sind als Ticks im vereinfachten Fristmodell (ein Monat = 30 Ticks) festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art14.5.a-already-informed-exception",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": "a",
+          "excerpt": "die betroffene Person bereits über die Informationen verfügt",
+          "status": "premise",
+          "leanRules": [],
+          "leanTheorems": [],
+          "caseIds": [],
+          "premises": [
+            "Die Ausnahme bei bereits verfügbaren Informationen wird als Prämisse einbezogen und steuert den Notice14-Guard nicht als Befreiung."
+          ]
+        }
+      ]
+    },
+    {
+      "article": "15",
+      "articleIdentifier": "015",
+      "sha256": "1fe35850e3d87cc8b757cfde00ff82db3eedc391cdb0b8ec755e0e48024320b8",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "dsgvo.art15.1.confirmation-and-access",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Die betroffene Person hat das Recht, von dem Verantwortlichen eine Bestätigung darüber zu verlangen, ob sie betreffende personenbezogene Daten verarbeitet werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Access15.accessCatalogueComplete",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.access_catalogue_complete_and_conditional_source"
+          ],
+          "caseIds": [
+            "information-access-access-complete",
+            "information-access-access-incomplete"
+          ],
+          "premises": [
+            "Bestätigung und Auskunft über die betreffenden personenbezogenen Daten sind erteilt."
+          ]
+        },
+        {
+          "id": "dsgvo.art15.1.a-purposes",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": "a",
+          "excerpt": "die Verarbeitungszwecke",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Access15.accessCatalogueComplete",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.access_catalogue_complete_and_conditional_source"
+          ],
+          "caseIds": [
+            "information-access-access-complete",
+            "information-access-access-incomplete"
+          ],
+          "premises": [
+            "Die Verarbeitungszwecke sind mitgeteilt."
+          ]
+        },
+        {
+          "id": "dsgvo.art15.1.b-categories-of-data",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": "b",
+          "excerpt": "die Kategorien personenbezogener Daten, die verarbeitet werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Access15.accessCatalogueComplete",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.access_catalogue_complete_and_conditional_source"
+          ],
+          "caseIds": [
+            "information-access-access-complete",
+            "information-access-access-incomplete"
+          ],
+          "premises": [
+            "Die Kategorien der verarbeiteten personenbezogenen Daten sind mitgeteilt."
+          ]
+        },
+        {
+          "id": "dsgvo.art15.1.c-recipients",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": "c",
+          "excerpt": "die Empfänger oder Kategorien von Empfängern, gegenüber denen die personenbezogenen Daten offengelegt worden sind oder noch offengelegt werden, insbesondere bei Empfängern in Drittländern oder bei internationalen Organisationen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Access15.accessCatalogueComplete",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.access_catalogue_complete_and_conditional_source"
+          ],
+          "caseIds": [
+            "information-access-access-complete",
+            "information-access-access-incomplete"
+          ],
+          "premises": [
+            "Die Empfänger oder Kategorien von Empfängern sind mitgeteilt."
+          ]
+        },
+        {
+          "id": "dsgvo.art15.1.d-storage-duration",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": "d",
+          "excerpt": "falls möglich die geplante Dauer, für die die personenbezogenen Daten gespeichert werden, oder, falls dies nicht möglich ist, die Kriterien für die Festlegung dieser Dauer",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Access15.accessCatalogueComplete",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.access_catalogue_complete_and_conditional_source"
+          ],
+          "caseIds": [
+            "information-access-access-complete",
+            "information-access-access-incomplete"
+          ],
+          "premises": [
+            "Die geplante Speicherdauer oder die Kriterien für ihre Festlegung sind mitgeteilt."
+          ]
+        },
+        {
+          "id": "dsgvo.art15.1.e-rights-of-data-subject",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": "e",
+          "excerpt": "das Bestehen eines Rechts auf Berichtigung oder Löschung der sie betreffenden personenbezogenen Daten oder auf Einschränkung der Verarbeitung durch den Verantwortlichen oder eines Widerspruchsrechts gegen diese Verarbeitung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Access15.accessCatalogueComplete",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.access_catalogue_complete_and_conditional_source"
+          ],
+          "caseIds": [
+            "information-access-access-complete",
+            "information-access-access-incomplete"
+          ],
+          "premises": [
+            "Die Rechte auf Berichtigung, Löschung und Einschränkung sowie das Widerspruchsrecht sind mitgeteilt."
+          ]
+        },
+        {
+          "id": "dsgvo.art15.1.f-complaint-right",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": "f",
+          "excerpt": "das Bestehen eines Beschwerderechts bei einer Aufsichtsbehörde",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Access15.accessCatalogueComplete",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.access_catalogue_complete_and_conditional_source"
+          ],
+          "caseIds": [
+            "information-access-access-complete",
+            "information-access-access-incomplete"
+          ],
+          "premises": [
+            "Das Bestehen eines Beschwerderechts bei einer Aufsichtsbehörde ist mitgeteilt."
+          ]
+        },
+        {
+          "id": "dsgvo.art15.1.g-source-if-not-collected-from-subject",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": "g",
+          "excerpt": "wenn die personenbezogenen Daten nicht bei der betroffenen Person erhoben werden, alle verfügbaren Informationen über die Herkunft der Daten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Access15.accessCatalogueComplete",
+            "GermanLegalLean.DSGVO.InformationAndAccess.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.InformationAndAccess.Examples.access_catalogue_complete_and_conditional_source"
+          ],
+          "caseIds": [
+            "information-access-access-complete",
+            "information-access-access-incomplete"
+          ],
+          "premises": [
+            "Die Daten wurden nicht bei der betroffenen Person erhoben und alle verfügbaren Informationen über ihre Herkunft sind mitgeteilt; anderenfalls ist diese Angabe als-check im Guard nicht erforderlich."
+          ]
+        },
+        {
+          "id": "dsgvo.art15.1.h-automated-decision-information",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": "h",
+          "excerpt": "das Bestehen einer automatisierten Entscheidungsfindung einschließlich Profiling gemäß Artikel 22 Absätze 1 und 4 und — zumindest in diesen Fällen — aussagekräftige Informationen über die involvierte Logik sowie die Tragweite und die angestrebten Auswirkungen einer derartigen Verarbeitung für die betroffene Person.",
+          "status": "premise",
+          "leanRules": [],
+          "leanTheorems": [],
+          "caseIds": [],
+          "premises": [
+            "Die Information über automatisierte Entscheidungsfindung wird nur als Prämisse einbezogen; das Feld automatedDecisionInfoGiven ist nicht Teil des Auskunftskatalog-Guards."
+          ]
+        },
+        {
+          "id": "dsgvo.art15.3.further-copy-fee",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Für alle weiteren Kopien, die die betroffene Person beantragt, kann der Verantwortliche ein angemessenes Entgelt auf der Grundlage der Verwaltungskosten verlangen.",
+          "status": "premise",
+          "leanRules": [],
+          "leanTheorems": [],
+          "caseIds": [],
+          "premises": [
+            "Das Entgelt für weitere Kopien wird nur als Prämisse einbezogen; die erstmalige Kopie und das elektronische Format sind nicht modelliert."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": []
+}
