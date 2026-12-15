@@ -1,0 +1,1128 @@
+{
+  "schemaVersion": 1,
+  "id": "public-danger-two",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.PublicDangerTwo",
+  "limits": [
+    "Modelliert sind §§ 306e, 306f, 315a, 315d, 315e, 315f, 316c und 323b StGB, also die im Abschnitt Gemeingefährliche Straftaten (§§ 306 bis 323c) bislang offenen Vorschriften; die §§ 306 bis 306d sind im Paket arson, die §§ 307 bis 314a im Paket public-danger, die §§ 315, 315b, 315c, 316 bis 323a und 323c in anderen Paketen erfasst, § 323 ist weggefallen. Jeder Satz, jede Nummer und jeder Buchstabe der acht Paragraphen hat eine Aussage (inventoryComplete).",
+    "Vorsatz, Fahrlässigkeit hinsichtlich Handlung und Gefahr, Gefährdung von Leib oder Leben oder fremden Sachen von bedeutendem Wert, Erfolgseintritt, wenigstens Fahrlässigkeit oder Leichtfertigkeit, Fahrzeug- und Tatbezug, Eigentum Dritter, Freiwilligkeit, Löschen oder Bemühen vor erheblichem Schaden, Anstaltsunterbringung und Erlaubnis sowie minder schwerer Fall sind Eingaben (`Evidence`) mit Voreinstellung unbekannt und werden nicht hergeleitet; eine unbekannte oder bestrittene Tatsache stellt keinen Befund fest. Strafrahmen sind als `Mitigation.Range` ausgegeben.",
+    "§ 306e ist als Kann-Vorschrift (Abs. 1) und als Strafausschließungsgrund (Abs. 2) auf die Voraussetzungen beschränkt: Der Befund sagt, dass die Voraussetzungen der Milderung nach § 49 Abs. 2 oder des Absehens von Strafe vorliegen, nicht dass das Gericht davon Gebrauch macht; die Straftat nach den §§ 306 bis 306b und 306d wird im Paket arson geprüft und hier als Eingabe geführt. Der Begriff des erheblichen Schadens und der Zeitpunkt seines Eintritts sind Eingabe. § 306f Abs. 3 trennt die fahrlässige Handlung (Nr. 1: kein Vorsatz, Fahrlässigkeit) von der vorsätzlichen Handlung mit fahrlässig verursachter Gefahr (Nr. 2: kein Gefährdungsvorsatz).",
+    "§ 315a: Die konkrete Gefährdung wird nur für Abs. 1 Nr. 2 verlangt (so der Wortlaut, `und dadurch`); die Nr. 1 ist ohne Gefahr modelliert. Der Ausschluss durch § 315e (Schienenbahn im Straßenverkehr) wird in § 315a als festgestellt `nein` zur Eingabe `railInRoad` verlangt, sonst kein Befund. In Abs. 3 Nr. 1 und 2 wird eine konkrete Gefahr (Leib oder Leben oder fremde Sachen von bedeutendem Wert) vorausgesetzt. Der Versuch (Abs. 2) verlangt Fahruntüchtigkeit, Tatentschluss, unmittelbares Ansetzen und fehlende Vollendung.",
+    "§ 315d: Abs. 2 und Abs. 5 verlangen Vorsatz hinsichtlich der Gefährdung; Abs. 4 die fahrlässig verursachte Gefahr bei vorsätzlicher Grundtat. Die Erfolgsqualifikation des Abs. 5 ist auf Abs. 2 gestützt (vorsätzliche Gefährdung) und verlangt für den Erfolg wenigstens Fahrlässigkeit (§ 18) als Eingabe; ob Abs. 5 auch an Abs. 4 anknüpft, ist nicht abgebildet. § 315f ist Kann-Vorschrift: Der Befund sagt, dass das Fahrzeug einer Tat nach § 315d Abs. 1 Nr. 2 oder 3, Abs. 2, 4 oder 5 zugeordnet ist (Voraussetzungen der Einziehung); Satz 2 verlangt zusätzlich Dritteigentum; die weiteren Voraussetzungen des § 74a sind nicht nachgebildet.",
+    "§ 316c: Die Gleichstellung in Abs. 1 Satz 2 ist als Disjunktion der vier genannten Zeitpunkte gelesen (Betreten, Beginn der Beladung, noch nicht planmäßiges Verlassen, nicht abgeschlossene Entladung). Abs. 1 Nr. 1 verlangt Tatmittel (Gewalt, Angriff auf die Entschlußfreiheit, sonstige Machenschaften), die Absicht der Herrschaftserlangung oder Einwirkung und ein ziviles Luftfahrzeug im Flug oder gleichgestellt oder ein ziviles Seeschiff; Nr. 2 die Zerstörungs- oder Beschädigungsabsicht und Schusswaffengebrauch oder das Unternehmen einer Explosion oder eines Brandes. Der Todeserfolg (Abs. 3) verlangt wenigstens Leichtfertigkeit; der minder schwere Fall (Abs. 2) folgt der Eingabe. Die Vorbereitungshandlungen des Abs. 4 sind in einer Eingabe zusammengefasst.",
+    "§ 323b verlangt Wissentlichkeit, die Unterbringung zu einer Entziehungskur auf Grund behördlicher Anordnung oder ohne Einwilligung, das Fehlen der Erlaubnis des Anstaltsleiters und eine der drei Handlungsformen; die Unterscheidung des Verschaffens vom Überlassen wird nicht hergeleitet."
+  ],
+  "sections": [
+    {
+      "paragraph": "306e",
+      "xmlDocumentId": "BJNR001270871BJNE063401307",
+      "sha256": "e7642144ec1f6d29442a0d91d28256ea52f0b2839e853aaa367cc8160df1d222",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.306e.1.1.court-may-mitigate-or-forgo-punishment-for-arson-repentance",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht kann in den Fällen der §§ 306, 306a und 306b die Strafe nach seinem Ermessen mildern (§ 49 Abs. 2) oder von Strafe nach diesen Vorschriften absehen, wenn der Täter freiwillig den Brand löscht, bevor ein erheblicher Schaden entsteht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.abs1_306e",
+            "GermanLegalLean.StGB.PublicDangerTwo.arsonBasic"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.taetige_reue_bei_brandstiftung_needs_the_fire_case_voluntary_extinguishing_and_the_time_before_damage"
+          ],
+          "caseIds": [
+            "stgb-306e-fire-extinguished",
+            "stgb-306e-others-extinguish",
+            "stgb-306e-negligent-arson",
+            "stgb-306e-effort-not-serious"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.306e.2.1.no-punishment-for-negligent-arson-after-voluntary-extinguishing",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach § 306d wird nicht bestraft, wer freiwillig den Brand löscht, bevor ein erheblicher Schaden entsteht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.abs2_306e"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.taetige_reue_bei_brandstiftung_needs_the_fire_case_voluntary_extinguishing_and_the_time_before_damage"
+          ],
+          "caseIds": [
+            "stgb-306e-negligent-arson",
+            "stgb-306e-fire-extinguished",
+            "stgb-306e-others-extinguish"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.306e.3.1.serious-voluntary-effort-suffices-if-others-extinguish-the-fire",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird der Brand ohne Zutun des Täters gelöscht, bevor ein erheblicher Schaden entstanden ist, so genügt sein freiwilliges und ernsthaftes Bemühen, dieses Ziel zu erreichen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.abs3_306e"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.taetige_reue_bei_brandstiftung_needs_the_fire_case_voluntary_extinguishing_and_the_time_before_damage"
+          ],
+          "caseIds": [
+            "stgb-306e-others-extinguish",
+            "stgb-306e-fire-extinguished",
+            "stgb-306e-negligent-arson"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "306f",
+      "xmlDocumentId": "BJNR001270871BJNE063501307",
+      "sha256": "11ba1a1e196041d62fccb8a30dbf837917f1a48dd5accc6ea0221733126f2ff1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.306f.1.1.foreign-thing-set-in-fire-danger",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer fremde",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.foreignG"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.brandgefahr_needs_a_foreign_listed_object_the_fire_danger_and_the_fault_form"
+          ],
+          "caseIds": [
+            "stgb-306f-plant",
+            "stgb-306f-agri",
+            "stgb-306f-woodland",
+            "stgb-306f-own-thing"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.306f.1.1.1.fire-prone-plants-or-facilities",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "feuergefährdete Betriebe oder Anlagen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.n1_306f"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.brandgefahr_needs_a_foreign_listed_object_the_fire_danger_and_the_fault_form"
+          ],
+          "caseIds": [
+            "stgb-306f-plant",
+            "stgb-306f-endangering",
+            "stgb-306f-negligent",
+            "stgb-306f-agri",
+            "stgb-306f-woodland"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.306f.1.1.2.agricultural-or-food-facilities-with-their-products",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Anlagen oder Betriebe der Land- oder Ernährungswirtschaft, in denen sich deren Erzeugnisse befinden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.n2_306f"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.brandgefahr_needs_a_foreign_listed_object_the_fire_danger_and_the_fault_form"
+          ],
+          "caseIds": [
+            "stgb-306f-agri",
+            "stgb-306f-plant",
+            "stgb-306f-woodland"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.306f.1.1.3.forests-heaths-or-moors",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "Wälder, Heiden oder Moore",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.n3_306f"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.brandgefahr_needs_a_foreign_listed_object_the_fire_danger_and_the_fault_form"
+          ],
+          "caseIds": [
+            "stgb-306f-woodland",
+            "stgb-306f-plant",
+            "stgb-306f-agri"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.306f.1.1.4.planted-fields-or-stored-farm-products",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "bestellte Felder oder leicht entzündliche Erzeugnisse der Landwirtschaft, die auf Feldern lagern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.n4_306f"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.brandgefahr_needs_a_foreign_listed_object_the_fire_danger_and_the_fault_form"
+          ],
+          "caseIds": [
+            "stgb-306f-field",
+            "stgb-306f-plant",
+            "stgb-306f-agri"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.306f.1.1.punishment-for-causing-a-fire-danger",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in Brandgefahr bringt, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.abs1_306f",
+            "GermanLegalLean.StGB.PublicDangerTwo.threeYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.brandgefahr_needs_a_foreign_listed_object_the_fire_danger_and_the_fault_form"
+          ],
+          "caseIds": [
+            "stgb-306f-plant",
+            "stgb-306f-agri",
+            "stgb-306f-woodland",
+            "stgb-306f-negligent",
+            "stgb-306f-own-thing"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.306f.2.1.fire-danger-with-endangerment",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer eine in Absatz 1 Nr. 1 bis 4 bezeichnete Sache in Brandgefahr bringt und dadurch Leib oder Leben eines anderen Menschen oder fremde Sachen von bedeutendem Wert gefährdet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.abs2_306f",
+            "GermanLegalLean.StGB.PublicDangerTwo.threeYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.brandgefahr_needs_a_foreign_listed_object_the_fire_danger_and_the_fault_form"
+          ],
+          "caseIds": [
+            "stgb-306f-endangering",
+            "stgb-306f-plant",
+            "stgb-306f-agri"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.306f.3.1.negligent-fire-danger",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in den Fällen des Absatzes 1 fahrlässig handelt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.abs3a_306f",
+            "GermanLegalLean.StGB.PublicDangerTwo.oneYearOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.brandgefahr_needs_a_foreign_listed_object_the_fire_danger_and_the_fault_form"
+          ],
+          "caseIds": [
+            "stgb-306f-negligent",
+            "stgb-306f-plant",
+            "stgb-306f-agri"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.306f.3.1.negligently-caused-danger-in-paragraph-2-cases",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in den Fällen des Absatzes 2 die Gefahr fahrlässig verursacht, wird mit Freiheitsstrafe bis zu einem Jahr oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.abs3b_306f",
+            "GermanLegalLean.StGB.PublicDangerTwo.oneYearOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.brandgefahr_needs_a_foreign_listed_object_the_fire_danger_and_the_fault_form"
+          ],
+          "caseIds": [
+            "stgb-306f-negligent-danger",
+            "stgb-306f-plant",
+            "stgb-306f-agri"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "315a",
+      "xmlDocumentId": "BJNR001270871BJNE052503307",
+      "sha256": "64a80c3b05df67e95dc6ce85a7aa2a64ed7f48f94348a13cd74f74bf0aaa004b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.315a.1.1.endangering-rail-ship-and-air-traffic",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe wird bestraft, wer",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.abs1_315a",
+            "GermanLegalLean.StGB.PublicDangerTwo.fiveYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.verkehrsgefaehrdung_needs_the_unfitness_or_the_gross_breach_with_danger_and_the_rail_exception"
+          ],
+          "caseIds": [
+            "stgb-315a-drunk-pilot",
+            "stgb-315a-impaired",
+            "stgb-315a-gross-breach",
+            "stgb-315a-able-to-drive",
+            "stgb-315a-no-endangerment"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315a.1.1.1.driving-while-unfit-to-drive-safely",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "ein Schienenbahn- oder Schwebebahnfahrzeug, ein Schiff oder ein Luftfahrzeug führt, obwohl er infolge des Genusses alkoholischer Getränke oder anderer berauschender Mittel oder infolge geistiger oder körperlicher Mängel nicht in der Lage ist, das Fahrzeug sicher zu führen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.nr1_315a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.verkehrsgefaehrdung_needs_the_unfitness_or_the_gross_breach_with_danger_and_the_rail_exception"
+          ],
+          "caseIds": [
+            "stgb-315a-drunk-pilot",
+            "stgb-315a-impaired",
+            "stgb-315a-attempt",
+            "stgb-315a-able-to-drive",
+            "stgb-315a-gross-breach"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315a.1.1.2.gross-breach-of-safety-rules",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "als Führer eines solchen Fahrzeugs oder als sonst für die Sicherheit Verantwortlicher durch grob pflichtwidriges Verhalten gegen Rechtsvorschriften zur Sicherung des Schienenbahn-, Schwebebahn-, Schiffs- oder Luftverkehrs verstößt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.nr2conduct_315a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.verkehrsgefaehrdung_needs_the_unfitness_or_the_gross_breach_with_danger_and_the_rail_exception"
+          ],
+          "caseIds": [
+            "stgb-315a-gross-breach",
+            "stgb-315a-no-endangerment",
+            "stgb-315a-drunk-pilot",
+            "stgb-315a-impaired"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315a.1.1.endangerment-of-a-person-or-a-thing-of-significant-value",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "und dadurch Leib oder Leben eines anderen Menschen oder fremde Sachen von bedeutendem Wert gefährdet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.lifeOrThing"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.verkehrsgefaehrdung_needs_the_unfitness_or_the_gross_breach_with_danger_and_the_rail_exception"
+          ],
+          "caseIds": [
+            "stgb-315a-gross-breach",
+            "stgb-315a-negligent-danger",
+            "stgb-315a-negligent-both",
+            "stgb-315a-drunk-pilot",
+            "stgb-315a-impaired"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315a.2.1.attempt-punishable-in-the-driving-case",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In den Fällen des Absatzes 1 Nr. 1 ist der Versuch strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.attempt315a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.verkehrsgefaehrdung_needs_the_unfitness_or_the_gross_breach_with_danger_and_the_rail_exception"
+          ],
+          "caseIds": [
+            "stgb-315a-attempt",
+            "stgb-315a-drunk-pilot",
+            "stgb-315a-impaired"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315a.3.1.1.negligently-caused-danger",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Gefahr fahrlässig verursacht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.abs3n1_315a",
+            "GermanLegalLean.StGB.PublicDangerTwo.twoYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.verkehrsgefaehrdung_needs_the_unfitness_or_the_gross_breach_with_danger_and_the_rail_exception"
+          ],
+          "caseIds": [
+            "stgb-315a-negligent-danger",
+            "stgb-315a-drunk-pilot",
+            "stgb-315a-impaired"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315a.3.1.2.negligent-conduct-and-negligently-caused-danger",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "fahrlässig handelt und die Gefahr fahrlässig verursacht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.abs3n2_315a",
+            "GermanLegalLean.StGB.PublicDangerTwo.twoYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.verkehrsgefaehrdung_needs_the_unfitness_or_the_gross_breach_with_danger_and_the_rail_exception"
+          ],
+          "caseIds": [
+            "stgb-315a-negligent-both",
+            "stgb-315a-drunk-pilot",
+            "stgb-315a-impaired"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "315d",
+      "xmlDocumentId": "BJNR001270871BJNE068700123",
+      "sha256": "8e1a13445cdcab6d77460c454c6cb929fed1949b2cad0e6d9dab907b1eeb0002",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.315d.1.1.offender-in-road-traffic",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer im Straßenverkehr",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.road315d"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.kraftfahrzeugrennen_need_the_race_the_driver_status_the_danger_and_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-315d-participant",
+            "stgb-315d-organiser",
+            "stgb-315d-speed",
+            "stgb-315d-not-in-road-traffic"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315d.1.1.1.organising-or-running-an-unauthorised-race",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "ein nicht erlaubtes Kraftfahrzeugrennen ausrichtet oder durchführt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.nr1_315d"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.kraftfahrzeugrennen_need_the_race_the_driver_status_the_danger_and_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-315d-organiser",
+            "stgb-315d-attempt",
+            "stgb-315d-participant",
+            "stgb-315d-speed"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315d.1.1.2.taking-part-in-an-unauthorised-race-as-a-driver",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "als Kraftfahrzeugführer an einem nicht erlaubten Kraftfahrzeugrennen teilnimmt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.nr2_315d"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.kraftfahrzeugrennen_need_the_race_the_driver_status_the_danger_and_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-315d-participant",
+            "stgb-315d-endangering",
+            "stgb-315d-negligent-danger",
+            "stgb-315d-organiser",
+            "stgb-315d-speed"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315d.1.1.3.racing-for-maximum-speed-recklessly",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "sich als Kraftfahrzeugführer mit nicht angepasster Geschwindigkeit und grob verkehrswidrig und rücksichtslos fortbewegt, um eine höchstmögliche Geschwindigkeit zu erreichen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.nr3_315d"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.kraftfahrzeugrennen_need_the_race_the_driver_status_the_danger_and_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-315d-speed",
+            "stgb-315d-participant",
+            "stgb-315d-organiser"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315d.1.1.punishment-for-forbidden-motor-vehicle-races",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.abs1_315d",
+            "GermanLegalLean.StGB.PublicDangerTwo.twoYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.kraftfahrzeugrennen_need_the_race_the_driver_status_the_danger_and_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-315d-participant",
+            "stgb-315d-organiser",
+            "stgb-315d-speed",
+            "stgb-315d-no-speed-aim",
+            "stgb-315d-not-in-road-traffic"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315d.2.1.race-with-endangerment",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in den Fällen des Absatzes 1 Nummer 2 oder 3 Leib oder Leben eines anderen Menschen oder fremde Sachen von bedeutendem Wert gefährdet, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.abs2_315d",
+            "GermanLegalLean.StGB.PublicDangerTwo.fiveYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.kraftfahrzeugrennen_need_the_race_the_driver_status_the_danger_and_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-315d-endangering",
+            "stgb-315d-death",
+            "stgb-315d-death-minor",
+            "stgb-315d-participant",
+            "stgb-315d-organiser"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315d.3.1.attempt-punishable-for-organising-or-running",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist in den Fällen des Absatzes 1 Nummer 1 strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.attempt315d"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.kraftfahrzeugrennen_need_the_race_the_driver_status_the_danger_and_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-315d-attempt",
+            "stgb-315d-participant",
+            "stgb-315d-organiser"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315d.4.1.negligently-caused-danger-in-paragraph-2-cases",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in den Fällen des Absatzes 2 die Gefahr fahrlässig verursacht, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.abs4_315d",
+            "GermanLegalLean.StGB.PublicDangerTwo.threeYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.kraftfahrzeugrennen_need_the_race_the_driver_status_the_danger_and_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-315d-negligent-danger",
+            "stgb-315d-participant",
+            "stgb-315d-organiser"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315d.5.1.death-severe-or-mass-harm-in-paragraph-2-cases",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verursacht der Täter in den Fällen des Absatzes 2 durch die Tat den Tod oder eine schwere Gesundheitsschädigung eines anderen Menschen oder eine Gesundheitsschädigung einer großen Zahl von Menschen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.conseq315d"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.kraftfahrzeugrennen_need_the_race_the_driver_status_the_danger_and_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-315d-death",
+            "stgb-315d-death-minor",
+            "stgb-315d-participant",
+            "stgb-315d-organiser"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315d.5.1.punishment-for-the-aggravated-consequence",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so ist die Strafe Freiheitsstrafe von einem Jahr bis zu zehn Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.abs5_315d",
+            "GermanLegalLean.StGB.PublicDangerTwo.oneToTen"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.kraftfahrzeugrennen_need_the_race_the_driver_status_the_danger_and_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-315d-death",
+            "stgb-315d-death-minor",
+            "stgb-315d-participant",
+            "stgb-315d-organiser"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315d.5.1.minor-case-of-the-aggravated-consequence",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in minder schweren Fällen Freiheitsstrafe von sechs Monaten bis zu fünf Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.minor315d",
+            "GermanLegalLean.StGB.PublicDangerTwo.sixMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.kraftfahrzeugrennen_need_the_race_the_driver_status_the_danger_and_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-315d-death-minor",
+            "stgb-315d-participant",
+            "stgb-315d-organiser"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "315e",
+      "xmlDocumentId": "BJNR001270871BJNE052803123",
+      "sha256": "fa1c7de0631a68530f661f421cfa34dfd871a5d89c968b9b81e1cae22522563b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.315e.1.rail-in-road-traffic-only-road-protection-rules-apply",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit Schienenbahnen am Straßenverkehr teilnehmen, sind nur die Vorschriften zum Schutz des Straßenverkehrs (§§ 315b und 315c) anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.rail315e"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.verkehrsgefaehrdung_needs_the_unfitness_or_the_gross_breach_with_danger_and_the_rail_exception"
+          ],
+          "caseIds": [
+            "stgb-315e-rail-in-road",
+            "stgb-315e-road-vehicle"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "315f",
+      "xmlDocumentId": "BJNR001270871BJNE068800123",
+      "sha256": "075d6e4dea5c1cca880bc4368b8ab4c1472982971b9657db8b3d025aed67b6d0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.315f.1.vehicles-of-a-race-offence-may-be-confiscated",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kraftfahrzeuge, auf die sich eine Tat nach § 315d Absatz 1 Nummer 2 oder Nummer 3, Absatz 2, 4 oder 5 bezieht, können eingezogen werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.eligible315f"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.kraftfahrzeugrennen_need_the_race_the_driver_status_the_danger_and_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-315f-third-party-vehicle",
+            "stgb-315f-race-vehicle",
+            "stgb-315f-organiser-vehicle",
+            "stgb-315f-no-motor-vehicle"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315f.2.section-74a-applies",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 74a ist anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.thirdParty315f"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.kraftfahrzeugrennen_need_the_race_the_driver_status_the_danger_and_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-315f-third-party-vehicle",
+            "stgb-315f-organiser-vehicle",
+            "stgb-315f-no-motor-vehicle"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "316c",
+      "xmlDocumentId": "BJNR001270871BJNE053204307",
+      "sha256": "b4cd15d9f2511d3d85baeb8747ee6a907c4ad331e92ffaac13014d587b40f3dc",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.316c.1.1.attack-on-air-and-sea-traffic",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe nicht unter fünf Jahren wird bestraft, wer",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.abs1_316c",
+            "GermanLegalLean.StGB.PublicDangerTwo.fiveUp"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.angriffe_auf_den_luft_und_seeverkehr_need_the_means_the_aim_the_craft_and_distinguish_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-316c-aircraft",
+            "stgb-316c-ship",
+            "stgb-316c-boarded",
+            "stgb-316c-parked",
+            "stgb-316c-no-means"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.316c.1.1.1.violence-or-schemes-to-gain-control",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Gewalt anwendet oder die Entschlußfreiheit einer Person angreift oder sonstige Machenschaften vornimmt, um dadurch die Herrschaft über",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.nr1_316c"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.angriffe_auf_den_luft_und_seeverkehr_need_the_means_the_aim_the_craft_and_distinguish_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-316c-aircraft",
+            "stgb-316c-ship",
+            "stgb-316c-boarded",
+            "stgb-316c-parked",
+            "stgb-316c-destroy"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.316c.1.1.1.a.civil-aircraft-in-flight",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "ein im zivilen Luftverkehr eingesetztes und im Flug befindliches Luftfahrzeug",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.aircraft316c"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.angriffe_auf_den_luft_und_seeverkehr_need_the_means_the_aim_the_craft_and_distinguish_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-316c-aircraft",
+            "stgb-316c-boarded",
+            "stgb-316c-unloading",
+            "stgb-316c-ship",
+            "stgb-316c-parked"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ],
+          "buchstabe": "a"
+        },
+        {
+          "id": "stgb.316c.1.1.1.b.civil-ship",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "ein im zivilen Seeverkehr eingesetztes Schiff",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.ship316c"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.angriffe_auf_den_luft_und_seeverkehr_need_the_means_the_aim_the_craft_and_distinguish_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-316c-ship",
+            "stgb-316c-aircraft",
+            "stgb-316c-boarded"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ],
+          "buchstabe": "b"
+        },
+        {
+          "id": "stgb.316c.1.1.2.firearms-explosion-or-fire-to-destroy",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "um ein solches Luftfahrzeug oder Schiff oder dessen an Bord befindliche Ladung zu zerstören oder zu beschädigen, Schußwaffen gebraucht oder es unternimmt, eine Explosion oder einen Brand herbeizuführen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.nr2_316c"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.angriffe_auf_den_luft_und_seeverkehr_need_the_means_the_aim_the_craft_and_distinguish_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-316c-destroy",
+            "stgb-316c-explosion",
+            "stgb-316c-aircraft",
+            "stgb-316c-ship"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.316c.1.2.aircraft-before-take-off-and-after-landing-are-equated",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Einem im Flug befindlichen Luftfahrzeug steht ein Luftfahrzeug gleich, das von Mitgliedern der Besatzung oder von Fluggästen bereits betreten ist oder dessen Beladung bereits begonnen hat oder das von Mitgliedern der Besatzung oder von Fluggästen noch nicht planmäßig verlassen ist oder dessen planmäßige Entladung noch nicht abgeschlossen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.equalised316c"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.angriffe_auf_den_luft_und_seeverkehr_need_the_means_the_aim_the_craft_and_distinguish_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-316c-boarded",
+            "stgb-316c-unloading",
+            "stgb-316c-aircraft",
+            "stgb-316c-ship"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.316c.2.1.minor-case",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen ist die Strafe Freiheitsstrafe von einem Jahr bis zu zehn Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.minor316c",
+            "GermanLegalLean.StGB.PublicDangerTwo.oneToTen"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.angriffe_auf_den_luft_und_seeverkehr_need_the_means_the_aim_the_craft_and_distinguish_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-316c-minor",
+            "stgb-316c-aircraft",
+            "stgb-316c-ship"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.316c.3.1.death-recklessly-caused",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verursacht der Täter durch die Tat wenigstens leichtfertig den Tod eines anderen Menschen, so ist die Strafe lebenslange Freiheitsstrafe oder Freiheitsstrafe nicht unter zehn Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.abs3_316c",
+            "GermanLegalLean.StGB.PublicDangerTwo.tenUp",
+            "GermanLegalLean.StGB.PublicDangerTwo.lifeSentence"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.angriffe_auf_den_luft_und_seeverkehr_need_the_means_the_aim_the_craft_and_distinguish_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-316c-death",
+            "stgb-316c-aircraft",
+            "stgb-316c-ship"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.316c.4.1.preparation-with-weapons-or-explosives",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer zur Vorbereitung einer Straftat nach Absatz 1 Schußwaffen, Sprengstoffe oder sonst zur Herbeiführung einer Explosion oder eines Brandes bestimmte Stoffe oder Vorrichtungen herstellt, sich oder einem anderen verschafft, verwahrt oder einem anderen überläßt, wird mit Freiheitsstrafe von sechs Monaten bis zu fünf Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.abs4_316c",
+            "GermanLegalLean.StGB.PublicDangerTwo.sixMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.angriffe_auf_den_luft_und_seeverkehr_need_the_means_the_aim_the_craft_and_distinguish_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-316c-preparation",
+            "stgb-316c-aircraft",
+            "stgb-316c-ship"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "323b",
+      "xmlDocumentId": "BJNR001270871BJNE054102307",
+      "sha256": "3f90d293bb7778643a0a1049f12b56c67d3bb03086811a0ec910882e30032ad8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.323b.1.person-placed-for-a-withdrawal-cure",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer wissentlich einem anderen, der auf Grund behördlicher Anordnung oder ohne seine Einwilligung zu einer Entziehungskur in einer Anstalt untergebracht ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.placed323b"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.gefaehrdung_einer_entziehungskur_needs_knowledge_the_placement_the_lack_of_permission_and_the_act"
+          ],
+          "caseIds": [
+            "stgb-323b-alcohol",
+            "stgb-323b-no-consent",
+            "stgb-323b-leaves",
+            "stgb-323b-no-knowledge",
+            "stgb-323b-no-cure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.323b.1.supplying-leaving-or-inducing-intoxicants-without-permission",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ohne Erlaubnis des Anstaltsleiters oder seines Beauftragten alkoholische Getränke oder andere berauschende Mittel verschafft oder überläßt oder ihn zum Genuß solcher Mittel verleitet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.act323b"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.gefaehrdung_einer_entziehungskur_needs_knowledge_the_placement_the_lack_of_permission_and_the_act"
+          ],
+          "caseIds": [
+            "stgb-323b-alcohol",
+            "stgb-323b-no-consent",
+            "stgb-323b-leaves",
+            "stgb-323b-permitted"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.323b.1.punishment-for-endangering-a-withdrawal-cure",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu einem Jahr oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Act.abs_323b",
+            "GermanLegalLean.StGB.PublicDangerTwo.oneYearOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDangerTwo.Examples.gefaehrdung_einer_entziehungskur_needs_knowledge_the_placement_the_lack_of_permission_and_the_act"
+          ],
+          "caseIds": [
+            "stgb-323b-alcohol",
+            "stgb-323b-no-consent",
+            "stgb-323b-leaves",
+            "stgb-323b-permitted",
+            "stgb-323b-no-knowledge"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Gefährdung, Erfolge, Fahrzeug- und Tatbezug, Freiwilligkeit und Brandentwicklung sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}
