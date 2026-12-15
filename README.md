@@ -95,6 +95,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 166–168, 218–219b** Beschimpfung von Bekenntnissen, Störung der Religionsausübung und einer Bestattungsfeier, Störung der Totenruhe, Schwangerschaftsabbruch (Straflosigkeit und Rechtfertigung nach § 218a, ärztliche Feststellung und Pflichten, Beratung), Inverkehrbringen von Mitteln zum Abbruch
 - **§§ 221–231** Aussetzung, Misshandlung von Schutzbefohlenen, Verstümmelung weiblicher Genitalien, Körperverletzung mit Todesfolge, Einwilligung, Beteiligung an einer Schlägerei
 - **§§ 146–152b** Geldfälschung, Inverkehrbringen von Falschgeld, Wertzeichenfälschung, Vorbereitung (tätige Reue), Einziehung, Wertpapiere und Geld fremder Währungsgebiete, Fälschung von Zahlungskarten ohne und mit Garantiefunktion
+- **§§ 269–281** Fälschung beweiserheblicher Daten, mittelbare Falschbeurkundung, Verändern von amtlichen Ausweisen, Urkundenunterdrückung, Vorbereitung der Fälschung von amtlichen Ausweisen, Verschaffen falscher Ausweise, Fälschung und Gebrauch unrichtiger Gesundheitszeugnisse, Missbrauch von Ausweispapieren
 - **§ 323c** Unterlassene Hilfeleistung mit eigener Gefahr und anderen wichtigen Pflichten als Grenzen, Behinderung von Helfern
 - **§§ 77, 77b, 77d** Strafantrag: Antragsfrist von drei Monaten mit Verschiebung über Wochenende und Feiertage, gesonderte Fristen, Rücknahme
 - **§§ 79–79b** Vollstreckungsverjährung: Fristen nach Strafart und -höhe, lebenslang unverjährbar, zugleich verhängte Strafen, Ruhen und Verlängerung um die Hälfte

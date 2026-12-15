@@ -1,0 +1,1494 @@
+{
+  "schemaVersion": 1,
+  "id": "document-forgery",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.DocumentForgery",
+  "limits": [
+    "Modelliert sind §§ 269, 270, 271, 273, 274, 275, 276, 276a, 277, 278, 279 und 281 StGB. §§ 267 und 268 sind im Paket forgery erfasst, § 272 und § 280 sind weggefallen, § 282 (Einziehung) ist nicht modelliert. Jeder Satz und jede Nummer der zwölf Paragraphen hat eine Aussage (inventoryComplete); § 269 Abs. 3 und § 275 Abs. 3 sind Verweisungen und nur in dem unten beschriebenen Umfang nachgebildet.",
+    "Vorsatz, Täuschung im Rechtsverkehr, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Nachteilszufügungsabsicht, Gewerbsmäßigkeit, Bandenzweck, Vermögensverlust großen Ausmaßes, Gesamtwürdigung des besonders schweren Falls, minder schwerer Fall und Vorrang schwererer Vorschriften sind Eingaben (`Evidence`) mit Voreinstellung unbekannt und werden nicht hergeleitet; eine unbekannte oder bestrittene Tatsache stellt keinen Befund fest. Strafrahmen sind als `Mitigation.Range` ausgegeben.",
+    "§ 270 ist als Gleichstellung gelesen: In allen Tatbeständen dieses Pakets, die eine Täuschung im Rechtsverkehr verlangen (§§ 269, 271 Abs. 2, 273, 277 bis 279, 281), genügt statt ihrer die fälschliche Beeinflussung einer Datenverarbeitung. § 276 Abs. 1 Nr. 2 verlangt dagegen die eigene Absicht, den Gebrauch zur Täuschung zu ermöglichen, und § 274 die Absicht der Nachteilszufügung. Der Versuch (§ 269 Abs. 2, § 271 Abs. 4, § 273 Abs. 2, § 274 Abs. 2, § 281 Abs. 1 Satz 2) verlangt Tatentschluss, unmittelbares Ansetzen und festgestelltes Fehlen der Vollendung; ist die Vollendung offen, entsteht kein Versuchsbefund.",
+    "§ 269 Abs. 3 (Verweisung auf § 267 Abs. 3 und 4) ist in vier Befunde zerlegt: das Regelbeispiel (gewerbsmäßig oder Bandenmitglied mit Bandenzweck Betrug oder Urkundenfälschung, Vermögensverlust großen Ausmaßes, große Zahl von Urkunden mit erheblicher Gefährdung der Sicherheit des Rechtsverkehrs, Missbrauch der Amtsträgerstellung) als Indiz; der besonders schwere Fall (sechs Monate bis zehn Jahre) nach der als Eingabe geführten Gesamtwürdigung, die auch ohne Regelbeispiel möglich ist und beim Regelbeispiel nicht vermutet wird; die gewerbsmäßige Bandentat (ein Jahr bis zehn Jahre) und der minder schwere Fall dazu (sechs Monate bis fünf Jahre). Das Fehlen einer Regelwirkung (Gegenindizien) ist nicht modelliert. § 271 Abs. 3 ist auf Absatz 1 und 2 bezogen.",
+    "§ 273 Abs. 1 ist subsidiär: Die Strafbarkeit verlangt festgestellt `nein` bei der Eingabe, dass die Tat in § 267 oder § 274 mit Strafe bedroht ist; § 277 Abs. 1 und § 279 verlangen entsprechend festgestellt `nein` bei der Eingabe, dass die Tat in anderen Vorschriften des Abschnitts mit schwererer Strafe bedroht ist. Die Abgrenzung selbst wird nicht hergeleitet.",
+    "§§ 275, 276 und 276a: Der amtliche Ausweis ist durch § 276a um aufenthaltsrechtliche Papiere und Fahrzeugpapiere erweitert (je eigene Eingabe). § 275 Abs. 3 (§ 149 Abs. 2 und 3) ist als Straflosigkeit bei freiwilliger Aufgabe und Vernichtung oder Ablieferung der Fälschungsmittel modelliert; das freiwillige und ernsthafte Bemühen bei fremdem Zutun (§ 149 Abs. 3) ist nicht modelliert, ebenso nicht die Einzelheiten der Handlungsformen (Herstellen, Verschaffen, Feilhalten, Verwahren, Überlassen, Ein- und Ausfuhr), die als eine Eingabe zusammengefasst sind. Die Bande verlangt, dass sie sich zur fortgesetzten Begehung der Straftaten nach § 275 Abs. 1 oder 1a beziehungsweise § 276 Abs. 1 verbunden hat.",
+    "§§ 277, 278: Der besonders schwere Fall (drei Monate bis fünf Jahre) folgt der Gesamtwürdigung als Eingabe; das Regelbeispiel (gewerbsmäßig oder Bandenmitglied, Impfnachweise oder Testzertifikate über übertragbare Krankheiten) ist als eigener Befund ausgegeben. § 281 Abs. 2 stellt Gesundheitszeugnisse und als Ausweis verwendete Zeugnisse dem Ausweispapier gleich; die Abgrenzung des Ausweispapiers und der Echtheit des Zeugnisses im Einzelnen wird nicht hergeleitet. Die Urkundenqualität, Echtheit und Unrichtigkeit der Zeugnisse sind Eingaben."
+  ],
+  "sections": [
+    {
+      "paragraph": "269",
+      "xmlDocumentId": "BJNR001270871BJNE046204307",
+      "sha256": "328fc0b2325fe4fbdd8a053325236fb13b3261eb481197647405b4cba081dddd",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.269.1.1.storing-or-altering-evidential-data-so-that-a-forged-document-would-result",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "beweiserhebliche Daten so speichert oder verändert, daß bei ihrer Wahrnehmung eine unechte oder verfälschte Urkunde vorliegen würde",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.alt1_269",
+            "GermanLegalLean.StGB.DocumentForgery.Act.deceive",
+            "GermanLegalLean.StGB.DocumentForgery.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.data_forgery_needs_evidential_data_a_forged_document_and_deception_and_the_regular_examples_raise_the_range"
+          ],
+          "caseIds": [
+            "stgb-269-store",
+            "stgb-269-alter",
+            "stgb-269-data-processing",
+            "stgb-269-use",
+            "stgb-269-no-deception"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.269.1.1.using-data-so-stored-or-altered",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder derart gespeicherte oder veränderte Daten gebraucht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.alt2_269",
+            "GermanLegalLean.StGB.DocumentForgery.Act.deceive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.data_forgery_needs_evidential_data_a_forged_document_and_deception_and_the_regular_examples_raise_the_range"
+          ],
+          "caseIds": [
+            "stgb-269-use",
+            "stgb-269-store",
+            "stgb-269-alter"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.269.1.1.punishment-for-forging-evidential-data",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_269",
+            "GermanLegalLean.StGB.DocumentForgery.fiveYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.data_forgery_needs_evidential_data_a_forged_document_and_deception_and_the_regular_examples_raise_the_range"
+          ],
+          "caseIds": [
+            "stgb-269-store",
+            "stgb-269-alter",
+            "stgb-269-use",
+            "stgb-269-no-deception",
+            "stgb-269-not-evidential"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.269.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.attempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.data_forgery_needs_evidential_data_a_forged_document_and_deception_and_the_regular_examples_raise_the_range"
+          ],
+          "caseIds": [
+            "stgb-269-attempt",
+            "stgb-269-store",
+            "stgb-269-alter"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.269.3.1.regular-examples-of-especially-serious-cases-by-reference",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 267 Abs. 3 und 4 gilt entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.regular",
+            "GermanLegalLean.StGB.DocumentForgery.Act.reg1",
+            "GermanLegalLean.StGB.DocumentForgery.Act.reg2",
+            "GermanLegalLean.StGB.DocumentForgery.Act.reg3",
+            "GermanLegalLean.StGB.DocumentForgery.Act.reg4",
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_269"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.data_forgery_needs_evidential_data_a_forged_document_and_deception_and_the_regular_examples_raise_the_range"
+          ],
+          "caseIds": [
+            "stgb-269-regular-example",
+            "stgb-269-severe",
+            "stgb-269-gang",
+            "stgb-269-store",
+            "stgb-269-alter"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.269.3.1.especially-serious-case-by-reference",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 267 Abs. 3 und 4 gilt entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.severe",
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_269",
+            "GermanLegalLean.StGB.DocumentForgery.sixMonthsToTen"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.data_forgery_needs_evidential_data_a_forged_document_and_deception_and_the_regular_examples_raise_the_range"
+          ],
+          "caseIds": [
+            "stgb-269-severe",
+            "stgb-269-store",
+            "stgb-269-alter"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.269.3.1.commercial-gang-qualification-by-reference",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 267 Abs. 3 und 4 gilt entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.qual",
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_269",
+            "GermanLegalLean.StGB.DocumentForgery.oneToTen"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.data_forgery_needs_evidential_data_a_forged_document_and_deception_and_the_regular_examples_raise_the_range"
+          ],
+          "caseIds": [
+            "stgb-269-gang",
+            "stgb-269-gang-minor",
+            "stgb-269-store",
+            "stgb-269-alter"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.269.3.1.less-serious-gang-case-by-reference",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 267 Abs. 3 und 4 gilt entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.qualMild",
+            "GermanLegalLean.StGB.DocumentForgery.Act.minorCase",
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_269",
+            "GermanLegalLean.StGB.DocumentForgery.sixMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.data_forgery_needs_evidential_data_a_forged_document_and_deception_and_the_regular_examples_raise_the_range"
+          ],
+          "caseIds": [
+            "stgb-269-gang-minor",
+            "stgb-269-store",
+            "stgb-269-alter"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "270",
+      "xmlDocumentId": "BJNR001270871BJNE046303307",
+      "sha256": "d8be433383f758ee5fbdfa07a01cd97281d51415008ba7e0a48cfac1d1a43cfb",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.270.1.data-processing-equated-with-deception",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Täuschung im Rechtsverkehr steht die fälschliche Beeinflussung einer Datenverarbeitung im Rechtsverkehr gleich",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.deceive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.data_forgery_needs_evidential_data_a_forged_document_and_deception_and_the_regular_examples_raise_the_range"
+          ],
+          "caseIds": [
+            "stgb-270-data-processing",
+            "stgb-270-neither"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "271",
+      "xmlDocumentId": "BJNR001270871BJNE046404307",
+      "sha256": "c59a7b7a4408d353783a35c1427be55fc4bc106cf96ecd2e4cb89e0c255e7705",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.271.1.1.causing-a-false-recording-in-public-records",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer bewirkt, daß Erklärungen, Verhandlungen oder Tatsachen, welche für Rechte oder Rechtsverhältnisse von Erheblichkeit sind, in öffentlichen Urkunden, Büchern, Dateien oder Registern als abgegeben oder geschehen beurkundet oder gespeichert werden, während sie überhaupt nicht oder in anderer Weise oder von einer Person in einer ihr nicht zustehenden Eigenschaft oder von einer anderen Person abgegeben oder geschehen sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_271",
+            "GermanLegalLean.StGB.DocumentForgery.Act.content271",
+            "GermanLegalLean.StGB.DocumentForgery.Act.untrue271",
+            "GermanLegalLean.StGB.DocumentForgery.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.indirect_false_recording_needs_the_untrue_content_in_public_records_and_the_qualification_needs_pay_or_intent"
+          ],
+          "caseIds": [
+            "stgb-271-recording",
+            "stgb-271-other-person",
+            "stgb-271-paid",
+            "stgb-271-no-untruth",
+            "stgb-271-private"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.271.1.1.punishment-for-indirect-false-recording",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_271",
+            "GermanLegalLean.StGB.DocumentForgery.threeYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.indirect_false_recording_needs_the_untrue_content_in_public_records_and_the_qualification_needs_pay_or_intent"
+          ],
+          "caseIds": [
+            "stgb-271-recording",
+            "stgb-271-other-person",
+            "stgb-271-paid",
+            "stgb-271-no-untruth",
+            "stgb-271-private"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.271.2.1.using-a-false-recording-to-deceive",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer eine falsche Beurkundung oder Datenspeicherung der in Absatz 1 bezeichneten Art zur Täuschung im Rechtsverkehr gebraucht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs2_271",
+            "GermanLegalLean.StGB.DocumentForgery.Act.deceive",
+            "GermanLegalLean.StGB.DocumentForgery.threeYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.indirect_false_recording_needs_the_untrue_content_in_public_records_and_the_qualification_needs_pay_or_intent"
+          ],
+          "caseIds": [
+            "stgb-271-use",
+            "stgb-271-recording",
+            "stgb-271-other-person"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.271.3.1.paid-or-enriching-or-harming-case",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Handelt der Täter gegen Entgelt oder in der Absicht, sich oder einen Dritten zu bereichern oder eine andere Person zu schädigen, so ist die Strafe Freiheitsstrafe von drei Monaten bis zu fünf Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs3_271",
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_271",
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs2_271",
+            "GermanLegalLean.StGB.DocumentForgery.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.indirect_false_recording_needs_the_untrue_content_in_public_records_and_the_qualification_needs_pay_or_intent"
+          ],
+          "caseIds": [
+            "stgb-271-paid",
+            "stgb-271-enrich",
+            "stgb-271-recording",
+            "stgb-271-other-person"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.271.4.1.attempt-punishable",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.attempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.indirect_false_recording_needs_the_untrue_content_in_public_records_and_the_qualification_needs_pay_or_intent"
+          ],
+          "caseIds": [
+            "stgb-271-attempt",
+            "stgb-271-recording",
+            "stgb-271-other-person"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "273",
+      "xmlDocumentId": "BJNR001270871BJNE046604307",
+      "sha256": "8b3c5895347a6d0a2be6aabf18064ffd7d2f19e4325157a57448d95513bb5e10",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.273.1.1.deceiving-in-legal-relations-with-an-official-id",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer zur Täuschung im Rechtsverkehr",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.deceive",
+            "GermanLegalLean.StGB.DocumentForgery.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.altering_official_ids_is_subsidiary_and_suppression_needs_the_intent_to_harm_and_another_documents_ownership"
+          ],
+          "caseIds": [
+            "stgb-273-removal",
+            "stgb-273-page",
+            "stgb-273-use",
+            "stgb-273-no-deception"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.273.1.1.1.removing-or-obscuring-an-entry-or-a-page",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "eine Eintragung in einem amtlichen Ausweis entfernt, unkenntlich macht, überdeckt oder unterdrückt oder eine einzelne Seite aus einem amtlichen Ausweis entfernt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.n1_273"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.altering_official_ids_is_subsidiary_and_suppression_needs_the_intent_to_harm_and_another_documents_ownership"
+          ],
+          "caseIds": [
+            "stgb-273-removal",
+            "stgb-273-page",
+            "stgb-273-covered",
+            "stgb-273-use",
+            "stgb-273-no-id"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.273.1.1.2.using-an-id-so-altered",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "einen derart veränderten amtlichen Ausweis gebraucht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.n2_273"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.altering_official_ids_is_subsidiary_and_suppression_needs_the_intent_to_harm_and_another_documents_ownership"
+          ],
+          "caseIds": [
+            "stgb-273-use",
+            "stgb-273-removal",
+            "stgb-273-page"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.273.1.1.punishment-if-not-covered-by-paragraph-267-or-274",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft, wenn die Tat nicht in § 267 oder § 274 mit Strafe bedroht ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_273",
+            "GermanLegalLean.StGB.DocumentForgery.threeYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.altering_official_ids_is_subsidiary_and_suppression_needs_the_intent_to_harm_and_another_documents_ownership"
+          ],
+          "caseIds": [
+            "stgb-273-removal",
+            "stgb-273-page",
+            "stgb-273-use",
+            "stgb-273-covered",
+            "stgb-273-no-deception"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.273.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.attempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.altering_official_ids_is_subsidiary_and_suppression_needs_the_intent_to_harm_and_another_documents_ownership"
+          ],
+          "caseIds": [
+            "stgb-273-attempt",
+            "stgb-273-removal",
+            "stgb-273-page"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "274",
+      "xmlDocumentId": "BJNR001270871BJNE046703307",
+      "sha256": "b98c27bf097ce3e4bb4cd73b9ac77991b9530d737641c2adc3b93eac1ca8988a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.274.1.1.1.destroying-a-document-or-technical-record",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "eine Urkunde oder eine technische Aufzeichnung, welche ihm entweder überhaupt nicht oder nicht ausschließlich gehört, in der Absicht, einem anderen Nachteil zuzufügen, vernichtet, beschädigt oder unterdrückt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.n1_274"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.altering_official_ids_is_subsidiary_and_suppression_needs_the_intent_to_harm_and_another_documents_ownership"
+          ],
+          "caseIds": [
+            "stgb-274-document",
+            "stgb-274-attempt",
+            "stgb-274-own",
+            "stgb-274-no-harm-intent"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.274.1.1.2.erasing-or-altering-evidential-data",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "beweiserhebliche Daten (§ 202a Abs. 2), über die er nicht oder nicht ausschließlich verfügen darf, in der Absicht, einem anderen Nachteil zuzufügen, löscht, unterdrückt, unbrauchbar macht oder verändert",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.n2_274"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.altering_official_ids_is_subsidiary_and_suppression_needs_the_intent_to_harm_and_another_documents_ownership"
+          ],
+          "caseIds": [
+            "stgb-274-data",
+            "stgb-274-document",
+            "stgb-274-own"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.274.1.1.3.moving-a-boundary-marker",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "einen Grenzstein oder ein anderes zur Bezeichnung einer Grenze oder eines Wasserstandes bestimmtes Merkmal in der Absicht, einem anderen Nachteil zuzufügen, wegnimmt, vernichtet, unkenntlich macht, verrückt oder fälschlich setzt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.n3_274"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.altering_official_ids_is_subsidiary_and_suppression_needs_the_intent_to_harm_and_another_documents_ownership"
+          ],
+          "caseIds": [
+            "stgb-274-boundary",
+            "stgb-274-document",
+            "stgb-274-own"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.274.1.1.punishment-for-suppressing-documents",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe wird bestraft, wer",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_274",
+            "GermanLegalLean.StGB.DocumentForgery.fiveYearsOrFine",
+            "GermanLegalLean.StGB.DocumentForgery.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.altering_official_ids_is_subsidiary_and_suppression_needs_the_intent_to_harm_and_another_documents_ownership"
+          ],
+          "caseIds": [
+            "stgb-274-document",
+            "stgb-274-data",
+            "stgb-274-boundary",
+            "stgb-274-own",
+            "stgb-274-no-harm-intent"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.274.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.attempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.altering_official_ids_is_subsidiary_and_suppression_needs_the_intent_to_harm_and_another_documents_ownership"
+          ],
+          "caseIds": [
+            "stgb-274-attempt",
+            "stgb-274-document",
+            "stgb-274-own"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "275",
+      "xmlDocumentId": "BJNR001270871BJNE046805360",
+      "sha256": "aca4d56d127b8112be46ad71b6e0dfb39dcbd479bdca2cb4306381909810e6c0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.275.1.1.1.devices-suitable-for-the-offence",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Platten, Formen, Drucksätze, Druckstöcke, Negative, Matrizen oder ähnliche Vorrichtungen, die ihrer Art nach zur Begehung der Tat geeignet sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.n1_275",
+            "GermanLegalLean.StGB.DocumentForgery.Act.idLike"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.preparing_and_procuring_false_ids_need_the_object_the_dealing_and_the_extension_to_residence_and_vehicle_papers"
+          ],
+          "caseIds": [
+            "stgb-275-devices",
+            "stgb-275-residence",
+            "stgb-275-withdrawal",
+            "stgb-275-paper",
+            "stgb-275-forms"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.275.1.1.2.paper-resembling-secured-paper",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Papier, das einer solchen Papierart gleicht oder zum Verwechseln ähnlich ist, die zur Herstellung von amtlichen Ausweisen bestimmt und gegen Nachahmung besonders gesichert ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.n2_275",
+            "GermanLegalLean.StGB.DocumentForgery.Act.idLike"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.preparing_and_procuring_false_ids_need_the_object_the_dealing_and_the_extension_to_residence_and_vehicle_papers"
+          ],
+          "caseIds": [
+            "stgb-275-paper",
+            "stgb-275-devices",
+            "stgb-275-forms"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.275.1.1.3.blank-forms-for-official-ids",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "Vordrucke für amtliche Ausweise",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.n3_275",
+            "GermanLegalLean.StGB.DocumentForgery.Act.idLike"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.preparing_and_procuring_false_ids_need_the_object_the_dealing_and_the_extension_to_residence_and_vehicle_papers"
+          ],
+          "caseIds": [
+            "stgb-275-forms",
+            "stgb-275-devices",
+            "stgb-275-paper"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.275.1.1.preparing-a-forgery-of-official-ids",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine Fälschung von amtlichen Ausweisen vorbereitet, indem er",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_275",
+            "GermanLegalLean.StGB.DocumentForgery.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.preparing_and_procuring_false_ids_need_the_object_the_dealing_and_the_extension_to_residence_and_vehicle_papers"
+          ],
+          "caseIds": [
+            "stgb-275-devices",
+            "stgb-275-paper",
+            "stgb-275-forms",
+            "stgb-275-vaccination",
+            "stgb-275-completed-blank"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.275.1.1.dealing-with-the-means-of-forgery",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "herstellt, sich oder einem anderen verschafft, feilhält, verwahrt, einem anderen überläßt oder einzuführen oder auszuführen unternimmt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_275"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.preparing_and_procuring_false_ids_need_the_object_the_dealing_and_the_extension_to_residence_and_vehicle_papers"
+          ],
+          "caseIds": [
+            "stgb-275-devices",
+            "stgb-275-paper",
+            "stgb-275-forms",
+            "stgb-275-vaccination"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.275.1.1.punishment-for-preparing-a-forgery",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.pun275",
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_275",
+            "GermanLegalLean.StGB.DocumentForgery.Act.repent275",
+            "GermanLegalLean.StGB.DocumentForgery.twoYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.preparing_and_procuring_false_ids_need_the_object_the_dealing_and_the_extension_to_residence_and_vehicle_papers"
+          ],
+          "caseIds": [
+            "stgb-275-devices",
+            "stgb-275-paper",
+            "stgb-275-forms",
+            "stgb-275-no-object",
+            "stgb-275-withdrawal"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.275.1a.1.preparing-an-incorrect-vaccination-pass",
+          "absatz": "1a",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer die Herstellung eines unrichtigen Impfausweises vorbereitet, indem er in einem Blankett-Impfausweis eine nicht durchgeführte Schutzimpfung dokumentiert oder einen auf derartige Weise ergänzten Blankett-Impfausweis sich oder einem anderen verschafft, feilhält, verwahrt, einem anderen überlässt oder einzuführen oder auszuführen unternimmt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1a_275",
+            "GermanLegalLean.StGB.DocumentForgery.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.preparing_and_procuring_false_ids_need_the_object_the_dealing_and_the_extension_to_residence_and_vehicle_papers"
+          ],
+          "caseIds": [
+            "stgb-275-vaccination",
+            "stgb-275-completed-blank",
+            "stgb-275-devices",
+            "stgb-275-paper"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.275.1a.1.punishment-for-preparing-a-vaccination-pass",
+          "absatz": "1a",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.pun275a",
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1a_275",
+            "GermanLegalLean.StGB.DocumentForgery.Act.repent275",
+            "GermanLegalLean.StGB.DocumentForgery.twoYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.preparing_and_procuring_false_ids_need_the_object_the_dealing_and_the_extension_to_residence_and_vehicle_papers"
+          ],
+          "caseIds": [
+            "stgb-275-vaccination",
+            "stgb-275-completed-blank",
+            "stgb-275-devices",
+            "stgb-275-paper"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.275.2.1.commercial-or-gang-qualification",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Handelt der Täter gewerbsmäßig oder als Mitglied einer Bande, die sich zur fortgesetzten Begehung von Straftaten nach Absatz 1 oder Absatz 1a verbunden hat, so ist die Strafe Freiheitsstrafe von drei Monaten bis zu fünf Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs2_275",
+            "GermanLegalLean.StGB.DocumentForgery.Act.gangOrCommercialId",
+            "GermanLegalLean.StGB.DocumentForgery.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.preparing_and_procuring_false_ids_need_the_object_the_dealing_and_the_extension_to_residence_and_vehicle_papers"
+          ],
+          "caseIds": [
+            "stgb-275-commercial",
+            "stgb-275-gang",
+            "stgb-275-devices",
+            "stgb-275-paper"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.275.3.1.voluntary-withdrawal-by-reference-to-section-149",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 149 Abs. 2 und 3 gilt entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.exempt275",
+            "GermanLegalLean.StGB.DocumentForgery.Act.repent275"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.preparing_and_procuring_false_ids_need_the_object_the_dealing_and_the_extension_to_residence_and_vehicle_papers"
+          ],
+          "caseIds": [
+            "stgb-275-withdrawal",
+            "stgb-275-devices",
+            "stgb-275-paper"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "276",
+      "xmlDocumentId": "BJNR001270871BJNE046904307",
+      "sha256": "568fc4e111fc4761fb0c12735b8d1090a2512a3a067285818bf432ca550ab8bc",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.276.1.1.false-official-id-as-object",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einen unechten oder verfälschten amtlichen Ausweis oder einen amtlichen Ausweis, der eine falsche Beurkundung der in den §§ 271 und 348 bezeichneten Art enthält",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.object276",
+            "GermanLegalLean.StGB.DocumentForgery.Act.idLike"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.preparing_and_procuring_false_ids_need_the_object_the_dealing_and_the_extension_to_residence_and_vehicle_papers"
+          ],
+          "caseIds": [
+            "stgb-276-import",
+            "stgb-276-obtain",
+            "stgb-276-no-intent-to-enable",
+            "stgb-276-genuine"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.276.1.1.1.importing-or-exporting",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "einzuführen oder auszuführen unternimmt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.n1_276",
+            "GermanLegalLean.StGB.DocumentForgery.Act.object276"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.preparing_and_procuring_false_ids_need_the_object_the_dealing_and_the_extension_to_residence_and_vehicle_papers"
+          ],
+          "caseIds": [
+            "stgb-276-import",
+            "stgb-276-vehicle",
+            "stgb-276-commercial",
+            "stgb-276-obtain",
+            "stgb-276-no-intent-to-enable"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.276.1.1.2.obtaining-or-keeping-to-enable-use",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "in der Absicht, dessen Gebrauch zur Täuschung im Rechtsverkehr zu ermöglichen, sich oder einem anderen verschafft, verwahrt oder einem anderen überläßt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.n2_276",
+            "GermanLegalLean.StGB.DocumentForgery.Act.object276"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.preparing_and_procuring_false_ids_need_the_object_the_dealing_and_the_extension_to_residence_and_vehicle_papers"
+          ],
+          "caseIds": [
+            "stgb-276-obtain",
+            "stgb-276-import",
+            "stgb-276-no-intent-to-enable"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.276.1.1.punishment-for-procuring-false-ids",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_276",
+            "GermanLegalLean.StGB.DocumentForgery.Act.vors",
+            "GermanLegalLean.StGB.DocumentForgery.twoYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.preparing_and_procuring_false_ids_need_the_object_the_dealing_and_the_extension_to_residence_and_vehicle_papers"
+          ],
+          "caseIds": [
+            "stgb-276-import",
+            "stgb-276-obtain",
+            "stgb-276-vehicle",
+            "stgb-276-no-intent-to-enable",
+            "stgb-276-genuine"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.276.2.1.commercial-or-gang-qualification",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Handelt der Täter gewerbsmäßig oder als Mitglied einer Bande, die sich zur fortgesetzten Begehung von Straftaten nach Absatz 1 verbunden hat, so ist die Strafe Freiheitsstrafe von drei Monaten bis zu fünf Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs2_276",
+            "GermanLegalLean.StGB.DocumentForgery.Act.gangOrCommercialId",
+            "GermanLegalLean.StGB.DocumentForgery.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.preparing_and_procuring_false_ids_need_the_object_the_dealing_and_the_extension_to_residence_and_vehicle_papers"
+          ],
+          "caseIds": [
+            "stgb-276-commercial",
+            "stgb-276-import",
+            "stgb-276-obtain"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "276a",
+      "xmlDocumentId": "BJNR001270871BJNE060703377",
+      "sha256": "4b6e3562f2638b4e7fb3c11b1acd63dce9446d9c5c9cc5e513d180a50ffab2d4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.276a.1.sections-275-and-276-apply-to-further-papers",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die §§ 275 und 276 gelten auch für",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.res276a",
+            "GermanLegalLean.StGB.DocumentForgery.Act.veh276a",
+            "GermanLegalLean.StGB.DocumentForgery.Act.idLike"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.preparing_and_procuring_false_ids_need_the_object_the_dealing_and_the_extension_to_residence_and_vehicle_papers"
+          ],
+          "caseIds": [
+            "stgb-276a-residence",
+            "stgb-276a-vehicle",
+            "stgb-276a-neither"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.276a.1.residence-papers",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "aufenthaltsrechtliche Papiere, namentlich Aufenthaltstitel und Duldungen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.res276a",
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_275",
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_276"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.preparing_and_procuring_false_ids_need_the_object_the_dealing_and_the_extension_to_residence_and_vehicle_papers"
+          ],
+          "caseIds": [
+            "stgb-276a-residence",
+            "stgb-276a-vehicle",
+            "stgb-276a-neither"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.276a.1.vehicle-papers",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Fahrzeugpapiere, namentlich Fahrzeugscheine und Fahrzeugbriefe",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.veh276a",
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_275",
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_276"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.preparing_and_procuring_false_ids_need_the_object_the_dealing_and_the_extension_to_residence_and_vehicle_papers"
+          ],
+          "caseIds": [
+            "stgb-276a-vehicle",
+            "stgb-276a-residence",
+            "stgb-276a-neither"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "277",
+      "xmlDocumentId": "BJNR001270871BJNE047003360",
+      "sha256": "e6a4e597b3a122c294c4af1e99708bfa1eba82e8551d4afa9a0d8811c6c91dd0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.277.1.1.issuing-a-health-certificate-under-a-false-professional-title",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer zur Täuschung im Rechtsverkehr unter der ihm nicht zustehenden Bezeichnung als Arzt oder als eine andere approbierte Medizinalperson ein Zeugnis über seinen oder eines anderen Gesundheitszustand ausstellt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_277",
+            "GermanLegalLean.StGB.DocumentForgery.Act.deceive",
+            "GermanLegalLean.StGB.DocumentForgery.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.health_certificates_and_id_misuse_need_the_title_the_untruth_the_use_and_subsidiarity"
+          ],
+          "caseIds": [
+            "stgb-277-title",
+            "stgb-277-heavier",
+            "stgb-277-severe",
+            "stgb-277-no-title"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.277.1.1.punishment-if-not-punished-more-severely-elsewhere",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu einem Jahr oder mit Geldstrafe bestraft, wenn die Tat nicht in anderen Vorschriften dieses Abschnitts mit schwererer Strafe bedroht ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.pun277",
+            "GermanLegalLean.StGB.DocumentForgery.Act.notHeavier",
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_277",
+            "GermanLegalLean.StGB.DocumentForgery.oneYearOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.health_certificates_and_id_misuse_need_the_title_the_untruth_the_use_and_subsidiarity"
+          ],
+          "caseIds": [
+            "stgb-277-title",
+            "stgb-277-severe",
+            "stgb-277-vaccination",
+            "stgb-277-no-title",
+            "stgb-277-heavier"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.277.2.1.especially-serious-case",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen ist die Strafe Freiheitsstrafe von drei Monaten bis zu fünf Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.severe",
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_277",
+            "GermanLegalLean.StGB.DocumentForgery.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.health_certificates_and_id_misuse_need_the_title_the_untruth_the_use_and_subsidiarity"
+          ],
+          "caseIds": [
+            "stgb-277-severe",
+            "stgb-277-title",
+            "stgb-277-no-title"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.277.2.2.regular-example-commercial-or-gang-with-vaccination-certificates",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein besonders schwerer Fall liegt in der Regel vor, wenn der Täter gewerbsmäßig oder als Mitglied einer Bande, die sich zur fortgesetzten Begehung von unbefugtem Ausstellen von Gesundheitszeugnissen verbunden hat, Impfnachweise oder Testzertifikate betreffend übertragbare Krankheiten unbefugt ausstellt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.gangHealthCert",
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_277"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.health_certificates_and_id_misuse_need_the_title_the_untruth_the_use_and_subsidiarity"
+          ],
+          "caseIds": [
+            "stgb-277-vaccination",
+            "stgb-277-title",
+            "stgb-277-no-title"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "278",
+      "xmlDocumentId": "BJNR001270871BJNE047103360",
+      "sha256": "592a9e219e5502dbf19e6b26dca88ac5b573ad6a6a5cc26fd24b5657ca63655c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.278.1.1.issuing-an-incorrect-health-certificate",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer zur Täuschung im Rechtsverkehr als Arzt oder andere approbierte Medizinalperson ein unrichtiges Zeugnis über den Gesundheitszustand eines Menschen ausstellt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_278",
+            "GermanLegalLean.StGB.DocumentForgery.Act.deceive",
+            "GermanLegalLean.StGB.DocumentForgery.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.health_certificates_and_id_misuse_need_the_title_the_untruth_the_use_and_subsidiarity"
+          ],
+          "caseIds": [
+            "stgb-278-incorrect",
+            "stgb-278-severe",
+            "stgb-278-vaccination",
+            "stgb-278-correct",
+            "stgb-278-no-physician"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.278.1.1.punishment-for-incorrect-health-certificates",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_278",
+            "GermanLegalLean.StGB.DocumentForgery.twoYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.health_certificates_and_id_misuse_need_the_title_the_untruth_the_use_and_subsidiarity"
+          ],
+          "caseIds": [
+            "stgb-278-incorrect",
+            "stgb-278-severe",
+            "stgb-278-vaccination",
+            "stgb-278-correct",
+            "stgb-278-no-physician"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.278.2.1.especially-serious-case",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen ist die Strafe Freiheitsstrafe von drei Monaten bis zu fünf Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.severe",
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_278",
+            "GermanLegalLean.StGB.DocumentForgery.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.health_certificates_and_id_misuse_need_the_title_the_untruth_the_use_and_subsidiarity"
+          ],
+          "caseIds": [
+            "stgb-278-severe",
+            "stgb-278-incorrect",
+            "stgb-278-correct"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.278.2.2.regular-example-commercial-or-gang-with-vaccination-certificates",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein besonders schwerer Fall liegt in der Regel vor, wenn der Täter gewerbsmäßig oder als Mitglied einer Bande, die sich zur fortgesetzten Begehung von unrichtigem Ausstellen von Gesundheitszeugnissen verbunden hat, Impfnachweise oder Testzertifikate betreffend übertragbare Krankheiten unrichtig ausstellt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.gangHealthCert",
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_278"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.health_certificates_and_id_misuse_need_the_title_the_untruth_the_use_and_subsidiarity"
+          ],
+          "caseIds": [
+            "stgb-278-vaccination",
+            "stgb-278-incorrect",
+            "stgb-278-correct"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "279",
+      "xmlDocumentId": "BJNR001270871BJNE047203360",
+      "sha256": "49e8ce976b89c2244e54b10e0a4543326ec26a0a4d5e309e92aa82f85970e827",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.279.1.using-a-health-certificate-to-deceive",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer zur Täuschung im Rechtsverkehr von einem Gesundheitszeugnis der in den §§ 277 und 278 bezeichneten Art Gebrauch macht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_279",
+            "GermanLegalLean.StGB.DocumentForgery.Act.deceive",
+            "GermanLegalLean.StGB.DocumentForgery.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.health_certificates_and_id_misuse_need_the_title_the_untruth_the_use_and_subsidiarity"
+          ],
+          "caseIds": [
+            "stgb-279-use",
+            "stgb-279-heavier",
+            "stgb-279-no-use"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.279.1.punishment-for-using-health-certificates",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu einem Jahr oder mit Geldstrafe bestraft, wenn die Tat nicht in anderen Vorschriften dieses Abschnitts mit schwererer Strafe bedroht ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.pun279",
+            "GermanLegalLean.StGB.DocumentForgery.Act.notHeavier",
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_279",
+            "GermanLegalLean.StGB.DocumentForgery.oneYearOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.health_certificates_and_id_misuse_need_the_title_the_untruth_the_use_and_subsidiarity"
+          ],
+          "caseIds": [
+            "stgb-279-use",
+            "stgb-279-heavier",
+            "stgb-279-no-use"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "281",
+      "xmlDocumentId": "BJNR001270871BJNE047403360",
+      "sha256": "a90756a861a3d1726c2c589412f90c70d59c387389bce8cb91b07cdb117a881c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.281.1.1.using-an-id-issued-for-another-person",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer ein Ausweispapier, das für einen anderen ausgestellt ist, zur Täuschung im Rechtsverkehr gebraucht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.a1_281",
+            "GermanLegalLean.StGB.DocumentForgery.Act.paper281",
+            "GermanLegalLean.StGB.DocumentForgery.Act.deceive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.health_certificates_and_id_misuse_need_the_title_the_untruth_the_use_and_subsidiarity"
+          ],
+          "caseIds": [
+            "stgb-281-use",
+            "stgb-281-health-certificate",
+            "stgb-281-used-as-id",
+            "stgb-281-hand-over",
+            "stgb-281-own-id"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.281.1.1.handing-over-an-id-not-issued-for-the-recipient",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder wer zur Täuschung im Rechtsverkehr einem anderen ein Ausweispapier überläßt, das nicht für diesen ausgestellt ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.a2_281",
+            "GermanLegalLean.StGB.DocumentForgery.Act.paper281",
+            "GermanLegalLean.StGB.DocumentForgery.Act.deceive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.health_certificates_and_id_misuse_need_the_title_the_untruth_the_use_and_subsidiarity"
+          ],
+          "caseIds": [
+            "stgb-281-hand-over",
+            "stgb-281-use",
+            "stgb-281-own-id"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.281.1.1.punishment-for-misuse-of-id-papers",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu einem Jahr oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.abs1_281",
+            "GermanLegalLean.StGB.DocumentForgery.oneYearOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.health_certificates_and_id_misuse_need_the_title_the_untruth_the_use_and_subsidiarity"
+          ],
+          "caseIds": [
+            "stgb-281-use",
+            "stgb-281-hand-over",
+            "stgb-281-health-certificate",
+            "stgb-281-own-id",
+            "stgb-281-no-deception"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.281.1.2.attempt-punishable",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.attempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.health_certificates_and_id_misuse_need_the_title_the_untruth_the_use_and_subsidiarity"
+          ],
+          "caseIds": [
+            "stgb-281-attempt",
+            "stgb-281-use",
+            "stgb-281-hand-over"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.281.2.1.certificates-equated-with-id-papers",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Einem Ausweispapier stehen Gesundheitszeugnisse sowie solche Zeugnisse und andere Urkunden gleich, die im Verkehr als Ausweis verwendet werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DocumentForgery.Act.equated281",
+            "GermanLegalLean.StGB.DocumentForgery.Act.paper281"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DocumentForgery.Examples.health_certificates_and_id_misuse_need_the_title_the_untruth_the_use_and_subsidiarity"
+          ],
+          "caseIds": [
+            "stgb-281-health-certificate",
+            "stgb-281-used-as-id",
+            "stgb-281-use",
+            "stgb-281-hand-over"
+          ],
+          "premises": [
+            "Vorsatz, Täuschungsabsicht, Eigenschaft der Daten, Urkunden und Ausweise, Handlungsformen, Gewerbsmäßigkeit, Bandenzweck, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}
