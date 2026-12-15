@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "id": "embezzlement",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Embezzlement",
+  "limits": [
+    "Zueignung, Anvertrautsein, Angehörigeneigenschaft, häusliche Gemeinschaft, Fahrzeugart und der entgegenstehende Wille sind Eingaben.",
+    "Die Subsidiarität ist als Eingabe modelliert (\"in anderen Vorschriften mit schwererer Strafe bedroht\"); welche Vorschrift schwerer straft, wird nicht geprüft.",
+    "Strafantragsfrist (§ 77b), Antragsberechtigung und die Geringwertigkeit nach § 248a sind nicht Teil des Pakets; § 247 knüpft an eine festgestellte Unterschlagung oder einen festgestellten Diebstahl an."
+  ],
+  "sections": [
+    {
+      "paragraph": "246",
+      "xmlDocumentId": "BJNR001270871BJNE043303307",
+      "sha256": "d79745f2e7ec9cf83416083c3361be603fd941c3abb0e7be715fd330cda09654",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.246.1.1.embezzlement",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine fremde bewegliche Sache sich oder einem Dritten rechtswidrig zueignet, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft, wenn die Tat nicht in anderen Vorschriften mit schwererer Strafe bedroht ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Embezzlement.basicPenalty",
+            "GermanLegalLean.StGB.Embezzlement.Incident.elements",
+            "GermanLegalLean.StGB.Embezzlement.Incident.range",
+            "GermanLegalLean.StGB.Embezzlement.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Embezzlement.Examples.keeping_a_found_wallet_needs_appropriation",
+            "GermanLegalLean.StGB.Embezzlement.Examples.embezzlement_is_subsidiary_and_attempt_is_punishable"
+          ],
+          "caseIds": [
+            "stgb-246-keeping-found-wallet",
+            "stgb-246-wallet-returned",
+            "stgb-246-subsidiary-theft"
+          ],
+          "premises": [
+            "Zueignung und die Frage einer schwereren Strafdrohung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.246.2.1.entrusted-thing",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist in den Fällen des Absatzes 1 die Sache dem Täter anvertraut, so ist die Strafe Freiheitsstrafe bis zu fünf Jahren oder Geldstrafe.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Embezzlement.entrustedPenalty",
+            "GermanLegalLean.StGB.Embezzlement.Incident.entrustedCase",
+            "GermanLegalLean.StGB.Embezzlement.Incident.range",
+            "GermanLegalLean.StGB.Embezzlement.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Embezzlement.Examples.entrusted_things_carry_the_higher_range"
+          ],
+          "caseIds": [
+            "stgb-246-entrusted-laptop",
+            "stgb-246-keeping-found-wallet"
+          ],
+          "premises": [
+            "Das Anvertrautsein ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.246.3.1.attempt-punishable",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Embezzlement.Incident.elements",
+            "GermanLegalLean.StGB.Embezzlement.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Embezzlement.Examples.embezzlement_is_subsidiary_and_attempt_is_punishable"
+          ],
+          "caseIds": [
+            "stgb-246-attempt",
+            "stgb-246-keeping-found-wallet"
+          ],
+          "premises": [
+            "Das unmittelbare Ansetzen ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "247",
+      "xmlDocumentId": "BJNR001270871BJNE043403307",
+      "sha256": "a4c71759cf51239baaa33493879192ac1491e5de0c7b9836569db56c0f8331cc",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.247.1.relatives-need-complaint",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist durch einen Diebstahl oder eine Unterschlagung ein Angehöriger, der Vormund oder der Betreuer verletzt oder lebt der Verletzte mit dem Täter in häuslicher Gemeinschaft, so wird die Tat nur auf Antrag verfolgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Embezzlement.Incident.complaintRequired",
+            "GermanLegalLean.StGB.Embezzlement.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Embezzlement.Examples.theft_and_embezzlement_against_relatives_need_a_complaint"
+          ],
+          "caseIds": [
+            "stgb-247-spouse-theft",
+            "stgb-247-flatmate-embezzlement",
+            "stgb-247-stranger"
+          ],
+          "premises": [
+            "Die Angehörigeneigenschaft oder häusliche Gemeinschaft ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "248b",
+      "xmlDocumentId": "BJNR001270871BJNE043702307",
+      "sha256": "d53ebfa5a790ebd79260ba35cc2b0a91b720a6eb7f259b3aedc4a28b49894e41",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.248b.1.1.unauthorised-use-of-vehicle",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer ein Kraftfahrzeug oder ein Fahrrad gegen den Willen des Berechtigten in Gebrauch nimmt, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft, wenn die Tat nicht in anderen Vorschriften mit schwererer Strafe bedroht ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Embezzlement.usePenalty",
+            "GermanLegalLean.StGB.Embezzlement.Incident.vehicle",
+            "GermanLegalLean.StGB.Embezzlement.Incident.unauthorisedUse",
+            "GermanLegalLean.StGB.Embezzlement.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Embezzlement.Examples.joyriding_needs_a_vehicle_and_no_higher_penalty"
+          ],
+          "caseIds": [
+            "stgb-248b-joyride",
+            "stgb-248b-theft-intent",
+            "stgb-248b-bicycle"
+          ],
+          "premises": [
+            "Der entgegenstehende Wille und eine schwerere Strafdrohung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.248b.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Embezzlement.Incident.unauthorisedUse",
+            "GermanLegalLean.StGB.Embezzlement.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Embezzlement.Examples.joyriding_needs_a_vehicle_and_no_higher_penalty"
+          ],
+          "caseIds": [
+            "stgb-248b-joyride",
+            "stgb-248b-bicycle"
+          ],
+          "premises": [
+            "Das unmittelbare Ansetzen ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.248b.3.1.complaint-required",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Tat wird nur auf Antrag verfolgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Embezzlement.Incident.unauthorisedUse",
+            "GermanLegalLean.StGB.Embezzlement.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Embezzlement.Examples.joyriding_needs_a_vehicle_and_no_higher_penalty"
+          ],
+          "caseIds": [
+            "stgb-248b-joyride",
+            "stgb-248b-tram"
+          ],
+          "premises": [
+            "Der Tatbestand ist festgestellt; die Antragstellung selbst ist Eingabe."
+          ]
+        },
+        {
+          "id": "stgb.248b.4.1.motor-vehicle-definition",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kraftfahrzeuge im Sinne dieser Vorschrift sind die Fahrzeuge, die durch Maschinenkraft bewegt werden, Landkraftfahrzeuge nur insoweit, als sie nicht an Bahngleise gebunden sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Embezzlement.Incident.vehicle",
+            "GermanLegalLean.StGB.Embezzlement.Incident.unauthorisedUse"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Embezzlement.Examples.joyriding_needs_a_vehicle_and_no_higher_penalty"
+          ],
+          "caseIds": [
+            "stgb-248b-tram",
+            "stgb-248b-joyride"
+          ],
+          "premises": [
+            "Die Art des Fahrzeugs ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

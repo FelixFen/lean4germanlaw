@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 1,
+  "id": "traffic-offences",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.TrafficOffences",
+  "limits": [
+    "Unfall, Unfallbeteiligung, Feststellungsinteresse, angemessene Wartezeit, Bereitschaft Dritter und Unverzüglichkeit sind Eingaben; die angemessene Wartezeit wird nicht berechnet.",
+    "Die tätige Reue nach § 142 Abs. 4 wird als Pflichtmilderung nach § 49 Abs. 1 ausgewiesen; das Absehen von Strafe liegt im Ermessen des Gerichts und wird nur genannt.",
+    "Fahruntüchtigkeit ist Eingabe; Blutalkoholgrenzwerte stehen nicht im Gesetz und sind nicht modelliert. Die konkrete Gefahr für Leib oder Leben oder fremde Sachen von bedeutendem Wert ist Eingabe.",
+    "Die Verstöße des § 315c Abs. 1 Nr. 2 Buchst. a bis g werden nur als Nummern 1 bis 7 unterschieden; der Versuch nach § 315c Abs. 2 ist nicht modelliert.",
+    "§ 316 tritt zurück, wenn § 315c Abs. 1 oder 3 verwirklicht ist oder die Tat nach § 315a (Eingabe) strafbar ist; § 315a selbst ist nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "142",
+      "xmlDocumentId": "BJNR001270871BJNE029503307",
+      "sha256": "379a409e41a8aebc02c089b69c16c5f9f5caa5516ea6aaad1bdd88f07985a574",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.142.1.1.leaving-accident-scene",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Unfallbeteiligter, der sich nach einem Unfall im Straßenverkehr vom Unfallort entfernt, bevor er",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.Accident.scene",
+            "GermanLegalLean.StGB.TrafficOffences.Accident.leaving",
+            "GermanLegalLean.StGB.TrafficOffences.Accident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.waiting_moves_the_offence_to_paragraph_2",
+            "GermanLegalLean.StGB.TrafficOffences.Examples.justified_departure_needs_later_enabling"
+          ],
+          "caseIds": [
+            "stgb-142-leaving",
+            "stgb-142-waited",
+            "stgb-142-justified"
+          ],
+          "premises": [
+            "Unfall, Beteiligung und Entfernen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.142.1.1.1.determinations-by-presence",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Feststellung seiner Person, seines Fahrzeugs und der Art seiner Beteiligung durch seine Anwesenheit",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.Accident.leaving",
+            "GermanLegalLean.StGB.TrafficOffences.Accident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.no_interest_no_offence"
+          ],
+          "caseIds": [
+            "stgb-142-leaving",
+            "stgb-142-no-interest"
+          ],
+          "premises": [
+            "Das Feststellungsinteresse und die Ermöglichung durch Anwesenheit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.142.1.1.2.waited-reasonable-time",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "eine nach den Umständen angemessene Zeit gewartet hat, ohne daß jemand bereit war, die Feststellungen zu treffen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.Accident.waitedOut",
+            "GermanLegalLean.StGB.TrafficOffences.Accident.leaving",
+            "GermanLegalLean.StGB.TrafficOffences.Accident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.waiting_moves_the_offence_to_paragraph_2"
+          ],
+          "caseIds": [
+            "stgb-142-leaving",
+            "stgb-142-waited"
+          ],
+          "premises": [
+            "Dauer der Wartezeit und Bereitschaft Dritter sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.142.1.1.penalty-up-to-three-years",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.accidentRange",
+            "GermanLegalLean.StGB.TrafficOffences.Accident.leaving",
+            "GermanLegalLean.StGB.TrafficOffences.Accident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.waiting_moves_the_offence_to_paragraph_2"
+          ],
+          "caseIds": [
+            "stgb-142-leaving"
+          ],
+          "premises": [
+            "Der Tatbestand des Abs. 1 ist verwirklicht."
+          ]
+        },
+        {
+          "id": "stgb.142.2.1.later-enabling-required",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach Absatz 1 wird auch ein Unfallbeteiligter bestraft, der sich",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.Accident.laterDuty",
+            "GermanLegalLean.StGB.TrafficOffences.Accident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.waiting_moves_the_offence_to_paragraph_2",
+            "GermanLegalLean.StGB.TrafficOffences.Examples.justified_departure_needs_later_enabling"
+          ],
+          "caseIds": [
+            "stgb-142-waited",
+            "stgb-142-justified"
+          ],
+          "premises": [
+            "Wartezeit oder berechtigtes Entfernen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.142.2.1.1.after-waiting-period",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "nach Ablauf der Wartefrist (Absatz 1 Nr. 2)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.Accident.waitedOut",
+            "GermanLegalLean.StGB.TrafficOffences.Accident.laterDuty",
+            "GermanLegalLean.StGB.TrafficOffences.Accident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.waiting_moves_the_offence_to_paragraph_2"
+          ],
+          "caseIds": [
+            "stgb-142-waited"
+          ],
+          "premises": [
+            "Das Entfernen erfolgte nach Ablauf der Wartefrist."
+          ]
+        },
+        {
+          "id": "stgb.142.2.1.2.justified-or-excused",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "berechtigt oder entschuldigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.Accident.laterDuty",
+            "GermanLegalLean.StGB.TrafficOffences.Accident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.justified_departure_needs_later_enabling"
+          ],
+          "caseIds": [
+            "stgb-142-justified"
+          ],
+          "premises": [
+            "Rechtfertigung oder Entschuldigung des Entfernens ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.142.2.1.not-promptly-enabled",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "vom Unfallort entfernt hat und die Feststellungen nicht unverzüglich nachträglich ermöglicht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.Accident.laterDuty",
+            "GermanLegalLean.StGB.TrafficOffences.Accident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.waiting_moves_the_offence_to_paragraph_2",
+            "GermanLegalLean.StGB.TrafficOffences.Examples.justified_departure_needs_later_enabling"
+          ],
+          "caseIds": [
+            "stgb-142-waited",
+            "stgb-142-justified"
+          ],
+          "premises": [
+            "Unverzügliche nachträgliche Ermöglichung ist festgestellt oder verneint."
+          ]
+        },
+        {
+          "id": "stgb.142.3.1.notification-and-availability",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verpflichtung, die Feststellungen nachträglich zu ermöglichen, genügt der Unfallbeteiligte, wenn er den Berechtigten (Absatz 1 Nr. 1) oder einer nahe gelegenen Polizeidienststelle mitteilt, daß er an dem Unfall beteiligt gewesen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.Accident.enabling",
+            "GermanLegalLean.StGB.TrafficOffences.Accident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.enabling_needs_every_step_and_no_frustration",
+            "GermanLegalLean.StGB.TrafficOffences.Examples.justified_departure_needs_later_enabling"
+          ],
+          "caseIds": [
+            "stgb-142-enabled-later",
+            "stgb-142-relief"
+          ],
+          "premises": [
+            "Mitteilung, Angaben und Bereithalten des Fahrzeugs sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.142.3.2.intentional-frustration",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht, wenn er durch sein Verhalten die Feststellungen absichtlich vereitelt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.Accident.enabling",
+            "GermanLegalLean.StGB.TrafficOffences.Accident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.enabling_needs_every_step_and_no_frustration"
+          ],
+          "caseIds": [
+            "stgb-142-enabled-later",
+            "stgb-142-frustrated"
+          ],
+          "premises": [
+            "Eine absichtliche Vereitelung ist festgestellt oder verneint."
+          ]
+        },
+        {
+          "id": "stgb.142.4.1.mitigation-or-dispensing",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht mildert in den Fällen der Absätze 1 und 2 die Strafe (§ 49 Abs. 1) oder kann von Strafe nach diesen Vorschriften absehen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.Accident.relief",
+            "GermanLegalLean.StGB.TrafficOffences.accidentRange",
+            "GermanLegalLean.StGB.TrafficOffences.Accident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.relief_needs_all_conditions_and_mitigates_to_two_thirds_of_the_range"
+          ],
+          "caseIds": [
+            "stgb-142-relief"
+          ],
+          "premises": [
+            "Frist von 24 Stunden, Unfallort, Schadenshöhe und Freiwilligkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.142.5.1.accident-participant",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Unfallbeteiligter ist jeder, dessen Verhalten nach den Umständen zur Verursachung des Unfalls beigetragen haben kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.Accident.scene",
+            "GermanLegalLean.StGB.TrafficOffences.Accident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.waiting_moves_the_offence_to_paragraph_2"
+          ],
+          "caseIds": [
+            "stgb-142-leaving",
+            "stgb-142-not-participant"
+          ],
+          "premises": [
+            "Die mögliche Mitverursachung des Unfalls ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "315c",
+      "xmlDocumentId": "BJNR001270871BJNE052704307",
+      "sha256": "f636ced134fc0057ea005926ced4c0cf6da5f80e48b745c84a874c413a6fc98d",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.315c.1.1.road-traffic",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer im Straßenverkehr",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.Drive.road",
+            "GermanLegalLean.StGB.TrafficOffences.Drive.intentionalNr1",
+            "GermanLegalLean.StGB.TrafficOffences.Drive.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.danger_displaces_paragraph_316"
+          ],
+          "caseIds": [
+            "stgb-315c-1-drunk-danger",
+            "stgb-315c-1-overtaking"
+          ],
+          "premises": [
+            "Der Tatort ist öffentlicher Straßenverkehr."
+          ]
+        },
+        {
+          "id": "stgb.315c.1.1.1.unfit-to-drive",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "ein Fahrzeug führt, obwohl er",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.Drive.unfitConduct",
+            "GermanLegalLean.StGB.TrafficOffences.Drive.intentionalNr1",
+            "GermanLegalLean.StGB.TrafficOffences.Drive.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.danger_displaces_paragraph_316"
+          ],
+          "caseIds": [
+            "stgb-315c-1-drunk-danger"
+          ],
+          "premises": [
+            "Das Führen des Fahrzeugs und die Fahruntüchtigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315c.1.1.2.grossly-reckless",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "grob verkehrswidrig und rücksichtslos",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.Drive.recklessConduct",
+            "GermanLegalLean.StGB.TrafficOffences.Drive.intentionalNr2",
+            "GermanLegalLean.StGB.TrafficOffences.Drive.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.danger_must_be_concrete_and_conduct_listed"
+          ],
+          "caseIds": [
+            "stgb-315c-1-overtaking"
+          ],
+          "premises": [
+            "Grobe Verkehrswidrigkeit und Rücksichtslosigkeit sind festgestellt; die Fälle der Buchst. a bis g sind Eingabe."
+          ]
+        },
+        {
+          "id": "stgb.315c.1.1.concrete-danger",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "und dadurch Leib oder Leben eines anderen Menschen oder fremde Sachen von bedeutendem Wert gefährdet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.Drive.danger",
+            "GermanLegalLean.StGB.TrafficOffences.Drive.deliberate",
+            "GermanLegalLean.StGB.TrafficOffences.Drive.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.danger_must_be_concrete_and_conduct_listed",
+            "GermanLegalLean.StGB.TrafficOffences.Examples.danger_displaces_paragraph_316"
+          ],
+          "caseIds": [
+            "stgb-315c-1-drunk-danger",
+            "stgb-315c-1-overtaking",
+            "stgb-315c-no-danger"
+          ],
+          "premises": [
+            "Die konkrete Gefahr (Beinahe-Unfall) und ihr Zusammenhang mit der Tathandlung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315c.1.1.penalty-up-to-five-years",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.dangerRange",
+            "GermanLegalLean.StGB.TrafficOffences.Drive.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.danger_displaces_paragraph_316"
+          ],
+          "caseIds": [
+            "stgb-315c-1-drunk-danger"
+          ],
+          "premises": [
+            "Der Tatbestand des Abs. 1 ist verwirklicht."
+          ]
+        },
+        {
+          "id": "stgb.315c.3.1.1.danger-negligently-caused",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Gefahr fahrlässig verursacht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.Drive.negligentDanger",
+            "GermanLegalLean.StGB.TrafficOffences.Drive.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.negligence_combinations_of_paragraph_315c_3"
+          ],
+          "caseIds": [
+            "stgb-315c-3-1-negligent-danger"
+          ],
+          "premises": [
+            "Vorsatz bei der Handlung und Fahrlässigkeit bei der Gefahr sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315c.3.1.2.act-and-danger-negligent",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "fahrlässig handelt und die Gefahr fahrlässig verursacht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.Drive.negligentBoth",
+            "GermanLegalLean.StGB.TrafficOffences.Drive.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.negligence_combinations_of_paragraph_315c_3"
+          ],
+          "caseIds": [
+            "stgb-315c-3-2-negligent-both"
+          ],
+          "premises": [
+            "Fahrlässigkeit bei Handlung und Gefahr ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315c.3.1.penalty-up-to-two-years",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.negligentDangerRange",
+            "GermanLegalLean.StGB.TrafficOffences.Drive.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.negligence_combinations_of_paragraph_315c_3"
+          ],
+          "caseIds": [
+            "stgb-315c-3-1-negligent-danger",
+            "stgb-315c-3-2-negligent-both"
+          ],
+          "premises": [
+            "Die Fahrlässigkeitskombination des Abs. 3 ist verwirklicht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "316",
+      "xmlDocumentId": "BJNR001270871BJNE052903123",
+      "sha256": "14b03ba9baca9860ce024674b4672b73c2b90a786c24523ab9ad911cde88d1bf",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.316.1.1.drunk-driving",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer im Verkehr (§§ 315 bis 315e) ein Fahrzeug führt, obwohl er infolge des Genusses alkoholischer Getränke oder anderer berauschender Mittel nicht in der Lage ist, das Fahrzeug sicher zu führen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.Drive.drunkBase",
+            "GermanLegalLean.StGB.TrafficOffences.Drive.drunkIntentional",
+            "GermanLegalLean.StGB.TrafficOffences.Drive.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.drunk_driving_without_danger_is_only_paragraph_316",
+            "GermanLegalLean.StGB.TrafficOffences.Examples.danger_displaces_paragraph_316"
+          ],
+          "caseIds": [
+            "stgb-316-no-danger",
+            "stgb-316-private-ground"
+          ],
+          "premises": [
+            "Fahruntüchtigkeit infolge Rauschmittels ist festgestellt; ein Grenzwert ist Eingabe der Rechtsprechung."
+          ]
+        },
+        {
+          "id": "stgb.316.1.1.penalty-up-to-one-year",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu einem Jahr oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.drunkRange",
+            "GermanLegalLean.StGB.TrafficOffences.Drive.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.drunk_driving_without_danger_is_only_paragraph_316"
+          ],
+          "caseIds": [
+            "stgb-316-no-danger"
+          ],
+          "premises": [
+            "Der Tatbestand des Abs. 1 ist verwirklicht."
+          ]
+        },
+        {
+          "id": "stgb.316.1.1.subsidiary-to-315a-315c",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn die Tat nicht in § 315a oder § 315c mit Strafe bedroht ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.Drive.notDisplaced",
+            "GermanLegalLean.StGB.TrafficOffences.Drive.displaced",
+            "GermanLegalLean.StGB.TrafficOffences.Drive.endangerment",
+            "GermanLegalLean.StGB.TrafficOffences.Drive.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.drunk_driving_without_danger_is_only_paragraph_316",
+            "GermanLegalLean.StGB.TrafficOffences.Examples.danger_displaces_paragraph_316"
+          ],
+          "caseIds": [
+            "stgb-316-no-danger",
+            "stgb-315c-1-drunk-danger"
+          ],
+          "premises": [
+            "Ob § 315a oder § 315c verwirklicht ist, ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.316.2.1.negligent-drunk-driving",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach Absatz 1 wird auch bestraft, wer die Tat fahrlässig begeht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrafficOffences.Drive.drunkNegligent",
+            "GermanLegalLean.StGB.TrafficOffences.Drive.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrafficOffences.Examples.negligent_drunk_driving_needs_no_intent"
+          ],
+          "caseIds": [
+            "stgb-316-2-negligent"
+          ],
+          "premises": [
+            "Die Fahrlässigkeit ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "id": "hostage-taking",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.HostageTaking",
+  "limits": [
+    "Modelliert sind § 239a Abs. 1 bis 4 und § 239b Abs. 1 und 2 vollständig; kein Satz ist übersprungen.",
+    "Entführen, Bemächtigen, die Stabilisierung der Bemächtigungslage (Abgrenzung zum bloßen Nötigungsmittel im Zwei-Personen-Verhältnis), Erpressungs- und Nötigungsabsicht, Ausnutzen der geschaffenen Lage, minder schwerer Fall, Tod, leichtfertige Verursachung, Zurückgelangenlassen, Verzicht auf die Leistung und ernsthaftes Bemühen sind Eingaben; sie werden nicht hergeleitet. Erpressung (§ 253) und schwere Körperverletzung (§ 226) werden nicht geprüft.",
+    "Die Dauer der angedrohten Freiheitsentziehung wird in Tagen eingegeben; über eine Woche heißt mehr als sieben Tage. Versuch, Rücktritt, Konkurrenzen und das Verhältnis der Erpressungs- zur sonstigen Nötigungsabsicht (Spezialität) werden nicht modelliert; § 239a und § 239b können im Modell nebeneinander festgestellt sein.",
+    "Die Milderung nach Abs. 4 ist eine Kannvorschrift; das Modell zeigt nur den möglichen gemilderten Rahmen nach § 49 Abs. 1. Für den Todesfall wird die lebenslange Alternative (3 bis 15 Jahre) gemildert, die zeitige Alternative (nicht unter zehn Jahren) bleibt in der Rahmenangabe unberücksichtigt. Abs. 2 (minder schwerer Fall) und Abs. 3 werden als getrennte Folgen geprüft, ohne ihr Verhältnis zueinander zu entscheiden."
+  ],
+  "sections": [
+    {
+      "paragraph": "239a",
+      "xmlDocumentId": "BJNR001270871BJNE042304307",
+      "sha256": "85f59ca03d698302a811221711c77841cb78809212152794515004434c1a633e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.239a.1.1.kidnapping-for-extortion",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einen Menschen entführt oder sich eines Menschen bemächtigt, um die Sorge des Opfers um sein Wohl oder die Sorge eines Dritten um das Wohl des Opfers zu einer Erpressung (§ 253) auszunutzen, oder wer die von ihm durch eine solche Handlung geschaffene Lage eines Menschen zu einer solchen Erpressung ausnutzt, wird mit Freiheitsstrafe nicht unter fünf Jahren bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.HostageTaking.Hostage.extortion",
+            "GermanLegalLean.StGB.HostageTaking.Hostage.control",
+            "GermanLegalLean.StGB.HostageTaking.basicRange",
+            "GermanLegalLean.StGB.HostageTaking.Hostage.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.HostageTaking.Examples.two_person_seizure_needs_stable_control",
+            "GermanLegalLean.StGB.HostageTaking.Examples.extortion_intent_separates_239a_from_239b",
+            "GermanLegalLean.StGB.HostageTaking.Examples.ranges_and_mitigation"
+          ],
+          "caseIds": [
+            "stgb-239a-kidnapping",
+            "stgb-239a-two-person-stable",
+            "stgb-239a-two-person-mere-means",
+            "stgb-239a-exploit-situation",
+            "stgb-239b-coercion"
+          ],
+          "premises": [
+            "Vorsatz, Entführen oder Bemächtigen, Absicht, Drohung, Todesfolge und tätige Reue sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.239a.2.1.less-serious-case",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen ist die Strafe Freiheitsstrafe nicht unter einem Jahr.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.HostageTaking.Hostage.lessOf",
+            "GermanLegalLean.StGB.HostageTaking.lessRange",
+            "GermanLegalLean.StGB.HostageTaking.Hostage.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.HostageTaking.Examples.ranges_and_mitigation"
+          ],
+          "caseIds": [
+            "stgb-239a-less-severe",
+            "stgb-239a-kidnapping"
+          ],
+          "premises": [
+            "Vorsatz, Entführen oder Bemächtigen, Absicht, Drohung, Todesfolge und tätige Reue sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.239a.3.1.death-at-least-recklessly",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verursacht der Täter durch die Tat wenigstens leichtfertig den Tod des Opfers, so ist die Strafe lebenslange Freiheitsstrafe oder Freiheitsstrafe nicht unter zehn Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.HostageTaking.Hostage.deathOf",
+            "GermanLegalLean.StGB.HostageTaking.deathRange",
+            "GermanLegalLean.StGB.HostageTaking.Hostage.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.HostageTaking.Examples.death_needs_at_least_recklessness",
+            "GermanLegalLean.StGB.HostageTaking.Examples.ranges_and_mitigation"
+          ],
+          "caseIds": [
+            "stgb-239a-death-reckless",
+            "stgb-239a-death-not-reckless"
+          ],
+          "premises": [
+            "Vorsatz, Entführen oder Bemächtigen, Absicht, Drohung, Todesfolge und tätige Reue sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.239a.4.1.mitigation-on-release",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht kann die Strafe nach § 49 Abs. 1 mildern, wenn der Täter das Opfer unter Verzicht auf die erstrebte Leistung in dessen Lebenskreis zurückgelangen läßt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.HostageTaking.Hostage.releaseOf",
+            "GermanLegalLean.StGB.HostageTaking.Hostage.mitigated",
+            "GermanLegalLean.StGB.HostageTaking.Hostage.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.HostageTaking.Examples.release_needs_waiver_and_actor_or_serious_effort",
+            "GermanLegalLean.StGB.HostageTaking.Examples.ranges_and_mitigation"
+          ],
+          "caseIds": [
+            "stgb-239a-release-waiver",
+            "stgb-239a-release-no-waiver"
+          ],
+          "premises": [
+            "Vorsatz, Entführen oder Bemächtigen, Absicht, Drohung, Todesfolge und tätige Reue sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.239a.4.2.serious-effort-suffices",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Tritt dieser Erfolg ohne Zutun des Täters ein, so genügt sein ernsthaftes Bemühen, den Erfolg zu erreichen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.HostageTaking.Hostage.effortOf",
+            "GermanLegalLean.StGB.HostageTaking.Hostage.mitigated",
+            "GermanLegalLean.StGB.HostageTaking.Hostage.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.HostageTaking.Examples.release_needs_waiver_and_actor_or_serious_effort"
+          ],
+          "caseIds": [
+            "stgb-239a-effort-without-actor",
+            "stgb-239a-release-no-waiver"
+          ],
+          "premises": [
+            "Vorsatz, Entführen oder Bemächtigen, Absicht, Drohung, Todesfolge und tätige Reue sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "239b",
+      "xmlDocumentId": "BJNR001270871BJNE042404307",
+      "sha256": "f4302b5ced09fdb3ba9f698782a2425b9d6bf441d730f646ae4cdc3953f7447b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.239b.1.1.hostage-taking-for-coercion",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einen Menschen entführt oder sich eines Menschen bemächtigt, um ihn oder einen Dritten durch die Drohung mit dem Tod oder einer schweren Körperverletzung (§ 226) des Opfers oder mit dessen Freiheitsentziehung von über einer Woche Dauer zu einer Handlung, Duldung oder Unterlassung zu nötigen, oder wer die von ihm durch eine solche Handlung geschaffene Lage eines Menschen zu einer solchen Nötigung ausnutzt, wird mit Freiheitsstrafe nicht unter fünf Jahren bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.HostageTaking.Hostage.coercion",
+            "GermanLegalLean.StGB.HostageTaking.Hostage.threat",
+            "GermanLegalLean.StGB.HostageTaking.Hostage.control",
+            "GermanLegalLean.StGB.HostageTaking.basicRange",
+            "GermanLegalLean.StGB.HostageTaking.Hostage.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.HostageTaking.Examples.extortion_intent_separates_239a_from_239b",
+            "GermanLegalLean.StGB.HostageTaking.Examples.deprivation_threat_must_exceed_a_week"
+          ],
+          "caseIds": [
+            "stgb-239b-coercion",
+            "stgb-239b-deprivation-over-week",
+            "stgb-239b-deprivation-under-week",
+            "stgb-239a-two-person-mere-means"
+          ],
+          "premises": [
+            "Vorsatz, Entführen oder Bemächtigen, Absicht, Drohung, Todesfolge und tätige Reue sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.239b.2.1.sections-239a-2-to-4-apply",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 239a Abs. 2 bis 4 gilt entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.HostageTaking.Hostage.lessOf",
+            "GermanLegalLean.StGB.HostageTaking.Hostage.deathOf",
+            "GermanLegalLean.StGB.HostageTaking.Hostage.releaseOf",
+            "GermanLegalLean.StGB.HostageTaking.Hostage.effortOf",
+            "GermanLegalLean.StGB.HostageTaking.Hostage.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.HostageTaking.Examples.death_needs_at_least_recklessness",
+            "GermanLegalLean.StGB.HostageTaking.Examples.release_needs_waiver_and_actor_or_serious_effort",
+            "GermanLegalLean.StGB.HostageTaking.Examples.ranges_and_mitigation"
+          ],
+          "caseIds": [
+            "stgb-239b-less-severe",
+            "stgb-239b-death",
+            "stgb-239b-release",
+            "stgb-239b-effort",
+            "stgb-239b-coercion"
+          ],
+          "premises": [
+            "Vorsatz, Entführen oder Bemächtigen, Absicht, Drohung, Todesfolge und tätige Reue sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

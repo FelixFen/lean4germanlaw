@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "id": "commitment-orders",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.CommitmentOrders",
+  "limits": [
+    "Schuldunfähigkeit (§ 20) und verminderte Schuldfähigkeit (§ 21), die Erheblichkeit der Anlasstat und der erwarteten Taten, Gefährlichkeit, besondere Umstände, Hang, Ursachenzusammenhang, Verhältnismäßigkeit und Erfolgsaussicht sind festgestellte Wertungen des Gerichts; Schwellen werden nicht erfunden.",
+    "§ 64 ist als Sollvorschrift modelliert: die Anordnung gilt im Regelfall als gegeben, wenn Satz 1, Satz 2 und § 62 erfüllt sind; atypische Ausnahmen vom Regelfall sind nicht modelliert.",
+    "Der Hang (Substanzkonsumstörung mit dauernder und schwerwiegender Beeinträchtigung) ist als eine Eingabe zusammengefasst; die Dauer der Unterbringung (§ 67d) ist Gegenstand des Pakets measure-duration."
+  ],
+  "sections": [
+    {
+      "paragraph": "62",
+      "xmlDocumentId": "BJNR001270871BJNE014202307",
+      "sha256": "bf2710ff5d7386bade184588f7ffcc2e4e35eb4511e043818abeedf46e283e5f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.62.1.measure-not-disproportionate",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Maßregel der Besserung und Sicherung darf nicht angeordnet werden, wenn sie zur Bedeutung der vom Täter begangenen und zu erwartenden Taten sowie zu dem Grad der von ihm ausgehenden Gefahr außer Verhältnis steht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommitmentOrders.Commitment.proportionate",
+            "GermanLegalLean.StGB.CommitmentOrders.Commitment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommitmentOrders.Examples.disproportion_blocks_every_order"
+          ],
+          "caseIds": [
+            "stgb-63-significant",
+            "stgb-63-disproportionate",
+            "stgb-64-order",
+            "stgb-64-disproportionate"
+          ],
+          "premises": [
+            "Die Unverhältnismäßigkeit ist vom Gericht festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "63",
+      "xmlDocumentId": "BJNR001270871BJNE014303123",
+      "sha256": "4a6faa722b4a0f634f2b5ff7086d89f76075113d06107f7072f299f1d62fd0a1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.63.1.psychiatric-hospital-for-significant-acts",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so ordnet das Gericht die Unterbringung in einem psychiatrischen Krankenhaus an, wenn die Gesamtwürdigung des Täters und seiner Tat ergibt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommitmentOrders.Commitment.psychiatricOrder",
+            "GermanLegalLean.StGB.CommitmentOrders.Commitment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommitmentOrders.Examples.psychiatric_order_needs_danger_from_the_condition",
+            "GermanLegalLean.StGB.CommitmentOrders.Examples.disproportion_blocks_every_order"
+          ],
+          "caseIds": [
+            "stgb-63-significant",
+            "stgb-63-disproportionate",
+            "stgb-63-not-dangerous",
+            "stgb-63-minor-no-circumstances",
+            "stgb-63-minor-special"
+          ],
+          "premises": [
+            "Zustand, Erheblichkeit, Gefährlichkeit, Verhältnismäßigkeit und besondere Umstände sind vom Gericht festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.63.2.minor-act-needs-special-circumstances",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "so trifft das Gericht eine solche Anordnung nur, wenn besondere Umstände die Erwartung rechtfertigen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommitmentOrders.Commitment.psychiatricOrder",
+            "GermanLegalLean.StGB.CommitmentOrders.Commitment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommitmentOrders.Examples.minor_act_needs_special_circumstances"
+          ],
+          "caseIds": [
+            "stgb-63-significant",
+            "stgb-63-disproportionate",
+            "stgb-63-not-dangerous",
+            "stgb-63-minor-no-circumstances",
+            "stgb-63-minor-special"
+          ],
+          "premises": [
+            "Zustand, Erheblichkeit, Gefährlichkeit, Verhältnismäßigkeit und besondere Umstände sind vom Gericht festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "64",
+      "xmlDocumentId": "BJNR001270871BJNE014405360",
+      "sha256": "f4eca887ef0343f2cbb19ff246de1a47b1cb47dba0e79517cf06287baabb7322",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.64.1.addiction-treatment-for-habit-offences",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so soll das Gericht die Unterbringung in einer Entziehungsanstalt anordnen, wenn die Gefahr besteht, dass sie infolge ihres Hanges erhebliche rechtswidrige Taten begehen wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommitmentOrders.Commitment.addictionGrounds",
+            "GermanLegalLean.StGB.CommitmentOrders.Commitment.addictionOrder",
+            "GermanLegalLean.StGB.CommitmentOrders.Commitment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommitmentOrders.Examples.addiction_order_follows_the_cause_of_the_act",
+            "GermanLegalLean.StGB.CommitmentOrders.Examples.addiction_order_needs_habit_and_prospect"
+          ],
+          "caseIds": [
+            "stgb-64-order",
+            "stgb-64-no-habit",
+            "stgb-64-no-prospect",
+            "stgb-64-prospect-disputed",
+            "stgb-64-not-from-habit",
+            "stgb-64-disproportionate"
+          ],
+          "premises": [
+            "Hang, Ursachenzusammenhang, Gefahr, Verhältnismäßigkeit und Erfolgsaussicht sind vom Gericht festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.64.2.only-with-concrete-prospect-of-success",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Anordnung ergeht nur, wenn aufgrund tatsächlicher Anhaltspunkte zu erwarten ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CommitmentOrders.Commitment.addictionOrder",
+            "GermanLegalLean.StGB.CommitmentOrders.Commitment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CommitmentOrders.Examples.addiction_order_needs_habit_and_prospect"
+          ],
+          "caseIds": [
+            "stgb-64-order",
+            "stgb-64-no-habit",
+            "stgb-64-no-prospect",
+            "stgb-64-prospect-disputed",
+            "stgb-64-not-from-habit",
+            "stgb-64-disproportionate"
+          ],
+          "premises": [
+            "Hang, Ursachenzusammenhang, Gefahr, Verhältnismäßigkeit und Erfolgsaussicht sind vom Gericht festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

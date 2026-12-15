@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "id": "insurance-and-credit-fraud",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.InsuranceAndCreditFraud",
+  "limits": [
+    "Modelliert sind § 265 Abs. 1 und 2 sowie § 265b Abs. 1 (Einleitung, Nr. 1 Buchstabe a und b mit dem Vorteils- und Erheblichkeitsmerkmal, Nr. 2), Abs. 2 Satz 1 und 2 und Abs. 3 Nr. 1 und 2; kein Satz ist übersprungen. Die Rechtsfolge (Freiheitsstrafe bis zu drei Jahren oder Geldstrafe) wird als Strafrahmen im Befund ausgegeben.",
+    "Versicherung der Sache, Handlung, Absicht der Leistungserlangung, Strafbarkeit nach § 263 (Subsidiarität: ist sie festgestellt, entfällt § 265), Betriebs- und Unternehmensbegriff, Kreditart, Unrichtigkeit oder Unvollständigkeit der Unterlagen oder Angaben, schriftliche Form, Vorteil, Erheblichkeit, Mitteilungspflicht und Freiwilligkeit der tätigen Reue sind Eingaben; sie werden nicht hergeleitet. § 265 Abs. 2 ist als unmittelbares Ansetzen ohne vollendete Handlung geprüft; § 263 selbst wird nicht subsumiert.",
+    "Bei § 265b Abs. 1 Nr. 2 ist der Vorteil für den Kreditnehmer nicht Voraussetzung (nur Erheblichkeit); die Verschlechterung muss bei der Vorlage nicht mitgeteilt worden sein. Der Antrag auf Kredit eines Betriebs gegenüber einem Kreditgeber, der selbst Betrieb oder Unternehmen ist, wird als eine Eingabe je Merkmal geführt. Die Straflosigkeit nach Abs. 2 wird nur als Folge einer festgestellten Tat nach Abs. 1 ausgegeben; Konkurrenzen mit § 263 und die Strafzumessung werden nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "265",
+      "xmlDocumentId": "BJNR001270871BJNE045603307",
+      "sha256": "495cb0d9b8f4fbef39b565da28e31d6ebb469754d795125b463778c1eb5f85b7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.265.1.1.insurance-abuse",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine gegen Untergang, Beschädigung, Beeinträchtigung der Brauchbarkeit, Verlust oder Diebstahl versicherte Sache beschädigt, zerstört, in ihrer Brauchbarkeit beeinträchtigt, beiseite schafft oder einem anderen überläßt, um sich oder einem Dritten Leistungen aus der Versicherung zu verschaffen, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft, wenn die Tat nicht in § 263 mit Strafe bedroht ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Claim.abs1",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Claim.core",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Claim.findings",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.range"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Examples.insurance_needs_insured_thing_and_purpose",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Examples.fraud_displaces_insurance_abuse",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Examples.attempt_needs_no_completed_act"
+          ],
+          "caseIds": [
+            "stgb-265-arson-insured-car",
+            "stgb-265-not-insured",
+            "stgb-265-no-purpose",
+            "stgb-265-fraud-also-punishable"
+          ],
+          "premises": [
+            "Vorsatz, Versicherung der Sache, Handlung, Absicht der Leistungserlangung und die Strafbarkeit nach § 263 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265.2.1.attempt",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Claim.abs2",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Claim.core",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Examples.attempt_needs_no_completed_act",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Examples.fraud_displaces_insurance_abuse"
+          ],
+          "caseIds": [
+            "stgb-265-attempt",
+            "stgb-265-arson-insured-car",
+            "stgb-265-fraud-also-punishable"
+          ],
+          "premises": [
+            "Vorsatz, Versicherung der Sache, Handlung, Absicht der Leistungserlangung und die Strafbarkeit nach § 263 sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "265b",
+      "xmlDocumentId": "BJNR001270871BJNE045802307",
+      "sha256": "1748f91385b8aca88c903d2664b00134be7705ac115b6bbca0776ebe70cec043",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.265b.1.1.credit-application",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einem Betrieb oder Unternehmen im Zusammenhang mit einem Antrag auf Gewährung, Belassung oder Veränderung der Bedingungen eines Kredits für einen Betrieb oder ein Unternehmen oder einen vorgetäuschten Betrieb oder ein vorgetäuschtes Unternehmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.frame",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.findings",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.range",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.offence"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Examples.credit_fraud_needs_business_credit_and_advantage"
+          ],
+          "caseIds": [
+            "stgb-265b-false-balance-sheet",
+            "stgb-265b-false-written-statement",
+            "stgb-265b-oral-only",
+            "stgb-265b-concealed-worsening",
+            "stgb-265b-private-loan",
+            "stgb-265b-no-advantage"
+          ],
+          "premises": [
+            "Vorsatz, Antrag, Betriebs- und Kreditbegriff, Unrichtigkeit der Angaben, Vorteil, Erheblichkeit und tätige Reue sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265b.1.1.1.a.false-documents",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "buchstabe": "a",
+          "excerpt": "unrichtige oder unvollständige Unterlagen, namentlich Bilanzen, Gewinn- und Verlustrechnungen, Vermögensübersichten oder Gutachten vorlegt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.documents",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.frame",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.advantage",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.findings",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.range"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Examples.credit_fraud_needs_business_credit_and_advantage"
+          ],
+          "caseIds": [
+            "stgb-265b-false-balance-sheet",
+            "stgb-265b-oral-only",
+            "stgb-265b-no-advantage"
+          ],
+          "premises": [
+            "Vorsatz, Antrag, Betriebs- und Kreditbegriff, Unrichtigkeit der Angaben, Vorteil, Erheblichkeit und tätige Reue sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265b.1.1.1.b.false-written-statements",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "buchstabe": "b",
+          "excerpt": "schriftlich unrichtige oder unvollständige Angaben macht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.written",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.frame",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.advantage",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.findings",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.range"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Examples.written_form_and_omission_differ"
+          ],
+          "caseIds": [
+            "stgb-265b-false-written-statement",
+            "stgb-265b-oral-only"
+          ],
+          "premises": [
+            "Vorsatz, Antrag, Betriebs- und Kreditbegriff, Unrichtigkeit der Angaben, Vorteil, Erheblichkeit und tätige Reue sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265b.1.1.1.advantage-and-relevance",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die für den Kreditnehmer vorteilhaft und für die Entscheidung über einen solchen Antrag erheblich sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.advantage",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.documents",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.written",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Examples.credit_fraud_needs_business_credit_and_advantage"
+          ],
+          "caseIds": [
+            "stgb-265b-false-balance-sheet",
+            "stgb-265b-false-written-statement",
+            "stgb-265b-no-advantage"
+          ],
+          "premises": [
+            "Vorsatz, Antrag, Betriebs- und Kreditbegriff, Unrichtigkeit der Angaben, Vorteil, Erheblichkeit und tätige Reue sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265b.1.1.2.unreported-deterioration",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "solche Verschlechterungen der in den Unterlagen oder Angaben dargestellten wirtschaftlichen Verhältnisse bei der Vorlage nicht mitteilt, die für die Entscheidung über einen solchen Antrag erheblich sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.omission",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.frame",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.findings",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.range"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Examples.written_form_and_omission_differ"
+          ],
+          "caseIds": [
+            "stgb-265b-concealed-worsening",
+            "stgb-265b-oral-only"
+          ],
+          "premises": [
+            "Vorsatz, Antrag, Betriebs- und Kreditbegriff, Unrichtigkeit der Angaben, Vorteil, Erheblichkeit und tätige Reue sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265b.2.1.prevented-performance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach Absatz 1 wird nicht bestraft, wer freiwillig verhindert, daß der Kreditgeber auf Grund der Tat die beantragte Leistung erbringt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.repentance",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.offence",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Examples.repentance_needs_the_offence"
+          ],
+          "caseIds": [
+            "stgb-265b-repentance-prevented",
+            "stgb-265b-no-repentance",
+            "stgb-265b-oral-only"
+          ],
+          "premises": [
+            "Vorsatz, Antrag, Betriebs- und Kreditbegriff, Unrichtigkeit der Angaben, Vorteil, Erheblichkeit und tätige Reue sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265b.2.2.serious-effort",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wird die Leistung ohne Zutun des Täters nicht erbracht, so wird er straflos, wenn er sich freiwillig und ernsthaft bemüht, das Erbringen der Leistung zu verhindern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.repentanceTry",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.offence",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Examples.repentance_needs_the_offence"
+          ],
+          "caseIds": [
+            "stgb-265b-repentance-effort",
+            "stgb-265b-no-repentance"
+          ],
+          "premises": [
+            "Vorsatz, Antrag, Betriebs- und Kreditbegriff, Unrichtigkeit der Angaben, Vorteil, Erheblichkeit und tätige Reue sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265b.3.1.1.business-definition",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Betriebe und Unternehmen unabhängig von ihrem Gegenstand solche, die nach Art und Umfang einen in kaufmännischer Weise eingerichteten Geschäftsbetrieb erfordern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.frame",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Examples.credit_fraud_needs_business_credit_and_advantage"
+          ],
+          "caseIds": [
+            "stgb-265b-false-balance-sheet",
+            "stgb-265b-private-loan"
+          ],
+          "premises": [
+            "Vorsatz, Antrag, Betriebs- und Kreditbegriff, Unrichtigkeit der Angaben, Vorteil, Erheblichkeit und tätige Reue sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265b.3.1.2.credit-definition",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Kredite Gelddarlehen aller Art, Akzeptkredite, der entgeltliche Erwerb und die Stundung von Geldforderungen, die Diskontierung von Wechseln und Schecks und die Übernahme von Bürgschaften, Garantien und sonstigen Gewährleistungen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.frame",
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Loan.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InsuranceAndCreditFraud.Examples.credit_fraud_needs_business_credit_and_advantage"
+          ],
+          "caseIds": [
+            "stgb-265b-false-balance-sheet",
+            "stgb-265b-concealed-worsening"
+          ],
+          "premises": [
+            "Vorsatz, Antrag, Betriebs- und Kreditbegriff, Unrichtigkeit der Angaben, Vorteil, Erheblichkeit und tätige Reue sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

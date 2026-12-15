@@ -1,0 +1,1408 @@
+{
+  "schemaVersion": 1,
+  "id": "life-and-religion",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.LifeAndReligion",
+  "limits": [
+    "Modelliert sind §§ 166, 167, 167a, 168, 218, 218a, 218b, 218c, 219 und 219b StGB. Nicht modelliert ist § 217 (geschäftsmäßige Förderung der Selbsttötung): Das Bundesverfassungsgericht hat die Vorschrift mit Urteil vom 26.02.2020 (2 BvR 2347/15 u. a.) für nichtig erklärt; sie bleibt daher einer eigenen Entscheidung vorbehalten. §§ 214, 215, 219a, 219c, 219d, 220 und 220a sind weggefallen. Vollständig erfasst (inventoryComplete) sind alle Paragraphen außer § 219; dort ist nur Absatz 2 (Beratungsstelle, Bescheinigung, Ausschluss des abbrechenden Arztes) modelliert, die Zweckbestimmung des Absatzes 1 steht als Auslegungsprogramm ohne Tatbestandsfolge und trägt keinen Befund.",
+    "Vorsatz, Absicht, Wissentlichkeit, Öffentlichkeit, Eignung zur Störung des öffentlichen Friedens, Beschimpfung, Störung, grobe Weise, beschimpfender Unfug, Befugnis, Gewahrsam, Beratung, Bescheinigung, Einwilligung, Indikation, Schwangerschaftsdauer, ärztliche Feststellung und Täterstellung sind Eingaben (`Evidence`) mit Voreinstellung unbekannt und werden nicht hergeleitet; eine unbekannte oder bestrittene Tatsache stellt keinen Befund fest. Die Schwangerschaftsdauer ist als Wochenzahl seit der Empfängnis eingegeben (`weeks`); fehlt sie, bleiben die Wochenfristen offen. Unbefugtheit (§ 168 Abs. 1) ist als Fehlen der Befugnis modelliert: Der Befund verlangt festgestellt `nein` bei der Befugnis.",
+    "§§ 166 und 167: Die Eignung zur Störung des öffentlichen Friedens ist Tatbestandsmerkmal und Eingabe; ohne festgestelltes `ja` entsteht kein Befund. Öffentlich oder Verbreiten eines Inhalts genügt jeweils alternativ. § 167 Abs. 2 ist als Gleichstellung der Feiern einer Weltanschauungsvereinigung mit dem Gottesdienst gelesen und auf beide Nummern erstreckt; der Befund nach Abs. 2 stellt die Gleichstellungsfälle fest, der Strafrahmen (bis zu drei Jahre oder Geldstrafe) ist als `Mitigation.Range` ausgegeben. § 167a verlangt absichtliches oder wissentliches Stören.",
+    "§ 168: Die Wegnahme verlangt die Unbefugtheit (festgestellt keine Befugnis); beschimpfender Unfug an Leichen, Leibesfrüchten oder Asche und die Beschädigung oder der Unfug an Totenstätten brauchen sie nicht. Der Versuch (Abs. 3) ist als unmittelbares Ansetzen zu einer Tat nach Abs. 1 oder 2 ohne festgestellte Vollendung modelliert; ist die Vollendung offen, entsteht kein Versuchsbefund.",
+    "§ 218: Der Befund des Abs. 1 verlangt, dass weder der Tatbestandsausschluss nach § 218a Abs. 1, noch die Rechtfertigung nach § 218a Abs. 2 oder 3, noch die Straflosigkeit der Schwangeren nach § 218a Abs. 4 Satz 1 festgestellt ist (festgestellt `nein` bei mindestens einer Voraussetzung jeder dieser Vorschriften). Abs. 3 (Strafrahmen bis zu einem Jahr) ist für die Schwangere modelliert, Abs. 1 für alle anderen Täter. Der besonders schwere Fall (Abs. 2) ist für die Schwangere nicht vorgesehen, weil Abs. 3 die Tat der Schwangeren abschließend regelt (Auslegung). Die Regelbeispiele (gegen den Willen der Schwangeren; leichtfertige Gefahr des Todes oder einer schweren Gesundheitsschädigung) begründen die Regelwirkung, die entfällt, wenn ausnahmsweise kein besonders schwerer Fall vorliegt (Eingabe `atypical`); sonstige besonders schwere Fälle sind über die Eingabe `heavyOther` abgedeckt. Der Versuch (Abs. 4) ist für Dritte strafbar, für die Schwangere straflos; er verlangt ein festgestelltes Fehlen der Vollendung und der Ausschluss- oder Rechtfertigungsgründe nach § 218a Abs. 1 bis 3. Abs. 1 Satz 2 ist als eigener Befund über die Eingabe `beforeNidation` modelliert.",
+    "§ 218a: Abs. 1 verlangt Verlangen, Bescheinigung nach § 219 Abs. 2 Satz 2 über eine mindestens drei Tage zurückliegende Beratung, Arzt und höchstens zwölf Wochen. Die Bescheinigung ist über § 219 Abs. 2 (anerkannte Stelle, Datum und Name, nicht der abbrechende Arzt) modelliert; Beratung und Bescheinigung sind Eingaben. Abs. 3 ist als eigener Rechtfertigungsfall neben Abs. 2 gelesen, nicht als Fiktion innerhalb von Abs. 2. Abs. 4 Satz 2 ist eine Kann-Vorschrift; der Befund prüft nur die Voraussetzungen (Tat der Schwangeren, die nicht nach Satz 1 straflos ist, und besondere Bedrängnis), nicht das Ermessen. Die Vorschriften des Schwangerschaftskonfliktgesetzes werden nicht geprüft.",
+    "§ 218b Abs. 1 Satz 1 stellt einen Abbruch in den Fällen des § 218a Abs. 2 oder 3 ohne schriftliche Feststellung eines anderen Arztes fest, wenn die Tat nicht nach § 218 strafbar ist (abgeleitet aus dem Befund nach § 218). Satz 2 (unrichtige Feststellung) verlangt als Eingabe, dass die Tat nicht in § 218 mit Strafe bedroht ist (etwa als Teilnahme); die Teilnahme ist nicht gesondert modelliert. Satz 3 und § 218c Abs. 2 stellen die Straflosigkeit der Schwangeren fest. § 218b Abs. 2 Satz 1 ist als Verbot für einen Arzt mit Untersagung und rechtskräftiger Verurteilung, Satz 2 als Kann-Vorschrift (nur Voraussetzungen) gelesen. § 218c Abs. 1 Nr. 3 und 4 bestimmen die Fälle des § 218a Abs. 1 über Verlangen, Arzt und zwölf Wochen (ohne Bescheinigung), damit die Pflichtverletzung nicht an der fehlenden Beratungsbescheinigung scheitert; § 218c verlangt ebenfalls, dass die Tat nicht nach § 218 strafbar ist.",
+    "§ 219b: Die Absicht, rechtswidrige Taten nach § 218 zu fördern, die Eignung der Mittel und das Inverkehrbringen sind Eingaben. Die Straflosigkeit der Teilnahme der Frau (Abs. 2) ist als Ausnahme vom Strafbarkeitsbefund modelliert; die Einziehung (Abs. 3) ist eine Kann-Vorschrift, der Befund prüft nur Tat und Tatbezug. Das Ermessen der Gerichte und die Wirkungen des § 218a für die Rechtswidrigkeit der geförderten Taten sind nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "166",
+      "xmlDocumentId": "BJNR001270871BJNE032303360",
+      "sha256": "063a98ac6c94da08341e3bd3b6468474329e75a7911a3bda2cad6812bbd1d2f4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.166.1.1.reviling-the-creed-of-others-in-a-peace-disturbing-way",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "den Inhalt des religiösen oder weltanschaulichen Bekenntnisses anderer in einer Weise beschimpft, die geeignet ist, den öffentlichen Frieden zu stören",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.abs1_166",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.public166",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.fit166",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.religion_insults_need_publicity_and_fitness_for_the_peace_and_disturbance_needs_purpose_and_gross_manner"
+          ],
+          "caseIds": [
+            "stgb-166-creed",
+            "stgb-166-spread",
+            "stgb-166-not-peace",
+            "stgb-166-private"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.166.1.1.punishment-for-reviling-creeds",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.abs1_166",
+            "GermanLegalLean.StGB.LifeAndReligion.threeYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.religion_insults_need_publicity_and_fitness_for_the_peace_and_disturbance_needs_purpose_and_gross_manner"
+          ],
+          "caseIds": [
+            "stgb-166-creed",
+            "stgb-166-spread",
+            "stgb-166-not-peace",
+            "stgb-166-private"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.166.2.1.reviling-a-church-or-community-in-a-peace-disturbing-way",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer öffentlich oder durch Verbreiten eines Inhalts (§ 11 Absatz 3) eine im Inland bestehende Kirche oder andere Religionsgesellschaft oder Weltanschauungsvereinigung, ihre Einrichtungen oder Gebräuche in einer Weise beschimpft, die geeignet ist, den öffentlichen Frieden zu stören",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.abs2_166",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.public166",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.fit166",
+            "GermanLegalLean.StGB.LifeAndReligion.threeYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.religion_insults_need_publicity_and_fitness_for_the_peace_and_disturbance_needs_purpose_and_gross_manner"
+          ],
+          "caseIds": [
+            "stgb-166-church",
+            "stgb-166-creed",
+            "stgb-166-not-peace"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "167",
+      "xmlDocumentId": "BJNR001270871BJNE032402307",
+      "sha256": "1aed6d7831283a577e4f2298fecc69a128a312fc4bf5f866629f3dc0382728fb",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.167.1.1.1.grossly-disturbing-a-religious-service",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "den Gottesdienst oder eine gottesdienstliche Handlung einer im Inland bestehenden Kirche oder anderen Religionsgesellschaft absichtlich und in grober Weise stört",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.n1_167",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.service167"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.religion_insults_need_publicity_and_fitness_for_the_peace_and_disturbance_needs_purpose_and_gross_manner"
+          ],
+          "caseIds": [
+            "stgb-167-service",
+            "stgb-167-not-gross",
+            "stgb-167-no-purpose"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.167.1.1.2.insulting-mischief-at-a-place-of-worship",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "an einem Ort, der dem Gottesdienst einer solchen Religionsgesellschaft gewidmet ist, beschimpfenden Unfug verübt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.n2_167",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.place167",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.religion_insults_need_publicity_and_fitness_for_the_peace_and_disturbance_needs_purpose_and_gross_manner"
+          ],
+          "caseIds": [
+            "stgb-167-mischief",
+            "stgb-167-service",
+            "stgb-167-not-gross"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.167.1.1.punishment-for-disturbing-religious-practice",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.abs1_167",
+            "GermanLegalLean.StGB.LifeAndReligion.threeYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.religion_insults_need_publicity_and_fitness_for_the_peace_and_disturbance_needs_purpose_and_gross_manner"
+          ],
+          "caseIds": [
+            "stgb-167-service",
+            "stgb-167-mischief",
+            "stgb-167-not-gross",
+            "stgb-167-no-purpose"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.167.2.1.worldview-celebrations-equal-to-worship",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Dem Gottesdienst stehen entsprechende Feiern einer im Inland bestehenden Weltanschauungsvereinigung gleich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.abs2_167",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.n1w_167",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.n2w_167"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.religion_insults_need_publicity_and_fitness_for_the_peace_and_disturbance_needs_purpose_and_gross_manner"
+          ],
+          "caseIds": [
+            "stgb-167-worldview",
+            "stgb-167-mischief-worldview",
+            "stgb-167-service",
+            "stgb-167-not-gross"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "167a",
+      "xmlDocumentId": "BJNR001270871BJNE032502307",
+      "sha256": "3715e1db56c433e135c2e7966e7e96f59cd1104409a9836bfdc72c24b00670c2",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.167a.1.disturbing-a-funeral-ceremony",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine Bestattungsfeier absichtlich oder wissentlich stört",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.act167a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.religion_insults_need_publicity_and_fitness_for_the_peace_and_disturbance_needs_purpose_and_gross_manner"
+          ],
+          "caseIds": [
+            "stgb-167a-funeral",
+            "stgb-167a-purpose",
+            "stgb-167a-neither",
+            "stgb-167a-no-funeral"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.167a.1.punishment-for-disturbing-a-funeral-ceremony",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.act167a",
+            "GermanLegalLean.StGB.LifeAndReligion.threeYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.religion_insults_need_publicity_and_fitness_for_the_peace_and_disturbance_needs_purpose_and_gross_manner"
+          ],
+          "caseIds": [
+            "stgb-167a-funeral",
+            "stgb-167a-purpose",
+            "stgb-167a-neither",
+            "stgb-167a-no-funeral"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "168",
+      "xmlDocumentId": "BJNR001270871BJNE032604307",
+      "sha256": "455ca011e45a8c1fa9796f2579e94eedc7efb10f1040085842262dbe08c7b511",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.168.1.1.removing-remains-from-the-custody-of-the-person-entitled",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "unbefugt aus dem Gewahrsam des Berechtigten den Körper oder Teile des Körpers eines verstorbenen Menschen, eine tote Leibesfrucht, Teile einer solchen oder die Asche eines verstorbenen Menschen wegnimmt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.take168",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.object168",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.unb",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.remains_offences_need_unauthorised_removal_or_mischief_and_the_attempt_needs_a_start_without_completion"
+          ],
+          "caseIds": [
+            "stgb-168-removal",
+            "stgb-168-authorised",
+            "stgb-168-no-taking"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.168.1.1.insulting-mischief-with-remains",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wer daran beschimpfenden Unfug verübt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.mischiefObj168",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.object168",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.remains_offences_need_unauthorised_removal_or_mischief_and_the_attempt_needs_a_start_without_completion"
+          ],
+          "caseIds": [
+            "stgb-168-mischief",
+            "stgb-168-removal",
+            "stgb-168-authorised"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.168.1.1.punishment-for-disturbing-the-peace-of-the-dead",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.abs1_168",
+            "GermanLegalLean.StGB.LifeAndReligion.threeYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.remains_offences_need_unauthorised_removal_or_mischief_and_the_attempt_needs_a_start_without_completion"
+          ],
+          "caseIds": [
+            "stgb-168-removal",
+            "stgb-168-mischief",
+            "stgb-168-authorised",
+            "stgb-168-no-taking"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.168.2.1.destroying-or-damaging-a-burial-or-memorial-site",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wer eine Aufbahrungsstätte, Beisetzungsstätte oder öffentliche Totengedenkstätte zerstört oder beschädigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.damage168",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.site168",
+            "GermanLegalLean.StGB.LifeAndReligion.threeYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.remains_offences_need_unauthorised_removal_or_mischief_and_the_attempt_needs_a_start_without_completion"
+          ],
+          "caseIds": [
+            "stgb-168-grave",
+            "stgb-168-removal",
+            "stgb-168-authorised"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.168.2.1.insulting-mischief-at-such-a-site",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wer dort beschimpfenden Unfug verübt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.mischiefSite168",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.site168",
+            "GermanLegalLean.StGB.LifeAndReligion.threeYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.remains_offences_need_unauthorised_removal_or_mischief_and_the_attempt_needs_a_start_without_completion"
+          ],
+          "caseIds": [
+            "stgb-168-grave-mischief",
+            "stgb-168-removal",
+            "stgb-168-authorised"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.168.3.1.attempt-punishable",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.attempt168"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.remains_offences_need_unauthorised_removal_or_mischief_and_the_attempt_needs_a_start_without_completion"
+          ],
+          "caseIds": [
+            "stgb-168-attempt",
+            "stgb-168-removal",
+            "stgb-168-authorised"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "218",
+      "xmlDocumentId": "BJNR001270871BJNE039004307",
+      "sha256": "edeec035e901a5db811c8f807e5dc32beed69aebd483673e6c70fab60e30e4b6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.218.1.1.terminating-a-pregnancy",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine Schwangerschaft abbricht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.tat218",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.termination_is_punishable_unless_before_nidation_justified_or_excluded_and_the_range_follows_the_actor"
+          ],
+          "caseIds": [
+            "stgb-218-third-party",
+            "stgb-218-against-will",
+            "stgb-218-atypical",
+            "stgb-218-nidation",
+            "stgb-218-no-intent"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218.1.1.punishment-for-terminating-a-pregnancy",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.third218",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.punish218",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.excl1_218a",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.justified218a",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.exempt218a4",
+            "GermanLegalLean.StGB.LifeAndReligion.threeYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.termination_is_punishable_unless_before_nidation_justified_or_excluded_and_the_range_follows_the_actor"
+          ],
+          "caseIds": [
+            "stgb-218-third-party",
+            "stgb-218-against-will",
+            "stgb-218-atypical",
+            "stgb-218-nidation",
+            "stgb-218-no-intent"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218.1.2.effect-before-nidation-is-no-termination",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Handlungen, deren Wirkung vor Abschluß der Einnistung des befruchteten Eies in der Gebärmutter eintritt, gelten nicht als Schwangerschaftsabbruch im Sinne dieses Gesetzes.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.nidation218",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.tat218"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.termination_is_punishable_unless_before_nidation_justified_or_excluded_and_the_range_follows_the_actor"
+          ],
+          "caseIds": [
+            "stgb-218-nidation",
+            "stgb-218-third-party",
+            "stgb-218-no-intent"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218.2.1.punishment-in-especially-serious-cases",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen ist die Strafe Freiheitsstrafe von sechs Monaten bis zu fünf Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.heavy218",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.third218",
+            "GermanLegalLean.StGB.LifeAndReligion.heavyRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.termination_is_punishable_unless_before_nidation_justified_or_excluded_and_the_range_follows_the_actor"
+          ],
+          "caseIds": [
+            "stgb-218-against-will",
+            "stgb-218-reckless",
+            "stgb-218-other-heavy",
+            "stgb-218-third-party",
+            "stgb-218-nidation"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218.2.2.regular-examples-of-an-especially-serious-case",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein besonders schwerer Fall liegt in der Regel vor, wenn der Täter",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.nr1_218",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.nr2_218",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.heavy218"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.termination_is_punishable_unless_before_nidation_justified_or_excluded_and_the_range_follows_the_actor"
+          ],
+          "caseIds": [
+            "stgb-218-against-will",
+            "stgb-218-atypical",
+            "stgb-218-reckless",
+            "stgb-218-third-party",
+            "stgb-218-nidation"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218.2.2.1.against-the-will-of-the-pregnant-woman",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "gegen den Willen der Schwangeren handelt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.nr1_218",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.punish218"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.termination_is_punishable_unless_before_nidation_justified_or_excluded_and_the_range_follows_the_actor"
+          ],
+          "caseIds": [
+            "stgb-218-against-will",
+            "stgb-218-atypical",
+            "stgb-218-third-party",
+            "stgb-218-nidation"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218.2.2.2.recklessly-endangering-the-pregnant-woman",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "leichtfertig die Gefahr des Todes oder einer schweren Gesundheitsschädigung der Schwangeren verursacht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.nr2_218",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.punish218"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.termination_is_punishable_unless_before_nidation_justified_or_excluded_and_the_range_follows_the_actor"
+          ],
+          "caseIds": [
+            "stgb-218-reckless",
+            "stgb-218-third-party",
+            "stgb-218-nidation"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218.3.1.lighter-punishment-where-the-pregnant-woman-acts",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Begeht die Schwangere die Tat, so ist die Strafe Freiheitsstrafe bis zu einem Jahr oder Geldstrafe.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.pregnantPunished218",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.preg218",
+            "GermanLegalLean.StGB.LifeAndReligion.oneYear"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.termination_is_punishable_unless_before_nidation_justified_or_excluded_and_the_range_follows_the_actor"
+          ],
+          "caseIds": [
+            "stgb-218-pregnant",
+            "stgb-218-pregnant-attempt",
+            "stgb-218-third-party",
+            "stgb-218-nidation"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218.4.1.attempt-punishable",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.attemptThird218",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.attempt218"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.termination_is_punishable_unless_before_nidation_justified_or_excluded_and_the_range_follows_the_actor"
+          ],
+          "caseIds": [
+            "stgb-218-attempt",
+            "stgb-218-third-party",
+            "stgb-218-nidation"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218.4.2.pregnant-woman-not-punished-for-attempt",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Schwangere wird nicht wegen Versuchs bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.attemptPregnant218",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.attempt218"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.termination_is_punishable_unless_before_nidation_justified_or_excluded_and_the_range_follows_the_actor"
+          ],
+          "caseIds": [
+            "stgb-218-pregnant-attempt",
+            "stgb-218-third-party",
+            "stgb-218-nidation"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "218a",
+      "xmlDocumentId": "BJNR001270871BJNE039105123",
+      "sha256": "c794a0e2b64240662c06bab226dd660e3cafb5d55f9a5a3a0ea14be88a1ffcc4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.218a.1.1.termination-within-twelve-weeks-after-counselling",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Tatbestand des § 218 ist nicht verwirklicht, wenn",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.excl1_218a",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.n1_218a",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.n2_218a",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.n3_218a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.exclusion_and_indications_need_all_their_conditions_and_the_certificate_needs_a_recognised_centre"
+          ],
+          "caseIds": [
+            "stgb-218a-counselled",
+            "stgb-218a-wait",
+            "stgb-218a-late",
+            "stgb-218a-no-wait"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218a.1.1.1.requested-and-counselling-certificate-three-days-before",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Schwangere den Schwangerschaftsabbruch verlangt und dem Arzt durch eine Bescheinigung nach § 219 Abs. 2 Satz 2 nachgewiesen hat, daß sie sich mindestens drei Tage vor dem Eingriff hat beraten lassen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.n1_218a",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.cert219"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.exclusion_and_indications_need_all_their_conditions_and_the_certificate_needs_a_recognised_centre"
+          ],
+          "caseIds": [
+            "stgb-218a-counselled",
+            "stgb-218a-late",
+            "stgb-218a-wait",
+            "stgb-218a-no-wait",
+            "stgb-218a-doctor-counsellor"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218a.1.1.2.performed-by-a-doctor",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der Schwangerschaftsabbruch von einem Arzt vorgenommen wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.n2_218a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.exclusion_and_indications_need_all_their_conditions_and_the_certificate_needs_a_recognised_centre"
+          ],
+          "caseIds": [
+            "stgb-218a-counselled",
+            "stgb-218a-late",
+            "stgb-218a-no-wait",
+            "stgb-218a-distress"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218a.1.1.3.not-more-than-twelve-weeks-since-conception",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "seit der Empfängnis nicht mehr als zwölf Wochen vergangen sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.n3_218a",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.within"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.exclusion_and_indications_need_all_their_conditions_and_the_certificate_needs_a_recognised_centre"
+          ],
+          "caseIds": [
+            "stgb-218a-counselled",
+            "stgb-218a-no-wait",
+            "stgb-218a-wait",
+            "stgb-218a-late",
+            "stgb-218a-crime-late"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218a.2.1.medical-indication-is-not-unlawful",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der mit Einwilligung der Schwangeren von einem Arzt vorgenommene Schwangerschaftsabbruch ist nicht rechtswidrig, wenn der Abbruch der Schwangerschaft unter Berücksichtigung der gegenwärtigen und zukünftigen Lebensverhältnisse der Schwangeren nach ärztlicher Erkenntnis angezeigt ist, um eine Gefahr für das Leben oder die Gefahr einer schwerwiegenden Beeinträchtigung des körperlichen oder seelischen Gesundheitszustandes der Schwangeren abzuwenden, und die Gefahr nicht auf eine andere für sie zumutbare Weise abgewendet werden kann",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.abs2_218a",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.justified218a",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.n2_218a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.exclusion_and_indications_need_all_their_conditions_and_the_certificate_needs_a_recognised_centre"
+          ],
+          "caseIds": [
+            "stgb-218a-medical",
+            "stgb-218a-counselled",
+            "stgb-218a-late"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218a.3.1.indication-after-a-sexual-offence",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Voraussetzungen des Absatzes 2 gelten bei einem Schwangerschaftsabbruch, der mit Einwilligung der Schwangeren von einem Arzt vorgenommen wird, auch als erfüllt, wenn nach ärztlicher Erkenntnis an der Schwangeren eine rechtswidrige Tat nach den §§ 176 bis 178 des Strafgesetzbuches begangen worden ist, dringende Gründe für die Annahme sprechen, daß die Schwangerschaft auf der Tat beruht, und seit der Empfängnis nicht mehr als zwölf Wochen vergangen sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.abs3_218a",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.justified218a",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.n3_218a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.exclusion_and_indications_need_all_their_conditions_and_the_certificate_needs_a_recognised_centre"
+          ],
+          "caseIds": [
+            "stgb-218a-crime",
+            "stgb-218a-counselled",
+            "stgb-218a-late"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218a.4.1.pregnant-woman-not-punishable-after-counselling-within-22-weeks",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Schwangere ist nicht nach § 218 strafbar, wenn der Schwangerschaftsabbruch nach Beratung (§ 219) von einem Arzt vorgenommen worden ist und seit der Empfängnis nicht mehr als zweiundzwanzig Wochen verstrichen sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.exempt218a4",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.cert219",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.within"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.exclusion_and_indications_need_all_their_conditions_and_the_certificate_needs_a_recognised_centre"
+          ],
+          "caseIds": [
+            "stgb-218a-pregnant",
+            "stgb-218a-counselled",
+            "stgb-218a-late"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218a.4.2.court-may-waive-punishment-in-special-distress",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Gericht kann von Strafe nach § 218 absehen, wenn die Schwangere sich zur Zeit des Eingriffs in besonderer Bedrängnis befunden hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.waive218a",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.pregnantPunished218"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.exclusion_and_indications_need_all_their_conditions_and_the_certificate_needs_a_recognised_centre"
+          ],
+          "caseIds": [
+            "stgb-218a-distress",
+            "stgb-218a-counselled",
+            "stgb-218a-late"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "218b",
+      "xmlDocumentId": "BJNR001270871BJNE039205116",
+      "sha256": "938f4ecb77475be9980964db26ad535de56f725fbbb275b37827c350fb6cb33d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.218b.1.1.terminating-without-a-written-finding-of-another-doctor",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in den Fällen des § 218a Abs. 2 oder 3 eine Schwangerschaft abbricht, ohne daß ihm die schriftliche Feststellung eines Arztes, der nicht selbst den Schwangerschaftsabbruch vornimmt, darüber vorgelegen hat, ob die Voraussetzungen des § 218a Abs. 2 oder 3 gegeben sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.abs1a_218b",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.noFinding218b",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.findings_duties_and_circulation_need_their_own_elements_and_the_woman_stays_unpunished"
+          ],
+          "caseIds": [
+            "stgb-218b-no-finding",
+            "stgb-218b-pregnant",
+            "stgb-218b-with-finding",
+            "stgb-218b-false-finding"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218b.1.1.punishment-for-terminating-without-a-finding",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu einem Jahr oder mit Geldstrafe bestraft, wenn die Tat nicht in § 218 mit Strafe bedroht ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.punish1a_218b",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.abs1a_218b",
+            "GermanLegalLean.StGB.LifeAndReligion.oneYear"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.findings_duties_and_circulation_need_their_own_elements_and_the_woman_stays_unpunished"
+          ],
+          "caseIds": [
+            "stgb-218b-no-finding",
+            "stgb-218b-with-finding",
+            "stgb-218b-pregnant"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218b.1.2.doctor-knowingly-making-an-incorrect-finding",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wer als Arzt wider besseres Wissen eine unrichtige Feststellung über die Voraussetzungen des § 218a Abs. 2 oder 3 zur Vorlage nach Satz 1 trifft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.abs1b_218b"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.findings_duties_and_circulation_need_their_own_elements_and_the_woman_stays_unpunished"
+          ],
+          "caseIds": [
+            "stgb-218b-false-finding",
+            "stgb-218b-barred",
+            "stgb-218b-trial",
+            "stgb-218b-no-finding",
+            "stgb-218b-with-finding"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218b.1.2.punishment-for-an-incorrect-finding",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft, wenn die Tat nicht in § 218 mit Strafe bedroht ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.abs1b_218b",
+            "GermanLegalLean.StGB.LifeAndReligion.twoYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.findings_duties_and_circulation_need_their_own_elements_and_the_woman_stays_unpunished"
+          ],
+          "caseIds": [
+            "stgb-218b-false-finding",
+            "stgb-218b-barred",
+            "stgb-218b-trial",
+            "stgb-218b-no-finding",
+            "stgb-218b-with-finding"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218b.1.3.pregnant-woman-not-punishable",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Schwangere ist nicht nach Satz 1 oder 2 strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.woman218b",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.abs1a_218b",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.preg218"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.findings_duties_and_circulation_need_their_own_elements_and_the_woman_stays_unpunished"
+          ],
+          "caseIds": [
+            "stgb-218b-pregnant",
+            "stgb-218b-no-finding",
+            "stgb-218b-with-finding"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218b.2.1.doctor-barred-from-making-findings",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Arzt darf Feststellungen nach § 218a Abs. 2 oder 3 nicht treffen, wenn ihm die zuständige Stelle dies untersagt hat, weil er wegen einer rechtswidrigen Tat nach Absatz 1, den §§ 218 oder 219b oder wegen einer anderen rechtswidrigen Tat, die er im Zusammenhang mit einem Schwangerschaftsabbruch begangen hat, rechtskräftig verurteilt worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.bar218b"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.findings_duties_and_circulation_need_their_own_elements_and_the_woman_stays_unpunished"
+          ],
+          "caseIds": [
+            "stgb-218b-barred",
+            "stgb-218b-no-finding",
+            "stgb-218b-with-finding"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218b.2.2.provisional-bar-after-opening-of-the-trial",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die zuständige Stelle kann einem Arzt vorläufig untersagen, Feststellungen nach § 218a Abs. 2 und 3 zu treffen, wenn gegen ihn wegen des Verdachts einer der in Satz 1 bezeichneten rechtswidrigen Taten das Hauptverfahren eröffnet worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.provisional218b"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.findings_duties_and_circulation_need_their_own_elements_and_the_woman_stays_unpunished"
+          ],
+          "caseIds": [
+            "stgb-218b-trial",
+            "stgb-218b-no-finding",
+            "stgb-218b-with-finding"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "218c",
+      "xmlDocumentId": "BJNR001270871BJNE060801307",
+      "sha256": "55435fc73cfc0493a4b82e66deff429d7d2d4c8021790f29c1e0ddf88ace5c16",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.218c.1.1.terminating-a-pregnancy-in-breach-of-a-medical-duty",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine Schwangerschaft abbricht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.act218c",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.abort218c",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.findings_duties_and_circulation_need_their_own_elements_and_the_woman_stays_unpunished"
+          ],
+          "caseIds": [
+            "stgb-218c-duty",
+            "stgb-218c-no-counselling",
+            "stgb-218c-no-duration",
+            "stgb-218c-chance",
+            "stgb-218c-punished-218"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218c.1.1.1.no-opportunity-to-state-the-reasons",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "ohne der Frau Gelegenheit gegeben zu haben, ihm die Gründe für ihr Verlangen nach Abbruch der Schwangerschaft darzulegen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.n1_218c",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.abort218c"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.findings_duties_and_circulation_need_their_own_elements_and_the_woman_stays_unpunished"
+          ],
+          "caseIds": [
+            "stgb-218c-duty",
+            "stgb-218c-pregnant",
+            "stgb-218c-punished-218",
+            "stgb-218c-chance",
+            "stgb-218c-no-counselling"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218c.1.1.2.no-medical-counselling-on-the-intervention",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "ohne die Schwangere über die Bedeutung des Eingriffs, insbesondere über Ablauf, Folgen, Risiken, mögliche physische und psychische Auswirkungen ärztlich beraten zu haben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.n2_218c",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.abort218c"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.findings_duties_and_circulation_need_their_own_elements_and_the_woman_stays_unpunished"
+          ],
+          "caseIds": [
+            "stgb-218c-no-counselling",
+            "stgb-218c-duty",
+            "stgb-218c-chance"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218c.1.1.3.no-examination-of-the-duration-of-the-pregnancy",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "ohne sich zuvor in den Fällen des § 218a Abs. 1 und 3 auf Grund ärztlicher Untersuchung von der Dauer der Schwangerschaft überzeugt zu haben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.n3_218c",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.case1_218c",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.abs3_218a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.findings_duties_and_circulation_need_their_own_elements_and_the_woman_stays_unpunished"
+          ],
+          "caseIds": [
+            "stgb-218c-no-duration",
+            "stgb-218c-duty",
+            "stgb-218c-chance"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218c.1.1.4.doctor-counselled-the-woman-himself",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "obwohl er die Frau in einem Fall des § 218a Abs. 1 nach § 219 beraten hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.n4_218c",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.case1_218c"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.findings_duties_and_circulation_need_their_own_elements_and_the_woman_stays_unpunished"
+          ],
+          "caseIds": [
+            "stgb-218c-doctor-counsel",
+            "stgb-218c-pregnant",
+            "stgb-218c-duty",
+            "stgb-218c-chance"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218c.1.1.punishment-for-breach-of-a-medical-duty",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu einem Jahr oder mit Geldstrafe bestraft, wenn die Tat nicht in § 218 mit Strafe bedroht ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.punish218c",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.act218c",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.punish218",
+            "GermanLegalLean.StGB.LifeAndReligion.oneYear"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.findings_duties_and_circulation_need_their_own_elements_and_the_woman_stays_unpunished"
+          ],
+          "caseIds": [
+            "stgb-218c-duty",
+            "stgb-218c-no-counselling",
+            "stgb-218c-no-duration",
+            "stgb-218c-chance",
+            "stgb-218c-pregnant"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.218c.2.1.pregnant-woman-not-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Schwangere ist nicht nach Absatz 1 strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.woman218c",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.act218c",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.preg218"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.findings_duties_and_circulation_need_their_own_elements_and_the_woman_stays_unpunished"
+          ],
+          "caseIds": [
+            "stgb-218c-pregnant",
+            "stgb-218c-duty",
+            "stgb-218c-chance"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "219",
+      "xmlDocumentId": "BJNR001270871BJNE039304307",
+      "sha256": "29accec18dfdc21b18de555cc19e9eeb647b6441d1da81e9381c16709033e6c7",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.219.2.1.counselling-by-a-recognised-counselling-centre",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Beratung hat nach dem Schwangerschaftskonfliktgesetz durch eine anerkannte Schwangerschaftskonfliktberatungsstelle zu erfolgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.recog219",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.cert219"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.exclusion_and_indications_need_all_their_conditions_and_the_certificate_needs_a_recognised_centre"
+          ],
+          "caseIds": [
+            "stgb-219-certificate",
+            "stgb-219-no-certificate",
+            "stgb-219-doctor-counsels",
+            "stgb-219-unrecognised"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.219.2.2.certificate-with-date-and-name",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Beratungsstelle hat der Schwangeren nach Abschluß der Beratung hierüber eine mit dem Datum des letzten Beratungsgesprächs und dem Namen der Schwangeren versehene Bescheinigung nach Maßgabe des Schwangerschaftskonfliktgesetzes auszustellen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.certIssued219",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.cert219"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.exclusion_and_indications_need_all_their_conditions_and_the_certificate_needs_a_recognised_centre"
+          ],
+          "caseIds": [
+            "stgb-219-certificate",
+            "stgb-219-unrecognised",
+            "stgb-219-doctor-counsels",
+            "stgb-219-no-certificate"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.219.2.3.the-operating-doctor-is-excluded-as-counsellor",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Der Arzt, der den Abbruch der Schwangerschaft vornimmt, ist als Berater ausgeschlossen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.notDoctor219",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.cert219"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.exclusion_and_indications_need_all_their_conditions_and_the_certificate_needs_a_recognised_centre"
+          ],
+          "caseIds": [
+            "stgb-219-certificate",
+            "stgb-219-unrecognised",
+            "stgb-219-no-certificate",
+            "stgb-219-doctor-counsels"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "219b",
+      "xmlDocumentId": "BJNR001270871BJNE039503307",
+      "sha256": "184c28952036ecd93ac5b93f2eaca46f7ab3ba2d3a22bbd479b4eb0341bf46f5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.219b.1.1.putting-abortifacient-items-into-circulation-to-promote-an-offence",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in der Absicht, rechtswidrige Taten nach § 218 zu fördern, Mittel oder Gegenstände, die zum Schwangerschaftsabbruch geeignet sind, in den Verkehr bringt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.act219b",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.findings_duties_and_circulation_need_their_own_elements_and_the_woman_stays_unpunished"
+          ],
+          "caseIds": [
+            "stgb-219b-circulation",
+            "stgb-219b-woman",
+            "stgb-219b-unrelated",
+            "stgb-219b-no-aim"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.219b.1.1.punishment-for-circulating-abortifacient-items",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.punish219b",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.act219b",
+            "GermanLegalLean.StGB.LifeAndReligion.twoYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.findings_duties_and_circulation_need_their_own_elements_and_the_woman_stays_unpunished"
+          ],
+          "caseIds": [
+            "stgb-219b-circulation",
+            "stgb-219b-unrelated",
+            "stgb-219b-no-aim",
+            "stgb-219b-woman"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.219b.2.1.participation-of-the-woman-preparing-a-termination-is-not-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Teilnahme der Frau, die den Abbruch ihrer Schwangerschaft vorbereitet, ist nicht nach Absatz 1 strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.exemptWoman219b",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.womanExempt219b",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.act219b"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.findings_duties_and_circulation_need_their_own_elements_and_the_woman_stays_unpunished"
+          ],
+          "caseIds": [
+            "stgb-219b-woman",
+            "stgb-219b-circulation",
+            "stgb-219b-no-aim"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.219b.3.1.confiscation-of-items-in-the-courts-discretion",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mittel oder Gegenstände, auf die sich die Tat bezieht, können eingezogen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LifeAndReligion.Act.confiscate219b",
+            "GermanLegalLean.StGB.LifeAndReligion.Act.act219b"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LifeAndReligion.Examples.findings_duties_and_circulation_need_their_own_elements_and_the_woman_stays_unpunished"
+          ],
+          "caseIds": [
+            "stgb-219b-circulation",
+            "stgb-219b-woman",
+            "stgb-219b-no-aim",
+            "stgb-219b-unrelated"
+          ],
+          "premises": [
+            "Vorsatz, Absicht, Eignung zur Störung des öffentlichen Friedens, Beratung, ärztliche Feststellungen, Einwilligung, Schwangerschaftsdauer und Täterstellung sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,737 @@
+{
+  "schemaVersion": 1,
+  "id": "installations-and-construction",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.InstallationsAndConstruction",
+  "limits": [
+    "Modelliert sind § 297 und §§ 318 bis 322 StGB. §§ 297, 318, 319, 321 und 322 sind in jedem Absatz, Satz und jeder Nummer durch Aussagen abgedeckt. § 320 ist nur für die Verweise auf §§ 318 und 319 (Absatz 2 Nummern 3 und 4, Absatz 3 Nummer 1 Buchstaben c und d, Absatz 4) abgebildet; Absatz 1, Absatz 2 Nummern 1 und 2 (§§ 315, 315b), Absatz 3 Nummer 1 Buchstaben a und b sowie Nummer 2 (§ 316c) fehlen, deshalb ist § 320 nicht als vollständig ausgewiesen.",
+    "Vorsatz, Fahrlässigkeit, das Wissen von Reeder, Schiffsführer, Halter und Führer, die Gefahr einer Beschlagnahme, Einziehung oder Bestrafung, die Eigenschaft als deutsches oder ausländisches Schiff und als Kraft- oder Luftfahrzeug, die Eigenschaft einer wichtigen Anlage, die Beschädigung, die konkrete Gefahr für Leib oder Leben, der Verstoß gegen die allgemein anerkannten Regeln der Technik, Freiwilligkeit, Gefahrabwendung und erheblicher Schaden sind Eingaben und werden nicht hergeleitet. Kausalität und Zurechnung der Gefahr werden nicht geprüft.",
+    "Strafrahmen stehen nur als Text im Befund (Mitigation.Range). § 297 Abs. 4 ist als entsprechende Anwendung der Absätze 1 und 2 auf Kraft- und Luftfahrzeuge modelliert, wobei Halter und Führer die Felder von Reeder und Schiffsführer belegen; Absatz 3 (ausländische Fahrzeuge) wird für Fahrzeuge nicht gesondert abgebildet. § 297 Abs. 1 verlangt entweder Handeln ohne Wissen des Reeders oder Schiffsführers oder als Schiffsführer ohne Wissen des Reeders als Eingabe.",
+    "§ 320 Abs. 2 Nr. 3 und 4 mildern nach § 49 Abs. 2 (Mitigation.discretionary) oder lassen das Absehen von Strafe zu; die Ausübung des Ermessens bleibt dem Gericht. Die Abwendung ohne Zutun des Täters nach Absatz 4 genügt bei ernsthaftem Bemühen und ist als Eingabe abgebildet.",
+    "§ 321 und § 322 verweisen auf Kataloge von Straftaten (§§ 306 bis 306c, 307 bis 314, 316c); ob die Tat im Katalog steht, ist Eingabe und nicht aus anderen Paketen hergeleitet. §§ 318 und 319 stehen nicht in den Katalogen; deshalb ist die Einziehung nach § 322 für diese Taten nicht festgestellt. § 322 sagt nur, dass eingezogen werden kann; Ermessen, § 74 ff. und Dritteinziehung sind nicht berechnet."
+  ],
+  "sections": [
+    {
+      "paragraph": "297",
+      "xmlDocumentId": "BJNR001270871BJNE049804123",
+      "sha256": "98da7fa494b06fa2c45b898d2d3fc82eda719051af5c9235d302c6e05671cad7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.297.1.1.contraband-aboard-intro",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer ohne Wissen des Reeders oder des Schiffsführers oder als Schiffsführer ohne Wissen des Reeders eine Sache an Bord eines deutschen Schiffes bringt oder nimmt, deren Beförderung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.contrabandIntro",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.base",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.unknown"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.contraband_needs_knowledge_gap_vessel_and_risk"
+          ],
+          "caseIds": [
+            "stgb-297-seizure",
+            "stgb-297-punishment",
+            "stgb-297-owner"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.297.1.1.1.risk-of-seizure",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "für das Schiff oder die Ladung die Gefahr einer Beschlagnahme oder Einziehung (§§ 74 bis 74f)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.contrabandSeizure"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.contraband_needs_knowledge_gap_vessel_and_risk"
+          ],
+          "caseIds": [
+            "stgb-297-seizure",
+            "stgb-297-captain",
+            "stgb-297-punishment"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.297.1.1.2.risk-of-punishment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "für den Reeder oder den Schiffsführer die Gefahr einer Bestrafung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.contrabandPunishment"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.contraband_needs_knowledge_gap_vessel_and_risk"
+          ],
+          "caseIds": [
+            "stgb-297-punishment",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.297.1.1.contraband-penalty",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.contraband",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.risk",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.upTo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.contraband_needs_knowledge_gap_vessel_and_risk"
+          ],
+          "caseIds": [
+            "stgb-297-seizure",
+            "stgb-297-punishment",
+            "stgb-297-owner"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.297.2.1.owner-without-captain-knowledge",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer als Reeder ohne Wissen des Schiffsführers eine Sache an Bord eines deutschen Schiffes bringt oder nimmt, deren Beförderung für den Schiffsführer die Gefahr einer Bestrafung verursacht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.ownerCase",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.ownerA2"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.contraband_needs_knowledge_gap_vessel_and_risk"
+          ],
+          "caseIds": [
+            "stgb-297-owner",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.297.3.1.foreign-ships-with-domestic-cargo",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Absatz 1 Nr. 1 gilt auch für ausländische Schiffe, die ihre Ladung ganz oder zum Teil im Inland genommen haben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.foreignCargo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.contraband_needs_knowledge_gap_vessel_and_risk"
+          ],
+          "caseIds": [
+            "stgb-297-foreign",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.297.4.1.vehicles",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Absätze 1 bis 3 sind entsprechend anzuwenden, wenn Sachen in Kraft- oder Luftfahrzeuge gebracht oder genommen werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.vehicles",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.veh"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.contraband_needs_knowledge_gap_vessel_and_risk"
+          ],
+          "caseIds": [
+            "stgb-297-vehicle",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.297.4.2.holder-and-driver-replace-owner-and-captain",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "An die Stelle des Reeders und des Schiffsführers treten der Halter und der Führer des Kraft- oder Luftfahrzeuges",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.vehicles",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.veh"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.contraband_needs_knowledge_gap_vessel_and_risk"
+          ],
+          "caseIds": [
+            "stgb-297-vehicle",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "318",
+      "xmlDocumentId": "BJNR001270871BJNE053403307",
+      "sha256": "74f3595699ea9538f137aa67fd09f0ab2ceb9f8738b5aedc34c936d94e96f5c6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.318.1.1.damage-to-important-facilities",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer Wasserleitungen, Schleusen, Wehre, Deiche, Dämme oder andere Wasserbauten oder Brücken, Fähren, Wege oder Schutzwehre oder dem Bergwerksbetrieb dienende Vorrichtungen zur Wasserhaltung, zur Wetterführung oder zum Ein- und Ausfahren der Beschäftigten beschädigt oder zerstört und dadurch Leib oder Leben eines anderen Menschen gefährdet, wird mit Freiheitsstrafe von drei Monaten bis zu fünf Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.damage",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.dmg",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.damageCore",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.span"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.damage_needs_facility_act_and_danger"
+          ],
+          "caseIds": [
+            "stgb-318-dike",
+            "stgb-318-harm",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.318.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.damageAttempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.damage_needs_facility_act_and_danger"
+          ],
+          "caseIds": [
+            "stgb-318-attempt",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.318.3.1.severe-or-mass-harm",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verursacht der Täter durch die Tat eine schwere Gesundheitsschädigung eines anderen Menschen oder eine Gesundheitsschädigung einer großen Zahl von Menschen, so ist auf Freiheitsstrafe von einem Jahr bis zu zehn Jahren zu erkennen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.damageHarm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.damage_needs_facility_act_and_danger"
+          ],
+          "caseIds": [
+            "stgb-318-harm",
+            "stgb-318-less-harm",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.318.4.1.death-caused",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verursacht der Täter durch die Tat den Tod eines anderen Menschen, so ist die Strafe Freiheitsstrafe nicht unter drei Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.damageDeath",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.atLeast"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.damage_needs_facility_act_and_danger"
+          ],
+          "caseIds": [
+            "stgb-318-death",
+            "stgb-318-less-death",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.318.5.1.less-serious-cases",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen des Absatzes 3 ist auf Freiheitsstrafe von sechs Monaten bis zu fünf Jahren, in minder schweren Fällen des Absatzes 4 auf Freiheitsstrafe von einem Jahr bis zu zehn Jahren zu erkennen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.damageLessHarm",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.damageLessDeath"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.damage_needs_facility_act_and_danger"
+          ],
+          "caseIds": [
+            "stgb-318-less-harm",
+            "stgb-318-less-death",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.318.6.1.negligent-conduct-intro",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in den Fällen des Absatzes 1",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.damageIntro"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.damage_needs_facility_act_and_danger"
+          ],
+          "caseIds": [
+            "stgb-318-dike",
+            "stgb-318-harm",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.318.6.1.1.negligent-danger",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Gefahr fahrlässig verursacht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.damageNegDanger",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.negD"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.damage_needs_facility_act_and_danger"
+          ],
+          "caseIds": [
+            "stgb-318-negligent-danger",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.318.6.1.2.fully-negligent",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "fahrlässig handelt und die Gefahr fahrlässig verursacht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.damageNegligent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.damage_needs_facility_act_and_danger"
+          ],
+          "caseIds": [
+            "stgb-318-fully-negligent",
+            "stgb-320-negligent-facility",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.318.6.1.negligent-penalty",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.damageNegTail",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.upTo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.damage_needs_facility_act_and_danger"
+          ],
+          "caseIds": [
+            "stgb-318-negligent-danger",
+            "stgb-318-fully-negligent",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "319",
+      "xmlDocumentId": "BJNR001270871BJNE063701307",
+      "sha256": "3099e6a488a5f7494bc2bddbe110d48f421e22f4146eeea45bcb0037170c1bc4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.319.1.1.breach-of-technical-rules-in-construction",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer bei der Planung, Leitung oder Ausführung eines Baues oder des Abbruchs eines Bauwerks gegen die allgemein anerkannten Regeln der Technik verstößt und dadurch Leib oder Leben eines anderen Menschen gefährdet, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.hazard1",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.building",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.techCore"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.construction_needs_rule_breach_work_and_danger"
+          ],
+          "caseIds": [
+            "stgb-319-construction",
+            "stgb-320-construction-averted",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.319.2.1.breach-in-installation-work",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer in Ausübung eines Berufs oder Gewerbes bei der Planung, Leitung oder Ausführung eines Vorhabens, technische Einrichtungen in ein Bauwerk einzubauen oder eingebaute Einrichtungen dieser Art zu ändern, gegen die allgemein anerkannten Regeln der Technik verstößt und dadurch Leib oder Leben eines anderen Menschen gefährdet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.hazard2",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.installing",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.techCore"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.construction_needs_rule_breach_work_and_danger"
+          ],
+          "caseIds": [
+            "stgb-319-installation",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.319.3.1.negligent-danger",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer die Gefahr fahrlässig verursacht, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.hazardNegDanger"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.construction_needs_rule_breach_work_and_danger"
+          ],
+          "caseIds": [
+            "stgb-319-negligent-danger",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.319.4.1.fully-negligent",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in den Fällen der Absätze 1 und 2 fahrlässig handelt und die Gefahr fahrlässig verursacht, wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.hazardNegligent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.construction_needs_rule_breach_work_and_danger"
+          ],
+          "caseIds": [
+            "stgb-319-fully-negligent",
+            "stgb-320-negligent-construction",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "320",
+      "xmlDocumentId": "BJNR001270871BJNE053603307",
+      "sha256": "4890183bbe2c57996dfa5a474dcdffecfb1d43fc89670669a5deb43e89ba42e8",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.320.2.1.3.facility-damage-averting",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "des § 318 Abs. 1 oder 6 Nr. 1",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.reueFacility",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.avertBefore",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.averted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.repentance_needs_voluntariness_averting_and_time"
+          ],
+          "caseIds": [
+            "stgb-320-facility-averted",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.320.2.1.4.construction-averting",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "des § 319 Abs. 1 bis 3",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.reueConstruction",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.avertBefore",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.averted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.repentance_needs_voluntariness_averting_and_time"
+          ],
+          "caseIds": [
+            "stgb-320-construction-averted",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.320.3.1.1.c.no-punishment-negligent-facility-damage",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "§ 318 Abs. 6 Nr. 2",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.noPunishFacility",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.avertBefore",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.averted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.repentance_needs_voluntariness_averting_and_time"
+          ],
+          "caseIds": [
+            "stgb-320-negligent-facility",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ],
+          "buchstabe": "c"
+        },
+        {
+          "id": "stgb.320.3.1.1.d.no-punishment-negligent-construction",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "§ 319 Abs. 4",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.noPunishConstruction",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.avertBefore",
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.averted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.repentance_needs_voluntariness_averting_and_time"
+          ],
+          "caseIds": [
+            "stgb-320-negligent-construction",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ],
+          "buchstabe": "d"
+        },
+        {
+          "id": "stgb.320.4.1.serious-effort",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird ohne Zutun des Täters die Gefahr oder der Erfolg abgewendet, so genügt sein freiwilliges und ernsthaftes Bemühen, dieses Ziel zu erreichen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.effort"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.repentance_needs_voluntariness_averting_and_time"
+          ],
+          "caseIds": [
+            "stgb-320-negligent-construction",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "321",
+      "xmlDocumentId": "BJNR001270871BJNE053705129",
+      "sha256": "48c8f547567d0f15febddf767ed5a3743e632f2b4ca3b933ae997c8e5ac156d7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.321.1.supervision-may-be-ordered",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "kann das Gericht Führungsaufsicht anordnen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.supervision"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.catalogue_and_confiscation_exclude_unlisted_offences"
+          ],
+          "caseIds": [
+            "stgb-321-listed",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "322",
+      "xmlDocumentId": "BJNR001270871BJNE053804307",
+      "sha256": "3284bf863fc311e364f901bc5d8d69559f7975746e14e610236fc02aa7f551ee",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.322.1.confiscation-may-be-ordered",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist eine Straftat nach den §§ 306 bis 306c, 307 bis 314 oder 316c begangen worden, so können",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.confiscation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.catalogue_and_confiscation_exclude_unlisted_offences"
+          ],
+          "caseIds": [
+            "stgb-322-instrument",
+            "stgb-322-object",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.322.1.1.instruments-and-products",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Gegenstände, die durch die Tat hervorgebracht oder zu ihrer Begehung oder Vorbereitung gebraucht worden oder bestimmt gewesen sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.confiscationNr1"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.catalogue_and_confiscation_exclude_unlisted_offences"
+          ],
+          "caseIds": [
+            "stgb-322-instrument",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.322.1.2.objects-of-the-offence",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Gegenstände, auf die sich eine Straftat nach den §§ 310 bis 312, 314 oder 316c bezieht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Act.confiscationNr2"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.InstallationsAndConstruction.Examples.catalogue_and_confiscation_exclude_unlisted_offences"
+          ],
+          "caseIds": [
+            "stgb-322-object",
+            "stgb-297-seizure"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Wissen der Beteiligten, Gefahren, Verstoß gegen Regeln der Technik, Freiwilligkeit, Gefahrabwendung und die Zugehörigkeit der Tat zu den Katalogen der §§ 321 und 322 sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

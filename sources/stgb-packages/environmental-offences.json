@@ -1,0 +1,736 @@
+{
+  "schemaVersion": 1,
+  "id": "environmental-offences",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.EnvironmentalOffences",
+  "limits": [
+    "Modelliert sind § 324 Abs. 1 bis 3, § 324a Abs. 1 (Satz 1 mit Nr. 1 und 2) bis 3, § 325 Abs. 1 bis 7 (Abs. 6 mit Nr. 1 und 2 als Code 1/2) und von § 326 Abs. 1 Satz 1 (die Abfallarten Nr. 1 bis 4 als Code 1 bis 4), Abs. 2 bis 6. Übersprungen sind die Buchstaben a und b der Nr. 4 in § 326 Abs. 1 (nachhaltige Verunreinigung von Gewässer, Luft oder Boden gegenüber Gefährdung eines Tier- oder Pflanzenbestands) und die einzelnen Handlungsformen (Sammeln, Befördern, Behandeln usw.), die zu einer Eingabe zusammengefasst sind; § 326 ist deshalb nicht vollständig. Unterlassungstäterschaft (§ 13) und die Einziehung nach § 330 werden nicht geprüft.",
+    "„Unbefugt“ (behördliche Erlaubnis, Genehmigung, Einwilligung), „unter Verletzung verwaltungsrechtlicher Pflichten“, Verunreinigung oder nachteilige Veränderung, Eignung zur Schädigung, bedeutender Umfang, Betriebsgelände, Anlage, Schadstoffeigenschaft, Abfallart, geringe Menge und die Verschuldensformen (Vorsatz, Fahrlässigkeit, Leichtfertigkeit) sind Eingaben und werden nicht hergeleitet. Gewässer, Boden und Abfall werden nicht definiert.",
+    "Der Versuch ist für Täter ohne Befugnis modelliert, deren Tat sonst nicht vollendet ist; § 326 Abs. 6 (offensichtlich ausgeschlossene schädliche Einwirkungen wegen geringer Menge) schließt im Modell die Strafbarkeit nach Abs. 1 und 2 und den Versuch aus, nicht Abs. 3. § 325 Abs. 3 ist subsidiär zu Abs. 2 (Tatbestandsseite). Abs. 7 wird als Ausschluss des Abs. 1 (auch für Abs. 4) modelliert. Rechtsfolgen sind als Strafrahmen im Text der Feststellung abgebildet."
+  ],
+  "sections": [
+    {
+      "paragraph": "324",
+      "xmlDocumentId": "BJNR001270871BJNE054303307",
+      "sha256": "ac29ab85cc44f21f4d7739f32283df578b733ba3aa188efb05f80e3a395cfab4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.324.1.1.pollute-water",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer unbefugt ein Gewässer verunreinigt oder sonst dessen Eigenschaften nachteilig verändert",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Water.offence",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Water.effect",
+            "GermanLegalLean.StGB.EnvironmentalOffences.range5",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Water.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.water_needs_authorization_absent_and_effect"
+          ],
+          "caseIds": [
+            "stgb-324-pollution",
+            "stgb-324-permit",
+            "stgb-324-no-change"
+          ],
+          "premises": [
+            "Befugnis (behördliche Erlaubnis), Verunreinigung oder nachteilige Veränderung des Gewässers, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.324.2.1.attempt",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Water.attempt",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Water.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.water_needs_authorization_absent_and_effect"
+          ],
+          "caseIds": [
+            "stgb-324-attempt",
+            "stgb-324-pollution"
+          ],
+          "premises": [
+            "Befugnis (behördliche Erlaubnis), Verunreinigung oder nachteilige Veränderung des Gewässers, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.324.3.1.negligent",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Handelt der Täter fahrlässig, so ist die Strafe Freiheitsstrafe bis zu drei Jahren oder Geldstrafe.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Water.negligentOffence",
+            "GermanLegalLean.StGB.EnvironmentalOffences.range3",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Water.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.water_needs_authorization_absent_and_effect"
+          ],
+          "caseIds": [
+            "stgb-324-negligent",
+            "stgb-324-pollution"
+          ],
+          "premises": [
+            "Befugnis (behördliche Erlaubnis), Verunreinigung oder nachteilige Veränderung des Gewässers, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "324a",
+      "xmlDocumentId": "BJNR001270871BJNE060401307",
+      "sha256": "a284f421c6e32fb878d6d417927b321d7e31198c8befc35f1af396f03a2eb26f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.324a.1.1.introduce-substances",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer unter Verletzung verwaltungsrechtlicher Pflichten Stoffe in den Boden einbringt, eindringen läßt oder freisetzt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Soil.offence",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Soil.base",
+            "GermanLegalLean.StGB.EnvironmentalOffences.range5",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Soil.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.soil_needs_administrative_breach_and_harm_or_extent"
+          ],
+          "caseIds": [
+            "stgb-324a-soil-contamination",
+            "stgb-324a-no-breach"
+          ],
+          "premises": [
+            "Pflichtverletzung, Einbringen der Stoffe, Eignung zur Schädigung, bedeutender Umfang, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.324a.1.1.1.suitable-to-harm",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "in einer Weise, die geeignet ist, die Gesundheit eines anderen, Tiere, Pflanzen oder andere Sachen von bedeutendem Wert oder ein Gewässer zu schädigen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Soil.nr1",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Soil.harm",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Soil.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.soil_needs_administrative_breach_and_harm_or_extent"
+          ],
+          "caseIds": [
+            "stgb-324a-soil-contamination",
+            "stgb-324a-no-breach"
+          ],
+          "premises": [
+            "Pflichtverletzung, Einbringen der Stoffe, Eignung zur Schädigung, bedeutender Umfang, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.324a.1.1.2.significant-extent",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "in bedeutendem Umfang",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Soil.nr2",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Soil.extent",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Soil.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.soil_needs_administrative_breach_and_harm_or_extent"
+          ],
+          "caseIds": [
+            "stgb-324a-soil-contamination",
+            "stgb-324a-negligent"
+          ],
+          "premises": [
+            "Pflichtverletzung, Einbringen der Stoffe, Eignung zur Schädigung, bedeutender Umfang, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.324a.2.1.attempt",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Soil.attempt",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Soil.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.soil_needs_administrative_breach_and_harm_or_extent"
+          ],
+          "caseIds": [
+            "stgb-324a-attempt",
+            "stgb-324a-soil-contamination"
+          ],
+          "premises": [
+            "Pflichtverletzung, Einbringen der Stoffe, Eignung zur Schädigung, bedeutender Umfang, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.324a.3.1.negligent",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Handelt der Täter fahrlässig, so ist die Strafe Freiheitsstrafe bis zu drei Jahren oder Geldstrafe.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Soil.negligentOffence",
+            "GermanLegalLean.StGB.EnvironmentalOffences.range3",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Soil.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.soil_needs_administrative_breach_and_harm_or_extent"
+          ],
+          "caseIds": [
+            "stgb-324a-negligent",
+            "stgb-324a-soil-contamination"
+          ],
+          "premises": [
+            "Pflichtverletzung, Einbringen der Stoffe, Eignung zur Schädigung, bedeutender Umfang, Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "325",
+      "xmlDocumentId": "BJNR001270871BJNE054404360",
+      "sha256": "3d27cb1e4de9c1aa45da36951c311d4c73bfd4db15fd9be1398b6f184539f286",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.325.1.1.air-changes",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer beim Betrieb einer Anlage, insbesondere einer Betriebsstätte oder Maschine, unter Verletzung verwaltungsrechtlicher Pflichten Veränderungen der Luft verursacht, die geeignet sind, außerhalb des zur Anlage gehörenden Bereichs die Gesundheit eines anderen, Tiere, Pflanzen oder andere Sachen von bedeutendem Wert zu schädigen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.abs1",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.abs1Act",
+            "GermanLegalLean.StGB.EnvironmentalOffences.range5",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.plant_emissions_need_a_plant_and_a_breach"
+          ],
+          "caseIds": [
+            "stgb-325-plant-emission",
+            "stgb-325-no-breach",
+            "stgb-325-vehicle"
+          ],
+          "premises": [
+            "Anlage, Pflichtverletzung, Luftveränderung, Eignung zur Schädigung, Schadstoffeigenschaft, bedeutender Umfang, Betriebsgelände und Verschuldensgrad sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.325.1.2.attempt",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.abs1Attempt",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.plant_emissions_need_a_plant_and_a_breach"
+          ],
+          "caseIds": [
+            "stgb-325-attempt",
+            "stgb-325-plant-emission"
+          ],
+          "premises": [
+            "Anlage, Pflichtverletzung, Luftveränderung, Eignung zur Schädigung, Schadstoffeigenschaft, bedeutender Umfang, Betriebsgelände und Verschuldensgrad sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.325.2.1.pollutants-outside-site",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer beim Betrieb einer Anlage, insbesondere einer Betriebsstätte oder Maschine, unter Verletzung verwaltungsrechtlicher Pflichten Schadstoffe in bedeutendem Umfang in die Luft außerhalb des Betriebsgeländes freisetzt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.abs2",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.abs2Act",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.pollutant",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.plant_emissions_need_a_plant_and_a_breach"
+          ],
+          "caseIds": [
+            "stgb-325-site-emission",
+            "stgb-325-no-plant"
+          ],
+          "premises": [
+            "Anlage, Pflichtverletzung, Luftveränderung, Eignung zur Schädigung, Schadstoffeigenschaft, bedeutender Umfang, Betriebsgelände und Verschuldensgrad sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.325.3.1.pollutants-general",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer unter Verletzung verwaltungsrechtlicher Pflichten Schadstoffe in bedeutendem Umfang in die Luft freisetzt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.abs3",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.abs3Act",
+            "GermanLegalLean.StGB.EnvironmentalOffences.range3",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.general_emissions_are_subsidiary_and_vehicles_are_excluded"
+          ],
+          "caseIds": [
+            "stgb-325-no-plant",
+            "stgb-325-site-emission"
+          ],
+          "premises": [
+            "Anlage, Pflichtverletzung, Luftveränderung, Eignung zur Schädigung, Schadstoffeigenschaft, bedeutender Umfang, Betriebsgelände und Verschuldensgrad sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.325.4.1.negligent",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Handelt der Täter in den Fällen der Absätze 1 und 2 fahrlässig, so ist die Strafe Freiheitsstrafe bis zu drei Jahren oder Geldstrafe.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.abs4",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.plant_emissions_need_a_plant_and_a_breach"
+          ],
+          "caseIds": [
+            "stgb-325-negligent",
+            "stgb-325-plant-emission"
+          ],
+          "premises": [
+            "Anlage, Pflichtverletzung, Luftveränderung, Eignung zur Schädigung, Schadstoffeigenschaft, bedeutender Umfang, Betriebsgelände und Verschuldensgrad sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.325.5.1.reckless",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Handelt der Täter in den Fällen des Absatzes 3 leichtfertig, so ist die Strafe Freiheitsstrafe bis zu einem Jahr oder Geldstrafe.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.abs5",
+            "GermanLegalLean.StGB.EnvironmentalOffences.range1",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.general_emissions_are_subsidiary_and_vehicles_are_excluded"
+          ],
+          "caseIds": [
+            "stgb-325-reckless",
+            "stgb-325-no-plant"
+          ],
+          "premises": [
+            "Anlage, Pflichtverletzung, Luftveränderung, Eignung zur Schädigung, Schadstoffeigenschaft, bedeutender Umfang, Betriebsgelände und Verschuldensgrad sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.325.6.1.pollutant-definition",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Schadstoffe im Sinne der Absätze 2 und 3 sind Stoffe, die geeignet sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.definition",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.pollutant",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.general_emissions_are_subsidiary_and_vehicles_are_excluded"
+          ],
+          "caseIds": [
+            "stgb-325-site-emission",
+            "stgb-325-no-plant"
+          ],
+          "premises": [
+            "Anlage, Pflichtverletzung, Luftveränderung, Eignung zur Schädigung, Schadstoffeigenschaft, bedeutender Umfang, Betriebsgelände und Verschuldensgrad sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.325.6.1.1.harmful-substance",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Gesundheit eines anderen, Tiere, Pflanzen oder andere Sachen von bedeutendem Wert zu schädigen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.definitionNr1",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.general_emissions_are_subsidiary_and_vehicles_are_excluded"
+          ],
+          "caseIds": [
+            "stgb-325-site-emission",
+            "stgb-325-no-plant"
+          ],
+          "premises": [
+            "Anlage, Pflichtverletzung, Luftveränderung, Eignung zur Schädigung, Schadstoffeigenschaft, bedeutender Umfang, Betriebsgelände und Verschuldensgrad sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.325.6.1.2.lasting-pollution",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "nachhaltig ein Gewässer, die Luft oder den Boden zu verunreinigen oder sonst nachteilig zu verändern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.definitionNr2",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.general_emissions_are_subsidiary_and_vehicles_are_excluded"
+          ],
+          "caseIds": [
+            "stgb-325-no-plant",
+            "stgb-325-site-emission"
+          ],
+          "premises": [
+            "Anlage, Pflichtverletzung, Luftveränderung, Eignung zur Schädigung, Schadstoffeigenschaft, bedeutender Umfang, Betriebsgelände und Verschuldensgrad sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.325.7.1.vehicles-excluded",
+          "absatz": "7",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Absatz 1, auch in Verbindung mit Absatz 4, gilt nicht für Kraftfahrzeuge, Schienen-, Luft- oder Wasserfahrzeuge.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.vehicleExempt",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.abs1Act",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Air.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.general_emissions_are_subsidiary_and_vehicles_are_excluded"
+          ],
+          "caseIds": [
+            "stgb-325-vehicle",
+            "stgb-325-plant-emission"
+          ],
+          "premises": [
+            "Anlage, Pflichtverletzung, Luftveränderung, Eignung zur Schädigung, Schadstoffeigenschaft, bedeutender Umfang, Betriebsgelände und Verschuldensgrad sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "326",
+      "xmlDocumentId": "BJNR001270871BJNE063904123",
+      "sha256": "c2297cdd93d6a1d1b1f044d50b69359841423d7c3ded3cb8a40dfd5df15647e8",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.326.1.1.unauthorised-waste",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer unbefugt Abfälle, die",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.abs1",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.abs1Act",
+            "GermanLegalLean.StGB.EnvironmentalOffences.range5",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.waste_needs_listed_kind_and_unauthorised_handling"
+          ],
+          "caseIds": [
+            "stgb-326-toxic-waste",
+            "stgb-326-permit"
+          ],
+          "premises": [
+            "Befugnis, Abfallart, Bewirtschaftung, zugelassene Anlage, Verfahrensabweichung, Verbringen, Genehmigung, Menge und Verschuldensgrad sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.326.1.1.outside-plant-or-deviation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "außerhalb einer dafür zugelassenen Anlage oder unter wesentlicher Abweichung von einem vorgeschriebenen oder zugelassenen Verfahren sammelt, befördert, behandelt, verwertet, lagert, ablagert, ablässt, beseitigt, handelt, makelt oder sonst bewirtschaftet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.handling",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.abs1Act",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.waste_needs_listed_kind_and_unauthorised_handling"
+          ],
+          "caseIds": [
+            "stgb-326-toxic-waste",
+            "stgb-326-carcinogenic"
+          ],
+          "premises": [
+            "Befugnis, Abfallart, Bewirtschaftung, zugelassene Anlage, Verfahrensabweichung, Verbringen, Genehmigung, Menge und Verschuldensgrad sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.326.1.1.1.toxic-or-pathogenic",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Gifte oder Erreger von auf Menschen oder Tiere übertragbaren gemeingefährlichen Krankheiten enthalten oder hervorbringen können",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.nr",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.abs1Act",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.waste_needs_listed_kind_and_unauthorised_handling"
+          ],
+          "caseIds": [
+            "stgb-326-toxic-waste",
+            "stgb-326-carcinogenic"
+          ],
+          "premises": [
+            "Befugnis, Abfallart, Bewirtschaftung, zugelassene Anlage, Verfahrensabweichung, Verbringen, Genehmigung, Menge und Verschuldensgrad sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.326.1.1.2.carcinogenic",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "für den Menschen krebserzeugend, fortpflanzungsgefährdend oder erbgutverändernd sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.nr",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.waste_needs_listed_kind_and_unauthorised_handling"
+          ],
+          "caseIds": [
+            "stgb-326-carcinogenic",
+            "stgb-326-toxic-waste"
+          ],
+          "premises": [
+            "Befugnis, Abfallart, Bewirtschaftung, zugelassene Anlage, Verfahrensabweichung, Verbringen, Genehmigung, Menge und Verschuldensgrad sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.326.1.1.3.explosive-or-radioactive",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "explosionsgefährlich, selbstentzündlich oder nicht nur geringfügig radioaktiv sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.nr",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.waste_needs_listed_kind_and_unauthorised_handling"
+          ],
+          "caseIds": [
+            "stgb-326-explosive",
+            "stgb-326-toxic-waste"
+          ],
+          "premises": [
+            "Befugnis, Abfallart, Bewirtschaftung, zugelassene Anlage, Verfahrensabweichung, Verbringen, Genehmigung, Menge und Verschuldensgrad sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.326.1.1.4.environmentally-harmful",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "nach Art, Beschaffenheit oder Menge geeignet sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.nr",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.waste_needs_listed_kind_and_unauthorised_handling"
+          ],
+          "caseIds": [
+            "stgb-326-environmental-volume",
+            "stgb-326-permit"
+          ],
+          "premises": [
+            "Befugnis, Abfallart, Bewirtschaftung, zugelassene Anlage, Verfahrensabweichung, Verbringen, Genehmigung, Menge und Verschuldensgrad sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.326.2.1.shipment",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer Abfälle im Sinne des Absatzes 1 entgegen einem Verbot oder ohne die erforderliche Genehmigung in den, aus dem oder durch den Geltungsbereich dieses Gesetzes verbringt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.abs2",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.abs2Act",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.small_quantities_shipments_radioactive_and_attempt"
+          ],
+          "caseIds": [
+            "stgb-326-shipment",
+            "stgb-326-toxic-waste"
+          ],
+          "premises": [
+            "Befugnis, Abfallart, Bewirtschaftung, zugelassene Anlage, Verfahrensabweichung, Verbringen, Genehmigung, Menge und Verschuldensgrad sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.326.3.1.radioactive-waste",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer radioaktive Abfälle unter Verletzung verwaltungsrechtlicher Pflichten nicht abliefert, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.abs3",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.abs3Act",
+            "GermanLegalLean.StGB.EnvironmentalOffences.range3",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.small_quantities_shipments_radioactive_and_attempt"
+          ],
+          "caseIds": [
+            "stgb-326-radioactive",
+            "stgb-326-toxic-waste"
+          ],
+          "premises": [
+            "Befugnis, Abfallart, Bewirtschaftung, zugelassene Anlage, Verfahrensabweichung, Verbringen, Genehmigung, Menge und Verschuldensgrad sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.326.4.1.attempt",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In den Fällen der Absätze 1 und 2 ist der Versuch strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.attempt",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.small_quantities_shipments_radioactive_and_attempt"
+          ],
+          "caseIds": [
+            "stgb-326-attempt",
+            "stgb-326-toxic-waste"
+          ],
+          "premises": [
+            "Befugnis, Abfallart, Bewirtschaftung, zugelassene Anlage, Verfahrensabweichung, Verbringen, Genehmigung, Menge und Verschuldensgrad sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.326.5.1.1.negligent-waste",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "in den Fällen der Absätze 1 und 2 Freiheitsstrafe bis zu drei Jahren oder Geldstrafe",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.negligentNr1",
+            "GermanLegalLean.StGB.EnvironmentalOffences.range3",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.small_quantities_shipments_radioactive_and_attempt"
+          ],
+          "caseIds": [
+            "stgb-326-negligent",
+            "stgb-326-toxic-waste"
+          ],
+          "premises": [
+            "Befugnis, Abfallart, Bewirtschaftung, zugelassene Anlage, Verfahrensabweichung, Verbringen, Genehmigung, Menge und Verschuldensgrad sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.326.5.1.2.negligent-radioactive",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "in den Fällen des Absatzes 3 Freiheitsstrafe bis zu einem Jahr oder Geldstrafe",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.negligentNr2",
+            "GermanLegalLean.StGB.EnvironmentalOffences.range1",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.small_quantities_shipments_radioactive_and_attempt"
+          ],
+          "caseIds": [
+            "stgb-326-negligent",
+            "stgb-326-radioactive"
+          ],
+          "premises": [
+            "Befugnis, Abfallart, Bewirtschaftung, zugelassene Anlage, Verfahrensabweichung, Verbringen, Genehmigung, Menge und Verschuldensgrad sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.326.6.1.small-quantity",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Tat ist dann nicht strafbar, wenn schädliche Einwirkungen auf die Umwelt, insbesondere auf Menschen, Gewässer, die Luft, den Boden, Nutztiere oder Nutzpflanzen, wegen der geringen Menge der Abfälle offensichtlich ausgeschlossen sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.small",
+            "GermanLegalLean.StGB.EnvironmentalOffences.Waste.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnvironmentalOffences.Examples.small_quantities_shipments_radioactive_and_attempt"
+          ],
+          "caseIds": [
+            "stgb-326-small-quantity",
+            "stgb-326-toxic-waste"
+          ],
+          "premises": [
+            "Befugnis, Abfallart, Bewirtschaftung, zugelassene Anlage, Verfahrensabweichung, Verbringen, Genehmigung, Menge und Verschuldensgrad sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

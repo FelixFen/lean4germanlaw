@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "id": "obstruction",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Obstruction",
+  "limits": [
+    "Modelliert sind § 257 Abs. 1 bis 3, § 258 Abs. 1 bis 6 und § 258a Abs. 1 bis 3. § 257 Abs. 4 (Antrag, Ermächtigung, Strafverlangen, § 248a sinngemäß) ist nicht modelliert; deshalb ist das Inventar zu § 257 nicht vollständig.",
+    "Vortat, Absicht, Vorsatz beziehungsweise Wissentlichkeit, Angehörigeneigenschaft (§ 11 Abs. 1 Nr. 1), Amtsträgerstellung und Berufung zur Mitwirkung sind Eingaben. Ob die Hilfe die Vorteile tatsächlich sichert, ob eine bloße Hilfe zur Flucht (dann § 258) vorliegt und ob der Erfolg der Vereitelung eingetreten ist, stellt der Anwender fest.",
+    "Die Deckelung nach § 257 Abs. 2 und § 258 Abs. 3 wird nur über die Höchstdauer der Freiheitsstrafe der Vortat gebildet (Minimum über maxMonths); die Geldstrafe und die Mindeststrafen der Vortat bleiben unberücksichtigt, ebenso Qualifikationen und Milderungen der Vortat.",
+    "§ 258 Abs. 5 wird auch für § 258a angewendet; die Vorsatz-Selbstbegünstigung ist als Eingabe abgebildet. Die Teilnahme am Vortäter, Konkurrenzen sowie die Frage, wann der Versuch beginnt oder die Vereitelung vollendet ist, werden nicht geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "257",
+      "xmlDocumentId": "BJNR001270871BJNE044702307",
+      "sha256": "d0db212607bc2889e98664d73726bb9c66b3f450f366fe3bb54cfb8a55c21ed5",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.257.1.1.assist-to-secure-benefits",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in der Absicht Hilfe leistet, ihm die Vorteile der Tat zu sichern, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Obstruction.Deed.core257",
+            "GermanLegalLean.StGB.Obstruction.Deed.benefit",
+            "GermanLegalLean.StGB.Obstruction.abs257Range",
+            "GermanLegalLean.StGB.Obstruction.Deed.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Obstruction.Examples.benefit_needs_securing_intent_and_unlawful_prior_act_not_mere_flight_help"
+          ],
+          "caseIds": [
+            "stgb-257-1-secure",
+            "stgb-257-1-flight-help",
+            "stgb-257-1-no-prior-offence"
+          ],
+          "premises": [
+            "Vortat, Absicht, Vorsatz, Angehörigeneigenschaft, Amtsträgerstellung und Strafrahmen der Vortat sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.257.2.1.cap-by-prior-offence",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Strafe darf nicht schwerer sein als die für die Vortat angedrohte Strafe",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Obstruction.cap",
+            "GermanLegalLean.StGB.Obstruction.Deed.range257",
+            "GermanLegalLean.StGB.Obstruction.Deed.benefit",
+            "GermanLegalLean.StGB.Obstruction.Deed.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Obstruction.Examples.penalty_is_capped_by_the_prior_offence_but_not_for_officials"
+          ],
+          "caseIds": [
+            "stgb-257-2-capped",
+            "stgb-257-1-secure"
+          ],
+          "premises": [
+            "Vortat, Absicht, Vorsatz, Angehörigeneigenschaft, Amtsträgerstellung und Strafrahmen der Vortat sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.257.3.1.participant-not-punished",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wegen Begünstigung wird nicht bestraft, wer wegen Beteiligung an der Vortat strafbar ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Obstruction.Deed.participantExcluded",
+            "GermanLegalLean.StGB.Obstruction.Deed.benefit",
+            "GermanLegalLean.StGB.Obstruction.Deed.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Obstruction.Examples.participants_in_the_prior_offence_are_not_punished_unless_they_instigate_an_uninvolved"
+          ],
+          "caseIds": [
+            "stgb-257-3-participant",
+            "stgb-257-3-instigator"
+          ],
+          "premises": [
+            "Vortat, Absicht, Vorsatz, Angehörigeneigenschaft, Amtsträgerstellung und Strafrahmen der Vortat sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.257.3.2.instigator-of-uninvolved",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht für denjenigen, der einen an der Vortat Unbeteiligten zur Begünstigung anstiftet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Obstruction.Deed.instigator",
+            "GermanLegalLean.StGB.Obstruction.Deed.participantExcluded",
+            "GermanLegalLean.StGB.Obstruction.Deed.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Obstruction.Examples.participants_in_the_prior_offence_are_not_punished_unless_they_instigate_an_uninvolved"
+          ],
+          "caseIds": [
+            "stgb-257-3-instigator"
+          ],
+          "premises": [
+            "Vortat, Absicht, Vorsatz, Angehörigeneigenschaft, Amtsträgerstellung und Strafrahmen der Vortat sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "258",
+      "xmlDocumentId": "BJNR001270871BJNE044802307",
+      "sha256": "6ce183229739308309d53bfd95ac0f473dd7945a96057833a8db94a68b014dcb",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.258.1.1.frustrate-punishment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer absichtlich oder wissentlich ganz oder zum Teil vereitelt, daß ein anderer dem Strafgesetz gemäß wegen einer rechtswidrigen Tat bestraft oder einer Maßnahme (§ 11 Abs. 1 Nr. 8) unterworfen wird, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Obstruction.Deed.abs258_1",
+            "GermanLegalLean.StGB.Obstruction.Deed.core258",
+            "GermanLegalLean.StGB.Obstruction.abs258Range",
+            "GermanLegalLean.StGB.Obstruction.Deed.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Obstruction.Examples.benefit_needs_securing_intent_and_unlawful_prior_act_not_mere_flight_help",
+            "GermanLegalLean.StGB.Obstruction.Examples.obstruction_needs_deliberateness_and_yields_to_self_shielding_and_relatives"
+          ],
+          "caseIds": [
+            "stgb-258-1-frustrate",
+            "stgb-258-1-not-deliberate",
+            "stgb-258a-1-not-official"
+          ],
+          "premises": [
+            "Vortat, Absicht, Vorsatz, Angehörigeneigenschaft, Amtsträgerstellung und Strafrahmen der Vortat sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.258.2.1.frustrate-enforcement",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer absichtlich oder wissentlich die Vollstreckung einer gegen einen anderen verhängten Strafe oder Maßnahme ganz oder zum Teil vereitelt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Obstruction.Deed.abs258_2",
+            "GermanLegalLean.StGB.Obstruction.Deed.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Obstruction.Examples.obstruction_needs_deliberateness_and_yields_to_self_shielding_and_relatives"
+          ],
+          "caseIds": [
+            "stgb-258-2-enforcement"
+          ],
+          "premises": [
+            "Vortat, Absicht, Vorsatz, Angehörigeneigenschaft, Amtsträgerstellung und Strafrahmen der Vortat sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.258.3.1.cap-by-prior-offence",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Strafe darf nicht schwerer sein als die für die Vortat angedrohte Strafe",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Obstruction.cap",
+            "GermanLegalLean.StGB.Obstruction.Deed.range258",
+            "GermanLegalLean.StGB.Obstruction.Deed.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Obstruction.Examples.penalty_is_capped_by_the_prior_offence_but_not_for_officials"
+          ],
+          "caseIds": [
+            "stgb-258-3-capped",
+            "stgb-258a-3-relative"
+          ],
+          "premises": [
+            "Vortat, Absicht, Vorsatz, Angehörigeneigenschaft, Amtsträgerstellung und Strafrahmen der Vortat sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.258.4.1.attempt-punishable",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Obstruction.Deed.attempt258",
+            "GermanLegalLean.StGB.Obstruction.Deed.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Obstruction.Examples.attempts_are_punishable_under_258_and_258a"
+          ],
+          "caseIds": [
+            "stgb-258-4-attempt"
+          ],
+          "premises": [
+            "Vortat, Absicht, Vorsatz, Angehörigeneigenschaft, Amtsträgerstellung und Strafrahmen der Vortat sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.258.5.1.self-shielding",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wegen Strafvereitelung wird nicht bestraft, wer durch die Tat zugleich ganz oder zum Teil vereiteln will, daß er selbst bestraft oder einer Maßnahme unterworfen wird oder daß eine gegen ihn verhängte Strafe oder Maßnahme vollstreckt wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Obstruction.Deed.selfExempt",
+            "GermanLegalLean.StGB.Obstruction.Deed.exempt258",
+            "GermanLegalLean.StGB.Obstruction.Deed.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Obstruction.Examples.obstruction_needs_deliberateness_and_yields_to_self_shielding_and_relatives"
+          ],
+          "caseIds": [
+            "stgb-258-5-self"
+          ],
+          "premises": [
+            "Vortat, Absicht, Vorsatz, Angehörigeneigenschaft, Amtsträgerstellung und Strafrahmen der Vortat sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.258.6.1.relative-exempt",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer die Tat zugunsten eines Angehörigen begeht, ist straffrei",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Obstruction.Deed.relativeExempt",
+            "GermanLegalLean.StGB.Obstruction.Deed.exempt258",
+            "GermanLegalLean.StGB.Obstruction.Deed.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Obstruction.Examples.obstruction_needs_deliberateness_and_yields_to_self_shielding_and_relatives"
+          ],
+          "caseIds": [
+            "stgb-258-6-relative",
+            "stgb-258a-3-relative"
+          ],
+          "premises": [
+            "Vortat, Absicht, Vorsatz, Angehörigeneigenschaft, Amtsträgerstellung und Strafrahmen der Vortat sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "258a",
+      "xmlDocumentId": "BJNR001270871BJNE044902307",
+      "sha256": "d7c8d121c50a2ff8d2d4b417c7bf1af315e0bf31c02387edbc54c99879b6e9ee",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.258a.1.1.official-obstruction",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so ist die Strafe Freiheitsstrafe von sechs Monaten bis zu fünf Jahren, in minder schweren Fällen Freiheitsstrafe bis zu drei Jahren oder Geldstrafe",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Obstruction.Deed.abs258a",
+            "GermanLegalLean.StGB.Obstruction.Deed.official",
+            "GermanLegalLean.StGB.Obstruction.abs258aRange",
+            "GermanLegalLean.StGB.Obstruction.abs258aLessSevereRange",
+            "GermanLegalLean.StGB.Obstruction.Deed.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Obstruction.Examples.officials_are_punished_under_258a_without_relative_privilege"
+          ],
+          "caseIds": [
+            "stgb-258a-1-official",
+            "stgb-258a-1-not-official",
+            "stgb-258a-1-less-severe"
+          ],
+          "premises": [
+            "Vortat, Absicht, Vorsatz, Angehörigeneigenschaft, Amtsträgerstellung und Strafrahmen der Vortat sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.258a.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Obstruction.Deed.attempt258a",
+            "GermanLegalLean.StGB.Obstruction.Deed.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Obstruction.Examples.attempts_are_punishable_under_258_and_258a"
+          ],
+          "caseIds": [
+            "stgb-258a-2-attempt"
+          ],
+          "premises": [
+            "Vortat, Absicht, Vorsatz, Angehörigeneigenschaft, Amtsträgerstellung und Strafrahmen der Vortat sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.258a.3.1.no-cap-no-relative-privilege",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 258 Abs. 3 und 6 ist nicht anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Obstruction.Deed.abs258a",
+            "GermanLegalLean.StGB.Obstruction.abs258aRange",
+            "GermanLegalLean.StGB.Obstruction.Deed.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Obstruction.Examples.penalty_is_capped_by_the_prior_offence_but_not_for_officials",
+            "GermanLegalLean.StGB.Obstruction.Examples.officials_are_punished_under_258a_without_relative_privilege"
+          ],
+          "caseIds": [
+            "stgb-258a-3-relative"
+          ],
+          "premises": [
+            "Vortat, Absicht, Vorsatz, Angehörigeneigenschaft, Amtsträgerstellung und Strafrahmen der Vortat sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

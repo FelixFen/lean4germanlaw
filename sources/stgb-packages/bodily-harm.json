@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "id": "bodily-harm",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.BodilyHarm",
+  "limits": [
+    "Vorsatz, Fahrlässigkeit, Begehungsweisen des § 224 und Folgen des § 226 sind Eingaben; die Folgen werden nur nach Nummern unterschieden.",
+    "Die Fahrlässigkeit hinsichtlich der schweren Folge (§ 18) ist Eingabe; Körperverletzung mit Todesfolge (§ 227), Einwilligung (§ 228) und Misshandlung von Schutzbefohlenen (§ 225) sind nicht modelliert.",
+    "Der Übergang des Antragsrechts beim Tod (§ 230 Abs. 1 Satz 2) und kirchliche Amtsträger (§ 230 Abs. 2 Satz 2) sind nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "223",
+      "xmlDocumentId": "BJNR001270871BJNE040204307",
+      "sha256": "b07de2cc5fbabec545e051052b9f12f147b7a01fd7755f9dff7fc5ba10ee407e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.223.1.1.bodily-harm",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine andere Person körperlich mißhandelt oder an der Gesundheit schädigt, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarm.basicRange",
+            "GermanLegalLean.StGB.BodilyHarm.Injury.intentional",
+            "GermanLegalLean.StGB.BodilyHarm.Injury.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarm.Examples.intent_excludes_negligent_harm",
+            "GermanLegalLean.StGB.BodilyHarm.Examples.simple_and_negligent_harm_need_a_complaint"
+          ],
+          "caseIds": [
+            "stgb-223-slap",
+            "stgb-229-cyclist"
+          ],
+          "premises": [
+            "Vorsatz ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.223.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarm.Injury.intentional",
+            "GermanLegalLean.StGB.BodilyHarm.Injury.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarm.Examples.intent_excludes_negligent_harm"
+          ],
+          "caseIds": [
+            "stgb-223-attempt",
+            "stgb-229-cyclist"
+          ],
+          "premises": [
+            "Das unmittelbare Ansetzen ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "224",
+      "xmlDocumentId": "BJNR001270871BJNE040504307",
+      "sha256": "3a85d6fd79e43d21946c1cc6597658d2c387ea0cd5d421989633263035da0c8f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.224.1.1.dangerous-bodily-harm",
+          "absatz": "1",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe von sechs Monaten bis zu zehn Jahren, in minder schweren Fällen mit Freiheitsstrafe von drei Monaten bis zu fünf Jahren bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarm.dangerousRange",
+            "GermanLegalLean.StGB.BodilyHarm.dangerousLessRange",
+            "GermanLegalLean.StGB.BodilyHarm.Injury.dangerous",
+            "GermanLegalLean.StGB.BodilyHarm.Injury.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarm.Examples.dangerous_harm_needs_no_complaint"
+          ],
+          "caseIds": [
+            "stgb-224-knife",
+            "stgb-224-less-severe"
+          ],
+          "premises": [
+            "Die Begehungsweise ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "226",
+      "xmlDocumentId": "BJNR001270871BJNE040703307",
+      "sha256": "8ce6ea79d359dce8070f7c26c83470e1ae937b62342512b8c29ac23d392586b3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.226.1.1.serious-consequences",
+          "absatz": "1",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "so ist die Strafe Freiheitsstrafe von einem Jahr bis zu zehn Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarm.consequenceRange",
+            "GermanLegalLean.StGB.BodilyHarm.Injury.serious",
+            "GermanLegalLean.StGB.BodilyHarm.Injury.seriousRange",
+            "GermanLegalLean.StGB.BodilyHarm.Injury.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarm.Examples.serious_consequence_ranges",
+            "GermanLegalLean.StGB.BodilyHarm.Examples.unforeseeable_consequence_is_not_serious_harm"
+          ],
+          "caseIds": [
+            "stgb-226-eye",
+            "stgb-226-unforeseeable"
+          ],
+          "premises": [
+            "Die schwere Folge ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.226.2.1.consequence-intended-or-known",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verursacht der Täter eine der in Absatz 1 bezeichneten Folgen absichtlich oder wissentlich, so ist die Strafe Freiheitsstrafe nicht unter drei Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarm.intendedRange",
+            "GermanLegalLean.StGB.BodilyHarm.Injury.seriousRange",
+            "GermanLegalLean.StGB.BodilyHarm.Injury.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarm.Examples.serious_consequence_ranges"
+          ],
+          "caseIds": [
+            "stgb-226-2-intended",
+            "stgb-226-eye"
+          ],
+          "premises": [
+            "Absicht oder Wissen ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.226.3.1.less-serious-cases",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen des Absatzes 1 ist auf Freiheitsstrafe von sechs Monaten bis zu fünf Jahren, in minder schweren Fällen des Absatzes 2 auf Freiheitsstrafe von einem Jahr bis zu zehn Jahren zu erkennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarm.seriousLessRange",
+            "GermanLegalLean.StGB.BodilyHarm.intendedLessRange",
+            "GermanLegalLean.StGB.BodilyHarm.Injury.seriousRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarm.Examples.serious_consequence_ranges"
+          ],
+          "caseIds": [
+            "stgb-226-eye",
+            "stgb-226-2-intended"
+          ],
+          "premises": [
+            "Der minder schwere Fall ist bewertet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "229",
+      "xmlDocumentId": "BJNR001270871BJNE041103307",
+      "sha256": "aa066f020f2149523ec5225c05803d09d5de6e79ac80245e0719978b09385e93",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.229.1.negligent-bodily-harm",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer durch Fahrlässigkeit die Körperverletzung einer anderen Person verursacht, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarm.negligentRange",
+            "GermanLegalLean.StGB.BodilyHarm.Injury.negligentHarm",
+            "GermanLegalLean.StGB.BodilyHarm.Injury.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarm.Examples.intent_excludes_negligent_harm",
+            "GermanLegalLean.StGB.BodilyHarm.Examples.simple_and_negligent_harm_need_a_complaint"
+          ],
+          "caseIds": [
+            "stgb-229-cyclist",
+            "stgb-223-slap"
+          ],
+          "premises": [
+            "Die Sorgfaltspflichtverletzung ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "230",
+      "xmlDocumentId": "BJNR001270871BJNE041203307",
+      "sha256": "a2fef9750ef5b476295e07c7f93c225bead3c40ea5461d38fcaa86a7d3e0d0e6",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.230.1.1.complaint-unless-public-interest",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die vorsätzliche Körperverletzung nach § 223 und die fahrlässige Körperverletzung nach § 229 werden nur auf Antrag verfolgt, es sei denn, daß die Strafverfolgungsbehörde wegen des besonderen öffentlichen Interesses an der Strafverfolgung ein Einschreiten von Amts wegen für geboten hält.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarm.Injury.complaintRequired",
+            "GermanLegalLean.StGB.BodilyHarm.Injury.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarm.Examples.simple_and_negligent_harm_need_a_complaint",
+            "GermanLegalLean.StGB.BodilyHarm.Examples.dangerous_harm_needs_no_complaint"
+          ],
+          "caseIds": [
+            "stgb-223-slap",
+            "stgb-230-public-interest",
+            "stgb-229-cyclist"
+          ],
+          "premises": [
+            "Die Haltung der Strafverfolgungsbehörde ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.230.2.1.complaint-by-superior",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so wird sie auch auf Antrag des Dienstvorgesetzten verfolgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarm.Injury.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarm.Examples.simple_and_negligent_harm_need_a_complaint"
+          ],
+          "caseIds": [
+            "stgb-230-2-police",
+            "stgb-223-slap"
+          ],
+          "premises": [
+            "Die Dienstbezogenheit ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

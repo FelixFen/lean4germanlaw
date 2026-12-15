@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "id": "gambling",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Gambling",
+  "limits": [
+    "Modelliert sind § 284 Abs. 1 bis 4, § 285, § 286 Satz 1 und 2 sowie § 287 Abs. 1 und 2; kein Satz ist übersprungen. Abs. 3 ist als zwei Nummern (gewerbsmäßig, Bande) geführt.",
+    "Zufallscharakter (Abgrenzung zum Geschicklichkeitsspiel), fehlende behördliche Erlaubnis, Öffentlichkeit, Veranstalten, Halten, Bereitstellen, Werben, Gewerbs- und Bandenmäßigkeit, Lotterie oder Ausspielung und die Eigentumslage bei der Einziehung sind Eingaben; sie werden nicht hergeleitet. Der Glücksspielstaatsvertrag und die Erlaubnisverfahren der Länder werden nicht geprüft.",
+    "Die fehlende Erlaubnis ist bei Werben (§ 284 Abs. 4, § 287 Abs. 2) und Beteiligung (§ 285) als ungeschriebene Voraussetzung angenommen: nur Werbung für und Teilnahme an Spielen, die nach Abs. 1 oder 2 unerlaubt sind. Die Abgrenzung von Glücksspiel und Wette, Einsatz und Gewinn sowie Irrtums-, Versuchs- und Konkurrenzfragen werden nicht modelliert.",
+    "§ 286 ist als Feststellung geführt, ob die Einziehung zwingend (Satz 1) oder im Ermessen (Satz 2) steht; Einziehungsgegenstand und § 74a werden nicht näher geprüft. Die Geldstrafe bei Abs. 1, 4 und § 287 wird mit dem gesetzlichen Höchstmaß von 360 Tagessätzen angegeben."
+  ],
+  "sections": [
+    {
+      "paragraph": "284",
+      "xmlDocumentId": "BJNR001270871BJNE048104307",
+      "sha256": "8cc2ab8f88037a8b6dee10ec5ee0f22e78d6b7203dcd80ac83eda6df90c80251",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.284.1.1.unlicensed-gambling",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer ohne behördliche Erlaubnis öffentlich ein Glücksspiel veranstaltet oder hält oder die Einrichtungen hierzu bereitstellt, wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Gambling.Game.organising",
+            "GermanLegalLean.StGB.Gambling.Game.chanceGame",
+            "GermanLegalLean.StGB.Gambling.Game.publicForm",
+            "GermanLegalLean.StGB.Gambling.basicRange",
+            "GermanLegalLean.StGB.Gambling.Game.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Gambling.Examples.skill_or_permit_excludes_gambling",
+            "GermanLegalLean.StGB.Gambling.Examples.closed_club_counts_as_public_only_if_habitual"
+          ],
+          "caseIds": [
+            "stgb-284-roulette",
+            "stgb-284-skill-game",
+            "stgb-284-licensed",
+            "stgb-284-private-evening"
+          ],
+          "premises": [
+            "Vorsatz, Zufallscharakter, fehlende Erlaubnis, Öffentlichkeit, Tätigkeit, Gewerbs- oder Bandenmäßigkeit und Eigentum an den Spielsachen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.284.2.1.closed-society-counts-as-public",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Als öffentlich veranstaltet gelten auch Glücksspiele in Vereinen oder geschlossenen Gesellschaften, in denen Glücksspiele gewohnheitsmäßig veranstaltet werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Gambling.Game.clubFiction",
+            "GermanLegalLean.StGB.Gambling.Game.publicForm",
+            "GermanLegalLean.StGB.Gambling.Game.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Gambling.Examples.closed_club_counts_as_public_only_if_habitual"
+          ],
+          "caseIds": [
+            "stgb-284-closed-habitual",
+            "stgb-284-private-evening"
+          ],
+          "premises": [
+            "Vorsatz, Zufallscharakter, fehlende Erlaubnis, Öffentlichkeit, Tätigkeit, Gewerbs- oder Bandenmäßigkeit und Eigentum an den Spielsachen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.284.3.1.1.commercial",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "gewerbsmäßig",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Gambling.Game.aggravated",
+            "GermanLegalLean.StGB.Gambling.Game.range",
+            "GermanLegalLean.StGB.Gambling.aggravatedRange",
+            "GermanLegalLean.StGB.Gambling.Game.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Gambling.Examples.aggravation_needs_commercial_or_gang"
+          ],
+          "caseIds": [
+            "stgb-284-commercial",
+            "stgb-284-roulette"
+          ],
+          "premises": [
+            "Vorsatz, Zufallscharakter, fehlende Erlaubnis, Öffentlichkeit, Tätigkeit, Gewerbs- oder Bandenmäßigkeit und Eigentum an den Spielsachen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.284.3.1.2.gang",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "als Mitglied einer Bande handelt, die sich zur fortgesetzten Begehung solcher Taten verbunden hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Gambling.Game.aggravated",
+            "GermanLegalLean.StGB.Gambling.Game.range",
+            "GermanLegalLean.StGB.Gambling.aggravatedRange",
+            "GermanLegalLean.StGB.Gambling.Game.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Gambling.Examples.aggravation_needs_commercial_or_gang"
+          ],
+          "caseIds": [
+            "stgb-284-gang",
+            "stgb-284-roulette"
+          ],
+          "premises": [
+            "Vorsatz, Zufallscharakter, fehlende Erlaubnis, Öffentlichkeit, Tätigkeit, Gewerbs- oder Bandenmäßigkeit und Eigentum an den Spielsachen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.284.4.1.advertising-gambling",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer für ein öffentliches Glücksspiel (Absätze 1 und 2) wirbt, wird mit Freiheitsstrafe bis zu einem Jahr oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Gambling.Game.advertising",
+            "GermanLegalLean.StGB.Gambling.advertisingRange",
+            "GermanLegalLean.StGB.Gambling.Game.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Gambling.Examples.skill_or_permit_excludes_gambling",
+            "GermanLegalLean.StGB.Gambling.Examples.closed_club_counts_as_public_only_if_habitual"
+          ],
+          "caseIds": [
+            "stgb-284-ad",
+            "stgb-284-licensed"
+          ],
+          "premises": [
+            "Vorsatz, Zufallscharakter, fehlende Erlaubnis, Öffentlichkeit, Tätigkeit, Gewerbs- oder Bandenmäßigkeit und Eigentum an den Spielsachen sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "285",
+      "xmlDocumentId": "BJNR001270871BJNE062801307",
+      "sha256": "c7b6052c7c12c1d4e7db3622363f8d1a1bbf967c81f779093a7672efa0e70c57",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.285.1.participation",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer sich an einem öffentlichen Glücksspiel (§ 284) beteiligt, wird mit Freiheitsstrafe bis zu sechs Monaten oder mit Geldstrafe bis zu einhundertachtzig Tagessätzen bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Gambling.Game.participation",
+            "GermanLegalLean.StGB.Gambling.participantRange",
+            "GermanLegalLean.StGB.Gambling.Game.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Gambling.Examples.player_is_not_organiser"
+          ],
+          "caseIds": [
+            "stgb-285-player",
+            "stgb-285-player-licensed",
+            "stgb-284-roulette"
+          ],
+          "premises": [
+            "Vorsatz, Zufallscharakter, fehlende Erlaubnis, Öffentlichkeit, Tätigkeit, Gewerbs- oder Bandenmäßigkeit und Eigentum an den Spielsachen sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "286",
+      "xmlDocumentId": "BJNR001270871BJNE062902123",
+      "sha256": "dfdb8b3fd826ef1f22c90eadbbeb718f88e8fde31cd2935cc7a61c712d86bdf8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.286.1.mandatory-confiscation",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In den Fällen der §§ 284 und 285 werden die Spieleinrichtungen und das auf dem Spieltisch oder in der Bank vorgefundene Geld eingezogen, wenn sie dem Täter oder Teilnehmer zur Zeit der Entscheidung gehören.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Gambling.Game.mandatory",
+            "GermanLegalLean.StGB.Gambling.Game.baseOffence",
+            "GermanLegalLean.StGB.Gambling.Game.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Gambling.Examples.confiscation_depends_on_ownership"
+          ],
+          "caseIds": [
+            "stgb-286-own-items",
+            "stgb-286-third-party-items"
+          ],
+          "premises": [
+            "Vorsatz, Zufallscharakter, fehlende Erlaubnis, Öffentlichkeit, Tätigkeit, Gewerbs- oder Bandenmäßigkeit und Eigentum an den Spielsachen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.286.2.discretionary-confiscation",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Andernfalls können die Gegenstände eingezogen werden; § 74a ist anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Gambling.Game.discretionary",
+            "GermanLegalLean.StGB.Gambling.Game.baseOffence",
+            "GermanLegalLean.StGB.Gambling.Game.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Gambling.Examples.confiscation_depends_on_ownership"
+          ],
+          "caseIds": [
+            "stgb-286-third-party-items",
+            "stgb-286-own-items"
+          ],
+          "premises": [
+            "Vorsatz, Zufallscharakter, fehlende Erlaubnis, Öffentlichkeit, Tätigkeit, Gewerbs- oder Bandenmäßigkeit und Eigentum an den Spielsachen sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "287",
+      "xmlDocumentId": "BJNR001270871BJNE048603307",
+      "sha256": "753ab757af593bf4660ade574fe8b445da0951a9a24e327b6fa1c8013e205849",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.287.1.1.unlicensed-lottery",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer ohne behördliche Erlaubnis öffentliche Lotterien oder Ausspielungen beweglicher oder unbeweglicher Sachen veranstaltet, namentlich den Abschluß von Spielverträgen für eine öffentliche Lotterie oder Ausspielung anbietet oder auf den Abschluß solcher Spielverträge gerichtete Angebote annimmt, wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Gambling.Game.lottery_",
+            "GermanLegalLean.StGB.Gambling.basicRange",
+            "GermanLegalLean.StGB.Gambling.Game.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Gambling.Examples.lottery_and_advertising_need_no_permit"
+          ],
+          "caseIds": [
+            "stgb-287-lottery",
+            "stgb-287-lottery-licensed"
+          ],
+          "premises": [
+            "Vorsatz, Zufallscharakter, fehlende Erlaubnis, Öffentlichkeit, Tätigkeit, Gewerbs- oder Bandenmäßigkeit und Eigentum an den Spielsachen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.287.2.1.advertising-lottery",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer für öffentliche Lotterien oder Ausspielungen (Absatz 1) wirbt, wird mit Freiheitsstrafe bis zu einem Jahr oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Gambling.Game.lotteryAd",
+            "GermanLegalLean.StGB.Gambling.advertisingRange",
+            "GermanLegalLean.StGB.Gambling.Game.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Gambling.Examples.lottery_and_advertising_need_no_permit"
+          ],
+          "caseIds": [
+            "stgb-287-lottery-ad",
+            "stgb-287-lottery"
+          ],
+          "premises": [
+            "Vorsatz, Zufallscharakter, fehlende Erlaubnis, Öffentlichkeit, Tätigkeit, Gewerbs- oder Bandenmäßigkeit und Eigentum an den Spielsachen sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

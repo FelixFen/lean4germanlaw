@@ -1,0 +1,1306 @@
+{
+  "schemaVersion": 1,
+  "id": "election-offences",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.ElectionOffences",
+  "limits": [
+    "Modelliert sind §§ 105, 106, 107, 107a, 107b, 107c, 108, 108a, 108b, 108c, 108d und 108e StGB; in diesen Paragraphen ist kein Absatz, Satz und keine Nummer übersprungen. Nicht modelliert sind § 106b (Störung der Tätigkeit eines Gesetzgebungsorgans) und § 108f (Unzulässige Interessenwahrnehmung); § 106a ist weggefallen.",
+    "Rechtswidrigkeit, Gewalt, Drohung mit Gewalt oder einem empfindlichen Übel, Missbrauch eines Abhängigkeitsverhältnisses, wirtschaftlicher Druck, Nötigungserfolg, die Art des Organs oder der Wahl, Täuschung und Irrtum, Vorteil, Unrechtsvereinbarung (Gegenleistung, Handlung im Auftrag oder auf Weisung), die Mandatsträgereigenschaft sowie die Kenntnisse nach § 107b Abs. 1 Nr. 2 und 3 sind Eingaben und werden nicht hergeleitet. Kausalität und Zurechnung werden nicht geprüft; der Vorsatz ist ein einziges Feld und wird nicht nach Tatbestandsmerkmalen getrennt.",
+    "Der Geltungsbereich des § 108d ist als Eingabe modelliert und in jeden Tatbestand der §§ 107 bis 108b eingebaut: Eine Wahl oder Abstimmung der aufgezählten Arten oder das Unterschreiben eines Wahlvorschlags oder für ein Volksbegehren genügt. Welche Wahl unter welche Art fällt, wird nicht geprüft.",
+    "Strafrahmen stehen nur als Text im Befund (Mitigation.Range). Besonders schwere und minder schwere Fälle (§ 105 Abs. 2, § 106 Abs. 3, § 107 Abs. 1, § 108 Abs. 1, § 108e Abs. 1) sind Eingaben der Gesamtwürdigung und setzen die vollendete Grundtat voraus; Regelbeispiele nennt das Gesetz hier nicht. Der Versuch ist nur dort modelliert, wo das Gesetz ihn ausdrücklich für strafbar erklärt (§ 106 Abs. 2, § 107 Abs. 2, § 107a Abs. 3, § 108 Abs. 2, § 108a Abs. 2); er verlangt Vorsatz, Tatmittel beziehungsweise die jeweilige Handlungsform und unmittelbares Ansetzen. Der Versuch des § 105 (Verbrechen, § 23 Abs. 1) hat keine eigene Aussage.",
+    "§ 107b Abs. 1 ist nur subsidiär: Die Tat ist im Modell nur festgestellt, wenn keine andere Vorschrift schwerere Strafe androht (Eingabe). Abs. 2 stellt die Ausstellung der Wahlunterlagen für Urwahlen in der Sozialversicherung der Eintragung in die Wählerliste gleich. § 107a Abs. 1 Satz 2 erweitert das unbefugte Wählen auf die Assistenz entgegen der oder ohne geäußerte Wahlentscheidung.",
+    "§ 108c und § 108e Abs. 5 sind Kann-Vorschriften: Festgestellt ist nur, dass die Voraussetzungen (Straftat nach §§ 107, 107a, 108 oder 108b, auch als Versuch, beziehungsweise § 108e, und eine Freiheitsstrafe von mindestens sechs Monaten) vorliegen; die Ermessensausübung und die Dauer nach § 45 Abs. 2 und 5 bleiben dem Gericht. Die Verurteilung selbst wird nicht geprüft; die Strafhöhe ist Eingabe. §§ 107b, 107c und 108a stehen nicht in § 108c.",
+    "§ 108e: Der ungerechtfertigte Vorteil ist als Vorteil ohne die Ausnahmen des Absatzes 4 modelliert (Einklang mit den Vorschriften über die Rechtsstellung, politisches Mandat oder Funktion, nach dem Parteiengesetz zulässige Spende); ob diese Ausnahmen vorliegen, ist Eingabe. Absatz 3 setzt die sechs weiteren Mitgliedergruppen den Mitgliedern von Bund und Ländern für Absatz 1 und 2 gleich. Fordern, Sich-versprechen-lassen und Annehmen sowie Anbieten, Versprechen und Gewähren sind je zusammengefasste Alternativen. Die Abgrenzung zur Amtsträgerbestechung und die Tätigkeit außerhalb des Mandats werden nicht geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "105",
+      "xmlDocumentId": "BJNR001270871BJNE023602307",
+      "sha256": "d54a187d404e17c6dee1d7ac0f5b7e4f47d29dd9a13b448ea4753e097ddd8a69",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.105.1.1.1.legislative-body",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "ein Gesetzgebungsorgan des Bundes oder eines Landes oder einen seiner Ausschüsse",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.legis105",
+            "GermanLegalLean.StGB.ElectionOffences.Act.press105"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.organ_coercion_needs_organ_means_and_compulsion"
+          ],
+          "caseIds": [
+            "stgb-105-legislature",
+            "stgb-105-less",
+            "stgb-105-assembly"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.105.1.1.2.federal-assembly",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "die Bundesversammlung oder einen ihrer Ausschüsse",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.assembly105",
+            "GermanLegalLean.StGB.ElectionOffences.Act.press105"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.organ_coercion_needs_organ_means_and_compulsion"
+          ],
+          "caseIds": [
+            "stgb-105-assembly",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.105.1.1.3.government-or-constitutional-court",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "die Regierung oder das Verfassungsgericht des Bundes oder eines Landes",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.govCourt105",
+            "GermanLegalLean.StGB.ElectionOffences.Act.press105"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.organ_coercion_needs_organ_means_and_compulsion"
+          ],
+          "caseIds": [
+            "stgb-105-government",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.105.1.1.coercion-of-constitutional-organs",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "rechtswidrig mit Gewalt oder durch Drohung mit Gewalt nötigt, ihre Befugnisse nicht oder in einem bestimmten Sinne auszuüben, wird mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.coerce105",
+            "GermanLegalLean.StGB.ElectionOffences.Act.press105",
+            "GermanLegalLean.StGB.ElectionOffences.span"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.organ_coercion_needs_organ_means_and_compulsion"
+          ],
+          "caseIds": [
+            "stgb-105-legislature",
+            "stgb-105-assembly",
+            "stgb-105-no-organ"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.105.2.1.less-serious-cases",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen ist die Strafe Freiheitsstrafe von sechs Monaten bis zu fünf Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.coerce105Less",
+            "GermanLegalLean.StGB.ElectionOffences.span"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.organ_coercion_needs_organ_means_and_compulsion"
+          ],
+          "caseIds": [
+            "stgb-105-less",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "106",
+      "xmlDocumentId": "BJNR001270871BJNE023702307",
+      "sha256": "6cb1edac867f278c14b7e93375b60d899374ae8c27ddedffa97eb5c176d627a8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.106.1.1.1.federal-president",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "den Bundespräsidenten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.press106",
+            "GermanLegalLean.StGB.ElectionOffences.Act.pressBase106",
+            "GermanLegalLean.StGB.ElectionOffences.Act.presidentT"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.organ_coercion_needs_organ_means_and_compulsion"
+          ],
+          "caseIds": [
+            "stgb-106-president",
+            "stgb-106-severe",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.106.1.1.2.member-of-organ",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "ein Mitglied",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.press106",
+            "GermanLegalLean.StGB.ElectionOffences.Act.pressBase106",
+            "GermanLegalLean.StGB.ElectionOffences.Act.memberT"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.organ_coercion_needs_organ_means_and_compulsion"
+          ],
+          "caseIds": [
+            "stgb-106-member",
+            "stgb-106-assembly-member",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.106.1.1.2.a.member-of-legislative-body",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "eines Gesetzgebungsorgans des Bundes oder eines Landes",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.press106",
+            "GermanLegalLean.StGB.ElectionOffences.Act.legisT"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.organ_coercion_needs_organ_means_and_compulsion"
+          ],
+          "caseIds": [
+            "stgb-106-member",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ],
+          "buchstabe": "a"
+        },
+        {
+          "id": "stgb.106.1.1.2.b.member-of-federal-assembly",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der Bundesversammlung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.press106",
+            "GermanLegalLean.StGB.ElectionOffences.Act.assemblyT"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.organ_coercion_needs_organ_means_and_compulsion"
+          ],
+          "caseIds": [
+            "stgb-106-assembly-member",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ],
+          "buchstabe": "b"
+        },
+        {
+          "id": "stgb.106.1.1.2.c.member-of-government-or-court",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der Regierung oder des Verfassungsgerichts des Bundes oder eines Landes",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.press106",
+            "GermanLegalLean.StGB.ElectionOffences.Act.govT"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.organ_coercion_needs_organ_means_and_compulsion"
+          ],
+          "caseIds": [
+            "stgb-106-minister",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ],
+          "buchstabe": "c"
+        },
+        {
+          "id": "stgb.106.1.1.coercion-of-members",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "rechtswidrig mit Gewalt oder durch Drohung mit einem empfindlichen Übel nötigt, seine Befugnisse nicht oder in einem bestimmten Sinne auszuüben, wird mit Freiheitsstrafe von drei Monaten bis zu fünf Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.coerce106",
+            "GermanLegalLean.StGB.ElectionOffences.Act.press106",
+            "GermanLegalLean.StGB.ElectionOffences.Act.pressBase106",
+            "GermanLegalLean.StGB.ElectionOffences.span"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.organ_coercion_needs_organ_means_and_compulsion"
+          ],
+          "caseIds": [
+            "stgb-106-president",
+            "stgb-106-member",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.106.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.coerce106Attempt",
+            "GermanLegalLean.StGB.ElectionOffences.Act.pressBase106"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.organ_coercion_needs_organ_means_and_compulsion"
+          ],
+          "caseIds": [
+            "stgb-106-attempt",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.106.3.1.especially-serious-cases",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen ist die Strafe Freiheitsstrafe von einem Jahr bis zu zehn Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.coerce106Severe",
+            "GermanLegalLean.StGB.ElectionOffences.Act.coerce106",
+            "GermanLegalLean.StGB.ElectionOffences.span"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.organ_coercion_needs_organ_means_and_compulsion"
+          ],
+          "caseIds": [
+            "stgb-106-severe",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "107",
+      "xmlDocumentId": "BJNR001270871BJNE024002307",
+      "sha256": "6668ac36423cdc995b8b1ef39cc0c9bc7f773846c7df5f01d1d45315fb68c54e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.107.1.1.obstructing-an-election",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer mit Gewalt oder durch Drohung mit Gewalt eine Wahl oder die Feststellung ihres Ergebnisses verhindert oder stört, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.obstruct",
+            "GermanLegalLean.StGB.ElectionOffences.Act.means107",
+            "GermanLegalLean.StGB.ElectionOffences.Act.scope",
+            "GermanLegalLean.StGB.ElectionOffences.upTo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.election_offences_need_a_covered_vote_and_means"
+          ],
+          "caseIds": [
+            "stgb-107-obstruct",
+            "stgb-107-severe",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.107.1.1.especially-serious-cases",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in besonders schweren Fällen mit Freiheitsstrafe nicht unter einem Jahr",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.obstructSevere",
+            "GermanLegalLean.StGB.ElectionOffences.Act.obstruct",
+            "GermanLegalLean.StGB.ElectionOffences.atLeast"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.election_offences_need_a_covered_vote_and_means"
+          ],
+          "caseIds": [
+            "stgb-107-severe",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.107.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.obstructAttempt",
+            "GermanLegalLean.StGB.ElectionOffences.Act.means107"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.election_offences_need_a_covered_vote_and_means"
+          ],
+          "caseIds": [
+            "stgb-107-attempt",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "107a",
+      "xmlDocumentId": "BJNR001270871BJNE024103360",
+      "sha256": "96b3cbe5ad27d597095f1daabd3e00ba7642ba3cffadb6f3d59b1c16e7ebba55",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.107a.1.1.electoral-fraud",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer unbefugt wählt oder sonst ein unrichtiges Ergebnis einer Wahl herbeiführt oder das Ergebnis verfälscht, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.fraud",
+            "GermanLegalLean.StGB.ElectionOffences.Act.unauthorisedVote",
+            "GermanLegalLean.StGB.ElectionOffences.upTo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.electoral_fraud_needs_unauthorised_act_or_false_result"
+          ],
+          "caseIds": [
+            "stgb-107a-vote",
+            "stgb-107a-assist",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.107a.1.2.unauthorised-vote-by-assistance",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Unbefugt wählt auch, wer im Rahmen zulässiger Assistenz entgegen der Wahlentscheidung des Wahlberechtigten oder ohne eine geäußerte Wahlentscheidung des Wahlberechtigten eine Stimme abgibt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.assistedFraud",
+            "GermanLegalLean.StGB.ElectionOffences.Act.assisted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.electoral_fraud_needs_unauthorised_act_or_false_result"
+          ],
+          "caseIds": [
+            "stgb-107a-assist",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.107a.2.1.false-announcement-of-result",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer das Ergebnis einer Wahl unrichtig verkündet oder verkünden läßt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.announce",
+            "GermanLegalLean.StGB.ElectionOffences.upTo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.electoral_fraud_needs_unauthorised_act_or_false_result"
+          ],
+          "caseIds": [
+            "stgb-107a-announce",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.107a.3.1.attempt-punishable",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.fraudAttempt",
+            "GermanLegalLean.StGB.ElectionOffences.Act.fraudAttemptOf"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.electoral_fraud_needs_unauthorised_act_or_false_result"
+          ],
+          "caseIds": [
+            "stgb-107a-attempt",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "107b",
+      "xmlDocumentId": "BJNR001270871BJNE024202307",
+      "sha256": "0acc07f5e05e24691d819552c03224bb233866bb5519b13c3a8a61cb1df13c07",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.107b.1.1.1.entry-by-false-statements",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "seine Eintragung in die Wählerliste (Wahlkartei) durch falsche Angaben erwirkt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.regNr1",
+            "GermanLegalLean.StGB.ElectionOffences.Act.entry"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.election_document_forgery_needs_knowledge_and_no_heavier_offence"
+          ],
+          "caseIds": [
+            "stgb-107b-false",
+            "stgb-107b-social",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.107b.1.1.2.entering-an-ineligible-person",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "einen anderen als Wähler einträgt, von dem er weiß, daß er keinen Anspruch auf Eintragung hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.regNr2"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.election_document_forgery_needs_knowledge_and_no_heavier_offence"
+          ],
+          "caseIds": [
+            "stgb-107b-enter-other",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.107b.1.1.3.preventing-an-entry",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "die Eintragung eines Wahlberechtigten als Wähler verhindert, obwohl er dessen Wahlberechtigung kennt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.regNr3"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.election_document_forgery_needs_knowledge_and_no_heavier_offence"
+          ],
+          "caseIds": [
+            "stgb-107b-prevent",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.107b.1.1.4.standing-without-eligibility",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "sich als Bewerber für eine Wahl aufstellen läßt, obwohl er nicht wählbar ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.regNr4"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.election_document_forgery_needs_knowledge_and_no_heavier_offence"
+          ],
+          "caseIds": [
+            "stgb-107b-candidate",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.107b.1.1.forgery-of-electoral-documents",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu sechs Monaten oder mit Geldstrafe bis zu einhundertachtzig Tagessätzen bestraft, wenn die Tat nicht in anderen Vorschriften mit schwererer Strafe bedroht ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.regTail",
+            "GermanLegalLean.StGB.ElectionOffences.minorRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.election_document_forgery_needs_knowledge_and_no_heavier_offence"
+          ],
+          "caseIds": [
+            "stgb-107b-false",
+            "stgb-107b-enter-other",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.107b.2.1.social-insurance-elections",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Eintragung in die Wählerliste als Wähler entspricht die Ausstellung der Wahlunterlagen für die Urwahlen in der Sozialversicherung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.socialEquivalence",
+            "GermanLegalLean.StGB.ElectionOffences.Act.entry"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.election_document_forgery_needs_knowledge_and_no_heavier_offence"
+          ],
+          "caseIds": [
+            "stgb-107b-social",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "107c",
+      "xmlDocumentId": "BJNR001270871BJNE024302307",
+      "sha256": "57705c4ae261f73851bd062afecf71e05b273aac9bc464f18dcaefab0624347d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.107c.1.violation-of-ballot-secrecy",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einer dem Schutz des Wahlgeheimnisses dienenden Vorschrift in der Absicht zuwiderhandelt, sich oder einem anderen Kenntnis davon zu verschaffen, wie jemand gewählt hat, wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.secrecy",
+            "GermanLegalLean.StGB.ElectionOffences.upTo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.voter_offences_need_means_effect_and_exchange"
+          ],
+          "caseIds": [
+            "stgb-107c-secrecy",
+            "stgb-108c-unlisted",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "108",
+      "xmlDocumentId": "BJNR001270871BJNE024402307",
+      "sha256": "1b9fe3f790735f9cc0ae7fbd589c372f927fccbe652efddb0e73361d2254ecd1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.108.1.1.coercion-of-voters",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer rechtswidrig mit Gewalt, durch Drohung mit einem empfindlichen Übel, durch Mißbrauch eines beruflichen oder wirtschaftlichen Abhängigkeitsverhältnisses oder durch sonstigen wirtschaftlichen Druck einen anderen nötigt oder hindert, zu wählen oder sein Wahlrecht in einem bestimmten Sinne auszuüben, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.coerceVoter",
+            "GermanLegalLean.StGB.ElectionOffences.Act.pressVoter",
+            "GermanLegalLean.StGB.ElectionOffences.upTo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.voter_offences_need_means_effect_and_exchange"
+          ],
+          "caseIds": [
+            "stgb-108-threat",
+            "stgb-108-dependence",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.108.1.1.especially-serious-cases",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in besonders schweren Fällen mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.coerceVoterSevere",
+            "GermanLegalLean.StGB.ElectionOffences.Act.coerceVoter",
+            "GermanLegalLean.StGB.ElectionOffences.span"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.voter_offences_need_means_effect_and_exchange"
+          ],
+          "caseIds": [
+            "stgb-108-severe",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.108.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.coerceVoterAttempt",
+            "GermanLegalLean.StGB.ElectionOffences.Act.voterAttemptOf",
+            "GermanLegalLean.StGB.ElectionOffences.Act.pressVoter"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.voter_offences_need_means_effect_and_exchange"
+          ],
+          "caseIds": [
+            "stgb-108-attempt",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "108a",
+      "xmlDocumentId": "BJNR001270871BJNE024502307",
+      "sha256": "ef3bf6068ea98f5599379d1a7cfddaf1b7ea72aaad9d75ed5e5dfdf194fb5bbf",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.108a.1.1.deception-of-voters",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer durch Täuschung bewirkt, daß jemand bei der Stimmabgabe über den Inhalt seiner Erklärung irrt oder gegen seinen Willen nicht oder ungültig wählt, wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.deception",
+            "GermanLegalLean.StGB.ElectionOffences.Act.deceptionBase",
+            "GermanLegalLean.StGB.ElectionOffences.upTo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.voter_offences_need_means_effect_and_exchange"
+          ],
+          "caseIds": [
+            "stgb-108a-deception",
+            "stgb-108a-against-will",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.108a.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.deceptionAttempt",
+            "GermanLegalLean.StGB.ElectionOffences.Act.deceptionBase"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.voter_offences_need_means_effect_and_exchange"
+          ],
+          "caseIds": [
+            "stgb-108a-attempt",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "108b",
+      "xmlDocumentId": "BJNR001270871BJNE024602307",
+      "sha256": "e3906c78d203bc47c5f4cafbb8bb6be79597033480836c0e1a9ace0673eb3e21",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.108b.1.1.giving-voter-bribes",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einem anderen dafür, daß er nicht oder in einem bestimmten Sinne wähle, Geschenke oder andere Vorteile anbietet, verspricht oder gewährt, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.bribeGive",
+            "GermanLegalLean.StGB.ElectionOffences.Act.bribeBase",
+            "GermanLegalLean.StGB.ElectionOffences.upTo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.voter_offences_need_means_effect_and_exchange"
+          ],
+          "caseIds": [
+            "stgb-108b-give",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.108b.2.1.taking-voter-bribes",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer dafür, daß er nicht oder in einem bestimmten Sinne wähle, Geschenke oder andere Vorteile fordert, sich versprechen läßt oder annimmt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.bribeTake",
+            "GermanLegalLean.StGB.ElectionOffences.Act.bribeBase"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.voter_offences_need_means_effect_and_exchange"
+          ],
+          "caseIds": [
+            "stgb-108b-take",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "108c",
+      "xmlDocumentId": "BJNR001270871BJNE024702307",
+      "sha256": "cb30ae12774a2b16735611fa48173e37142fa5d953ee45bd46127bba3d9d20c7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.108c.1.disqualification-from-voting-rights",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Neben einer Freiheitsstrafe von mindestens sechs Monaten wegen einer Straftat nach den §§ 107, 107a, 108 und 108b kann das Gericht die Fähigkeit, Rechte aus öffentlichen Wahlen zu erlangen, und das Recht, in öffentlichen Angelegenheiten zu wählen oder zu stimmen, aberkennen (§ 45 Abs. 2 und 5)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.disqualify",
+            "GermanLegalLean.StGB.ElectionOffences.Act.listedOffence",
+            "GermanLegalLean.StGB.ElectionOffences.Act.sixMonths"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.disqualification_needs_listed_offence_and_six_months"
+          ],
+          "caseIds": [
+            "stgb-108c-disqualify",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "108d",
+      "xmlDocumentId": "BJNR001270871BJNE024803301",
+      "sha256": "3d0f3a83335cc72a43cf66d7fd9bb94b94faf8a861f0f63ffdd98ba36a80ed53",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.108d.1.elections-and-votes-covered",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die §§ 107 bis 108c gelten für Wahlen zu den Volksvertretungen, für die Wahl der Abgeordneten des Europäischen Parlaments, für sonstige Wahlen und Abstimmungen des Volkes im Bund, in den Ländern, in kommunalen Gebietskörperschaften, für Wahlen und Abstimmungen in Teilgebieten eines Landes oder einer kommunalen Gebietskörperschaft sowie für Urwahlen in der Sozialversicherung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.scopeVote"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.election_offences_need_a_covered_vote_and_means"
+          ],
+          "caseIds": [
+            "stgb-107-obstruct",
+            "stgb-107-attempt",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.108d.2.signing-equals-voting",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Einer Wahl oder Abstimmung steht das Unterschreiben eines Wahlvorschlags oder das Unterschreiben für ein Volksbegehren gleich",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.scopeSigning",
+            "GermanLegalLean.StGB.ElectionOffences.Act.scope"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.election_offences_need_a_covered_vote_and_means"
+          ],
+          "caseIds": [
+            "stgb-107-signing",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "108e",
+      "xmlDocumentId": "BJNR001270871BJNE060303116",
+      "sha256": "2fa6e8f0973a6abdf3a0192714fadff42f78e46721fa86c69b3f1c98e37146af",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.108e.1.1.taking-by-mandate-holders",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer als Mitglied einer Volksvertretung des Bundes oder der Länder einen ungerechtfertigten Vorteil für sich oder einen Dritten als Gegenleistung dafür fordert, sich versprechen lässt oder annimmt, dass er bei der Wahrnehmung seines Mandates eine Handlung im Auftrag oder auf Weisung vornehme oder unterlasse, wird mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.mandateTake",
+            "GermanLegalLean.StGB.ElectionOffences.Act.take",
+            "GermanLegalLean.StGB.ElectionOffences.Act.advantage",
+            "GermanLegalLean.StGB.ElectionOffences.Act.exchange",
+            "GermanLegalLean.StGB.ElectionOffences.Act.fedMember",
+            "GermanLegalLean.StGB.ElectionOffences.span"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.mandate_bribery_needs_unjustified_advantage_exchange_and_instruction"
+          ],
+          "caseIds": [
+            "stgb-108e-take",
+            "stgb-108e-less",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.108e.1.1.less-serious-cases",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in minder schweren Fällen mit Freiheitsstrafe von sechs Monaten bis zu fünf Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.mandateTakeLess",
+            "GermanLegalLean.StGB.ElectionOffences.Act.mandateTake",
+            "GermanLegalLean.StGB.ElectionOffences.span"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.mandate_bribery_needs_unjustified_advantage_exchange_and_instruction"
+          ],
+          "caseIds": [
+            "stgb-108e-less",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.108e.2.1.giving-to-mandate-holders",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer einem Mitglied einer Volksvertretung des Bundes oder der Länder einen ungerechtfertigten Vorteil für dieses Mitglied oder einen Dritten als Gegenleistung dafür anbietet, verspricht oder gewährt, dass es bei der Wahrnehmung seines Mandates eine Handlung im Auftrag oder auf Weisung vornehme oder unterlasse",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.mandateGive",
+            "GermanLegalLean.StGB.ElectionOffences.Act.give",
+            "GermanLegalLean.StGB.ElectionOffences.Act.advantage",
+            "GermanLegalLean.StGB.ElectionOffences.Act.exchange",
+            "GermanLegalLean.StGB.ElectionOffences.Act.fedMember"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.mandate_bribery_needs_unjustified_advantage_exchange_and_instruction"
+          ],
+          "caseIds": [
+            "stgb-108e-give",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.108e.3.1.equal-members",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Den in den Absätzen 1 und 2 genannten Mitgliedern gleich stehen Mitglieder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.equalOffence",
+            "GermanLegalLean.StGB.ElectionOffences.Act.equalMember",
+            "GermanLegalLean.StGB.ElectionOffences.Act.equalBy"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.mandate_bribery_needs_unjustified_advantage_exchange_and_instruction"
+          ],
+          "caseIds": [
+            "stgb-108e-municipal",
+            "stgb-108e-european",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.108e.3.1.1.municipal-representative-body",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "einer Volksvertretung einer kommunalen Gebietskörperschaft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.equalBy",
+            "GermanLegalLean.StGB.ElectionOffences.Act.take",
+            "GermanLegalLean.StGB.ElectionOffences.Act.give"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.mandate_bribery_needs_unjustified_advantage_exchange_and_instruction"
+          ],
+          "caseIds": [
+            "stgb-108e-municipal",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.108e.3.1.2.directly-elected-regional-body",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "eines in unmittelbarer und allgemeiner Wahl gewählten Gremiums einer für ein Teilgebiet eines Landes oder einer kommunalen Gebietskörperschaft gebildeten Verwaltungseinheit",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.equalBy",
+            "GermanLegalLean.StGB.ElectionOffences.Act.take",
+            "GermanLegalLean.StGB.ElectionOffences.Act.give"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.mandate_bribery_needs_unjustified_advantage_exchange_and_instruction"
+          ],
+          "caseIds": [
+            "stgb-108e-region",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.108e.3.1.3.federal-assembly",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "der Bundesversammlung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.equalBy",
+            "GermanLegalLean.StGB.ElectionOffences.Act.take",
+            "GermanLegalLean.StGB.ElectionOffences.Act.give"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.mandate_bribery_needs_unjustified_advantage_exchange_and_instruction"
+          ],
+          "caseIds": [
+            "stgb-108e-assembly",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.108e.3.1.4.european-parliament",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "des Europäischen Parlaments",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.equalBy",
+            "GermanLegalLean.StGB.ElectionOffences.Act.take",
+            "GermanLegalLean.StGB.ElectionOffences.Act.give"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.mandate_bribery_needs_unjustified_advantage_exchange_and_instruction"
+          ],
+          "caseIds": [
+            "stgb-108e-european",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.108e.3.1.5.international-parliamentary-assembly",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 5,
+          "excerpt": "einer parlamentarischen Versammlung einer internationalen Organisation",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.equalBy",
+            "GermanLegalLean.StGB.ElectionOffences.Act.take",
+            "GermanLegalLean.StGB.ElectionOffences.Act.give"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.mandate_bribery_needs_unjustified_advantage_exchange_and_instruction"
+          ],
+          "caseIds": [
+            "stgb-108e-international",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.108e.3.1.6.foreign-legislative-body",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 6,
+          "excerpt": "eines Gesetzgebungsorgans eines ausländischen Staates",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.equalBy",
+            "GermanLegalLean.StGB.ElectionOffences.Act.take",
+            "GermanLegalLean.StGB.ElectionOffences.Act.give"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.mandate_bribery_needs_unjustified_advantage_exchange_and_instruction"
+          ],
+          "caseIds": [
+            "stgb-108e-foreign",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.108e.4.1.conformity-with-status-rules",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein ungerechtfertigter Vorteil liegt insbesondere nicht vor, wenn die Annahme des Vorteils im Einklang mit den für die Rechtsstellung des Mitglieds maßgeblichen Vorschriften steht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.conforms",
+            "GermanLegalLean.StGB.ElectionOffences.Act.advantage"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.mandate_bribery_needs_unjustified_advantage_exchange_and_instruction"
+          ],
+          "caseIds": [
+            "stgb-108e-conforming",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.108e.4.2.no-unjustified-advantage",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Keinen ungerechtfertigten Vorteil stellen dar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.exclusion",
+            "GermanLegalLean.StGB.ElectionOffences.Act.advantage"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.mandate_bribery_needs_unjustified_advantage_exchange_and_instruction"
+          ],
+          "caseIds": [
+            "stgb-108e-office",
+            "stgb-108e-donation",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.108e.4.2.1.political-office",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "ein politisches Mandat oder eine politische Funktion",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.office",
+            "GermanLegalLean.StGB.ElectionOffences.Act.advantage"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.mandate_bribery_needs_unjustified_advantage_exchange_and_instruction"
+          ],
+          "caseIds": [
+            "stgb-108e-office",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.108e.4.2.2.lawful-party-donation",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "eine nach dem Parteiengesetz oder entsprechenden Gesetzen zulässige Spende",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.donation",
+            "GermanLegalLean.StGB.ElectionOffences.Act.advantage"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.mandate_bribery_needs_unjustified_advantage_exchange_and_instruction"
+          ],
+          "caseIds": [
+            "stgb-108e-donation",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.108e.5.1.disqualification-from-voting-rights",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Neben einer Freiheitsstrafe von mindestens sechs Monaten kann das Gericht die Fähigkeit, Rechte aus öffentlichen Wahlen zu erlangen, und das Recht, in öffentlichen Angelegenheiten zu wählen oder zu stimmen, aberkennen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ElectionOffences.Act.mandateDisqualify",
+            "GermanLegalLean.StGB.ElectionOffences.Act.mandateOffence"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ElectionOffences.Examples.disqualification_needs_listed_offence_and_six_months"
+          ],
+          "caseIds": [
+            "stgb-108e-disqualify",
+            "stgb-105-legislature"
+          ],
+          "premises": [
+            "Vorsatz, Rechtswidrigkeit, Nötigungsmittel und -erfolg, die Art der Wahl, Täuschung, Vorteil, Unrechtsvereinbarung, Mandatsträgereigenschaft, die verhängte Strafe sowie besonders schwere und minder schwere Fälle sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

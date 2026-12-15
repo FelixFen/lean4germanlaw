@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "id": "robbery",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Robbery",
+  "limits": [
+    "Tatbestandsmerkmale, Qualifikationen, Leichtfertigkeit, minder schwere Fälle und das Betroffensein auf frischer Tat sind Eingaben; Gewalt, Drohung und die Wegnahme werden nicht weiter ausgelegt.",
+    "Das Höchstmaß der zeitigen Freiheitsstrafe ist 15 Jahre (§ 38 Abs. 2). § 251 droht lebenslange Freiheitsstrafe oder nicht unter zehn Jahren an; modelliert ist der zeitige Rahmen von 10 bis 15 Jahren, die lebenslange Strafe wird nur im Text des Befunds genannt, Range.life steht für allein angedrohte lebenslange Strafe.",
+    "Bei § 250 werden Absatz 2 und Absatz 3 vor Absatz 1 gewählt; die Verbindung mehrerer Qualifikationen und die Strafzumessung im Einzelnen sind nicht Teil des Pakets. Absatz 1 und Absatz 2 sind je als ein Satz ohne Einzelmodellierung der Nummern geführt."
+  ],
+  "sections": [
+    {
+      "paragraph": "249",
+      "xmlDocumentId": "BJNR001270871BJNE043903307",
+      "sha256": "dcea0323b0be9b34462b9ea18fd1c016c2310c0288a4c2dbd83f7c9c2d2e95b4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.249.1.1.robbery",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer mit Gewalt gegen eine Person oder unter Anwendung von Drohungen mit gegenwärtiger Gefahr für Leib oder Leben eine fremde bewegliche Sache einem anderen in der Absicht wegnimmt, die Sache sich oder einem Dritten rechtswidrig zuzueignen, wird mit Freiheitsstrafe nicht unter einem Jahr bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Robbery.basicRange",
+            "GermanLegalLean.StGB.Robbery.Robbery.elements",
+            "GermanLegalLean.StGB.Robbery.Robbery.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Robbery.Examples.force_or_threat_is_required",
+            "GermanLegalLean.StGB.Robbery.Examples.violence_after_the_theft_is_not_robbery"
+          ],
+          "caseIds": [
+            "stgb-249-violence",
+            "stgb-249-threat",
+            "stgb-249-no-force"
+          ],
+          "premises": [
+            "Tatbestandsmerkmale, Qualifikationen, Leichtfertigkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.249.2.1.less-serious-cases",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen ist die Strafe Freiheitsstrafe von sechs Monaten bis zu fünf Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Robbery.lessSevereRange",
+            "GermanLegalLean.StGB.Robbery.Robbery.baseRange",
+            "GermanLegalLean.StGB.Robbery.Robbery.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Robbery.Examples.less_severe_ranges",
+            "GermanLegalLean.StGB.Robbery.Examples.violence_after_the_theft_is_not_robbery"
+          ],
+          "caseIds": [
+            "stgb-249-less-severe",
+            "stgb-249-violence"
+          ],
+          "premises": [
+            "Tatbestandsmerkmale, Qualifikationen, Leichtfertigkeit und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "250",
+      "xmlDocumentId": "BJNR001270871BJNE044003307",
+      "sha256": "f08e6661b31fe5823a27b81d5d99861d0d3d64295095e7098e763c6112ccfc8e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.250.1.1.aggravated-robbery",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf Freiheitsstrafe nicht unter drei Jahren ist zu erkennen, wenn",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Robbery.aggravatedRange",
+            "GermanLegalLean.StGB.Robbery.Robbery.aggravation",
+            "GermanLegalLean.StGB.Robbery.Robbery.aggravatedCase",
+            "GermanLegalLean.StGB.Robbery.Robbery.findings",
+            "GermanLegalLean.StGB.Robbery.Robbery.firstParagraphRange",
+            "GermanLegalLean.StGB.Robbery.Robbery.secondParagraphRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Robbery.Examples.carrying_a_weapon_is_paragraph_1_using_it_is_paragraph_2"
+          ],
+          "caseIds": [
+            "stgb-250-1-weapon-carried",
+            "stgb-250-1-no-weapon",
+            "stgb-250-1-gang"
+          ],
+          "premises": [
+            "Tatbestandsmerkmale, Qualifikationen, Leichtfertigkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.250.2.1.severe-aggravated-robbery",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf Freiheitsstrafe nicht unter fünf Jahren ist zu erkennen, wenn der Täter oder ein anderer Beteiligter am Raub",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Robbery.severeRange",
+            "GermanLegalLean.StGB.Robbery.Robbery.severeAggravation",
+            "GermanLegalLean.StGB.Robbery.Robbery.severeCase",
+            "GermanLegalLean.StGB.Robbery.Robbery.qualifiedRange",
+            "GermanLegalLean.StGB.Robbery.Robbery.findings",
+            "GermanLegalLean.StGB.Robbery.Robbery.firstParagraphRange",
+            "GermanLegalLean.StGB.Robbery.Robbery.secondParagraphRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Robbery.Examples.carrying_a_weapon_is_paragraph_1_using_it_is_paragraph_2"
+          ],
+          "caseIds": [
+            "stgb-250-2-weapon-used",
+            "stgb-250-1-weapon-carried"
+          ],
+          "premises": [
+            "Tatbestandsmerkmale, Qualifikationen, Leichtfertigkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.250.3.1.less-serious-cases",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen der Absätze 1 und 2 ist die Strafe Freiheitsstrafe von einem Jahr bis zu zehn Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Robbery.aggravatedLessSevereRange",
+            "GermanLegalLean.StGB.Robbery.Robbery.qualifiedRange",
+            "GermanLegalLean.StGB.Robbery.Robbery.findings",
+            "GermanLegalLean.StGB.Robbery.Robbery.firstParagraphRange",
+            "GermanLegalLean.StGB.Robbery.Robbery.secondParagraphRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Robbery.Examples.less_severe_ranges"
+          ],
+          "caseIds": [
+            "stgb-250-3-less-severe",
+            "stgb-250-2-weapon-used"
+          ],
+          "premises": [
+            "Tatbestandsmerkmale, Qualifikationen, Leichtfertigkeit und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "251",
+      "xmlDocumentId": "BJNR001270871BJNE044103307",
+      "sha256": "7ae43ae39abea27ed5d9e819ad1a0b39acc3f9fc57917efb937e303d7d43236a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.251.1.recklessly-causing-death",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verursacht der Täter durch den Raub (§§ 249 und 250) wenigstens leichtfertig den Tod eines anderen Menschen, so ist die Strafe lebenslange Freiheitsstrafe oder Freiheitsstrafe nicht unter zehn Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Robbery.deathRange",
+            "GermanLegalLean.StGB.Robbery.Robbery.deathCase",
+            "GermanLegalLean.StGB.Robbery.Robbery.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Robbery.Examples.death_needs_gross_negligence"
+          ],
+          "caseIds": [
+            "stgb-251-grossly-negligent",
+            "stgb-251-not-negligent"
+          ],
+          "premises": [
+            "Tatbestandsmerkmale, Qualifikationen, Leichtfertigkeit und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "252",
+      "xmlDocumentId": "BJNR001270871BJNE044202307",
+      "sha256": "771756a5961e1a8c722c7b1d6fbebc39c97489fdf2e5cde35b2bf52023b2d06a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.252.1.robbery-like-theft",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer, bei einem Diebstahl auf frischer Tat betroffen, gegen eine Person Gewalt verübt oder Drohungen mit gegenwärtiger Gefahr für Leib oder Leben anwendet, um sich im Besitz des gestohlenen Gutes zu erhalten, ist gleich einem Räuber zu bestrafen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Robbery.Robbery.retentionCase",
+            "GermanLegalLean.StGB.Robbery.Robbery.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Robbery.Examples.retaining_theft_needs_intent_to_keep",
+            "GermanLegalLean.StGB.Robbery.Examples.violence_after_the_theft_is_not_robbery"
+          ],
+          "caseIds": [
+            "stgb-252-retention",
+            "stgb-252-no-retention-intent"
+          ],
+          "premises": [
+            "Tatbestandsmerkmale, Qualifikationen, Leichtfertigkeit und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

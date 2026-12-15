@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "failure-to-rescue",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.FailureToRescue",
+  "limits": [
+    "Modelliert sind § 323c Abs. 1 und 2 mit dem Strafrahmen bis zu einem Jahr oder Geldstrafe.",
+    "Unglücksfall, gemeine Gefahr oder Not, Erforderlichkeit, eigene Gefahr, andere wichtige Pflichten und Zumutbarkeit sind Eingaben und werden nicht ausgelegt.",
+    "Das Verhältnis zu Unterlassungsdelikten mit Garantenstellung (§ 13) ist nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "323c",
+      "xmlDocumentId": "BJNR001270871BJNE054203123",
+      "sha256": "a39e5b2dd60658b6642803c3839922b118b57f4b9c7675492374ff4388f2c1b1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.323c.1.1.failure-to-render-assistance",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer bei Unglücksfällen oder gemeiner Gefahr oder Not nicht Hilfe leistet, obwohl dies erforderlich und ihm den Umständen nach zuzumuten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FailureToRescue.Situation.omission",
+            "GermanLegalLean.StGB.FailureToRescue.Situation.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FailureToRescue.Examples.passing_by_an_accident_is_failure_to_rescue",
+            "GermanLegalLean.StGB.FailureToRescue.Examples.own_danger_or_other_duties_exclude_the_duty"
+          ],
+          "caseIds": [
+            "stgb-323c-passerby",
+            "stgb-323c-calls-ambulance",
+            "stgb-323c-own-danger",
+            "stgb-323c-other-duty",
+            "stgb-323c-help-already-given"
+          ],
+          "premises": [
+            "Unglücksfall, Erforderlichkeit und Zumutbarkeit sind Eingaben."
+          ]
+        },
+        {
+          "id": "stgb.323c.2.1.obstructing-a-helper",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer in diesen Situationen eine Person behindert, die einem Dritten Hilfe leistet oder leisten will",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FailureToRescue.Situation.obstruction",
+            "GermanLegalLean.StGB.FailureToRescue.Situation.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FailureToRescue.Examples.obstructing_a_helper_is_punishable_even_without_own_omission"
+          ],
+          "caseIds": [
+            "stgb-323c-2-gawker",
+            "stgb-323c-2-no-obstruction"
+          ],
+          "premises": [
+            "Die Behinderung wird als Eingabe festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

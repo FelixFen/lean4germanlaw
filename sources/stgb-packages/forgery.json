@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "id": "forgery",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Forgery",
+  "limits": [
+    "Urkundenqualität, Täuschung im Rechtsverkehr, Tathandlungen, Regelbeispiele und Bandenmerkmale sind Eingaben; Echtheit, Aussteller und Beweisfunktion werden nicht gesondert geprüft.",
+    "Die Regelbeispiele des § 267 Abs. 3 Satz 2 Nr. 1 bis 4 werden als Nummernliste eingegeben; eine Geringwertigkeitsklausel besteht nicht.",
+    "Bei § 268 Abs. 5 gelten § 267 Abs. 3 und 4 entsprechend (Modellannahme: dieselbe Prüfung auf die technische Aufzeichnung angewandt). Die Bande muss nach § 267 Abs. 4 auf Straftaten der §§ 263 bis 264 oder 267 bis 269 gerichtet sein; dies ist Eingabe.",
+    "Der Versuch wird als nicht vollendete Tat mit unmittelbarem Ansetzen modelliert; Rücktritt (§ 24) und §§ 269, 270 sind nicht Teil des Pakets."
+  ],
+  "sections": [
+    {
+      "paragraph": "267",
+      "xmlDocumentId": "BJNR001270871BJNE046004308",
+      "sha256": "bf572e6bf459c96fe950aff6ba7b5215f6c890ed5d238a8ffa70636e9d340034",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.267.1.1.forgery",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "(1) Wer zur Täuschung im Rechtsverkehr eine unechte Urkunde herstellt, eine echte Urkunde verfälscht oder eine unechte oder verfälschte Urkunde gebraucht, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Forgery.basicRange",
+            "GermanLegalLean.StGB.Forgery.Offence.documentElements",
+            "GermanLegalLean.StGB.Forgery.Offence.documentFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Forgery.Examples.fake_document_is_forgery",
+            "GermanLegalLean.StGB.Forgery.Examples.no_intent_to_deceive_or_no_document_is_no_forgery"
+          ],
+          "caseIds": [
+            "stgb-267-fake-contract",
+            "stgb-267-alter-certificate",
+            "stgb-267-use-fake-licence",
+            "stgb-267-no-intent-to-deceive",
+            "stgb-267-copy-no-document"
+          ],
+          "premises": [
+            "Urkundenqualität, Täuschungsabsicht und eine der drei Tathandlungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.267.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Forgery.Offence.documentElements",
+            "GermanLegalLean.StGB.Forgery.Offence.documentFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Forgery.Examples.attempt_needs_incomplete_act_and_start"
+          ],
+          "caseIds": [
+            "stgb-267-2-attempt"
+          ],
+          "premises": [
+            "Das unmittelbare Ansetzen ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.267.3.1.especially-serious-case-range",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen ist die Strafe Freiheitsstrafe von sechs Monaten bis zu zehn Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Forgery.seriousRange",
+            "GermanLegalLean.StGB.Forgery.Offence.regular",
+            "GermanLegalLean.StGB.Forgery.Offence.documentFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Forgery.Examples.serious_case_needs_regular_example_unless_rebutted"
+          ],
+          "caseIds": [
+            "stgb-267-3-commercial",
+            "stgb-267-fake-contract"
+          ],
+          "premises": [
+            "Ein Regelbeispiel ist verwirklicht und die Regelwirkung nicht widerlegt."
+          ]
+        },
+        {
+          "id": "stgb.267.3.2.regular-examples",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein besonders schwerer Fall liegt in der Regel vor, wenn der Täter",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Forgery.Offence.regular",
+            "GermanLegalLean.StGB.Forgery.Offence.documentFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Forgery.Examples.serious_case_needs_regular_example_unless_rebutted"
+          ],
+          "caseIds": [
+            "stgb-267-3-commercial",
+            "stgb-267-fake-contract"
+          ],
+          "premises": [
+            "Regelbeispiele Nr. 1 bis 4 sind als Eingabe festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.267.4.1.commercial-gang-forgery",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "(4) Mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren, in minder schweren Fällen mit Freiheitsstrafe von sechs Monaten bis zu fünf Jahren wird bestraft, wer die Urkundenfälschung als Mitglied einer Bande, die sich zur fortgesetzten Begehung von Straftaten nach den §§ 263 bis 264 oder 267 bis 269 verbunden hat, gewerbsmäßig begeht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Forgery.gangRange",
+            "GermanLegalLean.StGB.Forgery.gangLessRange",
+            "GermanLegalLean.StGB.Forgery.Offence.gang",
+            "GermanLegalLean.StGB.Forgery.Offence.documentFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Forgery.Examples.commercial_gang_forgery_is_a_felony_range"
+          ],
+          "caseIds": [
+            "stgb-267-4-gang",
+            "stgb-267-fake-contract"
+          ],
+          "premises": [
+            "Gewerbsmäßige Begehung als Bandenmitglied ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "268",
+      "xmlDocumentId": "BJNR001270871BJNE046103307",
+      "sha256": "4d6eaa56ff7e60bee53e2081b96b0e1f4cf894bd9adc0959bf5cf3f5f4309c59",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.268.1.1.technical-record",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer zur Täuschung im Rechtsverkehr",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Forgery.basicRange",
+            "GermanLegalLean.StGB.Forgery.Offence.technicalElements",
+            "GermanLegalLean.StGB.Forgery.Offence.technicalFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Forgery.Examples.interference_equals_making_a_fake_record"
+          ],
+          "caseIds": [
+            "stgb-268-tachograph",
+            "stgb-268-3-interference",
+            "stgb-268-no-technical-record"
+          ],
+          "premises": [
+            "Technische Aufzeichnung, Täuschungsabsicht und Tathandlung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.268.2.1.technical-record-defined",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "(2) Technische Aufzeichnung ist eine Darstellung von Daten, Meß- oder Rechenwerten, Zuständen oder Geschehensabläufen, die durch ein technisches Gerät ganz oder zum Teil selbsttätig bewirkt wird, den Gegenstand der Aufzeichnung allgemein oder für Eingeweihte erkennen läßt und zum Beweis einer rechtlich erheblichen Tatsache bestimmt ist, gleichviel ob ihr die Bestimmung schon bei der Herstellung oder erst später gegeben wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Forgery.Offence.technicalElements",
+            "GermanLegalLean.StGB.Forgery.Offence.technicalFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Forgery.Examples.interference_equals_making_a_fake_record"
+          ],
+          "caseIds": [
+            "stgb-268-tachograph",
+            "stgb-268-no-technical-record"
+          ],
+          "premises": [
+            "Die Merkmale der technischen Aufzeichnung sind als Eingabe festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.268.3.1.interference-equals-making",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "(3) Der Herstellung einer unechten technischen Aufzeichnung steht es gleich, wenn der Täter durch störende Einwirkung auf den Aufzeichnungsvorgang das Ergebnis der Aufzeichnung beeinflußt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Forgery.Offence.technicalElements",
+            "GermanLegalLean.StGB.Forgery.Offence.technicalFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Forgery.Examples.interference_equals_making_a_fake_record"
+          ],
+          "caseIds": [
+            "stgb-268-3-interference"
+          ],
+          "premises": [
+            "Die störende Einwirkung auf den Aufzeichnungsvorgang ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.268.4.1.attempt-punishable",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Forgery.Offence.technicalElements",
+            "GermanLegalLean.StGB.Forgery.Offence.technicalFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Forgery.Examples.attempt_needs_incomplete_act_and_start"
+          ],
+          "caseIds": [
+            "stgb-268-4-attempt"
+          ],
+          "premises": [
+            "Das unmittelbare Ansetzen ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.268.5.1.serious-and-gang-apply",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "(5) § 267 Abs. 3 und 4 gilt entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Forgery.Offence.regular",
+            "GermanLegalLean.StGB.Forgery.Offence.gang",
+            "GermanLegalLean.StGB.Forgery.Offence.technicalFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Forgery.Examples.commercial_gang_forgery_is_a_felony_range"
+          ],
+          "caseIds": [
+            "stgb-268-5-gang",
+            "stgb-268-tachograph"
+          ],
+          "premises": [
+            "Regelbeispiel oder gewerbsmäßige Bandenbegehung ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

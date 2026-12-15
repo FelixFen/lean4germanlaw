@@ -1,0 +1,1531 @@
+{
+  "schemaVersion": 1,
+  "id": "public-danger",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.PublicDanger",
+  "limits": [
+    "Modelliert sind §§ 307, 308, 309, 310, 311, 312, 313, 314 und 314a StGB; §§ 307 bis 314 sind in jedem Absatz, Satz und jeder Nummer durch Aussagen abgedeckt. In § 314a sind Absatz 2 Einleitung und Schluss, Absatz 3 Einleitung und die Buchstaben der Nummer 2 sowie Absatz 3 Nummer 1 nicht einzeln abgebildet; deshalb ist § 314a nicht als vollständig ausgewiesen. Nicht modelliert sind §§ 318 bis 322 StGB.",
+    "Vorsatz, Fahrlässigkeit und Leichtfertigkeit, die Tathandlungen (Explosion, Freisetzen von Kernenergie, Aussetzen, Herstellen oder Liefern, Überschwemmung, Vergiften), die Gefährdung von Leib oder Leben eines anderen Menschen oder fremder Sachen von bedeutendem Wert, die Eignung der Strahlung, Verwaltungspflichten nach § 330d, Absichten nach § 309, Gesundheitsschäden und Tod sind Eingaben und werden nicht hergeleitet. Die Gefahr wird als konkrete Gefahr nur als festgestellt behandelt; ihre Kausalität und Zurechnung werden nicht geprüft.",
+    "Der Strafrahmen steht nur als Text im Befund und als Mitigation.Range; lebenslange Freiheitsstrafe neben zeitiger Freiheitsstrafe (§ 307 Abs. 3, § 308 Abs. 4, § 309 Abs. 4) wird im Text genannt, im Range aber nur als Mindestmaß von zehn Jahren erfasst. Abs. 2 von § 309 wird wie die Qualifikation zu Abs. 1 behandelt und verlangt Schädigungsabsicht. Das Unternehmen im Sinne des § 11 Abs. 1 Nr. 6 (Versuch und Vollendung) ist in § 307 Abs. 1, § 309 Abs. 1 und 2 als eine Eingabe modelliert; der Versuch nach § 309 Abs. 6, § 310 Abs. 3, § 311 Abs. 2 und § 312 Abs. 2 verlangt unmittelbares Ansetzen als Eingabe.",
+    "§ 313 Abs. 2 und § 314 Abs. 2 verweisen entsprechend auf § 308: für die Überschwemmung und die Vergiftung sind die Folgen nach § 308 Abs. 2, 4, 5, 6 und 7 (bei § 314 nur Abs. 2, 4, 5) als eigene Befunde mit der Grundtat als Grundlage abgebildet. Bei § 308 Abs. 3 stehen die Fälle des Absatzes 1 und 2 als zwei Befunde nebeneinander, ebenso bei den minder schweren Fällen (§§ 308, 309, 312 Abs. 5, 310 Abs. 2).",
+    "Bei § 314a ist die Ermessensmilderung nach § 49 Abs. 2 durch Mitigation.discretionary berechnet; das Absehen von Strafe und die Ermessensausübung bleiben dem Gericht. Freiwilligkeit, Aufgeben der Ausführung, Abwenden der Gefahr, erheblicher Schaden und das ernsthafte Bemühen bei Abwendung ohne Zutun des Täters nach Abs. 4 sind Eingaben. Die Verweisliste in Abs. 2 Nr. 2 (§ 307 Abs. 2, § 308 Abs. 1 und 6, § 309 Abs. 6, § 311 Abs. 1, § 312 Abs. 1 und 6 Nr. 1, § 313) und in Abs. 3 Nr. 1 ist als Disjunktion der zugehörigen Tatbestände abgebildet; Antrags-, Verjährungs- und Konkurrenzfragen werden nicht geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "307",
+      "xmlDocumentId": "BJNR001270871BJNE050903307",
+      "sha256": "5c7f7a400daab5067d4cbf61088675c7589351cdd6f4fee25194194c0896fb75",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.307.1.1.nuclear-explosion-undertaking",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer es unternimmt, durch Freisetzen von Kernenergie eine Explosion herbeizuführen und dadurch Leib oder Leben eines anderen Menschen oder fremde Sachen von bedeutendem Wert zu gefährden, wird mit Freiheitsstrafe nicht unter fünf Jahren bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.nuclearTry",
+            "GermanLegalLean.StGB.PublicDanger.atLeast"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.nuclear_needs_undertaking_danger_and_recklessness"
+          ],
+          "caseIds": [
+            "stgb-307-undertaking",
+            "stgb-307-death-undertaking",
+            "stgb-307-death-negligent-danger"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.307.2.1.nuclear-explosion-negligent-danger",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer durch Freisetzen von Kernenergie eine Explosion herbeiführt und dadurch Leib oder Leben eines anderen Menschen oder fremde Sachen von bedeutendem Wert fahrlässig gefährdet, wird mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.nuclearNegDanger",
+            "GermanLegalLean.StGB.PublicDanger.span"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.nuclear_needs_undertaking_danger_and_recklessness"
+          ],
+          "caseIds": [
+            "stgb-307-negligent-danger",
+            "stgb-307-death-negligent-danger",
+            "stgb-307-death-not-reckless"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.307.3.1.death-recklessly-caused",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verursacht der Täter durch die Tat wenigstens leichtfertig den Tod eines anderen Menschen, so ist die Strafe",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.nuclearDeath",
+            "GermanLegalLean.StGB.PublicDanger.Act.death"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.nuclear_needs_undertaking_danger_and_recklessness"
+          ],
+          "caseIds": [
+            "stgb-307-death-undertaking",
+            "stgb-307-death-negligent-danger",
+            "stgb-307-death-not-reckless"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.307.3.1.1.death-after-undertaking",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "in den Fällen des Absatzes 1 lebenslange Freiheitsstrafe oder Freiheitsstrafe nicht unter zehn Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.nuclearDeathTry",
+            "GermanLegalLean.StGB.PublicDanger.Act.death"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.nuclear_needs_undertaking_danger_and_recklessness"
+          ],
+          "caseIds": [
+            "stgb-307-death-undertaking",
+            "stgb-307-death-negligent-danger"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.307.3.1.2.death-after-negligent-danger",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "in den Fällen des Absatzes 2 Freiheitsstrafe nicht unter fünf Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.nuclearDeathNeg",
+            "GermanLegalLean.StGB.PublicDanger.Act.death"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.nuclear_needs_undertaking_danger_and_recklessness"
+          ],
+          "caseIds": [
+            "stgb-307-death-negligent-danger",
+            "stgb-307-death-not-reckless"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.307.4.1.fully-negligent",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in den Fällen des Absatzes 2 fahrlässig handelt und die Gefahr fahrlässig verursacht, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.nuclearNegligent",
+            "GermanLegalLean.StGB.PublicDanger.upTo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.nuclear_needs_undertaking_danger_and_recklessness"
+          ],
+          "caseIds": [
+            "stgb-307-fully-negligent",
+            "stgb-307-death-negligent-danger"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "308",
+      "xmlDocumentId": "BJNR001270871BJNE051004129",
+      "sha256": "719b008f399a1504b640cfb2f5cc90016a97019115cd6b57fed18a944f79df00",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.308.1.1.explosion-endangering",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer anders als durch Freisetzen von Kernenergie, namentlich durch Sprengstoff, eine Explosion herbeiführt und dadurch Leib oder Leben eines anderen Menschen oder fremde Sachen von bedeutendem Wert gefährdet, wird mit Freiheitsstrafe nicht unter einem Jahr bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.explosion",
+            "GermanLegalLean.StGB.PublicDanger.Act.explosionElems",
+            "GermanLegalLean.StGB.PublicDanger.atLeast"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.explosion_needs_danger_and_other_means"
+          ],
+          "caseIds": [
+            "stgb-308-explosion",
+            "stgb-308-harm",
+            "stgb-308-fully-negligent"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.308.2.1.severe-or-mass-harm",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verursacht der Täter durch die Tat eine schwere Gesundheitsschädigung eines anderen Menschen oder eine Gesundheitsschädigung einer großen Zahl von Menschen, so ist auf Freiheitsstrafe nicht unter zwei Jahren zu erkennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.explosionHarm",
+            "GermanLegalLean.StGB.PublicDanger.Act.harm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.explosion_needs_danger_and_other_means"
+          ],
+          "caseIds": [
+            "stgb-308-harm",
+            "stgb-308-theft-harm",
+            "stgb-308-death"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.308.3.1.explosion-for-theft",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer die Sprengstoffexplosion zur Begehung eines Diebstahls (§ 242), eines Bandendiebstahls (§ 244 Absatz 1 Nummer 2) oder eines schweren Bandendiebstahls (§ 244a) herbeiführt, wird in den Fällen des Absatzes 1 mit Freiheitsstrafe nicht unter zwei Jahren, in den Fällen des Absatzes 2 mit Freiheitsstrafe nicht unter fünf Jahren bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.explosionTheft",
+            "GermanLegalLean.StGB.PublicDanger.Act.explosionTheftHarm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.explosion_needs_danger_and_other_means"
+          ],
+          "caseIds": [
+            "stgb-308-theft",
+            "stgb-308-theft-harm",
+            "stgb-308-death"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.308.4.1.death-recklessly-caused",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verursacht der Täter durch die Tat wenigstens leichtfertig den Tod eines anderen Menschen, so ist die Strafe lebenslange Freiheitsstrafe oder Freiheitsstrafe nicht unter zehn Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.explosionDeath",
+            "GermanLegalLean.StGB.PublicDanger.Act.death"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.explosion_needs_danger_and_other_means"
+          ],
+          "caseIds": [
+            "stgb-308-death",
+            "stgb-308-explosion"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.308.5.1.less-serious-cases",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen des Absatzes 1 ist auf Freiheitsstrafe von sechs Monaten bis zu fünf Jahren, in minder schweren Fällen der Absätze 2 und 3 auf Freiheitsstrafe von einem Jahr bis zu zehn Jahren zu erkennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.explosionLessBasic",
+            "GermanLegalLean.StGB.PublicDanger.Act.explosionLessHarm",
+            "GermanLegalLean.StGB.PublicDanger.Act.lessCase"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.explosion_needs_danger_and_other_means"
+          ],
+          "caseIds": [
+            "stgb-308-less-basic",
+            "stgb-308-less-harm",
+            "stgb-308-death"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.308.6.1.negligent-danger",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in den Fällen des Absatzes 1 die Gefahr fahrlässig verursacht, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.explosionNegDanger",
+            "GermanLegalLean.StGB.PublicDanger.upTo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.explosion_needs_danger_and_other_means"
+          ],
+          "caseIds": [
+            "stgb-308-negligent-danger",
+            "stgb-308-death"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.308.7.1.fully-negligent",
+          "absatz": "7",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in den Fällen des Absatzes 1 fahrlässig handelt und die Gefahr fahrlässig verursacht, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.explosionNegligent",
+            "GermanLegalLean.StGB.PublicDanger.upTo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.explosion_needs_danger_and_other_means"
+          ],
+          "caseIds": [
+            "stgb-308-fully-negligent",
+            "stgb-314a-negligent-explosion",
+            "stgb-308-death"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "309",
+      "xmlDocumentId": "BJNR001270871BJNE051105123",
+      "sha256": "0e80c365a1cdd44bf91535be318b08862b00eba57aa6ee41b4ad749633768b48",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.309.1.1.radiation-with-harm-intent",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in der Absicht, die Gesundheit eines anderen Menschen zu schädigen, es unternimmt, ihn einer ionisierenden Strahlung auszusetzen, die dessen Gesundheit zu schädigen geeignet ist, wird mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.radiationPerson",
+            "GermanLegalLean.StGB.PublicDanger.Act.radiationCore",
+            "GermanLegalLean.StGB.PublicDanger.span"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.radiation_needs_intent_exposure_and_suitability"
+          ],
+          "caseIds": [
+            "stgb-309-person",
+            "stgb-309-mass",
+            "stgb-309-animal"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.309.2.1.unforeseeable-number",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Unternimmt es der Täter, eine unübersehbare Zahl von Menschen einer solchen Strahlung auszusetzen, so ist die Strafe Freiheitsstrafe nicht unter fünf Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.radiationMass",
+            "GermanLegalLean.StGB.PublicDanger.atLeast"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.radiation_needs_intent_exposure_and_suitability"
+          ],
+          "caseIds": [
+            "stgb-309-mass",
+            "stgb-309-animal"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.309.3.1.severe-or-mass-harm",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verursacht der Täter in den Fällen des Absatzes 1 durch die Tat eine schwere Gesundheitsschädigung eines anderen Menschen oder eine Gesundheitsschädigung einer großen Zahl von Menschen, so ist auf Freiheitsstrafe nicht unter zwei Jahren zu erkennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.radiationHarm",
+            "GermanLegalLean.StGB.PublicDanger.Act.harm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.radiation_needs_intent_exposure_and_suitability"
+          ],
+          "caseIds": [
+            "stgb-309-harm",
+            "stgb-309-less-harm",
+            "stgb-309-animal"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.309.4.1.death-recklessly-caused",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verursacht der Täter durch die Tat wenigstens leichtfertig den Tod eines anderen Menschen, so ist die Strafe lebenslange Freiheitsstrafe oder Freiheitsstrafe nicht unter zehn Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.radiationDeath",
+            "GermanLegalLean.StGB.PublicDanger.Act.death"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.radiation_needs_intent_exposure_and_suitability"
+          ],
+          "caseIds": [
+            "stgb-309-death",
+            "stgb-309-animal"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.309.5.1.less-serious-cases",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen des Absatzes 1 ist auf Freiheitsstrafe von sechs Monaten bis zu fünf Jahren, in minder schweren Fällen des Absatzes 3 auf Freiheitsstrafe von einem Jahr bis zu zehn Jahren zu erkennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.radiationLessBasic",
+            "GermanLegalLean.StGB.PublicDanger.Act.radiationLessHarm",
+            "GermanLegalLean.StGB.PublicDanger.Act.lessCase"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.radiation_needs_intent_exposure_and_suitability"
+          ],
+          "caseIds": [
+            "stgb-309-less-basic",
+            "stgb-309-less-harm",
+            "stgb-309-animal"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.309.6.1.radiation-against-things-intent",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in der Absicht,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.objectIntro",
+            "GermanLegalLean.StGB.PublicDanger.Act.anyObjectIntent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.radiation_needs_intent_exposure_and_suitability"
+          ],
+          "caseIds": [
+            "stgb-309-thing",
+            "stgb-309-environment",
+            "stgb-309-death"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.309.6.1.1.usability-of-thing",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Brauchbarkeit einer fremden Sache von bedeutendem Wert zu beeinträchtigen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.objectThing",
+            "GermanLegalLean.StGB.PublicDanger.Act.thingAim",
+            "GermanLegalLean.StGB.PublicDanger.Act.objectCore"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.radiation_needs_intent_exposure_and_suitability"
+          ],
+          "caseIds": [
+            "stgb-309-thing",
+            "stgb-309-animal"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.309.6.1.2.water-air-soil",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "nachhaltig ein Gewässer, die Luft oder den Boden nachteilig zu verändern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.objectEnvironment",
+            "GermanLegalLean.StGB.PublicDanger.Act.environmentAim",
+            "GermanLegalLean.StGB.PublicDanger.Act.objectCore"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.radiation_needs_intent_exposure_and_suitability"
+          ],
+          "caseIds": [
+            "stgb-309-environment",
+            "stgb-309-animal"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.309.6.1.3.animals-and-plants",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "ihm nicht gehörende Tiere oder Pflanzen von bedeutendem Wert zu schädigen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.objectAnimal",
+            "GermanLegalLean.StGB.PublicDanger.Act.animalAim",
+            "GermanLegalLean.StGB.PublicDanger.Act.objectCore"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.radiation_needs_intent_exposure_and_suitability"
+          ],
+          "caseIds": [
+            "stgb-309-animal",
+            "stgb-309-death"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.309.6.1.exposure-and-penalty",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Sache, das Gewässer, die Luft, den Boden, die Tiere oder Pflanzen einer ionisierenden Strahlung aussetzt, die geeignet ist, solche Beeinträchtigungen, Veränderungen oder Schäden hervorzurufen, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.objectOffence",
+            "GermanLegalLean.StGB.PublicDanger.Act.objectCore",
+            "GermanLegalLean.StGB.PublicDanger.upTo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.radiation_needs_intent_exposure_and_suitability"
+          ],
+          "caseIds": [
+            "stgb-309-thing",
+            "stgb-309-environment",
+            "stgb-309-death"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.309.6.2.attempt-punishable",
+          "absatz": "6",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.objectAttempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.radiation_needs_intent_exposure_and_suitability"
+          ],
+          "caseIds": [
+            "stgb-309-object-attempt",
+            "stgb-309-animal"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "310",
+      "xmlDocumentId": "BJNR001270871BJNE051205129",
+      "sha256": "e6b4ff9473f3cce2db9f8e0a0868b09fee5e05afd1d34df88d9ef87ec5002a0d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.310.1.1.preparation-intro",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer zur Vorbereitung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.prepIntro"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.preparation_needs_materials_handling_and_target"
+          ],
+          "caseIds": [
+            "stgb-310-nuclear",
+            "stgb-310-explosive"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.310.1.1.1.nuclear-or-mass-radiation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "eines bestimmten Unternehmens im Sinne des § 307 Abs. 1 oder des § 309 Abs. 2",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.prepNr1",
+            "GermanLegalLean.StGB.PublicDanger.Act.prepHandling"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.preparation_needs_materials_handling_and_target"
+          ],
+          "caseIds": [
+            "stgb-310-nuclear",
+            "stgb-310-less",
+            "stgb-310-attempt"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.310.1.1.2.explosive-offence",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "einer Straftat nach § 308 Abs. 1, die durch Sprengstoff begangen werden soll",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.prepNr2",
+            "GermanLegalLean.StGB.PublicDanger.Act.prepHandling"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.preparation_needs_materials_handling_and_target"
+          ],
+          "caseIds": [
+            "stgb-310-explosive",
+            "stgb-310-attempt"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.310.1.1.3.radiation-against-persons",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "einer Straftat nach § 309 Abs. 1",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.prepNr3",
+            "GermanLegalLean.StGB.PublicDanger.Act.prepHandling"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.preparation_needs_materials_handling_and_target"
+          ],
+          "caseIds": [
+            "stgb-310-persons",
+            "stgb-310-attempt"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.310.1.1.4.radiation-against-things",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "einer Straftat nach § 309 Abs. 6",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.prepNr4",
+            "GermanLegalLean.StGB.PublicDanger.Act.prepHandling"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.preparation_needs_materials_handling_and_target"
+          ],
+          "caseIds": [
+            "stgb-310-things",
+            "stgb-310-attempt"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.310.1.1.handling-and-penalty",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kernbrennstoffe, sonstige radioaktive Stoffe, Sprengstoffe oder die zur Ausführung der Tat erforderlichen besonderen Vorrichtungen herstellt, sich oder einem anderen verschafft, befördert, verwahrt oder einem anderen überläßt, wird in den Fällen der Nummer 1 mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren, in den Fällen der Nummer 2 und der Nummer 3 mit Freiheitsstrafe von sechs Monaten bis zu fünf Jahren, in den Fällen der Nummer 4 mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.prepTail",
+            "GermanLegalLean.StGB.PublicDanger.Act.prepHandling",
+            "GermanLegalLean.StGB.PublicDanger.span",
+            "GermanLegalLean.StGB.PublicDanger.upTo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.preparation_needs_materials_handling_and_target"
+          ],
+          "caseIds": [
+            "stgb-310-nuclear",
+            "stgb-310-explosive",
+            "stgb-310-attempt"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.310.2.1.less-serious-case",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen des Absatzes 1 Nr. 1 ist die Strafe Freiheitsstrafe von sechs Monaten bis zu fünf Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.prepLess",
+            "GermanLegalLean.StGB.PublicDanger.Act.lessCase"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.preparation_needs_materials_handling_and_target"
+          ],
+          "caseIds": [
+            "stgb-310-less",
+            "stgb-310-attempt"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.310.3.1.attempt-punishable",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In den Fällen des Absatzes 1 Nr. 3 und 4 ist der Versuch strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.prepAttempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.preparation_needs_materials_handling_and_target"
+          ],
+          "caseIds": [
+            "stgb-310-attempt",
+            "stgb-310-explosive"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "311",
+      "xmlDocumentId": "BJNR001270871BJNE051504360",
+      "sha256": "75e63630d93f124b5d98dcb02ef2b41c3adb04dd25be7671360cad12d539faba",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.311.1.1.breach-of-administrative-duties",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer unter Verletzung verwaltungsrechtlicher Pflichten (§ 330d Absatz 1 Nummer 4, 5, Absatz 2)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.releaseIntro",
+            "GermanLegalLean.StGB.PublicDanger.Act.admin"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.release_and_faulty_plant_need_breach_and_link"
+          ],
+          "caseIds": [
+            "stgb-311-release",
+            "stgb-311-fission",
+            "stgb-311-negligent-facility"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.311.1.1.1.release-of-radiation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "ionisierende Strahlen freisetzt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.releaseNr1",
+            "GermanLegalLean.StGB.PublicDanger.Act.admin"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.release_and_faulty_plant_need_breach_and_link"
+          ],
+          "caseIds": [
+            "stgb-311-release",
+            "stgb-311-attempt",
+            "stgb-311-fission"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.311.1.1.2.nuclear-fission",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Kernspaltungsvorgänge bewirkt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.releaseNr2",
+            "GermanLegalLean.StGB.PublicDanger.Act.admin"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.release_and_faulty_plant_need_breach_and_link"
+          ],
+          "caseIds": [
+            "stgb-311-fission",
+            "stgb-311-attempt"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.311.1.1.suitability-and-penalty",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die geeignet sind, Leib oder Leben eines anderen Menschen, fremde Sachen von bedeutendem Wert zu schädigen oder erhebliche Schäden an Tieren oder Pflanzen, Gewässern, der Luft oder dem Boden herbeizuführen, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.release",
+            "GermanLegalLean.StGB.PublicDanger.Act.radiationAct",
+            "GermanLegalLean.StGB.PublicDanger.Act.suitableDamage",
+            "GermanLegalLean.StGB.PublicDanger.upTo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.release_and_faulty_plant_need_breach_and_link"
+          ],
+          "caseIds": [
+            "stgb-311-release",
+            "stgb-311-fission",
+            "stgb-311-negligent-facility"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.311.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.releaseAttempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.release_and_faulty_plant_need_breach_and_link"
+          ],
+          "caseIds": [
+            "stgb-311-attempt",
+            "stgb-311-fission"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.311.3.1.negligent-conduct",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer fahrlässig",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.negligentIntro",
+            "GermanLegalLean.StGB.PublicDanger.Act.negligentBase"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.release_and_faulty_plant_need_breach_and_link"
+          ],
+          "caseIds": [
+            "stgb-311-negligent-facility",
+            "stgb-311-negligent-gross",
+            "stgb-311-attempt"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.311.3.1.1.negligent-in-facility",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "beim Betrieb einer Anlage, insbesondere einer Betriebsstätte, eine Handlung im Sinne des Absatzes 1 in einer Weise begeht, die geeignet ist, eine Schädigung außerhalb des zur Anlage gehörenden Bereichs herbeizuführen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.negligentFacility",
+            "GermanLegalLean.StGB.PublicDanger.Act.negligentBase"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.release_and_faulty_plant_need_breach_and_link"
+          ],
+          "caseIds": [
+            "stgb-311-negligent-facility",
+            "stgb-311-attempt"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.311.3.1.2.gross-breach",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "in sonstigen Fällen des Absatzes 1 unter grober Verletzung verwaltungsrechtlicher Pflichten handelt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.negligentGross",
+            "GermanLegalLean.StGB.PublicDanger.Act.negligentBase"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.release_and_faulty_plant_need_breach_and_link"
+          ],
+          "caseIds": [
+            "stgb-311-negligent-gross",
+            "stgb-311-attempt"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.311.3.1.negligent-penalty",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.negligentRelease",
+            "GermanLegalLean.StGB.PublicDanger.upTo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.release_and_faulty_plant_need_breach_and_link"
+          ],
+          "caseIds": [
+            "stgb-311-negligent-facility",
+            "stgb-311-negligent-gross",
+            "stgb-311-attempt"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "312",
+      "xmlDocumentId": "BJNR001270871BJNE052103307",
+      "sha256": "7e71808c5bd64aab88f394543681a47411c69a1d6b8833f144876cd275bce3e0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.312.1.1.faulty-nuclear-facility",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine kerntechnische Anlage (§ 330d Nr. 2) oder Gegenstände, die zur Errichtung oder zum Betrieb einer solchen Anlage bestimmt sind, fehlerhaft herstellt oder liefert und dadurch eine Gefahr für Leib oder Leben eines anderen Menschen oder für fremde Sachen von bedeutendem Wert herbeiführt, die mit der Wirkung eines Kernspaltungsvorgangs oder der Strahlung eines radioaktiven Stoffes zusammenhängt, wird mit Freiheitsstrafe von drei Monaten bis zu fünf Jahren bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.faultyFacility",
+            "GermanLegalLean.StGB.PublicDanger.Act.faulty",
+            "GermanLegalLean.StGB.PublicDanger.span"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.release_and_faulty_plant_need_breach_and_link"
+          ],
+          "caseIds": [
+            "stgb-312-faulty",
+            "stgb-312-harm",
+            "stgb-312-attempt"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.312.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.faultyAttempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.release_and_faulty_plant_need_breach_and_link"
+          ],
+          "caseIds": [
+            "stgb-312-attempt",
+            "stgb-312-death"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.312.3.1.severe-or-mass-harm",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verursacht der Täter durch die Tat eine schwere Gesundheitsschädigung eines anderen Menschen oder eine Gesundheitsschädigung einer großen Zahl von Menschen, so ist auf Freiheitsstrafe von einem Jahr bis zu zehn Jahren zu erkennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.faultyHarm",
+            "GermanLegalLean.StGB.PublicDanger.Act.harm",
+            "GermanLegalLean.StGB.PublicDanger.span"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.release_and_faulty_plant_need_breach_and_link"
+          ],
+          "caseIds": [
+            "stgb-312-harm",
+            "stgb-312-less-harm",
+            "stgb-312-attempt"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.312.4.1.death-caused",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verursacht der Täter durch die Tat den Tod eines anderen Menschen, so ist die Strafe Freiheitsstrafe nicht unter drei Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.faultyDeath",
+            "GermanLegalLean.StGB.PublicDanger.Act.death",
+            "GermanLegalLean.StGB.PublicDanger.atLeast"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.release_and_faulty_plant_need_breach_and_link"
+          ],
+          "caseIds": [
+            "stgb-312-death",
+            "stgb-312-less-death",
+            "stgb-312-attempt"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.312.5.1.less-serious-cases",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen des Absatzes 3 ist auf Freiheitsstrafe von sechs Monaten bis zu fünf Jahren, in minder schweren Fällen des Absatzes 4 auf Freiheitsstrafe von einem Jahr bis zu zehn Jahren zu erkennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.faultyLessHarm",
+            "GermanLegalLean.StGB.PublicDanger.Act.faultyLessDeath",
+            "GermanLegalLean.StGB.PublicDanger.Act.lessCase"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.release_and_faulty_plant_need_breach_and_link"
+          ],
+          "caseIds": [
+            "stgb-312-less-harm",
+            "stgb-312-less-death",
+            "stgb-312-attempt"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.312.6.1.negligent-conduct",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in den Fällen des Absatzes 1",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.faultyNeg",
+            "GermanLegalLean.StGB.PublicDanger.Act.faulty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.release_and_faulty_plant_need_breach_and_link"
+          ],
+          "caseIds": [
+            "stgb-312-faulty",
+            "stgb-312-harm",
+            "stgb-312-attempt"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.312.6.1.1.negligent-danger",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Gefahr fahrlässig verursacht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.faultyNegDanger",
+            "GermanLegalLean.StGB.PublicDanger.Act.faulty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.release_and_faulty_plant_need_breach_and_link"
+          ],
+          "caseIds": [
+            "stgb-312-negligent-danger",
+            "stgb-312-attempt"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.312.6.1.2.reckless-act-negligent-danger",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "leichtfertig handelt und die Gefahr fahrlässig verursacht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.faultyReckless",
+            "GermanLegalLean.StGB.PublicDanger.Act.faulty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.release_and_faulty_plant_need_breach_and_link"
+          ],
+          "caseIds": [
+            "stgb-312-reckless",
+            "stgb-312-attempt"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.312.6.1.negligent-penalty",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.faultyNegTail",
+            "GermanLegalLean.StGB.PublicDanger.upTo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.release_and_faulty_plant_need_breach_and_link"
+          ],
+          "caseIds": [
+            "stgb-312-negligent-danger",
+            "stgb-312-reckless",
+            "stgb-312-attempt"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "313",
+      "xmlDocumentId": "BJNR001270871BJNE052204129",
+      "sha256": "948322b8e18990c07eaa9527dca788cc5d1ae7675e337eaaf93fdb4b2431717a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.313.1.1.flooding",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine Überschwemmung herbeiführt und dadurch Leib oder Leben eines anderen Menschen oder fremde Sachen von bedeutendem Wert gefährdet, wird mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.flooding",
+            "GermanLegalLean.StGB.PublicDanger.Act.floodElems",
+            "GermanLegalLean.StGB.PublicDanger.span"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.flood_and_poisoning_follow_the_explosion_consequences"
+          ],
+          "caseIds": [
+            "stgb-313-flood",
+            "stgb-313-harm",
+            "stgb-313-fully-negligent"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.313.2.1.reference-to-explosion-rules",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 308 Absatz 2 und 4 bis 7 gilt entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.floodHarm",
+            "GermanLegalLean.StGB.PublicDanger.Act.floodDeath",
+            "GermanLegalLean.StGB.PublicDanger.Act.floodLessBasic",
+            "GermanLegalLean.StGB.PublicDanger.Act.floodLessHarm",
+            "GermanLegalLean.StGB.PublicDanger.Act.floodNegDanger",
+            "GermanLegalLean.StGB.PublicDanger.Act.floodNegligent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.flood_and_poisoning_follow_the_explosion_consequences"
+          ],
+          "caseIds": [
+            "stgb-313-harm",
+            "stgb-313-death",
+            "stgb-313-flood"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "314",
+      "xmlDocumentId": "BJNR001270871BJNE052304129",
+      "sha256": "bd17ebdc0e3dd40219b99e2f4c6ca1797ea6cd5a8294855a1b42b575efcd96ea",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.314.1.1.poisoning-intro",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren wird bestraft, wer",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.poisonIntro",
+            "GermanLegalLean.StGB.PublicDanger.Act.poisonAct"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.flood_and_poisoning_follow_the_explosion_consequences"
+          ],
+          "caseIds": [
+            "stgb-314-water",
+            "stgb-314-goods-admixture",
+            "stgb-314-no-act"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.314.1.1.1.water-supply",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Wasser in gefaßten Quellen, in Brunnen, Leitungen oder Trinkwasserspeichern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.poisonWater"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.flood_and_poisoning_follow_the_explosion_consequences"
+          ],
+          "caseIds": [
+            "stgb-314-water",
+            "stgb-314-harm",
+            "stgb-314-goods-admixture"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.314.1.1.2.goods-for-sale",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Gegenstände, die zum öffentlichen Verkauf oder Verbrauch bestimmt sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.poisonGoods"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.flood_and_poisoning_follow_the_explosion_consequences"
+          ],
+          "caseIds": [
+            "stgb-314-goods-admixture",
+            "stgb-314-sale",
+            "stgb-314-death"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.314.1.1.poisoning-and-marketing",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "vergiftet oder ihnen gesundheitsschädliche Stoffe beimischt oder vergiftete oder mit gesundheitsschädlichen Stoffen vermischte Gegenstände im Sinne der Nummer 2 verkauft, feilhält oder sonst in den Verkehr bringt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.poisoning",
+            "GermanLegalLean.StGB.PublicDanger.Act.poisonAct",
+            "GermanLegalLean.StGB.PublicDanger.span"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.flood_and_poisoning_follow_the_explosion_consequences"
+          ],
+          "caseIds": [
+            "stgb-314-water",
+            "stgb-314-goods-admixture",
+            "stgb-314-no-act"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.314.2.1.reference-to-explosion-rules",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 308 Absatz 2, 4 und 5 gilt entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.poisonHarm",
+            "GermanLegalLean.StGB.PublicDanger.Act.poisonDeath",
+            "GermanLegalLean.StGB.PublicDanger.Act.poisonLess"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.flood_and_poisoning_follow_the_explosion_consequences"
+          ],
+          "caseIds": [
+            "stgb-314-harm",
+            "stgb-314-death",
+            "stgb-314-goods-admixture"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "314a",
+      "xmlDocumentId": "BJNR001270871BJNE063602129",
+      "sha256": "5e7e08f7d323169568f1a8e12d8dcf1b1a3404439c156711af92e277d4cca1a6",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.314a.1.1.nuclear-active-repentance",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht kann die Strafe in den Fällen des § 307 Abs. 1 und des § 309 Abs. 2 nach seinem Ermessen mildern (§ 49 Abs. 2), wenn der Täter freiwillig die weitere Ausführung der Tat aufgibt oder sonst die Gefahr abwendet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.reueNuclear",
+            "GermanLegalLean.StGB.PublicDanger.Act.abandonOrAvert",
+            "GermanLegalLean.StGB.PublicDanger.Act.averted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.repentance_needs_voluntariness_and_averting"
+          ],
+          "caseIds": [
+            "stgb-314a-nuclear-abandoned",
+            "stgb-314a-after-damage"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.314a.2.1.1.abandonment-or-averting",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "in den Fällen des § 309 Abs. 1 oder § 314 Abs. 1 freiwillig die weitere Ausführung der Tat aufgibt oder sonst die Gefahr abwendet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.reueAbandon",
+            "GermanLegalLean.StGB.PublicDanger.Act.abandonOrAvert",
+            "GermanLegalLean.StGB.PublicDanger.Act.averted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.repentance_needs_voluntariness_and_averting"
+          ],
+          "caseIds": [
+            "stgb-314a-person-averted",
+            "stgb-314a-after-damage"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.314a.2.1.2.averting-before-significant-damage",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "§ 311 Abs. 1",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.reueAvert",
+            "GermanLegalLean.StGB.PublicDanger.Act.avertBefore",
+            "GermanLegalLean.StGB.PublicDanger.Act.averted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.repentance_needs_voluntariness_and_averting"
+          ],
+          "caseIds": [
+            "stgb-314a-avert-before-damage",
+            "stgb-314a-by-others-effort",
+            "stgb-314a-after-damage"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.314a.3.1.1.no-punishment-negligent-offences",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "§ 313 Abs. 2 in Verbindung mit § 308 Absatz 7",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.noPunishNegligent",
+            "GermanLegalLean.StGB.PublicDanger.Act.avertBefore",
+            "GermanLegalLean.StGB.PublicDanger.Act.averted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.repentance_needs_voluntariness_and_averting"
+          ],
+          "caseIds": [
+            "stgb-314a-negligent-explosion",
+            "stgb-314a-after-damage"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.314a.3.1.2.no-punishment-preparation",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "in den Fällen des § 310 freiwillig die weitere Ausführung der Tat aufgibt oder sonst die Gefahr abwendet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.noPunishPreparation",
+            "GermanLegalLean.StGB.PublicDanger.Act.abandonOrAvert",
+            "GermanLegalLean.StGB.PublicDanger.Act.averted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.repentance_needs_voluntariness_and_averting"
+          ],
+          "caseIds": [
+            "stgb-314a-preparation-abandoned",
+            "stgb-314a-after-damage"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.314a.4.1.serious-effort",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird ohne Zutun des Täters die Gefahr abgewendet, so genügt sein freiwilliges und ernsthaftes Bemühen, dieses Ziel zu erreichen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PublicDanger.Act.effort",
+            "GermanLegalLean.StGB.PublicDanger.Act.averted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PublicDanger.Examples.repentance_needs_voluntariness_and_averting"
+          ],
+          "caseIds": [
+            "stgb-314a-by-others-effort",
+            "stgb-314a-after-damage"
+          ],
+          "premises": [
+            "Vorsatz und Fahrlässigkeit, Explosion, Überschwemmung, Strahlung, Gefährdung, Folgen, Pflichtverletzung, Eignung, Freiwilligkeit und Gefahrabwendung sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

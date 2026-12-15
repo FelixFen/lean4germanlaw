@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "id": "extortion",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Extortion",
+  "limits": [
+    "Gewalt, Drohung, empfindliches Übel, Vermögensnachteil, Bereicherungsabsicht, Verwerflichkeit, Gewerbsmäßigkeit und Bandenmitgliedschaft sind Eingaben; die Verwerflichkeit nach § 253 Abs. 2 wird nicht anhand von Fallgruppen geprüft.",
+    "§ 255 verweist auf den Strafrahmen des Räubers: modelliert sind § 249 Abs. 1 und bei minder schwerem Fall Abs. 2 (Robbery.basicRange, Robbery.lessSevereRange); Qualifikationen nach §§ 250, 251 und die Strafzumessung im Einzelnen sind nicht Teil des Pakets. Ein besonders schwerer Fall nach § 253 Abs. 4 ist nur für § 253 geführt.",
+    "Bei § 259 sind die Vortat, ihr Vermögensbezug, die Tathandlungen und die Bereicherungsabsicht Eingaben; die Antragserfordernisse der §§ 247 und 248a sind als Antragsdelikt mit der Ausnahme des besonderen öffentlichen Interesses bei Geringwertigkeit geführt, Verwandtschaftsverhältnisse nicht weiter geprüft. Die Strafbarkeit des Versuchs ist über das Entfallen von Tatvollendung und Taterfolg abgebildet."
+  ],
+  "sections": [
+    {
+      "paragraph": "253",
+      "xmlDocumentId": "BJNR001270871BJNE044304307",
+      "sha256": "1db906a07be369aca7c17bddc91bc0d77279da49403d43097b54e56a469e63bd",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.253.1.1.extortion",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einen Menschen rechtswidrig mit Gewalt oder durch Drohung mit einem empfindlichen Übel zu einer Handlung, Duldung oder Unterlassung nötigt und dadurch dem Vermögen des Genötigten oder eines anderen Nachteil zufügt, um sich oder einen Dritten zu Unrecht zu bereichern, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Extortion.basicRange",
+            "GermanLegalLean.StGB.Extortion.Extortion.elements",
+            "GermanLegalLean.StGB.Extortion.Extortion.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Extortion.Examples.reprehensibility_decides_unlawfulness"
+          ],
+          "caseIds": [
+            "stgb-253-threat",
+            "stgb-253-not-reprehensible",
+            "stgb-253-no-enrichment",
+            "stgb-253-attempt",
+            "stgb-255-only-253"
+          ],
+          "premises": [
+            "Vorsatz, Tatbestandsmerkmale, Verwerflichkeit und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.253.2.1.reprehensible-means-end",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Rechtswidrig ist die Tat, wenn die Anwendung der Gewalt oder die Androhung des Übels zu dem angestrebten Zweck als verwerflich anzusehen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Extortion.Extortion.elements",
+            "GermanLegalLean.StGB.Extortion.Extortion.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Extortion.Examples.reprehensibility_decides_unlawfulness"
+          ],
+          "caseIds": [
+            "stgb-253-threat",
+            "stgb-253-not-reprehensible"
+          ],
+          "premises": [
+            "Vorsatz, Tatbestandsmerkmale, Verwerflichkeit und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.253.3.1.attempt-punishable",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Extortion.Extortion.elements",
+            "GermanLegalLean.StGB.Extortion.Extortion.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Extortion.Examples.attempt_needs_no_compulsion_or_loss"
+          ],
+          "caseIds": [
+            "stgb-253-attempt"
+          ],
+          "premises": [
+            "Vorsatz, Tatbestandsmerkmale, Verwerflichkeit und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.253.4.1.especially-serious-case-range",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen ist die Strafe Freiheitsstrafe nicht unter einem Jahr.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Extortion.severeRange",
+            "GermanLegalLean.StGB.Extortion.Extortion.range",
+            "GermanLegalLean.StGB.Extortion.Extortion.severeCase",
+            "GermanLegalLean.StGB.Extortion.Extortion.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Extortion.Examples.severe_case_needs_commercial_or_gang_and_no_rebuttal"
+          ],
+          "caseIds": [
+            "stgb-253-4-commercial",
+            "stgb-253-4-rebutted"
+          ],
+          "premises": [
+            "Vorsatz, Tatbestandsmerkmale, Verwerflichkeit und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.253.4.2.regular-examples",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein besonders schwerer Fall liegt in der Regel vor, wenn der Täter gewerbsmäßig oder als Mitglied einer Bande handelt, die sich zur fortgesetzten Begehung einer Erpressung verbunden hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Extortion.Extortion.severeCase",
+            "GermanLegalLean.StGB.Extortion.Extortion.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Extortion.Examples.severe_case_needs_commercial_or_gang_and_no_rebuttal"
+          ],
+          "caseIds": [
+            "stgb-253-4-commercial",
+            "stgb-253-4-rebutted"
+          ],
+          "premises": [
+            "Vorsatz, Tatbestandsmerkmale, Verwerflichkeit und Regelwirkung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "255",
+      "xmlDocumentId": "BJNR001270871BJNE044502307",
+      "sha256": "d98e524b9abd910afcfedb54a51b4d9311dda9d01190cf35a808f28d6e33c39d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.255.1.like-a-robber",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird die Erpressung durch Gewalt gegen eine Person oder unter Anwendung von Drohungen mit gegenwärtiger Gefahr für Leib oder Leben begangen, so ist der Täter gleich einem Räuber zu bestrafen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Extortion.Extortion.likeRobber",
+            "GermanLegalLean.StGB.Extortion.Extortion.robberRange",
+            "GermanLegalLean.StGB.Extortion.Extortion.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Extortion.Examples.robber_like_punishment_needs_violence_or_threat_to_life"
+          ],
+          "caseIds": [
+            "stgb-255-violence",
+            "stgb-255-threat-to-life",
+            "stgb-255-only-253",
+            "stgb-255-less-severe"
+          ],
+          "premises": [
+            "Vorsatz, Tatbestandsmerkmale, Verwerflichkeit und Regelwirkung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "259",
+      "xmlDocumentId": "BJNR001270871BJNE045002307",
+      "sha256": "059ea3b617d124d32d9721d79c14392d7bc83fd9cca45101776bcae58543a80d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.259.1.1.receiving",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine Sache, die ein anderer gestohlen oder sonst durch eine gegen fremdes Vermögen gerichtete rechtswidrige Tat erlangt hat, ankauft oder sonst sich oder einem Dritten verschafft, sie absetzt oder absetzen hilft, um sich oder einen Dritten zu bereichern, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Extortion.basicRange",
+            "GermanLegalLean.StGB.Extortion.Receiving.elements",
+            "GermanLegalLean.StGB.Extortion.Receiving.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Extortion.Examples.receiving_needs_property_offence_and_enrichment"
+          ],
+          "caseIds": [
+            "stgb-259-buys",
+            "stgb-259-sells",
+            "stgb-259-no-enrichment",
+            "stgb-259-not-property-offence",
+            "stgb-259-attempt"
+          ],
+          "premises": [
+            "Vorsatz, Vortat und Bereicherungsabsicht sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.259.2.1.sections-247-248a-apply",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die §§ 247 und 248a gelten sinngemäß.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Extortion.Receiving.complaintRequired",
+            "GermanLegalLean.StGB.Extortion.Receiving.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Extortion.Examples.receiving_complaint_for_relatives_and_petty_things"
+          ],
+          "caseIds": [
+            "stgb-259-relative",
+            "stgb-259-petty",
+            "stgb-259-buys"
+          ],
+          "premises": [
+            "Vorsatz, Vortat und Bereicherungsabsicht sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.259.3.1.attempt-punishable",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Extortion.Receiving.elements",
+            "GermanLegalLean.StGB.Extortion.Receiving.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Extortion.Examples.receiving_needs_property_offence_and_enrichment"
+          ],
+          "caseIds": [
+            "stgb-259-attempt"
+          ],
+          "premises": [
+            "Vorsatz, Vortat und Bereicherungsabsicht sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

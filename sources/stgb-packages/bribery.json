@@ -1,0 +1,719 @@
+{
+  "schemaVersion": 1,
+  "id": "bribery",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Bribery",
+  "limits": [
+    "Modelliert sind § 331 Abs. 1 bis 3, § 332 Abs. 1 bis 3, § 333 Abs. 1 bis 3, § 334 Abs. 1 bis 3 und § 335 mit den Regelbeispielen; die Sätze zum strafbaren Versuch (§ 331 Abs. 2 Satz 2, § 332 Abs. 1 Satz 3, § 334 Abs. 2 Satz 2) sind nicht abgebildet.",
+    "Amtsträger, Europäischer Amtsträger, besonders Verpflichteter, Soldat, Richter und Schiedsrichter sind Eingaben und werden nicht aus § 11 hergeleitet; ebenso Vorteil, Unrechtsvereinbarung (Gegenleistung), Diensthandlung, richterliche Handlung und Pflichtverletzung.",
+    "Dienstausübung (§§ 331 Abs. 1, 333 Abs. 1) und Unrechtsvereinbarung für eine bestimmte Handlung (§§ 332, 334) sind getrennte Eingaben; die Konkurrenz mehrerer Tatbestände und die Abgrenzung zu §§ 299, 108e, 120 wird nicht berechnet.",
+    "Genehmigung nach § 331 Abs. 3 und § 333 Abs. 3 wird nur als Tatsache (vorherige Genehmigung oder Anzeige mit Genehmigung) abgebildet; die Zuständigkeit der Behörde und die Befugnisse sind Eingaben. § 331 Abs. 3 gilt nur für nicht geforderte Vorteile, § 333 Abs. 3 kennt diese Einschränkung nicht.",
+    "Besonders schwere Fälle (§ 335) sind nur über die vier Regelbeispiele mit widerlegbarer Regelwirkung abgebildet; sonstige besonders schwere Fälle und minder schwere Fälle sind Eingaben, die Strafrahmen werden nicht verrechnet.",
+    "§ 332 Abs. 3 und § 334 Abs. 3 ersetzen bei künftigen Handlungen die tatsächliche Pflichtverletzung durch gezeigte Bereitschaft beziehungsweise den Versuch, den anderen zu bestimmen; die Nr. 2 verlangt zusätzlich, dass die Handlung im Ermessen steht."
+  ],
+  "sections": [
+    {
+      "paragraph": "331",
+      "xmlDocumentId": "BJNR001270871BJNE055404308",
+      "sha256": "6eaf50c3fbf391353b2edaf68e68cdc4378d0fd3630c7376cb55f451bcf5aca3",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.331.1.1.official-takes-for-service",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "für die Dienstausübung einen Vorteil für sich oder einen Dritten fordert, sich versprechen läßt oder annimmt, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.serviceTake",
+            "GermanLegalLean.StGB.Bribery.Dealing.abs331_1",
+            "GermanLegalLean.StGB.Bribery.serviceRange",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.service_benefit_is_331_and_333_not_332_and_334",
+            "GermanLegalLean.StGB.Bribery.Examples.approval_excludes_331_and_333_but_not_for_demanded_benefits"
+          ],
+          "caseIds": [
+            "stgb-331-1-service",
+            "stgb-331-1-lawful-act",
+            "stgb-331-1-private",
+            "stgb-331-3-approved-before"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.331.2.1.judge-takes-for-judicial-act",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "als Gegenleistung dafür fordert, sich versprechen läßt oder annimmt, daß er eine richterliche Handlung vorgenommen hat oder künftig vornehme, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.judgeTake",
+            "GermanLegalLean.StGB.Bribery.judgeServiceRange",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.judges_are_covered_by_judicial_acts_and_stricter_ranges"
+          ],
+          "caseIds": [
+            "stgb-331-2-judge"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.331.3.1.approval-excludes-punishment",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Tat ist nicht nach Absatz 1 strafbar, wenn der Täter einen nicht von ihm geforderten Vorteil sich versprechen läßt oder annimmt und die zuständige Behörde im Rahmen ihrer Befugnisse entweder die Annahme vorher genehmigt hat oder der Täter unverzüglich bei ihr Anzeige erstattet und sie die Annahme genehmigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.approval331",
+            "GermanLegalLean.StGB.Bribery.Dealing.approved331",
+            "GermanLegalLean.StGB.Bribery.Dealing.approval",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.approval_excludes_331_and_333_but_not_for_demanded_benefits"
+          ],
+          "caseIds": [
+            "stgb-331-3-approved-before",
+            "stgb-331-3-reported-approved",
+            "stgb-331-3-reported-refused",
+            "stgb-331-3-demanded"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "332",
+      "xmlDocumentId": "BJNR001270871BJNE055504308",
+      "sha256": "17ae4b322ffa1a25c4ab2105d2a5f2fce8b1e794d78ed609bf4068bafc21738b",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.332.1.1.official-takes-for-breach",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "einen Vorteil für sich oder einen Dritten als Gegenleistung dafür fordert, sich versprechen läßt oder annimmt, daß er eine Diensthandlung vorgenommen hat oder künftig vornehme und dadurch seine Dienstpflichten verletzt hat oder verletzen würde, wird mit Freiheitsstrafe von sechs Monaten bis zu fünf Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.bribedOfficial",
+            "GermanLegalLean.StGB.Bribery.Dealing.abs332_1",
+            "GermanLegalLean.StGB.Bribery.breachRange",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.service_benefit_is_331_and_333_not_332_and_334",
+            "GermanLegalLean.StGB.Bribery.Examples.future_acts_need_readiness_or_attempt_to_breach_or_influence_discretion"
+          ],
+          "caseIds": [
+            "stgb-332-1-breach",
+            "stgb-331-1-lawful-act",
+            "stgb-332-3-discretion"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.332.1.2.minor-case",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen ist die Strafe Freiheitsstrafe bis zu drei Jahren oder Geldstrafe.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.abs332_1Minor",
+            "GermanLegalLean.StGB.Bribery.breachMinorRange",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.minor_cases_lower_the_range"
+          ],
+          "caseIds": [
+            "stgb-332-1-minor",
+            "stgb-332-1-breach"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.332.2.1.judge-takes-for-breach",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "daß er eine richterliche Handlung vorgenommen hat oder künftig vornehme und dadurch seine richterlichen Pflichten verletzt hat oder verletzen würde, wird mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.bribedJudge",
+            "GermanLegalLean.StGB.Bribery.Dealing.abs332_2",
+            "GermanLegalLean.StGB.Bribery.judgeBreachRange",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.judges_are_covered_by_judicial_acts_and_stricter_ranges"
+          ],
+          "caseIds": [
+            "stgb-332-2-judge",
+            "stgb-331-2-judge"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.332.2.2.minor-case",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen ist die Strafe Freiheitsstrafe von sechs Monaten bis zu fünf Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.abs332_2Minor",
+            "GermanLegalLean.StGB.Bribery.judgeBreachMinorRange",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.judges_are_covered_by_judicial_acts_and_stricter_ranges",
+            "GermanLegalLean.StGB.Bribery.Examples.minor_cases_lower_the_range"
+          ],
+          "caseIds": [
+            "stgb-332-2-judge-minor",
+            "stgb-332-2-judge"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.332.3.1.future-act-readiness",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Falls der Täter den Vorteil als Gegenleistung für eine künftige Handlung fordert, sich versprechen läßt oder annimmt, so sind die Absätze 1 und 2 schon dann anzuwenden, wenn er sich dem anderen gegenüber bereit gezeigt hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.takerBreach",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.future_acts_need_readiness_or_attempt_to_breach_or_influence_discretion"
+          ],
+          "caseIds": [
+            "stgb-332-3-discretion",
+            "stgb-332-3-readiness",
+            "stgb-332-3-discretion-unmoved"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.332.3.1.1.ready-to-breach-duty",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "bei der Handlung seine Pflichten zu verletzen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.takerBreach",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.future_acts_need_readiness_or_attempt_to_breach_or_influence_discretion"
+          ],
+          "caseIds": [
+            "stgb-332-3-readiness",
+            "stgb-332-3-discretion-unmoved"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.332.3.1.2.ready-to-be-influenced",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "soweit die Handlung in seinem Ermessen steht, sich bei Ausübung des Ermessens durch den Vorteil beeinflussen zu lassen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.takerBreach",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.future_acts_need_readiness_or_attempt_to_breach_or_influence_discretion"
+          ],
+          "caseIds": [
+            "stgb-332-3-discretion",
+            "stgb-332-3-discretion-unmoved"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "333",
+      "xmlDocumentId": "BJNR001270871BJNE055604308",
+      "sha256": "5763d12ca8f294c9916831f7f9975ba49e99e8f5cbe9012c5beafcb5c972a60e",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.333.1.1.giving-for-service",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "für die Dienstausübung einen Vorteil für diesen oder einen Dritten anbietet, verspricht oder gewährt, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.serviceGive",
+            "GermanLegalLean.StGB.Bribery.Dealing.abs333_1",
+            "GermanLegalLean.StGB.Bribery.serviceRange",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.service_benefit_is_331_and_333_not_332_and_334",
+            "GermanLegalLean.StGB.Bribery.Examples.approval_excludes_331_and_333_but_not_for_demanded_benefits"
+          ],
+          "caseIds": [
+            "stgb-333-1-service",
+            "stgb-333-1-soldier",
+            "stgb-333-3-approved"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.333.2.1.giving-to-judge",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "als Gegenleistung dafür anbietet, verspricht oder gewährt, daß er eine richterliche Handlung vorgenommen hat oder künftig vornehme, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.judgeGive",
+            "GermanLegalLean.StGB.Bribery.judgeServiceRange",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.judges_are_covered_by_judicial_acts_and_stricter_ranges"
+          ],
+          "caseIds": [
+            "stgb-333-2-judge"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.333.3.1.approval-excludes-punishment",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Tat ist nicht nach Absatz 1 strafbar, wenn die zuständige Behörde im Rahmen ihrer Befugnisse entweder die Annahme des Vorteils durch den Empfänger vorher genehmigt hat oder sie auf unverzügliche Anzeige des Empfängers genehmigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.approval333",
+            "GermanLegalLean.StGB.Bribery.Dealing.approved333",
+            "GermanLegalLean.StGB.Bribery.Dealing.approval",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.approval_excludes_331_and_333_but_not_for_demanded_benefits"
+          ],
+          "caseIds": [
+            "stgb-333-3-approved",
+            "stgb-333-1-service"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "334",
+      "xmlDocumentId": "BJNR001270871BJNE055704308",
+      "sha256": "42fb2a5e2a3241d5bb9506f6d09c5035b620483cf6c0e73f0e64b720eadc297d",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.334.1.1.giving-for-breach",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "als Gegenleistung dafür anbietet, verspricht oder gewährt, daß er eine Diensthandlung vorgenommen hat oder künftig vornehme und dadurch seine Dienstpflichten verletzt hat oder verletzen würde, wird mit Freiheitsstrafe von drei Monaten bis zu fünf Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.briberyOfficial",
+            "GermanLegalLean.StGB.Bribery.Dealing.abs334_1",
+            "GermanLegalLean.StGB.Bribery.giverBreachRange",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.service_benefit_is_331_and_333_not_332_and_334",
+            "GermanLegalLean.StGB.Bribery.Examples.future_acts_need_readiness_or_attempt_to_breach_or_influence_discretion"
+          ],
+          "caseIds": [
+            "stgb-334-1-breach",
+            "stgb-333-1-service",
+            "stgb-334-3-attempt-to-induce"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.334.1.2.minor-case",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen ist die Strafe Freiheitsstrafe bis zu zwei Jahren oder Geldstrafe.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.abs334_1Minor",
+            "GermanLegalLean.StGB.Bribery.giverBreachMinorRange",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.minor_cases_lower_the_range"
+          ],
+          "caseIds": [
+            "stgb-334-1-minor",
+            "stgb-334-1-breach"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.334.2.1.giving-to-judge-for-breach",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einem Richter, Mitglied eines Gerichts der Europäischen Union oder Schiedsrichter einen Vorteil für diesen oder einen Dritten als Gegenleistung dafür anbietet, verspricht oder gewährt, daß er eine richterliche Handlung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.briberyJudge",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.judges_are_covered_by_judicial_acts_and_stricter_ranges"
+          ],
+          "caseIds": [
+            "stgb-334-2-judge-past",
+            "stgb-334-2-judge-future",
+            "stgb-333-2-judge"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.334.2.1.1.past-judicial-act",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "vorgenommen und dadurch seine richterlichen Pflichten verletzt hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.abs334_2Past",
+            "GermanLegalLean.StGB.Bribery.giverJudgePastRange",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.judges_are_covered_by_judicial_acts_and_stricter_ranges"
+          ],
+          "caseIds": [
+            "stgb-334-2-judge-past",
+            "stgb-334-2-judge-future"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.334.2.1.2.future-judicial-act",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "künftig vornehme und dadurch seine richterlichen Pflichten verletzen würde",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.abs334_2Future",
+            "GermanLegalLean.StGB.Bribery.giverJudgeFutureRange",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.judges_are_covered_by_judicial_acts_and_stricter_ranges"
+          ],
+          "caseIds": [
+            "stgb-334-2-judge-future",
+            "stgb-334-2-judge-past"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.334.3.1.future-act-attempt-to-induce",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Falls der Täter den Vorteil als Gegenleistung für eine künftige Handlung anbietet, verspricht oder gewährt, so sind die Absätze 1 und 2 schon dann anzuwenden, wenn er den anderen zu bestimmen versucht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.giverBreach",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.future_acts_need_readiness_or_attempt_to_breach_or_influence_discretion"
+          ],
+          "caseIds": [
+            "stgb-334-3-attempt-to-induce",
+            "stgb-334-3-no-attempt"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.334.3.1.1.induce-breach-of-duty",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "bei der Handlung seine Pflichten verletzt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.giverBreach",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.future_acts_need_readiness_or_attempt_to_breach_or_influence_discretion"
+          ],
+          "caseIds": [
+            "stgb-334-3-attempt-to-induce",
+            "stgb-334-3-no-attempt"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.334.3.1.2.induce-influence",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "soweit die Handlung in seinem Ermessen steht, sich bei der Ausübung des Ermessens durch den Vorteil beeinflussen läßt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.giverBreach",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.future_acts_need_readiness_or_attempt_to_breach_or_influence_discretion"
+          ],
+          "caseIds": [
+            "stgb-334-1-breach",
+            "stgb-334-3-no-attempt"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "335",
+      "xmlDocumentId": "BJNR001270871BJNE061501307",
+      "sha256": "78c700e85d0b59c535e5a1790327284df8cd903d4b467ab850e17e2f0a37e344",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.335.1.1.especially-severe-cases",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.severeOfficial",
+            "GermanLegalLean.StGB.Bribery.Dealing.severeJudge",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.rule_examples_raise_the_range_unless_rebutted"
+          ],
+          "caseIds": [
+            "stgb-335-1-large-scale",
+            "stgb-335-1-judge",
+            "stgb-335-1-rebutted"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.335.1.1.1.one-to-ten-years",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.severeOfficial",
+            "GermanLegalLean.StGB.Bribery.severeRange",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.rule_examples_raise_the_range_unless_rebutted"
+          ],
+          "caseIds": [
+            "stgb-335-1-large-scale",
+            "stgb-335-1-commercial-giver",
+            "stgb-335-1-rebutted"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.335.1.1.2.at-least-two-years",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "mit Freiheitsstrafe nicht unter zwei Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.severeJudge",
+            "GermanLegalLean.StGB.Bribery.severeJudgeRange",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.rule_examples_raise_the_range_unless_rebutted"
+          ],
+          "caseIds": [
+            "stgb-335-1-judge",
+            "stgb-335-1-large-scale"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.335.2.1.rule-examples",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein besonders schwerer Fall im Sinne des Absatzes 1 liegt in der Regel vor, wenn",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.ruleExample",
+            "GermanLegalLean.StGB.Bribery.Dealing.regel",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.rule_examples_raise_the_range_unless_rebutted"
+          ],
+          "caseIds": [
+            "stgb-335-1-large-scale",
+            "stgb-335-1-rebutted"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.335.2.1.1.large-scale-benefit",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Tat sich auf einen Vorteil großen Ausmaßes bezieht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.ruleExample",
+            "GermanLegalLean.StGB.Bribery.Dealing.regel",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.rule_examples_raise_the_range_unless_rebutted"
+          ],
+          "caseIds": [
+            "stgb-335-1-large-scale",
+            "stgb-335-1-judge",
+            "stgb-335-1-rebutted"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.335.2.1.2.continued-acceptance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der Täter fortgesetzt Vorteile annimmt, die er als Gegenleistung dafür gefordert hat, daß er eine Diensthandlung künftig vornehme",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.ruleExample",
+            "GermanLegalLean.StGB.Bribery.Dealing.regel",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.rule_examples_raise_the_range_unless_rebutted"
+          ],
+          "caseIds": [
+            "stgb-335-1-continued",
+            "stgb-335-1-large-scale"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.335.2.1.3.commercial-or-band",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "der Täter gewerbsmäßig oder als Mitglied einer Bande handelt, die sich zur fortgesetzten Begehung solcher Taten verbunden hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Bribery.Dealing.ruleExample",
+            "GermanLegalLean.StGB.Bribery.Dealing.regel",
+            "GermanLegalLean.StGB.Bribery.Dealing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Bribery.Examples.rule_examples_raise_the_range_unless_rebutted"
+          ],
+          "caseIds": [
+            "stgb-335-1-band",
+            "stgb-335-1-commercial-giver",
+            "stgb-335-1-large-scale"
+          ],
+          "premises": [
+            "Amtsträger- oder Richtereigenschaft, Unrechtsvereinbarung, Genehmigung und Regelwirkung sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

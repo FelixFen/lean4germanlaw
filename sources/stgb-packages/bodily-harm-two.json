@@ -1,0 +1,934 @@
+{
+  "schemaVersion": 1,
+  "id": "bodily-harm-two",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.BodilyHarmTwo",
+  "limits": [
+    "Modelliert sind §§ 221, 225, 226a, 227, 228 und 231 StGB. Nicht modelliert ist § 217 (geschäftsmäßige Förderung der Selbsttötung): Das Bundesverfassungsgericht hat die Vorschrift mit Urteil vom 26.02.2020 (2 BvR 2347/15 u. a.) für nichtig erklärt. Die übrigen Paragraphen der Gruppe sind in anderen Paketen erfasst oder weggefallen. Jeder Satz und jede Nummer der sechs Paragraphen hat eine Aussage (inventoryComplete).",
+    "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge (§ 18), hilflose Lage, Obhut, Beistandspflicht, Gefahr, Schutzverhältnis, Misshandlung, Vernachlässigung, Verstümmelung, Körperverletzung, Gefahrzusammenhang, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind Eingaben (`Evidence`) mit Voreinstellung unbekannt und werden nicht hergeleitet; eine unbekannte oder bestrittene Tatsache stellt keinen Befund fest. Strafrahmen sind als `Mitigation.Range` ausgegeben.",
+    "§§ 221, 225, 227: Die Erfolgs- und Gefährdungsqualifikationen (§ 221 Abs. 2 Nr. 2 und Abs. 3, § 225 Abs. 3, § 227 Abs. 1) verlangen als Eingabe wenigstens Fahrlässigkeit hinsichtlich der schweren Folge (§ 18); Nummer 1 des § 221 Abs. 2 verlangt sie nicht. Die minder schweren Fälle (§ 221 Abs. 4, § 225 Abs. 4, § 226a Abs. 2, § 227 Abs. 2) sind als Eingabe `lesser` auf der Grundlage des jeweils erfüllten Absatzes modelliert; die Gesamtwürdigung selbst wird nicht hergeleitet. § 225 Abs. 1 ist mit Schutzverhältnis nach den Nummern 1 bis 4 (alternativ), Opfer unter achtzehn oder wehrlos und Quälen, rohem Misshandeln oder böswilliger Vernachlässigung mit Gesundheitsschädigung modelliert. Der Versuch (§ 225 Abs. 2) verlangt Tatentschluss, unmittelbares Ansetzen und festgestelltes Fehlen der Vollendung; ist die Vollendung offen, entsteht kein Versuchsbefund. Der Versuch der Verbrechen nach § 221 Abs. 2 und 3, § 226a und § 227 (§ 23 Abs. 1) sowie die Versuchsstrafbarkeit des Erfolgsqualifizierten Versuchs sind nicht modelliert.",
+    "§ 227 Abs. 1 verlangt eine vorsätzliche Körperverletzung (Eingabe `harm`, Tat nach §§ 223 bis 226a), die nicht nach § 228 gerechtfertigt ist (Einwilligung festgestellt fehlend oder sittenwidrig), den Tod der verletzten Person und den Gefahrzusammenhang. § 228 ist als zwei Befunde gelesen: die Einwilligung rechtfertigt, wenn die Tat nicht gegen die guten Sitten verstößt; sie rechtfertigt nicht, wenn sie dagegen verstößt. Fehlende Einwilligung (festgestellt `nein`) bleibt außerhalb des § 228. Die Wirksamkeit der Einwilligung im Übrigen (Einwilligungsfähigkeit, Freiheit von Willensmängeln, Zeitpunkt) und das Verhältnis zu § 226a sind nicht modelliert.",
+    "§ 231: Die schwere Folge (Tod oder schwere Körperverletzung nach § 226) ist als objektive Bedingung der Strafbarkeit ohne Vorsatz und ohne Verschuldenserfordernis modelliert; Schlägerei oder Angriff mehrerer sind alternativ, die Beteiligung ist Eingabe. Absatz 2 ist als Ausnahme modelliert: Die Strafbarkeit verlangt festgestellt `nein` bei der Eingabe `blameless`; bei offener Vorwerfbarkeit entsteht kein Strafbarkeitsbefund. Der Strafrahmen (bis zu drei Jahre oder Geldstrafe) ist als `Mitigation.Range` ausgegeben. Die Zurechnung der Folge zur Schlägerei im Einzelnen und die Abgrenzung zur Notwehr oder zur Teilnahme an einer Körperverletzung sind nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "221",
+      "xmlDocumentId": "BJNR001270871BJNE040003307",
+      "sha256": "30979ba774c3718194baf680749c10f98d72d036a7a993143c3cc69c85ef109c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.221.1.1.1.putting-a-person-into-a-helpless-situation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "in eine hilflose Lage versetzt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.n1_221"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.exposure_needs_a_helpless_person_a_duty_for_abandoning_danger_and_fault_for_the_graver_results"
+          ],
+          "caseIds": [
+            "stgb-221-expose",
+            "stgb-221-no-danger",
+            "stgb-221-own-child",
+            "stgb-221-abandon",
+            "stgb-221-no-duty"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.221.1.1.2.abandoning-a-helpless-person-despite-a-duty-of-care",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "in einer hilflosen Lage im Stich läßt, obwohl er ihn in seiner Obhut hat oder ihm sonst beizustehen verpflichtet ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.n2_221"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.exposure_needs_a_helpless_person_a_duty_for_abandoning_danger_and_fault_for_the_graver_results"
+          ],
+          "caseIds": [
+            "stgb-221-abandon",
+            "stgb-221-expose",
+            "stgb-221-no-danger"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.221.1.1.endangering-life-or-health-through-it",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ihn dadurch der Gefahr des Todes oder einer schweren Gesundheitsschädigung aussetzt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.abs1_221",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.danger221",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.exposure_needs_a_helpless_person_a_duty_for_abandoning_danger_and_fault_for_the_graver_results"
+          ],
+          "caseIds": [
+            "stgb-221-expose",
+            "stgb-221-abandon",
+            "stgb-221-own-child",
+            "stgb-221-no-danger",
+            "stgb-221-no-duty"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.221.1.1.punishment-for-exposure",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe von drei Monaten bis zu fünf Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.abs1_221",
+            "GermanLegalLean.StGB.BodilyHarmTwo.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.exposure_needs_a_helpless_person_a_duty_for_abandoning_danger_and_fault_for_the_graver_results"
+          ],
+          "caseIds": [
+            "stgb-221-expose",
+            "stgb-221-abandon",
+            "stgb-221-own-child",
+            "stgb-221-no-danger",
+            "stgb-221-no-duty"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.221.2.1.heavier-punishment-in-qualified-cases",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf Freiheitsstrafe von einem Jahr bis zu zehn Jahren ist zu erkennen, wenn der Täter",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.abs2_221",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.q1_221",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.q2_221",
+            "GermanLegalLean.StGB.BodilyHarmTwo.oneToTen"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.exposure_needs_a_helpless_person_a_duty_for_abandoning_danger_and_fault_for_the_graver_results"
+          ],
+          "caseIds": [
+            "stgb-221-own-child",
+            "stgb-221-serious-harm",
+            "stgb-221-child-mild",
+            "stgb-221-expose",
+            "stgb-221-no-danger"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.221.2.1.1.against-own-child-or-person-entrusted",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Tat gegen sein Kind oder eine Person begeht, die ihm zur Erziehung oder zur Betreuung in der Lebensführung anvertraut ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.q1_221"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.exposure_needs_a_helpless_person_a_duty_for_abandoning_danger_and_fault_for_the_graver_results"
+          ],
+          "caseIds": [
+            "stgb-221-own-child",
+            "stgb-221-child-mild",
+            "stgb-221-expose",
+            "stgb-221-no-danger"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.221.2.1.2.causing-a-serious-health-harm",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "durch die Tat eine schwere Gesundheitsschädigung des Opfers verursacht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.q2_221",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.fault"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.exposure_needs_a_helpless_person_a_duty_for_abandoning_danger_and_fault_for_the_graver_results"
+          ],
+          "caseIds": [
+            "stgb-221-serious-harm",
+            "stgb-221-expose",
+            "stgb-221-no-danger"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.221.3.1.death-of-the-victim",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verursacht der Täter durch die Tat den Tod des Opfers, so ist die Strafe Freiheitsstrafe nicht unter drei Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.abs3_221",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.fault",
+            "GermanLegalLean.StGB.BodilyHarmTwo.threeYearsUp"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.exposure_needs_a_helpless_person_a_duty_for_abandoning_danger_and_fault_for_the_graver_results"
+          ],
+          "caseIds": [
+            "stgb-221-death",
+            "stgb-221-death-mild",
+            "stgb-221-expose",
+            "stgb-221-no-danger"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.221.4.1.less-serious-case-of-paragraph-2",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen des Absatzes 2 ist auf Freiheitsstrafe von sechs Monaten bis zu fünf Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.mild2_221",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.minor",
+            "GermanLegalLean.StGB.BodilyHarmTwo.sixMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.exposure_needs_a_helpless_person_a_duty_for_abandoning_danger_and_fault_for_the_graver_results"
+          ],
+          "caseIds": [
+            "stgb-221-child-mild",
+            "stgb-221-expose",
+            "stgb-221-no-danger"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.221.4.1.less-serious-case-of-paragraph-3",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in minder schweren Fällen des Absatzes 3 auf Freiheitsstrafe von einem Jahr bis zu zehn Jahren zu erkennen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.mild3_221",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.minor",
+            "GermanLegalLean.StGB.BodilyHarmTwo.oneToTen"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.exposure_needs_a_helpless_person_a_duty_for_abandoning_danger_and_fault_for_the_graver_results"
+          ],
+          "caseIds": [
+            "stgb-221-death-mild",
+            "stgb-221-expose",
+            "stgb-221-no-danger"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "225",
+      "xmlDocumentId": "BJNR001270871BJNE040604307",
+      "sha256": "e2f0afe24d4b6bcfd56375943e0b103612eb2a1a7be5752c05948928eafd504e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.225.1.1.person-under-eighteen-or-defenceless",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine Person unter achtzehn Jahren oder eine wegen Gebrechlichkeit oder Krankheit wehrlose Person",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.victim225",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.relation225"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.mistreating_wards_needs_a_protected_person_a_protective_relation_and_the_conduct"
+          ],
+          "caseIds": [
+            "stgb-225-torment",
+            "stgb-225-defenceless",
+            "stgb-225-subordinate",
+            "stgb-225-adult",
+            "stgb-225-no-relation"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.225.1.1.1.in-the-care-or-custody-of-the-offender",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "seiner Fürsorge oder Obhut untersteht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.n1_225",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.victim225"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.mistreating_wards_needs_a_protected_person_a_protective_relation_and_the_conduct"
+          ],
+          "caseIds": [
+            "stgb-225-torment",
+            "stgb-225-defenceless",
+            "stgb-225-neglect",
+            "stgb-225-adult",
+            "stgb-225-no-relation"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.225.1.1.2.member-of-the-household",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "seinem Hausstand angehört",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.n2_225",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.victim225"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.mistreating_wards_needs_a_protected_person_a_protective_relation_and_the_conduct"
+          ],
+          "caseIds": [
+            "stgb-225-household",
+            "stgb-225-torment",
+            "stgb-225-adult"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.225.1.1.3.left-to-the-offender-by-the-person-responsible",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "von dem Fürsorgepflichtigen seiner Gewalt überlassen worden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.n3_225",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.victim225"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.mistreating_wards_needs_a_protected_person_a_protective_relation_and_the_conduct"
+          ],
+          "caseIds": [
+            "stgb-225-handed-over",
+            "stgb-225-torment",
+            "stgb-225-adult"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.225.1.1.4.subordinate-in-service-or-employment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "ihm im Rahmen eines Dienst- oder Arbeitsverhältnisses untergeordnet ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.n4_225",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.victim225"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.mistreating_wards_needs_a_protected_person_a_protective_relation_and_the_conduct"
+          ],
+          "caseIds": [
+            "stgb-225-subordinate",
+            "stgb-225-torment",
+            "stgb-225-adult"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.225.1.1.torturing-or-roughly-mistreating",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "quält oder roh mißhandelt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.mistreat225",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.victim225",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.relation225",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.mistreating_wards_needs_a_protected_person_a_protective_relation_and_the_conduct"
+          ],
+          "caseIds": [
+            "stgb-225-torment",
+            "stgb-225-defenceless",
+            "stgb-225-subordinate",
+            "stgb-225-adult",
+            "stgb-225-no-relation"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.225.1.1.damaging-health-by-malicious-neglect",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder wer durch böswillige Vernachlässigung seiner Pflicht, für sie zu sorgen, sie an der Gesundheit schädigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.neglect225",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.victim225",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.relation225",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.mistreating_wards_needs_a_protected_person_a_protective_relation_and_the_conduct"
+          ],
+          "caseIds": [
+            "stgb-225-neglect",
+            "stgb-225-torment",
+            "stgb-225-adult"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.225.1.1.punishment-for-mistreating-wards",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe von sechs Monaten bis zu zehn Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.abs1_225",
+            "GermanLegalLean.StGB.BodilyHarmTwo.sixMonthsToTen"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.mistreating_wards_needs_a_protected_person_a_protective_relation_and_the_conduct"
+          ],
+          "caseIds": [
+            "stgb-225-torment",
+            "stgb-225-defenceless",
+            "stgb-225-subordinate",
+            "stgb-225-adult",
+            "stgb-225-no-relation"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.225.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.attempt225"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.mistreating_wards_needs_a_protected_person_a_protective_relation_and_the_conduct"
+          ],
+          "caseIds": [
+            "stgb-225-attempt",
+            "stgb-225-torment",
+            "stgb-225-adult"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.225.3.1.heavier-punishment-for-endangering-the-ward",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf Freiheitsstrafe nicht unter einem Jahr ist zu erkennen, wenn der Täter die schutzbefohlene Person durch die Tat in die Gefahr",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.abs3_225",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.n1_225_3",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.n2_225_3",
+            "GermanLegalLean.StGB.BodilyHarmTwo.oneYearUp"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.mistreating_wards_needs_a_protected_person_a_protective_relation_and_the_conduct"
+          ],
+          "caseIds": [
+            "stgb-225-danger",
+            "stgb-225-development",
+            "stgb-225-danger-mild",
+            "stgb-225-torment",
+            "stgb-225-adult"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.225.3.1.1.danger-of-death-or-serious-harm",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "des Todes oder einer schweren Gesundheitsschädigung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.n1_225_3",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.fault"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.mistreating_wards_needs_a_protected_person_a_protective_relation_and_the_conduct"
+          ],
+          "caseIds": [
+            "stgb-225-danger",
+            "stgb-225-danger-mild",
+            "stgb-225-torment",
+            "stgb-225-adult"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.225.3.1.2.danger-to-development",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "einer erheblichen Schädigung der körperlichen oder seelischen Entwicklung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.n2_225_3",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.fault"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.mistreating_wards_needs_a_protected_person_a_protective_relation_and_the_conduct"
+          ],
+          "caseIds": [
+            "stgb-225-development",
+            "stgb-225-torment",
+            "stgb-225-adult"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.225.4.1.less-serious-case-of-paragraph-1",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen des Absatzes 1 ist auf Freiheitsstrafe von drei Monaten bis zu fünf Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.mild1_225",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.minor",
+            "GermanLegalLean.StGB.BodilyHarmTwo.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.mistreating_wards_needs_a_protected_person_a_protective_relation_and_the_conduct"
+          ],
+          "caseIds": [
+            "stgb-225-mild",
+            "stgb-225-danger-mild",
+            "stgb-225-torment",
+            "stgb-225-adult"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.225.4.1.less-serious-case-of-paragraph-3",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in minder schweren Fällen des Absatzes 3 auf Freiheitsstrafe von sechs Monaten bis zu fünf Jahren zu erkennen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.mild3_225",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.minor",
+            "GermanLegalLean.StGB.BodilyHarmTwo.sixMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.mistreating_wards_needs_a_protected_person_a_protective_relation_and_the_conduct"
+          ],
+          "caseIds": [
+            "stgb-225-danger-mild",
+            "stgb-225-torment",
+            "stgb-225-adult"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "226a",
+      "xmlDocumentId": "BJNR001270871BJNE066900360",
+      "sha256": "d0031ee613a6d0d0e9e2e0f1e426991e78ab366d1b590115fc4f53afddf22192",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.226a.1.1.mutilating-female-genitals",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer die äußeren Genitalien einer weiblichen Person verstümmelt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.abs1_226a",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.mutilation_and_death_resulting_need_their_elements_and_the_consent_may_not_justify"
+          ],
+          "caseIds": [
+            "stgb-226a-mutilation",
+            "stgb-226a-mild",
+            "stgb-226a-no-genitals"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.226a.1.1.punishment-for-mutilation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe nicht unter einem Jahr bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.abs1_226a",
+            "GermanLegalLean.StGB.BodilyHarmTwo.oneYearUp"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.mutilation_and_death_resulting_need_their_elements_and_the_consent_may_not_justify"
+          ],
+          "caseIds": [
+            "stgb-226a-mutilation",
+            "stgb-226a-mild",
+            "stgb-226a-no-genitals"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.226a.2.1.less-serious-case",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen ist auf Freiheitsstrafe von sechs Monaten bis zu fünf Jahren zu erkennen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.mild_226a",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.minor",
+            "GermanLegalLean.StGB.BodilyHarmTwo.sixMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.mutilation_and_death_resulting_need_their_elements_and_the_consent_may_not_justify"
+          ],
+          "caseIds": [
+            "stgb-226a-mild",
+            "stgb-226a-mutilation",
+            "stgb-226a-no-genitals"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "227",
+      "xmlDocumentId": "BJNR001270871BJNE040904360",
+      "sha256": "ea2a03bb45a7eb1d09ba21ef6b55c83b2da372840a0a4b59645f5f748793a637",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.227.1.1.causing-death-through-the-bodily-harm",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verursacht der Täter durch die Körperverletzung (§§ 223 bis 226a) den Tod der verletzten Person",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.abs1_227",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.fault",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.mutilation_and_death_resulting_need_their_elements_and_the_consent_may_not_justify"
+          ],
+          "caseIds": [
+            "stgb-227-death",
+            "stgb-227-immoral",
+            "stgb-227-mild",
+            "stgb-227-no-link",
+            "stgb-227-no-fault"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.227.1.1.punishment-for-bodily-harm-resulting-in-death",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so ist die Strafe Freiheitsstrafe nicht unter drei Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.abs1_227",
+            "GermanLegalLean.StGB.BodilyHarmTwo.threeYearsUp"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.mutilation_and_death_resulting_need_their_elements_and_the_consent_may_not_justify"
+          ],
+          "caseIds": [
+            "stgb-227-death",
+            "stgb-227-immoral",
+            "stgb-227-mild",
+            "stgb-227-no-link",
+            "stgb-227-no-fault"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.227.2.1.less-serious-case",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen ist auf Freiheitsstrafe von einem Jahr bis zu zehn Jahren zu erkennen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.mild_227",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.minor",
+            "GermanLegalLean.StGB.BodilyHarmTwo.oneToTen"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.mutilation_and_death_resulting_need_their_elements_and_the_consent_may_not_justify"
+          ],
+          "caseIds": [
+            "stgb-227-mild",
+            "stgb-227-death",
+            "stgb-227-no-link"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "228",
+      "xmlDocumentId": "BJNR001270871BJNE041004307",
+      "sha256": "cfe50abca020bb6ebdf0acb675d9a335cd289bf4cb18c7cf843c6f01f5b464dd",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.228.1.bodily-harm-with-the-consent-of-the-injured-person",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine Körperverletzung mit Einwilligung der verletzten Person vornimmt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.given228"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.consent_justifies_the_bodily_harm_unless_it_is_contrary_to_good_morals"
+          ],
+          "caseIds": [
+            "stgb-228-justified",
+            "stgb-228-immoral",
+            "stgb-228-open",
+            "stgb-228-no-consent"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.228.1.unlawful-only-if-contrary-to-good-morals",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "handelt nur dann rechtswidrig, wenn die Tat trotz der Einwilligung gegen die guten Sitten verstößt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.unlawful228",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.justified228",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.given228"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.consent_justifies_the_bodily_harm_unless_it_is_contrary_to_good_morals"
+          ],
+          "caseIds": [
+            "stgb-228-justified",
+            "stgb-228-immoral"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "231",
+      "xmlDocumentId": "BJNR001270871BJNE041303307",
+      "sha256": "9940467efdb4b0ecb0afce8dead4b5a7ae7bf4535e806a2f63474384ccf94e09",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.231.1.1.taking-part-in-a-brawl-or-an-attack-by-several",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer sich an einer Schlägerei oder an einem von mehreren verübten Angriff beteiligt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.part231",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.taking_part_in_a_brawl_needs_the_result_and_is_not_punished_without_reproach"
+          ],
+          "caseIds": [
+            "stgb-231-brawl",
+            "stgb-231-group-attack",
+            "stgb-231-serious-harm",
+            "stgb-231-no-brawl"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.231.1.1.death-or-serious-bodily-harm-caused-by-it",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn durch die Schlägerei oder den Angriff der Tod eines Menschen oder eine schwere Körperverletzung (§ 226) verursacht worden ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.result231"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.taking_part_in_a_brawl_needs_the_result_and_is_not_punished_without_reproach"
+          ],
+          "caseIds": [
+            "stgb-231-brawl",
+            "stgb-231-group-attack",
+            "stgb-231-serious-harm",
+            "stgb-231-no-result"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.231.1.1.punishment-for-taking-part",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird schon wegen dieser Beteiligung mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.abs1_231",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.blameless231",
+            "GermanLegalLean.StGB.BodilyHarmTwo.brawlRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.taking_part_in_a_brawl_needs_the_result_and_is_not_punished_without_reproach"
+          ],
+          "caseIds": [
+            "stgb-231-brawl",
+            "stgb-231-group-attack",
+            "stgb-231-serious-harm",
+            "stgb-231-no-result",
+            "stgb-231-no-brawl"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.231.2.1.no-punishment-where-the-taking-part-is-not-reproachable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach Absatz 1 ist nicht strafbar, wer an der Schlägerei oder dem Angriff beteiligt war, ohne daß ihm dies vorzuwerfen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.exempt231",
+            "GermanLegalLean.StGB.BodilyHarmTwo.Act.blameless231"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmTwo.Examples.taking_part_in_a_brawl_needs_the_result_and_is_not_punished_without_reproach"
+          ],
+          "caseIds": [
+            "stgb-231-blameless",
+            "stgb-231-brawl",
+            "stgb-231-group-attack"
+          ],
+          "premises": [
+            "Vorsatz, wenigstens Fahrlässigkeit hinsichtlich der schweren Folge, Schutzverhältnis, Einwilligung, Sittenwidrigkeit, Vorwerfbarkeit und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

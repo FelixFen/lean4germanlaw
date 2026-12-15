@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "id": "liberty-offences",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.LibertyOffences",
+  "limits": [
+    "Vorsatz, Gewalt oder Drohung, Verwerflichkeit, Regelwirkung, Qualifikationsmerkmale und der minder schwere Fall sind Eingaben; die Verwerflichkeitsprüfung des § 240 Abs. 2 und die Frage, ob ein minder schwerer oder besonders schwerer Fall vorliegt, werden nicht berechnet.",
+    "Ein Verbrechen als angedrohte Tat fällt nur unter § 241 Abs. 2, die übrigen Katalogtaten des Abs. 1 nur unter Abs. 1 (Spezialität); Abs. 4 hebt den jeweiligen Rahmen an.",
+    "Die für die angedrohte Tat geltenden Vorschriften über den Strafantrag (§ 241 Abs. 5) sind nicht modelliert.",
+    "Gerichtete Strafzumessung, Geldstrafe im Einzelnen (§ 40) und Konkurrenzen (z. B. zu §§ 249, 253, 255) sind nicht Teil des Pakets."
+  ],
+  "sections": [
+    {
+      "paragraph": "239",
+      "xmlDocumentId": "BJNR001270871BJNE042203307",
+      "sha256": "989b299cbe8ece7d6a30f6463fc5603cd3fc4bc5c9dc6feab3fbad67d88038ea",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.239.1.1.deprivation-of-liberty",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einen Menschen einsperrt oder auf andere Weise der Freiheit beraubt, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LibertyOffences.basicDeprivationRange",
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.deprivation",
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LibertyOffences.Examples.attempt_needs_no_deprivation_but_intent"
+          ],
+          "caseIds": [
+            "stgb-239-lock-up",
+            "stgb-239-no-intent",
+            "stgb-239-week"
+          ],
+          "premises": [
+            "Vorsatz und Tatbestandsmerkmale sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.239.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.deprivation",
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LibertyOffences.Examples.attempt_needs_no_deprivation_but_intent"
+          ],
+          "caseIds": [
+            "stgb-239-attempt",
+            "stgb-239-lock-up"
+          ],
+          "premises": [
+            "Das unmittelbare Ansetzen ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.239.3.1.qualified",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf Freiheitsstrafe von einem Jahr bis zu zehn Jahren ist zu erkennen, wenn der Täter",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LibertyOffences.qualifiedDeprivationRange",
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.qualified3",
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.qualifiedRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LibertyOffences.Examples.qualification_needs_week_or_serious_harm_and_completion",
+            "GermanLegalLean.StGB.LibertyOffences.Examples.qualified_and_death_ranges"
+          ],
+          "caseIds": [
+            "stgb-239-week",
+            "stgb-239-health",
+            "stgb-239-lock-up"
+          ],
+          "premises": [
+            "Vorsatz und Tatbestandsmerkmale sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.239.3.1.1.longer-than-a-week",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "das Opfer länger als eine Woche der Freiheit beraubt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.qualified3"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LibertyOffences.Examples.qualification_needs_week_or_serious_harm_and_completion"
+          ],
+          "caseIds": [
+            "stgb-239-week",
+            "stgb-239-lock-up"
+          ],
+          "premises": [
+            "Die Dauer der Freiheitsberaubung ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.239.3.1.2.serious-health-damage",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "durch die Tat oder eine während der Tat begangene Handlung eine schwere Gesundheitsschädigung des Opfers verursacht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.qualified3"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LibertyOffences.Examples.qualification_needs_week_or_serious_harm_and_completion"
+          ],
+          "caseIds": [
+            "stgb-239-health",
+            "stgb-239-lock-up"
+          ],
+          "premises": [
+            "Die schwere Gesundheitsschädigung ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.239.4.1.death-of-victim",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verursacht der Täter durch die Tat oder eine während der Tat begangene Handlung den Tod des Opfers, so ist die Strafe Freiheitsstrafe nicht unter drei Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LibertyOffences.deathDeprivationRange",
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.deathCase",
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.deathRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LibertyOffences.Examples.qualified_and_death_ranges"
+          ],
+          "caseIds": [
+            "stgb-239-death",
+            "stgb-239-lock-up"
+          ],
+          "premises": [
+            "Die Todesfolge ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.239.5.1.less-serious-cases",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen des Absatzes 3 ist auf Freiheitsstrafe von sechs Monaten bis zu fünf Jahren, in minder schweren Fällen des Absatzes 4 auf Freiheitsstrafe von einem Jahr bis zu zehn Jahren zu erkennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LibertyOffences.qualifiedDeprivationLessRange",
+            "GermanLegalLean.StGB.LibertyOffences.deathDeprivationLessRange",
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.qualifiedRange",
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.deathRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LibertyOffences.Examples.qualified_and_death_ranges"
+          ],
+          "caseIds": [
+            "stgb-239-week-less-severe",
+            "stgb-239-death-less-severe",
+            "stgb-239-week"
+          ],
+          "premises": [
+            "Der minder schwere Fall ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "240",
+      "xmlDocumentId": "BJNR001270871BJNE042607123",
+      "sha256": "dfaa3e142286b0da4b082e626889c84ec47deada1702cfb7237629deb48738ef",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.240.1.1.coercion",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einen Menschen rechtswidrig mit Gewalt oder durch Drohung mit einem empfindlichen Übel zu einer Handlung, Duldung oder Unterlassung nötigt, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LibertyOffences.coercionRange",
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.coercion",
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LibertyOffences.Examples.coercion_must_be_reprehensible"
+          ],
+          "caseIds": [
+            "stgb-240-reprehensible",
+            "stgb-240-not-reprehensible"
+          ],
+          "premises": [
+            "Vorsatz und Tatbestandsmerkmale sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.240.2.1.reprehensible",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Rechtswidrig ist die Tat, wenn die Anwendung der Gewalt oder die Androhung des Übels zu dem angestrebten Zweck als verwerflich anzusehen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.coercion"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LibertyOffences.Examples.coercion_must_be_reprehensible"
+          ],
+          "caseIds": [
+            "stgb-240-reprehensible",
+            "stgb-240-not-reprehensible"
+          ],
+          "premises": [
+            "Die Verwerflichkeit ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.240.3.1.attempt-punishable",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.coercion"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LibertyOffences.Examples.coercion_must_be_reprehensible"
+          ],
+          "caseIds": [
+            "stgb-240-attempt",
+            "stgb-240-reprehensible"
+          ],
+          "premises": [
+            "Das unmittelbare Ansetzen ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.240.4.1.especially-severe-cases",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen ist die Strafe Freiheitsstrafe von sechs Monaten bis zu fünf Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LibertyOffences.severeCoercionRange",
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.severeCoercion",
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.coercionRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LibertyOffences.Examples.severe_coercion_is_a_rebuttable_rule"
+          ],
+          "caseIds": [
+            "stgb-240-severe-official",
+            "stgb-240-severe-rebutted"
+          ],
+          "premises": [
+            "Die Regelwirkung ist nicht widerlegt."
+          ]
+        },
+        {
+          "id": "stgb.240.4.2.rule-examples",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein besonders schwerer Fall liegt in der Regel vor, wenn der Täter",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.severeCoercion"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LibertyOffences.Examples.severe_coercion_is_a_rebuttable_rule"
+          ],
+          "caseIds": [
+            "stgb-240-severe-official",
+            "stgb-240-severe-rebutted"
+          ],
+          "premises": [
+            "Die Regelwirkung ist nicht widerlegt."
+          ]
+        },
+        {
+          "id": "stgb.240.4.2.1.pregnant-abortion",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "eine Schwangere zum Schwangerschaftsabbruch nötigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.severeCoercion"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LibertyOffences.Examples.severe_coercion_is_a_rebuttable_rule"
+          ],
+          "caseIds": [
+            "stgb-240-severe-pregnant",
+            "stgb-240-reprehensible"
+          ],
+          "premises": [
+            "Die Nötigung einer Schwangeren ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.240.4.2.2.official-abuse",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "seine Befugnisse oder seine Stellung als Amtsträger mißbraucht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.severeCoercion"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LibertyOffences.Examples.severe_coercion_is_a_rebuttable_rule"
+          ],
+          "caseIds": [
+            "stgb-240-severe-official",
+            "stgb-240-reprehensible"
+          ],
+          "premises": [
+            "Der Missbrauch der Amtsträgerstellung ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "241",
+      "xmlDocumentId": "BJNR001270871BJNE042705360",
+      "sha256": "f94398bef7c84987da7e91a6dc3513eee59e4ea29c03caef15cabf06170fdc00",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.241.1.1.threat-of-offence",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einen Menschen mit der Begehung einer gegen ihn oder eine ihm nahestehende Person gerichteten rechtswidrigen Tat gegen die sexuelle Selbstbestimmung, die körperliche Unversehrtheit, die persönliche Freiheit oder gegen eine Sache von bedeutendem Wert bedroht, wird mit Freiheitsstrafe bis zu einem Jahr oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LibertyOffences.threatRange",
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.threat1",
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.threatRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LibertyOffences.Examples.threat_of_felony_is_paragraph_2_other_offences_paragraph_1"
+          ],
+          "caseIds": [
+            "stgb-241-1-misdemeanor",
+            "stgb-241-1-no-listed-offence",
+            "stgb-241-2-felony"
+          ],
+          "premises": [
+            "Vorsatz und Tatbestandsmerkmale sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.241.2.1.threat-of-felony",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einen Menschen mit der Begehung eines gegen ihn oder eine ihm nahestehende Person gerichteten Verbrechens bedroht, wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LibertyOffences.felonyThreatRange",
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.threat2",
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.threatRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LibertyOffences.Examples.threat_of_felony_is_paragraph_2_other_offences_paragraph_1"
+          ],
+          "caseIds": [
+            "stgb-241-2-felony",
+            "stgb-241-1-misdemeanor"
+          ],
+          "premises": [
+            "Vorsatz und Tatbestandsmerkmale sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.241.3.1.feigned-felony",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer wider besseres Wissen einem Menschen vortäuscht, daß die Verwirklichung eines gegen ihn oder eine ihm nahestehende Person gerichteten Verbrechens bevorstehe.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LibertyOffences.felonyThreatRange",
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.threat3"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LibertyOffences.Examples.public_commission_raises_the_range"
+          ],
+          "caseIds": [
+            "stgb-241-3-feigned"
+          ],
+          "premises": [
+            "Das Vortäuschen wider besseres Wissen ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.241.4.1.public-commission",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird die Tat öffentlich, in einer Versammlung oder durch Verbreiten eines Inhalts (§ 11 Absatz 3) begangen, ist in den Fällen des Absatzes 1 auf Freiheitsstrafe bis zu zwei Jahren oder auf Geldstrafe und in den Fällen der Absätze 2 und 3 auf Freiheitsstrafe bis zu drei Jahren oder auf Geldstrafe zu erkennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.LibertyOffences.publicThreatRange",
+            "GermanLegalLean.StGB.LibertyOffences.publicFelonyThreatRange",
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.publicThreat",
+            "GermanLegalLean.StGB.LibertyOffences.Liberty.publicRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.LibertyOffences.Examples.public_commission_raises_the_range"
+          ],
+          "caseIds": [
+            "stgb-241-4-public-misdemeanor",
+            "stgb-241-4-public-felony",
+            "stgb-241-1-misdemeanor"
+          ],
+          "premises": [
+            "Die öffentliche Begehung ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

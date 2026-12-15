@@ -1,0 +1,1410 @@
+{
+  "schemaVersion": 1,
+  "id": "private-sphere",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.PrivateSphere",
+  "limits": [
+    "Modelliert sind §§ 201a, 202b, 202c, 202d, 204, 205 und 206 StGB. Die §§ 201, 202, 202a und 203 liegen im Paket privacy-offences beziehungsweise data-offences und werden hier nicht wiederholt; § 205 verweist für sie nur über das Eingabefeld `offence`. Vollständig erfasst (inventoryComplete) sind §§ 202b, 202d, 204, 205 und 206. Nicht vollständig sind § 201a (Absatz 5 Satz 2: Verweisung auf § 74a) und § 202c (Absatz 2: entsprechende Geltung von § 149 Abs. 2 und 3, tätige Reue); beide Verweisungen tragen keinen eigenen Befund. Keine der Vorschriften ordnet die Strafbarkeit des Versuchs an; es gibt deshalb keinen Versuchsbefund.",
+    "Vorsatz, Befugnis (Einwilligung, Rechtfertigung), Schutzbereich (Wohnung, höchstpersönlicher Lebensbereich, Hilflosigkeit, Nacktheit Minderjähriger, Verstorbene), Tatmittel (Passwörter, Programme, technische Mittel), Herkunft der Daten, Absichten, Geheimhaltungspflicht, Täterstellung nach § 206, Strafantrag, Tod des Verletzten und besonderes öffentliches Interesse sind Eingaben (`Evidence`) mit Voreinstellung unbekannt und werden nicht hergeleitet; eine unbekannte oder bestrittene Tatsache stellt keinen Befund fest. Unbefugtheit ist als Fehlen der Befugnis modelliert: Der Befund verlangt festgestellt `nein` bei der Befugnis.",
+    "Wahrnehmung überwiegender berechtigter Interessen (§ 201a Abs. 4) schließt nur die Taten nach Abs. 1 Nr. 2 und 3, Abs. 2 und 3 sowie Nr. 4 und 5, soweit sie Aufnahmen der Art Nr. 2 oder 3 betreffen, aus (Eingabe `imageNr23`); die Tat nach Abs. 1 Nr. 1 bleibt unberührt. Die Befunde dieser Taten verlangen festgestellt, dass die Voraussetzung des Abs. 4 nicht vorliegt; ist sie offen, entsteht kein Befund. § 201a Abs. 2 Satz 1 verlangt im Modell, dass die abgebildete Person nicht verstorben ist (Satz 2: verstorben). Der Strafrahmen (bis zu zwei, drei oder fünf Jahre oder Geldstrafe) ist als `Mitigation.Range` ausgegeben. Die Einziehung nach § 201a Abs. 5 Satz 1 ist eine Kann-Vorschrift; der Befund prüft nur die Voraussetzungen (Tat und Verwendung des Mittels durch Täter oder Teilnehmer), nicht das Ermessen.",
+    "§ 202b: Die Subsidiaritätsklausel ist als eigener Befund modelliert; der Strafrahmen-Befund verlangt festgestellt, dass keine Vorschrift mit schwererer Strafe eingreift. § 202c: Die Vorbereitung verlangt eine Straftat nach § 202a oder § 202b, ein Tatmittel nach Nr. 1 oder Nr. 2 und eine der genannten Handlungen. § 202d: Absatz 2 (Strafe nicht schwerer als die der Vortat) ist als Deckelung des Strafrahmens auf das Höchstmaß der Vortat (Eingabe `priorMax`) modelliert; Absatz 3 Satz 1 und die Beispiele in Satz 2 Nr. 1 und 2 schließen die Strafbarkeit aus, wenn die Handlung ausschließlich dienstlichen oder beruflichen Pflichten dient (auch bei den Beispielen ist dafür die Ausschließlichkeit nötig); ist sie offen, entsteht kein Strafbarkeitsbefund.",
+    "§ 204 Abs. 2 verweist auf § 203 Abs. 5 und ist als Erstreckung auf die Verwertung nach dem Tod des Betroffenen gelesen. § 205 ist über die Eingabe `offence` (Art der Tat) gesteuert, nicht über Ableitung aus den Tatbeständen; die Tat nach § 201 Abs. 3 oder § 203 Abs. 4 ist nicht gesondert modelliert. Der Befund nach § 205 Abs. 1 stellt fest, dass die Verfolgung zulässig ist (Antrag liegt vor oder besonderes öffentliches Interesse bejaht), nicht dass die Tat begangen ist. § 206: Die Täterstellung nach Absatz 3 ist als Ersatz der Inhaberstellung nach Absatz 1 und 2 gelesen; die Absätze 1 und 2 stellen für Dritte keinen Befund her. Absatz 5 definiert den Schutzgegenstand; der Befund nach Absatz 1 verlangt eine der fünf dort genannten Arten von Umständen (Eingaben)."
+  ],
+  "sections": [
+    {
+      "paragraph": "201a",
+      "xmlDocumentId": "BJNR001270871BJNE065103360",
+      "sha256": "bd70ca45b5e720054b8089103fced71f530e8fce100f9d238f78c8a11d4b138d",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.201a.1.1.punishment-for-image-offences-against-the-personal-sphere",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe wird bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.abs1_201a",
+            "GermanLegalLean.StGB.PrivateSphere.Act.n1_201a",
+            "GermanLegalLean.StGB.PrivateSphere.Act.n2_201a",
+            "GermanLegalLean.StGB.PrivateSphere.Act.n3_201a",
+            "GermanLegalLean.StGB.PrivateSphere.Act.n4_201a",
+            "GermanLegalLean.StGB.PrivateSphere.Act.n5_201a",
+            "GermanLegalLean.StGB.PrivateSphere.twoYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.image_offences_need_authority_lack_core_violation_and_yield_to_overriding_interests"
+          ],
+          "caseIds": [
+            "stgb-201a-photo",
+            "stgb-201a-helpless",
+            "stgb-201a-deceased",
+            "stgb-201a-public-place",
+            "stgb-201a-consent"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.201a.1.1.1.image-of-a-person-in-a-dwelling-or-protected-room",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "von einer anderen Person, die sich in einer Wohnung oder einem gegen Einblick besonders geschützten Raum befindet, unbefugt eine Bildaufnahme herstellt oder überträgt und dadurch den höchstpersönlichen Lebensbereich der abgebildeten Person verletzt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.n1_201a",
+            "GermanLegalLean.StGB.PrivateSphere.Act.unb",
+            "GermanLegalLean.StGB.PrivateSphere.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.image_offences_need_authority_lack_core_violation_and_yield_to_overriding_interests"
+          ],
+          "caseIds": [
+            "stgb-201a-photo",
+            "stgb-201a-confiscate",
+            "stgb-201a-public-place",
+            "stgb-201a-consent"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.201a.1.1.2.image-showing-the-helplessness-of-a-person",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "eine Bildaufnahme, die die Hilflosigkeit einer anderen Person zur Schau stellt, unbefugt herstellt oder überträgt und dadurch den höchstpersönlichen Lebensbereich der abgebildeten Person verletzt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.n2_201a",
+            "GermanLegalLean.StGB.PrivateSphere.Act.n2b_201a",
+            "GermanLegalLean.StGB.PrivateSphere.Act.overriding201a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.image_offences_need_authority_lack_core_violation_and_yield_to_overriding_interests"
+          ],
+          "caseIds": [
+            "stgb-201a-helpless",
+            "stgb-201a-photo",
+            "stgb-201a-public-place"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.201a.1.1.3.image-showing-a-deceased-person-in-a-grossly-offensive-way",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "eine Bildaufnahme, die in grob anstößiger Weise eine verstorbene Person zur Schau stellt, unbefugt herstellt oder überträgt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.n3_201a",
+            "GermanLegalLean.StGB.PrivateSphere.Act.n3b_201a",
+            "GermanLegalLean.StGB.PrivateSphere.Act.overriding201a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.image_offences_need_authority_lack_core_violation_and_yield_to_overriding_interests"
+          ],
+          "caseIds": [
+            "stgb-201a-deceased",
+            "stgb-201a-photo",
+            "stgb-201a-public-place"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.201a.1.1.4.using-or-passing-on-an-image-made-by-an-offence",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "eine durch eine Tat nach den Nummern 1 bis 3 hergestellte Bildaufnahme gebraucht oder einer dritten Person zugänglich macht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.n4_201a",
+            "GermanLegalLean.StGB.PrivateSphere.Act.n4b_201a",
+            "GermanLegalLean.StGB.PrivateSphere.Act.exempt23"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.image_offences_need_authority_lack_core_violation_and_yield_to_overriding_interests"
+          ],
+          "caseIds": [
+            "stgb-201a-pass-on",
+            "stgb-201a-pass-on-research",
+            "stgb-201a-photo",
+            "stgb-201a-public-place"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.201a.1.1.5.passing-on-a-lawfully-made-image-without-authority",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 5,
+          "excerpt": "eine befugt hergestellte Bildaufnahme der in den Nummern 1 bis 3 bezeichneten Art wissentlich unbefugt einer dritten Person zugänglich macht und in den Fällen der Nummern 1 und 2 dadurch den höchstpersönlichen Lebensbereich der abgebildeten Person verletzt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.n5_201a",
+            "GermanLegalLean.StGB.PrivateSphere.Act.n5b_201a",
+            "GermanLegalLean.StGB.PrivateSphere.Act.shareUnb",
+            "GermanLegalLean.StGB.PrivateSphere.Act.exempt23"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.image_offences_need_authority_lack_core_violation_and_yield_to_overriding_interests"
+          ],
+          "caseIds": [
+            "stgb-201a-lawful-pass",
+            "stgb-201a-photo",
+            "stgb-201a-public-place"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.201a.2.1.passing-on-an-image-damaging-the-reputation",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer unbefugt von einer anderen Person eine Bildaufnahme, die geeignet ist, dem Ansehen der abgebildeten Person erheblich zu schaden, einer dritten Person zugänglich macht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.abs2a_201a",
+            "GermanLegalLean.StGB.PrivateSphere.Act.abs2b_201a",
+            "GermanLegalLean.StGB.PrivateSphere.Act.shareUnb",
+            "GermanLegalLean.StGB.PrivateSphere.twoYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.image_offences_need_authority_lack_core_violation_and_yield_to_overriding_interests"
+          ],
+          "caseIds": [
+            "stgb-201a-reputation",
+            "stgb-201a-photo",
+            "stgb-201a-public-place"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.201a.2.2.same-for-an-image-of-a-deceased-person",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt unter den gleichen Voraussetzungen auch für eine Bildaufnahme von einer verstorbenen Person.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.abs2d_201a",
+            "GermanLegalLean.StGB.PrivateSphere.Act.abs2b_201a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.image_offences_need_authority_lack_core_violation_and_yield_to_overriding_interests"
+          ],
+          "caseIds": [
+            "stgb-201a-reputation-deceased",
+            "stgb-201a-photo",
+            "stgb-201a-public-place"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.201a.3.1.punishment-for-nude-images-of-minors-for-payment",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe wird bestraft, wer eine Bildaufnahme, die die Nacktheit einer anderen Person unter achtzehn Jahren zum Gegenstand hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.abs3_201a",
+            "GermanLegalLean.StGB.PrivateSphere.Act.abs3b_201a",
+            "GermanLegalLean.StGB.PrivateSphere.twoYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.image_offences_need_authority_lack_core_violation_and_yield_to_overriding_interests"
+          ],
+          "caseIds": [
+            "stgb-201a-nude",
+            "stgb-201a-nude-obtain",
+            "stgb-201a-photo",
+            "stgb-201a-public-place"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.201a.3.1.1.producing-or-offering-for-payment",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "herstellt oder anbietet, um sie einer dritten Person gegen Entgelt zu verschaffen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.abs3n1_201a",
+            "GermanLegalLean.StGB.PrivateSphere.Act.abs3b_201a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.image_offences_need_authority_lack_core_violation_and_yield_to_overriding_interests"
+          ],
+          "caseIds": [
+            "stgb-201a-nude",
+            "stgb-201a-photo",
+            "stgb-201a-public-place"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.201a.3.1.2.obtaining-for-payment",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "sich oder einer dritten Person gegen Entgelt verschafft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.abs3n2_201a",
+            "GermanLegalLean.StGB.PrivateSphere.Act.abs3b_201a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.image_offences_need_authority_lack_core_violation_and_yield_to_overriding_interests"
+          ],
+          "caseIds": [
+            "stgb-201a-nude-obtain",
+            "stgb-201a-photo",
+            "stgb-201a-public-place"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.201a.4.1.acts-in-pursuit-of-overriding-legitimate-interests",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "gelten nicht für Handlungen, die in Wahrnehmung überwiegender berechtigter Interessen erfolgen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.privileged201a",
+            "GermanLegalLean.StGB.PrivateSphere.Act.overriding201a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.image_offences_need_authority_lack_core_violation_and_yield_to_overriding_interests"
+          ],
+          "caseIds": [
+            "stgb-201a-helpless-press",
+            "stgb-201a-deceased-art",
+            "stgb-201a-pass-on-research-nr23",
+            "stgb-201a-photo",
+            "stgb-201a-public-place"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.201a.5.1.confiscation-of-image-carriers-and-devices",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "können eingezogen werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.confiscate201a",
+            "GermanLegalLean.StGB.PrivateSphere.Act.any201a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.image_offences_need_authority_lack_core_violation_and_yield_to_overriding_interests"
+          ],
+          "caseIds": [
+            "stgb-201a-confiscate",
+            "stgb-201a-photo",
+            "stgb-201a-public-place"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "202b",
+      "xmlDocumentId": "BJNR001270871BJNE065800377",
+      "sha256": "9a79bd062e7b0733222f2132c2e99a2621aac3d817a79d3262062068d102a2d6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.202b.1.interception-of-data-not-meant-for-oneself",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer unbefugt sich oder einem anderen unter Anwendung von technischen Mitteln nicht für ihn bestimmte Daten (§ 202a Abs. 2) aus einer nichtöffentlichen Datenübermittlung oder aus der elektromagnetischen Abstrahlung einer Datenverarbeitungsanlage verschafft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.act202b",
+            "GermanLegalLean.StGB.PrivateSphere.Act.unb",
+            "GermanLegalLean.StGB.PrivateSphere.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.interception_is_displaced_by_a_heavier_offence_and_preparation_needs_a_means_and_a_handling"
+          ],
+          "caseIds": [
+            "stgb-202b-intercept",
+            "stgb-202b-emission",
+            "stgb-202b-heavier",
+            "stgb-202b-no-source",
+            "stgb-202b-own-data"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.202b.1.punishment-for-interception-of-data",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.punish202b",
+            "GermanLegalLean.StGB.PrivateSphere.Act.act202b",
+            "GermanLegalLean.StGB.PrivateSphere.twoYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.interception_is_displaced_by_a_heavier_offence_and_preparation_needs_a_means_and_a_handling"
+          ],
+          "caseIds": [
+            "stgb-202b-intercept",
+            "stgb-202b-emission",
+            "stgb-202b-no-source",
+            "stgb-202b-own-data"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.202b.1.subsidiary-to-offences-with-a-heavier-punishment",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn die Tat nicht in anderen Vorschriften mit schwererer Strafe bedroht ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.displaced202b",
+            "GermanLegalLean.StGB.PrivateSphere.Act.heavier202b",
+            "GermanLegalLean.StGB.PrivateSphere.Act.punish202b"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.interception_is_displaced_by_a_heavier_offence_and_preparation_needs_a_means_and_a_handling"
+          ],
+          "caseIds": [
+            "stgb-202b-heavier",
+            "stgb-202b-intercept",
+            "stgb-202b-emission"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "202c",
+      "xmlDocumentId": "BJNR001270871BJNE065901308",
+      "sha256": "2d34a6ee6fc99bed80d62a535d8144c6f2161b91ecc98afe8f0d9180ee91caa4",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.202c.1.1.preparing-an-offence-under-section-202a-or-202b",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine Straftat nach § 202a oder § 202b vorbereitet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.act202c",
+            "GermanLegalLean.StGB.PrivateSphere.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.interception_is_displaced_by_a_heavier_offence_and_preparation_needs_a_means_and_a_handling"
+          ],
+          "caseIds": [
+            "stgb-202c-passwords",
+            "stgb-202c-programs",
+            "stgb-202c-no-means",
+            "stgb-202c-no-preparation"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.202c.1.1.1.passwords-or-security-codes",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Passwörter oder sonstige Sicherungscodes, die den Zugang zu Daten (§ 202a Abs. 2) ermöglichen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.n1_202c"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.interception_is_displaced_by_a_heavier_offence_and_preparation_needs_a_means_and_a_handling"
+          ],
+          "caseIds": [
+            "stgb-202c-passwords",
+            "stgb-202c-no-preparation",
+            "stgb-202c-no-handling",
+            "stgb-202c-programs",
+            "stgb-202c-no-means"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.202c.1.1.2.computer-programs-for-such-an-offence",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Computerprogramme, deren Zweck die Begehung einer solchen Tat ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.n2_202c"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.interception_is_displaced_by_a_heavier_offence_and_preparation_needs_a_means_and_a_handling"
+          ],
+          "caseIds": [
+            "stgb-202c-programs",
+            "stgb-202c-passwords",
+            "stgb-202c-no-means"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.202c.1.1.handling-by-producing-obtaining-selling-or-passing-on",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "herstellt, sich oder einem anderen verschafft, verkauft, einem anderen überlässt, verbreitet oder sonst zugänglich macht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.handling202c"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.interception_is_displaced_by_a_heavier_offence_and_preparation_needs_a_means_and_a_handling"
+          ],
+          "caseIds": [
+            "stgb-202c-passwords",
+            "stgb-202c-programs",
+            "stgb-202c-no-means",
+            "stgb-202c-no-handling"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.202c.1.1.punishment-for-preparing-data-offences",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.act202c",
+            "GermanLegalLean.StGB.PrivateSphere.twoYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.interception_is_displaced_by_a_heavier_offence_and_preparation_needs_a_means_and_a_handling"
+          ],
+          "caseIds": [
+            "stgb-202c-passwords",
+            "stgb-202c-programs",
+            "stgb-202c-no-means",
+            "stgb-202c-no-preparation"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "202d",
+      "xmlDocumentId": "BJNR001270871BJNE067300123",
+      "sha256": "6edf5f533cca125223e329a1627a36d02a50e3f595a7729f9ab95448bc1ea63a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.202d.1.1.data-not-generally-accessible-obtained-by-an-unlawful-act",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Daten (§ 202a Absatz 2), die nicht allgemein zugänglich sind und die ein anderer durch eine rechtswidrige Tat erlangt hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.data202d"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.data_handling_needs_unlawful_origin_and_aim_and_yields_to_duties_and_the_prior_penalty"
+          ],
+          "caseIds": [
+            "stgb-202d-handling",
+            "stgb-202d-no-aim",
+            "stgb-202d-duty",
+            "stgb-202d-lawful-origin",
+            "stgb-202d-public"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.202d.1.1.procuring-or-passing-on-the-data",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sich oder einem anderen verschafft, einem anderen überlässt, verbreitet oder sonst zugänglich macht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.handling202d"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.data_handling_needs_unlawful_origin_and_aim_and_yields_to_duties_and_the_prior_penalty"
+          ],
+          "caseIds": [
+            "stgb-202d-handling",
+            "stgb-202d-lawful-origin",
+            "stgb-202d-public"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.202d.1.1.intent-to-enrich-or-to-harm",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "um sich oder einen Dritten zu bereichern oder einen anderen zu schädigen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.aim202d"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.data_handling_needs_unlawful_origin_and_aim_and_yields_to_duties_and_the_prior_penalty"
+          ],
+          "caseIds": [
+            "stgb-202d-handling",
+            "stgb-202d-lawful-origin",
+            "stgb-202d-public",
+            "stgb-202d-no-aim"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.202d.1.1.punishment-for-data-handling",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.punish202d",
+            "GermanLegalLean.StGB.PrivateSphere.Act.act202d",
+            "GermanLegalLean.StGB.PrivateSphere.threeYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.data_handling_needs_unlawful_origin_and_aim_and_yields_to_duties_and_the_prior_penalty"
+          ],
+          "caseIds": [
+            "stgb-202d-handling",
+            "stgb-202d-prior-lighter",
+            "stgb-202d-lawful-origin",
+            "stgb-202d-public"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.202d.2.1.punishment-not-heavier-than-for-the-prior-offence",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Strafe darf nicht schwerer sein als die für die Vortat angedrohte Strafe.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.cap202d",
+            "GermanLegalLean.StGB.PrivateSphere.Act.punish202d",
+            "GermanLegalLean.StGB.PrivateSphere.upTo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.data_handling_needs_unlawful_origin_and_aim_and_yields_to_duties_and_the_prior_penalty"
+          ],
+          "caseIds": [
+            "stgb-202d-handling",
+            "stgb-202d-prior-lighter",
+            "stgb-202d-lawful-origin",
+            "stgb-202d-public"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.202d.3.1.not-for-acts-fulfilling-lawful-official-or-professional-duties",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Absatz 1 gilt nicht für Handlungen, die ausschließlich der Erfüllung rechtmäßiger dienstlicher oder beruflicher Pflichten dienen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.exempt202d",
+            "GermanLegalLean.StGB.PrivateSphere.Act.duty202d"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.data_handling_needs_unlawful_origin_and_aim_and_yields_to_duties_and_the_prior_penalty"
+          ],
+          "caseIds": [
+            "stgb-202d-duty",
+            "stgb-202d-tax",
+            "stgb-202d-press",
+            "stgb-202d-handling",
+            "stgb-202d-lawful-origin"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.202d.3.2.examples-of-such-duties",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dazu gehören insbesondere",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.dutyN1",
+            "GermanLegalLean.StGB.PrivateSphere.Act.dutyN2"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.data_handling_needs_unlawful_origin_and_aim_and_yields_to_duties_and_the_prior_penalty"
+          ],
+          "caseIds": [
+            "stgb-202d-tax",
+            "stgb-202d-press",
+            "stgb-202d-handling",
+            "stgb-202d-lawful-origin"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.202d.3.2.1.authorities-feeding-data-into-official-proceedings",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "solche Handlungen von Amtsträgern oder deren Beauftragten, mit denen Daten ausschließlich der Verwertung in einem Besteuerungsverfahren, einem Strafverfahren oder einem Ordnungswidrigkeitenverfahren zugeführt werden sollen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.dutyN1"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.data_handling_needs_unlawful_origin_and_aim_and_yields_to_duties_and_the_prior_penalty"
+          ],
+          "caseIds": [
+            "stgb-202d-tax",
+            "stgb-202d-handling",
+            "stgb-202d-lawful-origin"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.202d.3.2.2.professional-acts-of-persons-under-section-53-stpo",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "solche beruflichen Handlungen der in § 53 Absatz 1 Satz 1 Nummer 5 der Strafprozessordnung genannten Personen, mit denen Daten entgegengenommen, ausgewertet oder veröffentlicht werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.dutyN2"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.data_handling_needs_unlawful_origin_and_aim_and_yields_to_duties_and_the_prior_penalty"
+          ],
+          "caseIds": [
+            "stgb-202d-press",
+            "stgb-202d-handling",
+            "stgb-202d-lawful-origin"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "204",
+      "xmlDocumentId": "BJNR001270871BJNE037603123",
+      "sha256": "84e66a2f7534d8b7b47d2af05ce687fa2b55e6f2be4250f4023ef57f0699674d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.204.1.1.exploiting-a-secret-without-authority",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer unbefugt ein fremdes Geheimnis, namentlich ein Betriebs- oder Geschäftsgeheimnis, zu dessen Geheimhaltung er nach § 203 verpflichtet ist, verwertet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.act204",
+            "GermanLegalLean.StGB.PrivateSphere.Act.unb",
+            "GermanLegalLean.StGB.PrivateSphere.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.exploitation_needs_obligation_and_the_complaint_follows_the_kind_of_offence"
+          ],
+          "caseIds": [
+            "stgb-204-exploit",
+            "stgb-204-after-death",
+            "stgb-204-not-bound",
+            "stgb-204-own-secret"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.204.1.1.trade-or-business-secret-as-an-example",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "namentlich ein Betriebs- oder Geschäftsgeheimnis",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.business204"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.exploitation_needs_obligation_and_the_complaint_follows_the_kind_of_offence"
+          ],
+          "caseIds": [
+            "stgb-204-exploit",
+            "stgb-204-not-bound",
+            "stgb-204-consent",
+            "stgb-204-own-secret"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.204.1.1.bound-to-secrecy-under-section-203",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "zu dessen Geheimhaltung er nach § 203 verpflichtet ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.bound204"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.exploitation_needs_obligation_and_the_complaint_follows_the_kind_of_offence"
+          ],
+          "caseIds": [
+            "stgb-204-exploit",
+            "stgb-204-own-secret",
+            "stgb-204-consent",
+            "stgb-204-not-bound"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.204.1.1.punishment-for-exploiting-secrets",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.act204",
+            "GermanLegalLean.StGB.PrivateSphere.twoYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.exploitation_needs_obligation_and_the_complaint_follows_the_kind_of_offence"
+          ],
+          "caseIds": [
+            "stgb-204-exploit",
+            "stgb-204-after-death",
+            "stgb-204-not-bound",
+            "stgb-204-own-secret"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.204.2.1.also-after-the-death-of-the-person-concerned",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 203 Absatz 5 gilt entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.afterDeath204",
+            "GermanLegalLean.StGB.PrivateSphere.Act.act204"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.exploitation_needs_obligation_and_the_complaint_follows_the_kind_of_offence"
+          ],
+          "caseIds": [
+            "stgb-204-after-death",
+            "stgb-204-exploit",
+            "stgb-204-not-bound"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "205",
+      "xmlDocumentId": "BJNR001270871BJNE037708360",
+      "sha256": "ad05cf43343405548dab7c53dcd4479b72a0fb78d328c538c124188afeaaba73",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.205.1.1.complaint-required-for-sections-201-202-203-and-204",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In den Fällen des § 201 Abs. 1 und 2 und der §§ 202, 203 und 204 wird die Tat nur auf Antrag verfolgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.applied1",
+            "GermanLegalLean.StGB.PrivateSphere.Act.kind1_205"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.exploitation_needs_obligation_and_the_complaint_follows_the_kind_of_offence"
+          ],
+          "caseIds": [
+            "stgb-205-letter",
+            "stgb-205-death",
+            "stgb-205-heirs",
+            "stgb-205-no-complaint",
+            "stgb-205-data"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.205.1.2.complaint-or-special-public-interest-for-201a-202a-202b-202d",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt auch in den Fällen der §§ 201a, 202a, 202b und 202d, es sei denn, dass die Strafverfolgungsbehörde wegen des besonderen öffentlichen Interesses an der Strafverfolgung ein Einschreiten von Amts wegen für geboten hält.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.applied2",
+            "GermanLegalLean.StGB.PrivateSphere.Act.kind2_205"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.exploitation_needs_obligation_and_the_complaint_follows_the_kind_of_offence"
+          ],
+          "caseIds": [
+            "stgb-205-data",
+            "stgb-205-death-data",
+            "stgb-205-images-deceased",
+            "stgb-205-letter",
+            "stgb-205-no-complaint"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.205.2.1.right-passes-to-relatives-on-death",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Stirbt der Verletzte, so geht das Antragsrecht nach § 77 Abs. 2 auf die Angehörigen über; dies gilt nicht in den Fällen der §§ 202a, 202b und 202d.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.relatives205",
+            "GermanLegalLean.StGB.PrivateSphere.Act.kind1_205",
+            "GermanLegalLean.StGB.PrivateSphere.Act.kind2_205"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.exploitation_needs_obligation_and_the_complaint_follows_the_kind_of_offence"
+          ],
+          "caseIds": [
+            "stgb-205-death",
+            "stgb-205-heirs",
+            "stgb-205-heirs-private",
+            "stgb-205-letter",
+            "stgb-205-no-complaint"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.205.2.2.right-passes-to-heirs-for-secrets-outside-the-private-sphere",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Gehört das Geheimnis nicht zum persönlichen Lebensbereich des Verletzten, so geht das Antragsrecht bei Straftaten nach den §§ 203 und 204 auf die Erben über.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.heirs205",
+            "GermanLegalLean.StGB.PrivateSphere.Act.secretKind205"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.exploitation_needs_obligation_and_the_complaint_follows_the_kind_of_offence"
+          ],
+          "caseIds": [
+            "stgb-205-heirs",
+            "stgb-205-letter",
+            "stgb-205-no-complaint"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.205.2.3.disclosure-or-exploitation-after-death",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Offenbart oder verwertet der Täter in den Fällen der §§ 203 und 204 das Geheimnis nach dem Tod des Betroffenen, so gelten die Sätze 1 und 2 sinngemäß.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.later205",
+            "GermanLegalLean.StGB.PrivateSphere.Act.secretKind205"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.exploitation_needs_obligation_and_the_complaint_follows_the_kind_of_offence"
+          ],
+          "caseIds": [
+            "stgb-205-after-death",
+            "stgb-205-letter",
+            "stgb-205-no-complaint"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.205.2.4.relatives-hold-the-right-for-images-of-the-deceased",
+          "absatz": "2",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "In den Fällen des § 201a Absatz 1 Nummer 3 und Absatz 2 Satz 2 steht das Antragsrecht den in § 77 Absatz 2 bezeichneten Angehörigen zu.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.images205"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.exploitation_needs_obligation_and_the_complaint_follows_the_kind_of_offence"
+          ],
+          "caseIds": [
+            "stgb-205-images-deceased",
+            "stgb-205-letter",
+            "stgb-205-no-complaint"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "206",
+      "xmlDocumentId": "BJNR001270871BJNE062001307",
+      "sha256": "fbefc6ba10b74a69353baeb2c5a29db17a4cf31f5d6bcb290a800c95a8fef4b5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.206.1.1.disclosing-facts-covered-by-post-or-telecommunications-secrecy",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer unbefugt einer anderen Person eine Mitteilung über Tatsachen macht, die dem Post- oder Fernmeldegeheimnis unterliegen und die ihm als Inhaber oder Beschäftigtem eines Unternehmens bekanntgeworden sind, das geschäftsmäßig Post- oder Telekommunikationsdienste erbringt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.abs1_206",
+            "GermanLegalLean.StGB.PrivateSphere.Act.core1_206",
+            "GermanLegalLean.StGB.PrivateSphere.Act.secret206",
+            "GermanLegalLean.StGB.PrivateSphere.Act.insider206"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.secrecy_breach_needs_an_insider_a_protected_subject_and_the_extension_reaches_supervisors"
+          ],
+          "caseIds": [
+            "stgb-206-disclosure",
+            "stgb-206-post",
+            "stgb-206-no-secret",
+            "stgb-206-outsider"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.206.1.1.punishment-for-disclosing-secrecy-protected-facts",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.abs1_206",
+            "GermanLegalLean.StGB.PrivateSphere.fiveYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.secrecy_breach_needs_an_insider_a_protected_subject_and_the_extension_reaches_supervisors"
+          ],
+          "caseIds": [
+            "stgb-206-disclosure",
+            "stgb-206-post",
+            "stgb-206-no-secret",
+            "stgb-206-outsider"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.206.2.1.same-punishment-for-insiders-handling-consigned-items",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer als Inhaber oder Beschäftigter eines in Absatz 1 bezeichneten Unternehmens unbefugt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.abs2_206",
+            "GermanLegalLean.StGB.PrivateSphere.Act.core2_206",
+            "GermanLegalLean.StGB.PrivateSphere.Act.insider206",
+            "GermanLegalLean.StGB.PrivateSphere.fiveYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.secrecy_breach_needs_an_insider_a_protected_subject_and_the_extension_reaches_supervisors"
+          ],
+          "caseIds": [
+            "stgb-206-sealed",
+            "stgb-206-suppress",
+            "stgb-206-permit",
+            "stgb-206-disclosure",
+            "stgb-206-post"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.206.2.1.1.opening-a-sealed-item-or-learning-its-contents",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "eine Sendung, die einem solchen Unternehmen zur Übermittlung anvertraut worden und verschlossen ist, öffnet oder sich von ihrem Inhalt ohne Öffnung des Verschlusses unter Anwendung technischer Mittel Kenntnis verschafft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.n1_206",
+            "GermanLegalLean.StGB.PrivateSphere.Act.insider206"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.secrecy_breach_needs_an_insider_a_protected_subject_and_the_extension_reaches_supervisors"
+          ],
+          "caseIds": [
+            "stgb-206-sealed",
+            "stgb-206-disclosure",
+            "stgb-206-post"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.206.2.1.2.suppressing-a-consigned-item",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "eine einem solchen Unternehmen zur Übermittlung anvertraute Sendung unterdrückt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.n2_206",
+            "GermanLegalLean.StGB.PrivateSphere.Act.insider206"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.secrecy_breach_needs_an_insider_a_protected_subject_and_the_extension_reaches_supervisors"
+          ],
+          "caseIds": [
+            "stgb-206-suppress",
+            "stgb-206-disclosure",
+            "stgb-206-post"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.206.2.1.3.permitting-or-furthering-such-acts",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "eine der in Absatz 1 oder in Nummer 1 oder 2 bezeichneten Handlungen gestattet oder fördert",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.n3_206",
+            "GermanLegalLean.StGB.PrivateSphere.Act.insider206"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.secrecy_breach_needs_an_insider_a_protected_subject_and_the_extension_reaches_supervisors"
+          ],
+          "caseIds": [
+            "stgb-206-permit",
+            "stgb-206-disclosure",
+            "stgb-206-post"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.206.3.1.extension-to-supervisors-contractors-and-plant-builders",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Absätze 1 und 2 gelten auch für Personen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.abs3_206",
+            "GermanLegalLean.StGB.PrivateSphere.Act.core1_206",
+            "GermanLegalLean.StGB.PrivateSphere.Act.core2_206",
+            "GermanLegalLean.StGB.PrivateSphere.Act.ext206"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.secrecy_breach_needs_an_insider_a_protected_subject_and_the_extension_reaches_supervisors"
+          ],
+          "caseIds": [
+            "stgb-206-supervisor",
+            "stgb-206-entrusted",
+            "stgb-206-plant",
+            "stgb-206-disclosure",
+            "stgb-206-post"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.206.3.1.1.supervising-the-enterprise",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Aufgaben der Aufsicht über ein in Absatz 1 bezeichnetes Unternehmen wahrnehmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.p1_206"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.secrecy_breach_needs_an_insider_a_protected_subject_and_the_extension_reaches_supervisors"
+          ],
+          "caseIds": [
+            "stgb-206-supervisor",
+            "stgb-206-disclosure",
+            "stgb-206-post"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.206.3.1.2.entrusted-with-providing-the-services",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "von einem solchen Unternehmen oder mit dessen Ermächtigung mit dem Erbringen von Post- oder Telekommunikationsdiensten betraut sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.p2_206"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.secrecy_breach_needs_an_insider_a_protected_subject_and_the_extension_reaches_supervisors"
+          ],
+          "caseIds": [
+            "stgb-206-entrusted",
+            "stgb-206-disclosure",
+            "stgb-206-post"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.206.3.1.3.entrusted-with-building-or-working-on-installations",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "mit der Herstellung einer dem Betrieb eines solchen Unternehmens dienenden Anlage oder mit Arbeiten daran betraut sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.p3_206"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.secrecy_breach_needs_an_insider_a_protected_subject_and_the_extension_reaches_supervisors"
+          ],
+          "caseIds": [
+            "stgb-206-plant",
+            "stgb-206-disclosure",
+            "stgb-206-post"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.206.4.1.disclosing-facts-learned-by-an-official-through-an-intrusion",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer unbefugt einer anderen Person eine Mitteilung über Tatsachen macht, die ihm als außerhalb des Post- oder Telekommunikationsbereichs tätigem Amtsträger auf Grund eines befugten oder unbefugten Eingriffs in das Post- oder Fernmeldegeheimnis bekanntgeworden sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.abs4_206"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.secrecy_breach_needs_an_insider_a_protected_subject_and_the_extension_reaches_supervisors"
+          ],
+          "caseIds": [
+            "stgb-206-official",
+            "stgb-206-disclosure",
+            "stgb-206-post"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.206.4.1.punishment-for-disclosure-by-an-official",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.abs4_206",
+            "GermanLegalLean.StGB.PrivateSphere.twoYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.secrecy_breach_needs_an_insider_a_protected_subject_and_the_extension_reaches_supervisors"
+          ],
+          "caseIds": [
+            "stgb-206-official",
+            "stgb-206-disclosure",
+            "stgb-206-post"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.206.5.1.postal-secrecy-covers-circumstances-and-contents",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Dem Postgeheimnis unterliegen die näheren Umstände des Postverkehrs bestimmter Personen sowie der Inhalt von Postsendungen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.post206"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.secrecy_breach_needs_an_insider_a_protected_subject_and_the_extension_reaches_supervisors"
+          ],
+          "caseIds": [
+            "stgb-206-post",
+            "stgb-206-postal-circumstances",
+            "stgb-206-disclosure",
+            "stgb-206-no-secret"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.206.5.2.telecommunications-secrecy-covers-contents-and-circumstances",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dem Fernmeldegeheimnis unterliegen der Inhalt der Telekommunikation und ihre näheren Umstände, insbesondere die Tatsache, ob jemand an einem Telekommunikationsvorgang beteiligt ist oder war.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.tel206"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.secrecy_breach_needs_an_insider_a_protected_subject_and_the_extension_reaches_supervisors"
+          ],
+          "caseIds": [
+            "stgb-206-disclosure",
+            "stgb-206-outsider",
+            "stgb-206-supervisor",
+            "stgb-206-post",
+            "stgb-206-no-secret"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.206.5.3.telecommunications-secrecy-covers-failed-connection-attempts",
+          "absatz": "5",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Das Fernmeldegeheimnis erstreckt sich auch auf die näheren Umstände erfolgloser Verbindungsversuche.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PrivateSphere.Act.secret206"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PrivateSphere.Examples.secrecy_breach_needs_an_insider_a_protected_subject_and_the_extension_reaches_supervisors"
+          ],
+          "caseIds": [
+            "stgb-206-failed-call",
+            "stgb-206-disclosure",
+            "stgb-206-post"
+          ],
+          "premises": [
+            "Vorsatz, Unbefugtheit, Schutzbereich, Tatmittel, Handlung, Absicht, Wahrnehmung berechtigter Interessen, Subsidiarität, Pflichtenlage, Täterkreis, Strafantrag und Todesfolge sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}
