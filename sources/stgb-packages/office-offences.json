@@ -1,0 +1,1993 @@
+{
+  "schemaVersion": 1,
+  "id": "office-offences",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.OfficeOffences",
+  "limits": [
+    "Modelliert sind §§ 335a, 336, 337, 339, 340, 343, 344, 345, 348, 352, 353 und 353a StGB; die Bestechungstatbestände §§ 331 bis 335 sind im Paket bribery erfasst, § 338 ist weggefallen, die §§ 341, 342, 346, 347, 349 bis 351 und 354 fehlen im geprüften Normenstand, die §§ 353b, 353d, 355 bis 358 sind nicht modelliert. Jeder Satz und jede Nummer der zwölf Paragraphen hat eine Aussage (inventoryComplete).",
+    "Vorsatz, die Eigenschaft als Amtsträger (§ 11 Abs. 1 Nr. 2), Richter oder Schiedsrichter, die Berufung zur Mitwirkung an einem Verfahren oder einer Vollstreckung, die Zuständigkeit und Befugnis zur Beurkundung, Handlungsformen, die Beugung des Rechts, die Körperverletzung, die Unschuld oder Nichtverfolgbarkeit, das Vollstreckungsverbot, Leichtfertigkeit, Wissen um die Nichtschuld der Abgabe, die Ermächtigung der Bundesregierung, Gesamtwürdigung und minder schwerer Fall sind Eingaben (`Evidence`) mit Voreinstellung unbekannt und werden nicht hergeleitet; eine unbekannte oder bestrittene Tatsache stellt keinen Befund fest. Strafrahmen sind als `Mitigation.Range` ausgegeben.",
+    "§ 335a ist als Gleichstellung der Person gelesen: Abs. 1 (§ 331 Abs. 2, §§ 332 bis 334) und Abs. 2 (§ 331 Abs. 1 und 3, § 333 Abs. 1 und 3, Internationaler Strafgerichtshof) verlangen eine Tat, die sich auf eine künftige Handlung bezieht, und die jeweils genannte Tat als Eingabe; Abs. 3 gilt nur für § 333. Der Befund sagt, dass die Person gleichgestellt ist, nicht dass die Bestechungstat selbst vorliegt; diese wird im Paket bribery geprüft. § 336 stellt Unterlassen und Vornahme gleich, § 337 macht die Schiedsrichtervergütung nur bei Handeln hinter dem Rücken der anderen Partei zum Vorteil; die Vorteilseigenschaft im Übrigen bleibt Eingabe.",
+    "§ 339: Richter, anderer Amtsträger und Schiedsrichter sind getrennte Eingaben; Vorsatz und die Beugung des Rechts als elementare Rechtsverletzung werden nicht hergeleitet. § 340 Abs. 3 ist als Verweisung auf die §§ 224 bis 229 durch eine Eingabe abgebildet, ob ein solcher Fall vorliegt; die Qualifikationen selbst sind nicht nachgebildet. Der Versuch (§ 340 Abs. 2, § 344 Abs. 2 Satz 3, § 345 Abs. 3 Satz 3, § 348 Abs. 2, § 352 Abs. 2) verlangt Amtsträgerstellung, Tatentschluss, unmittelbares Ansetzen und festgestelltes Fehlen der Vollendung; § 344 Abs. 2 Satz 3 und § 345 Abs. 3 Satz 3 beziehen sich nur auf die dort geregelten Verfahrens- und Vollstreckungsarten, die Versuchsstrafbarkeit der Verbrechen nach § 344 Abs. 1 und § 345 Abs. 1 ergibt sich aus § 23 und ist nicht nachgebildet.",
+    "§§ 343 bis 345: Die Verfahrens- und Vollstreckungsarten sind je eigene Eingaben; die Absichts- und Wissensformen des § 344 (absichtlich oder wissentlich) sind zwei Eingaben. § 345 Abs. 2 verlangt festgestellt kein Vorsatz und festgestellte Leichtfertigkeit; die Aufteilung der Schuldformen auf einzelne Merkmale wird nicht hergeleitet. § 345 Abs. 3 Satz 1 verlangt festgestellt `nein` bei der Eingabe, dass die Tat unter Absatz 1 fällt. Das Fehlen des minder schweren Falls wird beim Regelstrafrahmen nicht vorausgesetzt, der minder schwere Fall folgt der Eingabe.",
+    "§§ 348, 352, 353, 353a: § 348 verlangt Befugnis zur Aufnahme öffentlicher Urkunden und Zuständigkeit als Eingaben; die Abgrenzung zu § 271 wird nicht hergeleitet. § 352 und § 353 verlangen Wissen um die Nichtschuld (Eingabe) und die Pflicht zur Erhebung; § 353 Abs. 1 zusätzlich das Nichtabführen. § 353a Abs. 2 ist als Verfolgungsvoraussetzung modelliert: Der Befund `verfolgbar` verlangt festgestellte Ermächtigung der Bundesregierung."
+  ],
+  "sections": [
+    {
+      "paragraph": "335a",
+      "xmlDocumentId": "BJNR001270871BJNE067201360",
+      "sha256": "50b27aab878b8356826c9953a8fff159fef0ec450e75ef9540486e683a407f03",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.335a.1.1.equation-scope-future-act-and-offence",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "auf eine Tat, die sich auf eine künftige richterliche Handlung oder eine künftige Diensthandlung bezieht, stehen gleich",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.base1"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.foreign_and_international_persons_are_equated_only_for_a_future_act_and_the_named_offences"
+          ],
+          "caseIds": [
+            "stgb-335a-foreign-servant",
+            "stgb-335a-foreign-commissioned",
+            "stgb-335a-foreign-court",
+            "stgb-335a-not-future",
+            "stgb-335a-other-offence"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.335a.1.1.1.member-of-a-foreign-or-international-court-equals-a-judge",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "ein Mitglied eines ausländischen und eines internationalen Gerichts",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.judge1"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.foreign_and_international_persons_are_equated_only_for_a_future_act_and_the_named_offences"
+          ],
+          "caseIds": [
+            "stgb-335a-foreign-court",
+            "stgb-335a-foreign-servant",
+            "stgb-335a-foreign-commissioned"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.335a.1.1.2.persons-equated-with-another-official",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "einem sonstigen Amtsträger",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.official1"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.foreign_and_international_persons_are_equated_only_for_a_future_act_and_the_named_offences"
+          ],
+          "caseIds": [
+            "stgb-335a-foreign-servant",
+            "stgb-335a-foreign-commissioned",
+            "stgb-335a-intl-organisation",
+            "stgb-335a-foreign-court",
+            "stgb-335a-not-future"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.335a.1.1.2.a.servant-or-commissioned-person-of-a-foreign-state",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "ein Bediensteter eines ausländischen Staates und eine Person, die beauftragt ist, öffentliche Aufgaben für einen ausländischen Staat wahrzunehmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.n2a_335a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.foreign_and_international_persons_are_equated_only_for_a_future_act_and_the_named_offences"
+          ],
+          "caseIds": [
+            "stgb-335a-foreign-servant",
+            "stgb-335a-foreign-commissioned",
+            "stgb-335a-foreign-court",
+            "stgb-335a-intl-organisation"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ],
+          "buchstabe": "a"
+        },
+        {
+          "id": "stgb.335a.1.1.2.b.servant-or-commissioned-person-of-an-international-organisation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "ein Bediensteter einer internationalen Organisation und eine Person, die beauftragt ist, Aufgaben einer internationalen Organisation wahrzunehmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.n2b_335a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.foreign_and_international_persons_are_equated_only_for_a_future_act_and_the_named_offences"
+          ],
+          "caseIds": [
+            "stgb-335a-intl-organisation",
+            "stgb-335a-foreign-servant",
+            "stgb-335a-foreign-commissioned"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ],
+          "buchstabe": "b"
+        },
+        {
+          "id": "stgb.335a.1.1.2.c.soldier-of-a-foreign-state-or-commissioned-soldier",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "ein Soldat eines ausländischen Staates und ein Soldat, der beauftragt ist, Aufgaben einer internationalen Organisation wahrzunehmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.n2c_335a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.foreign_and_international_persons_are_equated_only_for_a_future_act_and_the_named_offences"
+          ],
+          "caseIds": [
+            "stgb-335a-soldier",
+            "stgb-335a-foreign-servant",
+            "stgb-335a-foreign-commissioned"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ],
+          "buchstabe": "c"
+        },
+        {
+          "id": "stgb.335a.2.1.equation-scope-future-service-act-international-criminal-court",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "auf eine Tat, die sich auf eine künftige Diensthandlung bezieht, stehen gleich",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.base2"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.foreign_and_international_persons_are_equated_only_for_a_future_act_and_the_named_offences"
+          ],
+          "caseIds": [
+            "stgb-335a-icc-member",
+            "stgb-335a-icc-servant",
+            "stgb-335a-foreign-servant",
+            "stgb-335a-foreign-commissioned"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.335a.2.1.1.member-of-the-international-criminal-court-equals-a-judge",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "ein Mitglied des Internationalen Strafgerichtshofes",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.judge2"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.foreign_and_international_persons_are_equated_only_for_a_future_act_and_the_named_offences"
+          ],
+          "caseIds": [
+            "stgb-335a-icc-member",
+            "stgb-335a-foreign-servant",
+            "stgb-335a-foreign-commissioned"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.335a.2.1.2.servant-of-the-international-criminal-court-equals-an-official",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "ein Bediensteter des Internationalen Strafgerichtshofes",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.official2"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.foreign_and_international_persons_are_equated_only_for_a_future_act_and_the_named_offences"
+          ],
+          "caseIds": [
+            "stgb-335a-icc-servant",
+            "stgb-335a-foreign-servant",
+            "stgb-335a-foreign-commissioned"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.335a.3.1.equation-scope-future-service-act-allied-forces",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "auf eine Tat, die sich auf eine künftige Diensthandlung bezieht, stehen gleich",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.base3"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.foreign_and_international_persons_are_equated_only_for_a_future_act_and_the_named_offences"
+          ],
+          "caseIds": [
+            "stgb-335a-nato-soldier",
+            "stgb-335a-nato-servant",
+            "stgb-335a-nato-obliged",
+            "stgb-335a-foreign-servant",
+            "stgb-335a-foreign-commissioned"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.335a.3.1.1.soldier-of-stationed-allied-forces-equals-a-german-soldier",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "ein Soldat der in der Bundesrepublik Deutschland stationierten Truppen der nichtdeutschen Vertragsstaaten des Nordatlantikpaktes, die sich zur Zeit der Tat im Inland aufhalten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.soldier3"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.foreign_and_international_persons_are_equated_only_for_a_future_act_and_the_named_offences"
+          ],
+          "caseIds": [
+            "stgb-335a-nato-soldier",
+            "stgb-335a-nato-obliged",
+            "stgb-335a-nato-not-pledged",
+            "stgb-335a-foreign-servant",
+            "stgb-335a-foreign-commissioned"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.335a.3.1.2.servant-of-the-allied-forces-equals-an-official",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "ein Bediensteter dieser Truppen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.official3"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.foreign_and_international_persons_are_equated_only_for_a_future_act_and_the_named_offences"
+          ],
+          "caseIds": [
+            "stgb-335a-nato-servant",
+            "stgb-335a-foreign-servant",
+            "stgb-335a-foreign-commissioned"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.335a.3.1.3.formally-obliged-person-at-the-allied-forces",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "eine Person, die bei den Truppen beschäftigt oder für sie tätig und auf Grund einer allgemeinen oder besonderen Anweisung einer höheren Dienststelle der Truppen zur gewissenhaften Erfüllung ihrer Obliegenheiten förmlich verpflichtet worden ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.obliged3"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.foreign_and_international_persons_are_equated_only_for_a_future_act_and_the_named_offences"
+          ],
+          "caseIds": [
+            "stgb-335a-nato-obliged",
+            "stgb-335a-foreign-servant",
+            "stgb-335a-foreign-commissioned"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "336",
+      "xmlDocumentId": "BJNR001270871BJNE061602308",
+      "sha256": "762ff316a6c1bb8fca6e505787a3756c44627c9b4f6c9b64a4ca1fe8f3d82edb",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.336.1.performing-an-official-or-judicial-act",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Vornahme einer Diensthandlung oder einer richterlichen Handlung im Sinne der §§ 331 bis 335a",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.perform336"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.omission_equals_performance_within_the_bribery_provisions_and_arbitrator_fees_need_the_hidden_side"
+          ],
+          "caseIds": [
+            "stgb-336-perform",
+            "stgb-336-omit",
+            "stgb-336-out-of-scope"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.336.1.omission-equals-performance",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "steht das Unterlassen der Handlung gleich",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.equated336"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.omission_equals_performance_within_the_bribery_provisions_and_arbitrator_fees_need_the_hidden_side"
+          ],
+          "caseIds": [
+            "stgb-336-omit",
+            "stgb-336-perform",
+            "stgb-336-out-of-scope",
+            "stgb-336-neither"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "337",
+      "xmlDocumentId": "BJNR001270871BJNE061701307",
+      "sha256": "4e5eab3e85ef3c20aacaa58bdc2c943fba70088a36ec56e62acf63f0a778dfcb",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.337.1.arbitrator-fee-is-a-benefit-only-if-hidden",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vergütung eines Schiedsrichters ist nur dann ein Vorteil im Sinne der §§ 331 bis 335",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.benefit337"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.omission_equals_performance_within_the_bribery_provisions_and_arbitrator_fees_need_the_hidden_side"
+          ],
+          "caseIds": [
+            "stgb-337-taking",
+            "stgb-337-giving",
+            "stgb-337-open-fee",
+            "stgb-337-not-arbitrator"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.337.1.arbitrator-demands-or-accepts-behind-the-others-back",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn der Schiedsrichter sie von einer Partei hinter dem Rücken der anderen fordert, sich versprechen läßt oder annimmt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.takes337"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.omission_equals_performance_within_the_bribery_provisions_and_arbitrator_fees_need_the_hidden_side"
+          ],
+          "caseIds": [
+            "stgb-337-taking",
+            "stgb-337-giving",
+            "stgb-337-open-fee"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.337.1.party-offers-or-grants-behind-the-others-back",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn sie ihm eine Partei hinter dem Rücken der anderen anbietet, verspricht oder gewährt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.gives337"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.omission_equals_performance_within_the_bribery_provisions_and_arbitrator_fees_need_the_hidden_side"
+          ],
+          "caseIds": [
+            "stgb-337-giving",
+            "stgb-337-taking",
+            "stgb-337-open-fee"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "339",
+      "xmlDocumentId": "BJNR001270871BJNE061901307",
+      "sha256": "939394b1123a468325ac3bdfd28f53bfcfab320947490dc193bbd4471a02733e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.339.1.judge-other-official-or-arbitrator",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Richter, ein anderer Amtsträger oder ein Schiedsrichter",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.who339"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.rechtsbeugung_needs_the_status_the_case_role_the_party_effect_and_the_bending_and_assault_in_office_needs_the_service_link"
+          ],
+          "caseIds": [
+            "stgb-339-judge",
+            "stgb-339-official",
+            "stgb-339-arbitrator",
+            "stgb-339-no-status"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.339.1.bending-the-law-in-conducting-or-deciding-a-case",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "welcher sich bei der Leitung oder Entscheidung einer Rechtssache zugunsten oder zum Nachteil einer Partei einer Beugung des Rechts schuldig macht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.act339"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.rechtsbeugung_needs_the_status_the_case_role_the_party_effect_and_the_bending_and_assault_in_office_needs_the_service_link"
+          ],
+          "caseIds": [
+            "stgb-339-judge",
+            "stgb-339-official",
+            "stgb-339-arbitrator",
+            "stgb-339-lawful",
+            "stgb-339-no-case-role"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.339.1.punishment-for-perverting-the-course-of-justice",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe von einem Jahr bis zu fünf Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.abs1_339",
+            "GermanLegalLean.StGB.OfficeOffences.oneToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.rechtsbeugung_needs_the_status_the_case_role_the_party_effect_and_the_bending_and_assault_in_office_needs_the_service_link"
+          ],
+          "caseIds": [
+            "stgb-339-judge",
+            "stgb-339-official",
+            "stgb-339-arbitrator",
+            "stgb-339-lawful",
+            "stgb-339-no-case-role"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "340",
+      "xmlDocumentId": "BJNR001270871BJNE059604307",
+      "sha256": "559ef86f44e8a0f834c4d5255641392a776f540f1fa9abf11878d1506f0a362a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.340.1.1.official-during-or-in-relation-to-service",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Amtsträger, der während der Ausübung seines Dienstes oder in Beziehung auf seinen Dienst",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.subj340"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.rechtsbeugung_needs_the_status_the_case_role_the_party_effect_and_the_bending_and_assault_in_office_needs_the_service_link"
+          ],
+          "caseIds": [
+            "stgb-340-commits",
+            "stgb-340-lets",
+            "stgb-340-minor",
+            "stgb-340-private"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.340.1.1.committing-or-allowing-a-bodily-harm",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "eine Körperverletzung begeht oder begehen läßt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.bh340"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.rechtsbeugung_needs_the_status_the_case_role_the_party_effect_and_the_bending_and_assault_in_office_needs_the_service_link"
+          ],
+          "caseIds": [
+            "stgb-340-commits",
+            "stgb-340-lets",
+            "stgb-340-minor",
+            "stgb-340-attempt",
+            "stgb-340-no-harm"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.340.1.1.punishment-for-bodily-harm-in-office",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe von drei Monaten bis zu fünf Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.abs1_340",
+            "GermanLegalLean.StGB.OfficeOffences.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.rechtsbeugung_needs_the_status_the_case_role_the_party_effect_and_the_bending_and_assault_in_office_needs_the_service_link"
+          ],
+          "caseIds": [
+            "stgb-340-commits",
+            "stgb-340-lets",
+            "stgb-340-minor",
+            "stgb-340-attempt",
+            "stgb-340-private"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.340.1.2.minor-case",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen ist die Strafe Freiheitsstrafe bis zu fünf Jahren oder Geldstrafe",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.minor340",
+            "GermanLegalLean.StGB.OfficeOffences.fiveYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.rechtsbeugung_needs_the_status_the_case_role_the_party_effect_and_the_bending_and_assault_in_office_needs_the_service_link"
+          ],
+          "caseIds": [
+            "stgb-340-minor",
+            "stgb-340-commits",
+            "stgb-340-lets"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.340.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.attemptOf",
+            "GermanLegalLean.StGB.OfficeOffences.Act.subj340"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.rechtsbeugung_needs_the_status_the_case_role_the_party_effect_and_the_bending_and_assault_in_office_needs_the_service_link"
+          ],
+          "caseIds": [
+            "stgb-340-attempt",
+            "stgb-340-commits",
+            "stgb-340-lets"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.340.3.1.sections-224-to-229-apply-correspondingly",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die §§ 224 bis 229 gelten für Straftaten nach Absatz 1 Satz 1 entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.ext340"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.rechtsbeugung_needs_the_status_the_case_role_the_party_effect_and_the_bending_and_assault_in_office_needs_the_service_link"
+          ],
+          "caseIds": [
+            "stgb-340-extended",
+            "stgb-340-commits",
+            "stgb-340-lets"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "343",
+      "xmlDocumentId": "BJNR001270871BJNE059802307",
+      "sha256": "0e0b89364dcfc511089f7e5a368730ce1235fbb8b6cbef61be6df6fec4855143",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.343.1.1.official-called-to-take-part-in-a-proceeding",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer als Amtsträger, der zur Mitwirkung an",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.subj343"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.coercion_of_statements_and_persecution_of_the_innocent_need_the_proceeding_the_means_and_the_intent"
+          ],
+          "caseIds": [
+            "stgb-343-criminal",
+            "stgb-343-fine-proceeding",
+            "stgb-343-disciplinary",
+            "stgb-343-not-involved"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.343.1.1.1.criminal-proceeding-or-custody-proceeding",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "einem Strafverfahren, einem Verfahren zur Anordnung einer behördlichen Verwahrung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.n1_343"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.coercion_of_statements_and_persecution_of_the_innocent_need_the_proceeding_the_means_and_the_intent"
+          ],
+          "caseIds": [
+            "stgb-343-criminal",
+            "stgb-343-threat",
+            "stgb-343-no-purpose",
+            "stgb-343-fine-proceeding",
+            "stgb-343-disciplinary"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.343.1.1.2.fine-proceeding",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "einem Bußgeldverfahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.n2_343"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.coercion_of_statements_and_persecution_of_the_innocent_need_the_proceeding_the_means_and_the_intent"
+          ],
+          "caseIds": [
+            "stgb-343-fine-proceeding",
+            "stgb-343-criminal",
+            "stgb-343-disciplinary"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.343.1.1.3.disciplinary-or-professional-court-proceeding",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "einem Disziplinarverfahren oder einem ehrengerichtlichen oder berufsgerichtlichen Verfahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.n3_343"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.coercion_of_statements_and_persecution_of_the_innocent_need_the_proceeding_the_means_and_the_intent"
+          ],
+          "caseIds": [
+            "stgb-343-disciplinary",
+            "stgb-343-criminal",
+            "stgb-343-fine-proceeding"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.343.1.1.mistreating-using-or-threatening-violence-or-tormenting",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "einen anderen körperlich mißhandelt, gegen ihn sonst Gewalt anwendet, ihm Gewalt androht oder ihn seelisch quält",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.means343"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.coercion_of_statements_and_persecution_of_the_innocent_need_the_proceeding_the_means_and_the_intent"
+          ],
+          "caseIds": [
+            "stgb-343-criminal",
+            "stgb-343-fine-proceeding",
+            "stgb-343-disciplinary"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.343.1.1.purpose-of-compelling-a-statement-or-omission",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "um ihn zu nötigen, in dem Verfahren etwas auszusagen oder zu erklären oder dies zu unterlassen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.purpose343"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.coercion_of_statements_and_persecution_of_the_innocent_need_the_proceeding_the_means_and_the_intent"
+          ],
+          "caseIds": [
+            "stgb-343-criminal",
+            "stgb-343-fine-proceeding",
+            "stgb-343-disciplinary",
+            "stgb-343-no-purpose"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.343.1.1.punishment-for-extorting-a-statement",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.abs1_343",
+            "GermanLegalLean.StGB.OfficeOffences.oneToTen"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.coercion_of_statements_and_persecution_of_the_innocent_need_the_proceeding_the_means_and_the_intent"
+          ],
+          "caseIds": [
+            "stgb-343-criminal",
+            "stgb-343-fine-proceeding",
+            "stgb-343-disciplinary",
+            "stgb-343-no-purpose",
+            "stgb-343-not-involved"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.343.2.1.minor-case",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen ist die Strafe Freiheitsstrafe von sechs Monaten bis zu fünf Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.minor343",
+            "GermanLegalLean.StGB.OfficeOffences.sixMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.coercion_of_statements_and_persecution_of_the_innocent_need_the_proceeding_the_means_and_the_intent"
+          ],
+          "caseIds": [
+            "stgb-343-minor",
+            "stgb-343-criminal",
+            "stgb-343-fine-proceeding"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "344",
+      "xmlDocumentId": "BJNR001270871BJNE060002307",
+      "sha256": "334faaf0a7cc88605ef3480736bac1239f59452782728fb6815ed090d6ec22ad",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.344.1.1.official-in-a-criminal-proceeding",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer als Amtsträger, der zur Mitwirkung an einem Strafverfahren, abgesehen von dem Verfahren zur Anordnung einer nicht freiheitsentziehenden Maßnahme (§ 11 Abs. 1 Nr. 8), berufen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.crim344"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.coercion_of_statements_and_persecution_of_the_innocent_need_the_proceeding_the_means_and_the_intent"
+          ],
+          "caseIds": [
+            "stgb-344-innocent",
+            "stgb-344-minor",
+            "stgb-344-works-toward",
+            "stgb-344-custody",
+            "stgb-344-measure"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.344.1.1.prosecuting-or-working-towards-prosecution-of-an-innocent",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "absichtlich oder wissentlich einen Unschuldigen oder jemanden, der sonst nach dem Gesetz nicht strafrechtlich verfolgt werden darf, strafrechtlich verfolgt oder auf eine solche Verfolgung hinwirkt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.act1_344"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.coercion_of_statements_and_persecution_of_the_innocent_need_the_proceeding_the_means_and_the_intent"
+          ],
+          "caseIds": [
+            "stgb-344-innocent",
+            "stgb-344-minor",
+            "stgb-344-custody",
+            "stgb-344-negligent",
+            "stgb-344-guilty"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.344.1.1.punishment-for-persecuting-the-innocent",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.abs1_344",
+            "GermanLegalLean.StGB.OfficeOffences.oneToTen"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.coercion_of_statements_and_persecution_of_the_innocent_need_the_proceeding_the_means_and_the_intent"
+          ],
+          "caseIds": [
+            "stgb-344-innocent",
+            "stgb-344-minor",
+            "stgb-344-works-toward",
+            "stgb-344-custody",
+            "stgb-344-measure"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.344.1.1.minor-case",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in minder schweren Fällen mit Freiheitsstrafe von drei Monaten bis zu fünf Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.minor344",
+            "GermanLegalLean.StGB.OfficeOffences.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.coercion_of_statements_and_persecution_of_the_innocent_need_the_proceeding_the_means_and_the_intent"
+          ],
+          "caseIds": [
+            "stgb-344-minor",
+            "stgb-344-innocent",
+            "stgb-344-custody"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.344.1.2.official-in-a-custody-proceeding",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Satz 1 gilt sinngemäß für einen Amtsträger, der zur Mitwirkung an einem Verfahren zur Anordnung einer behördlichen Verwahrung berufen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.abs1s2_344",
+            "GermanLegalLean.StGB.OfficeOffences.oneToTen"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.coercion_of_statements_and_persecution_of_the_innocent_need_the_proceeding_the_means_and_the_intent"
+          ],
+          "caseIds": [
+            "stgb-344-custody",
+            "stgb-344-innocent",
+            "stgb-344-minor"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.344.2.1.official-in-a-proceeding-for-a-non-custodial-measure",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer als Amtsträger, der zur Mitwirkung an einem Verfahren zur Anordnung einer nicht freiheitsentziehenden Maßnahme (§ 11 Abs. 1 Nr. 8) berufen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.measure344"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.coercion_of_statements_and_persecution_of_the_innocent_need_the_proceeding_the_means_and_the_intent"
+          ],
+          "caseIds": [
+            "stgb-344-measure",
+            "stgb-344-attempt",
+            "stgb-344-innocent",
+            "stgb-344-minor"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.344.2.1.prosecuting-a-person-who-may-not-be-prosecuted",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "absichtlich oder wissentlich jemanden, der nach dem Gesetz nicht strafrechtlich verfolgt werden darf, strafrechtlich verfolgt oder auf eine solche Verfolgung hinwirkt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.act2_344"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.coercion_of_statements_and_persecution_of_the_innocent_need_the_proceeding_the_means_and_the_intent"
+          ],
+          "caseIds": [
+            "stgb-344-measure",
+            "stgb-344-fine",
+            "stgb-344-disciplinary",
+            "stgb-344-innocent",
+            "stgb-344-minor"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.344.2.1.punishment-for-persecution-in-a-measure-proceeding",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe von drei Monaten bis zu fünf Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.abs2_344",
+            "GermanLegalLean.StGB.OfficeOffences.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.coercion_of_statements_and_persecution_of_the_innocent_need_the_proceeding_the_means_and_the_intent"
+          ],
+          "caseIds": [
+            "stgb-344-measure",
+            "stgb-344-innocent",
+            "stgb-344-minor"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.344.2.2.sentence-1-applies-to-further-proceedings",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Satz 1 gilt sinngemäß für einen Amtsträger, der zur Mitwirkung an",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.subj344b"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.coercion_of_statements_and_persecution_of_the_innocent_need_the_proceeding_the_means_and_the_intent"
+          ],
+          "caseIds": [
+            "stgb-344-measure",
+            "stgb-344-fine",
+            "stgb-344-disciplinary",
+            "stgb-344-innocent",
+            "stgb-344-minor"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.344.2.2.1.fine-proceeding",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "einem Bußgeldverfahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.n1_344",
+            "GermanLegalLean.StGB.OfficeOffences.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.coercion_of_statements_and_persecution_of_the_innocent_need_the_proceeding_the_means_and_the_intent"
+          ],
+          "caseIds": [
+            "stgb-344-fine",
+            "stgb-344-innocent",
+            "stgb-344-minor"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.344.2.2.2.disciplinary-or-professional-court-proceeding",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "einem Disziplinarverfahren oder einem ehrengerichtlichen oder berufsgerichtlichen Verfahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.n2_344",
+            "GermanLegalLean.StGB.OfficeOffences.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.coercion_of_statements_and_persecution_of_the_innocent_need_the_proceeding_the_means_and_the_intent"
+          ],
+          "caseIds": [
+            "stgb-344-disciplinary",
+            "stgb-344-innocent",
+            "stgb-344-minor"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.344.2.3.attempt-punishable",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.attemptOf",
+            "GermanLegalLean.StGB.OfficeOffences.Act.subj344b"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.coercion_of_statements_and_persecution_of_the_innocent_need_the_proceeding_the_means_and_the_intent"
+          ],
+          "caseIds": [
+            "stgb-344-attempt",
+            "stgb-344-innocent",
+            "stgb-344-minor"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "345",
+      "xmlDocumentId": "BJNR001270871BJNE056902307",
+      "sha256": "f2af1a11669b891f8fcc892a977370e28473939851307ac873440bcb2b8327d9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.345.1.1.official-called-to-take-part-in-enforcing-a-custodial-sanction",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer als Amtsträger, der zur Mitwirkung bei der Vollstreckung einer Freiheitsstrafe, einer freiheitsentziehenden Maßregel der Besserung und Sicherung oder einer behördlichen Verwahrung berufen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.depriv345"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.enforcement_against_the_innocent_needs_the_competence_the_prohibition_and_distinguishes_intent_from_recklessness"
+          ],
+          "caseIds": [
+            "stgb-345-prison",
+            "stgb-345-minor",
+            "stgb-345-reckless",
+            "stgb-345-other-sanction",
+            "stgb-345-youth-arrest"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.345.1.1.enforcing-a-sanction-that-may-not-be-enforced",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "eine solche Strafe, Maßregel oder Verwahrung vollstreckt, obwohl sie nach dem Gesetz nicht vollstreckt werden darf",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.exec345"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.enforcement_against_the_innocent_needs_the_competence_the_prohibition_and_distinguishes_intent_from_recklessness"
+          ],
+          "caseIds": [
+            "stgb-345-prison",
+            "stgb-345-minor",
+            "stgb-345-reckless",
+            "stgb-345-lawful",
+            "stgb-345-attempt"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.345.1.1.punishment-for-enforcement-against-the-innocent",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.abs1_345",
+            "GermanLegalLean.StGB.OfficeOffences.oneToTen"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.enforcement_against_the_innocent_needs_the_competence_the_prohibition_and_distinguishes_intent_from_recklessness"
+          ],
+          "caseIds": [
+            "stgb-345-prison",
+            "stgb-345-minor",
+            "stgb-345-reckless",
+            "stgb-345-other-sanction"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.345.1.1.minor-case",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in minder schweren Fällen mit Freiheitsstrafe von drei Monaten bis zu fünf Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.minor345",
+            "GermanLegalLean.StGB.OfficeOffences.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.enforcement_against_the_innocent_needs_the_competence_the_prohibition_and_distinguishes_intent_from_recklessness"
+          ],
+          "caseIds": [
+            "stgb-345-minor",
+            "stgb-345-prison",
+            "stgb-345-reckless"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.345.2.1.reckless-enforcement",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Handelt der Täter leichtfertig, so ist die Strafe Freiheitsstrafe bis zu einem Jahr oder Geldstrafe",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.abs2_345",
+            "GermanLegalLean.StGB.OfficeOffences.oneYearOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.enforcement_against_the_innocent_needs_the_competence_the_prohibition_and_distinguishes_intent_from_recklessness"
+          ],
+          "caseIds": [
+            "stgb-345-reckless",
+            "stgb-345-prison",
+            "stgb-345-minor"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.345.3.1.enforcement-of-another-sanction-apart-from-paragraph-1",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer, abgesehen von den Fällen des Absatzes 1, als Amtsträger, der zur Mitwirkung bei der Vollstreckung einer Strafe oder einer Maßnahme (§ 11 Abs. 1 Nr. 8) berufen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.other345"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.enforcement_against_the_innocent_needs_the_competence_the_prohibition_and_distinguishes_intent_from_recklessness"
+          ],
+          "caseIds": [
+            "stgb-345-other-sanction",
+            "stgb-345-covered",
+            "stgb-345-attempt",
+            "stgb-345-prison",
+            "stgb-345-minor"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.345.3.1.enforcing-a-sanction-or-measure-that-may-not-be-enforced",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "eine Strafe oder Maßnahme vollstreckt, obwohl sie nach dem Gesetz nicht vollstreckt werden darf",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.abs3s1_345"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.enforcement_against_the_innocent_needs_the_competence_the_prohibition_and_distinguishes_intent_from_recklessness"
+          ],
+          "caseIds": [
+            "stgb-345-other-sanction",
+            "stgb-345-prison",
+            "stgb-345-minor"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.345.3.1.punishment-for-enforcing-a-sanction-or-measure",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe von drei Monaten bis zu fünf Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.abs3s1_345",
+            "GermanLegalLean.StGB.OfficeOffences.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.enforcement_against_the_innocent_needs_the_competence_the_prohibition_and_distinguishes_intent_from_recklessness"
+          ],
+          "caseIds": [
+            "stgb-345-other-sanction",
+            "stgb-345-prison",
+            "stgb-345-minor"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.345.3.2.equal-punishment-for-further-consequences",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer als Amtsträger, der zur Mitwirkung bei der Vollstreckung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.abs3s2_345",
+            "GermanLegalLean.StGB.OfficeOffences.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.enforcement_against_the_innocent_needs_the_competence_the_prohibition_and_distinguishes_intent_from_recklessness"
+          ],
+          "caseIds": [
+            "stgb-345-youth-arrest",
+            "stgb-345-fine",
+            "stgb-345-order",
+            "stgb-345-prison",
+            "stgb-345-minor"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.345.3.2.1.youth-detention",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "eines Jugendarrestes",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.n1_345"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.enforcement_against_the_innocent_needs_the_competence_the_prohibition_and_distinguishes_intent_from_recklessness"
+          ],
+          "caseIds": [
+            "stgb-345-youth-arrest",
+            "stgb-345-prison",
+            "stgb-345-minor"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.345.3.2.2.fine-or-ancillary-consequence-under-administrative-offences-law",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "einer Geldbuße oder Nebenfolge nach dem Ordnungswidrigkeitenrecht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.n2_345"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.enforcement_against_the_innocent_needs_the_competence_the_prohibition_and_distinguishes_intent_from_recklessness"
+          ],
+          "caseIds": [
+            "stgb-345-fine",
+            "stgb-345-prison",
+            "stgb-345-minor"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.345.3.2.3.regulatory-fine-or-coercive-detention",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": 3,
+          "excerpt": "eines Ordnungsgeldes oder einer Ordnungshaft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.n3_345"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.enforcement_against_the_innocent_needs_the_competence_the_prohibition_and_distinguishes_intent_from_recklessness"
+          ],
+          "caseIds": [
+            "stgb-345-order",
+            "stgb-345-prison",
+            "stgb-345-minor"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.345.3.2.4.disciplinary-or-professional-court-measure",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": 4,
+          "excerpt": "einer Disziplinarmaßnahme oder einer ehrengerichtlichen oder berufsgerichtlichen Maßnahme",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.n4_345"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.enforcement_against_the_innocent_needs_the_competence_the_prohibition_and_distinguishes_intent_from_recklessness"
+          ],
+          "caseIds": [
+            "stgb-345-disciplinary",
+            "stgb-345-prison",
+            "stgb-345-minor"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.345.3.2.enforcing-such-a-consequence-though-it-may-not-be-enforced",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "eine solche Rechtsfolge vollstreckt, obwohl sie nach dem Gesetz nicht vollstreckt werden darf",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.exec345"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.enforcement_against_the_innocent_needs_the_competence_the_prohibition_and_distinguishes_intent_from_recklessness"
+          ],
+          "caseIds": [
+            "stgb-345-prison",
+            "stgb-345-minor",
+            "stgb-345-reckless",
+            "stgb-345-lawful",
+            "stgb-345-attempt"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.345.3.3.attempt-punishable",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.attemptOf",
+            "GermanLegalLean.StGB.OfficeOffences.Act.subj345c"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.enforcement_against_the_innocent_needs_the_competence_the_prohibition_and_distinguishes_intent_from_recklessness"
+          ],
+          "caseIds": [
+            "stgb-345-attempt",
+            "stgb-345-prison",
+            "stgb-345-minor"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "348",
+      "xmlDocumentId": "BJNR001270871BJNE057203307",
+      "sha256": "791d798da76031c483b269fb61d127215b30b9c8dbc940105d90e67e4ed347b1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.348.1.1.official-authorised-to-draw-up-public-documents",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Amtsträger, der, zur Aufnahme öffentlicher Urkunden befugt, innerhalb seiner Zuständigkeit",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.subj348"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.falsification_in_office_overcharging_and_diplomatic_breach_need_their_status_and_act"
+          ],
+          "caseIds": [
+            "stgb-348-certify",
+            "stgb-348-entry",
+            "stgb-348-no-legal-fact",
+            "stgb-348-no-competence",
+            "stgb-348-not-authorised"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.348.1.1.falsely-certifying-a-legally-relevant-fact",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "eine rechtlich erhebliche Tatsache falsch beurkundet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.cert348"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.falsification_in_office_overcharging_and_diplomatic_breach_need_their_status_and_act"
+          ],
+          "caseIds": [
+            "stgb-348-certify",
+            "stgb-348-no-competence",
+            "stgb-348-not-authorised",
+            "stgb-348-entry",
+            "stgb-348-no-legal-fact"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.348.1.1.falsely-entering-in-public-registers-books-or-files",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in öffentliche Register, Bücher oder Dateien falsch einträgt oder eingibt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.entry348"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.falsification_in_office_overcharging_and_diplomatic_breach_need_their_status_and_act"
+          ],
+          "caseIds": [
+            "stgb-348-entry",
+            "stgb-348-certify",
+            "stgb-348-no-competence"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.348.1.1.punishment-for-falsification-in-office",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.abs1_348",
+            "GermanLegalLean.StGB.OfficeOffences.fiveYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.falsification_in_office_overcharging_and_diplomatic_breach_need_their_status_and_act"
+          ],
+          "caseIds": [
+            "stgb-348-certify",
+            "stgb-348-entry",
+            "stgb-348-no-competence",
+            "stgb-348-not-authorised"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.348.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.attemptOf",
+            "GermanLegalLean.StGB.OfficeOffences.Act.subj348"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.falsification_in_office_overcharging_and_diplomatic_breach_need_their_status_and_act"
+          ],
+          "caseIds": [
+            "stgb-348-attempt",
+            "stgb-348-certify",
+            "stgb-348-entry"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "352",
+      "xmlDocumentId": "BJNR001270871BJNE057602307",
+      "sha256": "0deadaeaeb83a82cbf9aab38d965897943927468422e9b6c2087d2f98f1d089d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.352.1.1.official-lawyer-or-counsel-collecting-fees-for-own-benefit",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Amtsträger, Anwalt oder sonstiger Rechtsbeistand, welcher Gebühren oder andere Vergütungen für amtliche Verrichtungen zu seinem Vorteil zu erheben hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.subj352"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.falsification_in_office_overcharging_and_diplomatic_breach_need_their_status_and_act"
+          ],
+          "caseIds": [
+            "stgb-352-official",
+            "stgb-352-lawyer",
+            "stgb-352-counsel",
+            "stgb-352-not-entitled"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.352.1.1.collecting-fees-known-not-to-be-owed",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn er Gebühren oder Vergütungen erhebt, von denen er weiß, daß der Zahlende sie überhaupt nicht oder nur in geringerem Betrag schuldet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.act352"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.falsification_in_office_overcharging_and_diplomatic_breach_need_their_status_and_act"
+          ],
+          "caseIds": [
+            "stgb-352-official",
+            "stgb-352-lawyer",
+            "stgb-352-counsel",
+            "stgb-352-no-knowledge",
+            "stgb-352-attempt"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.352.1.1.punishment-for-overcharging-fees",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "mit Freiheitsstrafe bis zu einem Jahr oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.abs1_352",
+            "GermanLegalLean.StGB.OfficeOffences.oneYearOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.falsification_in_office_overcharging_and_diplomatic_breach_need_their_status_and_act"
+          ],
+          "caseIds": [
+            "stgb-352-official",
+            "stgb-352-lawyer",
+            "stgb-352-counsel",
+            "stgb-352-no-knowledge",
+            "stgb-352-not-entitled"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.352.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.attemptOf",
+            "GermanLegalLean.StGB.OfficeOffences.Act.subj352"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.falsification_in_office_overcharging_and_diplomatic_breach_need_their_status_and_act"
+          ],
+          "caseIds": [
+            "stgb-352-attempt",
+            "stgb-352-official",
+            "stgb-352-lawyer"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "353",
+      "xmlDocumentId": "BJNR001270871BJNE057702307",
+      "sha256": "4270494e46df13c35fe29042384bc4ecebfd73fdd2ae503822c74d11dabd8082",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.353.1.1.official-collecting-levies-for-a-public-fund",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Amtsträger, der Steuern, Gebühren oder andere Abgaben für eine öffentliche Kasse zu erheben hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.subj353"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.falsification_in_office_overcharging_and_diplomatic_breach_need_their_status_and_act"
+          ],
+          "caseIds": [
+            "stgb-353-pocketed",
+            "stgb-353-remitted",
+            "stgb-353-no-knowledge",
+            "stgb-353-deduction",
+            "stgb-353-deduction-open"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.353.1.1.collecting-levies-known-not-to-be-owed",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn er Abgaben, von denen er weiß, daß der Zahlende sie überhaupt nicht oder nur in geringerem Betrag schuldet, erhebt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.collect353"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.falsification_in_office_overcharging_and_diplomatic_breach_need_their_status_and_act"
+          ],
+          "caseIds": [
+            "stgb-353-pocketed",
+            "stgb-353-remitted",
+            "stgb-353-deduction",
+            "stgb-353-no-knowledge"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.353.1.1.not-paying-the-unlawfully-collected-amount-into-the-fund",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "das rechtswidrig Erhobene ganz oder zum Teil nicht zur Kasse bringt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.retain353"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.falsification_in_office_overcharging_and_diplomatic_breach_need_their_status_and_act"
+          ],
+          "caseIds": [
+            "stgb-353-pocketed",
+            "stgb-353-no-knowledge",
+            "stgb-353-remitted",
+            "stgb-353-deduction"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.353.1.1.punishment-for-overcharging-levies",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "mit Freiheitsstrafe von drei Monaten bis zu fünf Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.abs1_353",
+            "GermanLegalLean.StGB.OfficeOffences.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.falsification_in_office_overcharging_and_diplomatic_breach_need_their_status_and_act"
+          ],
+          "caseIds": [
+            "stgb-353-pocketed",
+            "stgb-353-remitted",
+            "stgb-353-no-knowledge"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.353.2.1.unlawful-deductions-from-official-payments",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer als Amtsträger bei amtlichen Ausgaben an Geld oder Naturalien dem Empfänger rechtswidrig Abzüge macht und die Ausgaben als vollständig geleistet in Rechnung stellt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.abs2_353",
+            "GermanLegalLean.StGB.OfficeOffences.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.falsification_in_office_overcharging_and_diplomatic_breach_need_their_status_and_act"
+          ],
+          "caseIds": [
+            "stgb-353-deduction",
+            "stgb-353-pocketed",
+            "stgb-353-remitted"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "353a",
+      "xmlDocumentId": "BJNR001270871BJNE057802307",
+      "sha256": "e771235e79f5cd2845164040695062bc8fa45ef7cddb79c4077139fc78441ecf",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.353a.1.1.representing-the-federal-republic-towards-foreign-bodies",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer bei der Vertretung der Bundesrepublik Deutschland gegenüber einer fremden Regierung, einer Staatengemeinschaft oder einer zwischenstaatlichen Einrichtung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.rep353a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.falsification_in_office_overcharging_and_diplomatic_breach_need_their_status_and_act"
+          ],
+          "caseIds": [
+            "stgb-353a-instruction",
+            "stgb-353a-report",
+            "stgb-353a-no-mislead-intent",
+            "stgb-353a-private"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.353a.1.1.acting-against-an-official-instruction",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "einer amtlichen Anweisung zuwiderhandelt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.violate353a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.falsification_in_office_overcharging_and_diplomatic_breach_need_their_status_and_act"
+          ],
+          "caseIds": [
+            "stgb-353a-instruction",
+            "stgb-353a-private",
+            "stgb-353a-no-authorisation",
+            "stgb-353a-report",
+            "stgb-353a-no-mislead-intent"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.353a.1.1.untrue-reports-with-intent-to-mislead-the-federal-government",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in der Absicht, die Bundesregierung irrezuleiten, unwahre Berichte tatsächlicher Art erstattet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.report353a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.falsification_in_office_overcharging_and_diplomatic_breach_need_their_status_and_act"
+          ],
+          "caseIds": [
+            "stgb-353a-report",
+            "stgb-353a-instruction",
+            "stgb-353a-no-mislead-intent"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.353a.1.1.punishment-for-breach-of-trust-in-the-foreign-service",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.abs1_353a",
+            "GermanLegalLean.StGB.OfficeOffences.fiveYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.falsification_in_office_overcharging_and_diplomatic_breach_need_their_status_and_act"
+          ],
+          "caseIds": [
+            "stgb-353a-instruction",
+            "stgb-353a-report",
+            "stgb-353a-no-authorisation",
+            "stgb-353a-no-mislead-intent",
+            "stgb-353a-private"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.353a.2.1.prosecution-only-with-authorisation-of-the-federal-government",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Tat wird nur mit Ermächtigung der Bundesregierung verfolgt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.OfficeOffences.Act.prosecutable353a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.OfficeOffences.Examples.falsification_in_office_overcharging_and_diplomatic_breach_need_their_status_and_act"
+          ],
+          "caseIds": [
+            "stgb-353a-instruction",
+            "stgb-353a-report",
+            "stgb-353a-no-mislead-intent",
+            "stgb-353a-private"
+          ],
+          "premises": [
+            "Vorsatz, Amtsträger-, Richter- und Schiedsrichtereigenschaft, die Verfahrens- und Vollstreckungszuständigkeit, Handlungsformen, Vorteil, Unrechtsvereinbarung, Rechtsbeugung, Körperverletzung, Gesamtwürdigung und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}
