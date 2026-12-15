@@ -2,7 +2,7 @@
 
 Die StGB-Normpakete folgen demselben Paketmuster wie BGB und HGB: Jede
 Aussage ist an ihren Wortlautausschnitt im gepinnten GiI-XML gebunden und
-einer ausführbaren Lean-Regel, einem Theoreme und ausgeführten Fällen
+einer ausführbaren Lean-Regel, einem Theorem und ausgeführten Fällen
 zugeordnet. Grundlage ist die Fassung mit Build `20260928220002`
 (zuletzt geändert durch Art. 1 G v. 20.3.2026 I Nr. 95), archiviert unter
 `sources/originals/` und über [das Manifest](../sources/stgb-manifest.json)
@@ -33,8 +33,7 @@ Axiome) und gleicht die ausgeführten Fälle ab; die Berichte entstehen unter
 `reports/stgb-pakete.md`, `reports/stgb-pakete.json` und
 `reports/stgb-pakete-axiome.txt`.
 
-Neben den in der README unter „StGB-Pilot“ verzeichneten sechzehn Paketen
-des Allgemeinen Teils ergänzt dieser Stand dreizehn Pakete:
+Zu den Paketen des Allgemeinen und Besonderen Teils kommen dreizehn Vertiefungen hinzu:
 
 - `territorial-scope` (§§ 3–9): die Kataloge der §§ 5 und 6 je Nummer;
 - `personal-concepts` (§§ 10–11): Jugendstrafrechts-Verweisung und die
@@ -44,17 +43,17 @@ des Allgemeinen Teils ergänzt dieser Stand dreizehn Pakete:
   Verwarnung;
 - `measures` (§§ 61–67h): Katalog, Unterbringungen, Sicherungsverwahrung;
 - `forfeiture` (§§ 73–74f): Taterträge, Wertersatz, Gegenstände, Dritte;
-- `false-testimony` (§§ 153–158, 161), `insult` (§§ 185–188, 193),
-  `homicide` (§§ 211–213), `bodily-harm` (§§ 223–228), `fraud`
-  (§§ 263–263a), `embezzlement` (§§ 266–266b) und `document-offences`
+- `false-testimony` (§§ 153–158, 161), `insult-details` (§§ 185–188, 193),
+  `homicide-details` (§§ 211–213), `bodily-harm-details` (§§ 223–228), `fraud-details`
+  (§§ 263–263a), `embezzlement-details` (§§ 266–266b) und `document-offences`
   (§§ 267, 271, 273, 274) aus dem Besonderen Teil.
 
 Einzelne Paragraphen sind dabei in zwei Paketen gebunden (etwa `§ 3` in
 `territorial-scope` und `time-and-place`, `§ 46a` in `sentencing` und
 `sentencing-thresholds`, `§ 67d` in `measures` und `measure-duration`); der
-Paketbericht weist die Zuordnung je Paragraph aus. Die Tatbestandsdelikte
-des Besonderen Teils schließen die Lücken, die die BGB-Pakete als Übergaben
-zur gesonderten strafrechtlichen Prüfung ausgewiesen hatten.
+Paketbericht weist die Zuordnung je Paragraph aus. Vertiefungspakete haben
+eigene Fall- und Regelbindungen. Die Modellgrenzen sind in der jeweiligen
+Quellenakte ausgewiesen.
 
 ## Modellierung
 

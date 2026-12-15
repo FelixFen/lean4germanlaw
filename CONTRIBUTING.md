@@ -22,8 +22,8 @@ stehen in `STATUS.md` und in den Berichten unter `reports/`; sie
 | Gesetz | Stand | Quelle |
 |---|---|---|
 | BGB | Alle 2.484 Paragraphen mit Quellentext haben mindestens eine ausführbare Regelbindung; 846 Normpakete, 20.203 ausgeführte Fälle. Welche Aussagen im Einzelnen modelliert, vorausgesetzt oder offen sind, zeigt der Paketbericht. | `STATUS.md` (10. Dezember 2026); `reports/bgb-pakete.md` |
-| HGB | 219 von 663 Paragraphen mit Normtext sind integriert. | `README.md`, Abschnitt „HGB“; `reports/hgb-inventar.md` |
-| StGB | Pilot zum Allgemeinen Teil, unter anderem §§ 13–37 vollständig erfasst, plus erstes Paket des Besonderen Teils (§§ 242–244, 248a). | `README.md`, Abschnitt „StGB-Pilot“; `reports/stgb-pakete.md` |
+| HGB | 544 von 663 Paragraphen mit Normtext haben ausführbare Regelbindungen. | `README.md`, Abschnitt „HGB“; `reports/hgb-inventar.md` |
+| StGB | 89 Normpakete zum Allgemeinen und Besonderen Teil mit 2.318 ausgeführten Fällen. | `README.md`, Abschnitt „StGB-Pilot“; `reports/stgb-pakete.md` |
 | EStG, AO, UStG | Katalog aller 840 Paragraphennummern der archivierten Fassungen; in den 798 Paragraphen mit Regeltext sind die aktiven Absätze mit ausführbaren Entscheidungszweigen verknüpft. | `README.md`, Abschnitt „Steuerrecht ausführen“; `reports/steuerrecht.md` |
 
 Die Lean-Module liegen unter `GermanLegalLean/Statutes/` (`BGB`,

@@ -29,8 +29,8 @@ Neben dem vollständig verknüpften **BGB** verfügt `lean4germanlaw` bereits ü
 | Gesetz | Stand (`normSet`) | Verknüpfte §§ | Gesamt §§ | Offen | Abdeckung | Normpakete | Modellierte Aussagen | Ausgeführte Fälle | Bericht |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
 | **BGB** | `bgb-gii-xml-20261202-215508` | 2 484 | 2 484 | 0 | 100,0 % | 846 | 10 375 | 20 203 | [bgb-pakete.json](../reports/bgb-pakete.json) |
-| **HGB** | `hgb-gii-xml-20261204-215503` | 219 | 663 | 444 | 33,0 % | 219 | 1 065 | 4 257 | [hgb-pakete.json](../reports/hgb-pakete.json) |
-| **StGB** | `stgb-gii-xml-20260928220002` | 70 | 546 | 476 | 12,8 % | 18 | 187 | 196 | [stgb-pakete.json](../reports/stgb-pakete.json) |
+| **HGB** | `hgb-gii-xml-20261204-215503` | 544 | 663 | 119 | 82,1 % | 252 | 2 692 | 6 276 | [hgb-pakete.json](../reports/hgb-pakete.json) |
+| **StGB** | `stgb-gii-xml-20260928220002` | 361 | 519 | 158 | 69,6 % | 89 | 1 901 | 2 318 | [stgb-pakete.json](../reports/stgb-pakete.json) |
 
 #### BGB nach Büchern
 
@@ -47,17 +47,17 @@ Neben dem vollständig verknüpften **BGB** verfügt `lean4germanlaw` bereits ü
 | Buch | Titel | Verknüpfte §§ | Gesamt §§ | Offen | Abdeckung |
 |---:|---|---:|---:|---:|---:|
 | 1 | Handelsstand | 113 | 113 | 0 | 100,0 % |
-| 2 | Handelsgesellschaften und stille Gesellschaft | 25 | 74 | 49 | 33,8 % |
-| 3 | Handelsbücher | 2 | 182 | 180 | 1,1 % |
-| 4 | Handelsgeschäfte | 79 | 150 | 71 | 52,7 % |
-| 5 | Seehandel | 0 | 144 | 144 | 0,0 % |
+| 2 | Handelsgesellschaften und stille Gesellschaft | 74 | 74 | 0 | 100,0 % |
+| 3 | Handelsbücher | 63 | 182 | 119 | 34,6 % |
+| 4 | Handelsgeschäfte | 150 | 150 | 0 | 100,0 % |
+| 5 | Seehandel | 144 | 144 | 0 | 100,0 % |
 
 #### StGB nach Teilen
 
 | Teil | Titel | Verknüpfte §§ | Gesamt §§ | Offen | Abdeckung |
 |---:|---|---:|---:|---:|---:|
-| 1 | Allgemeiner Teil | 66 | 140 | 74 | 47,1 % |
-| 2 | Besonderer Teil | 4 | 406 | 402 | 1,0 % |
+| 1 | Allgemeiner Teil | 93 | 138 | 45 | 67,4 % |
+| 2 | Besonderer Teil | 268 | 381 | 113 | 70,3 % |
 
 ### 2.2 Steuerrecht (EStG, AO, UStG — Entscheidungszweige & Absatzeinheiten)
 

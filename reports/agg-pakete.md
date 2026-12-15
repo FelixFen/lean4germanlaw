@@ -1,241 +1,219 @@
 # Modellierungsstand der AGG-Normpakete
 
-Die Quellenprüfung bindet jede Paketaussage an `zag-gii-xml-20260702-215526` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/zag-manifest.json) · [Maschinenlesbarer Bericht](zag-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](zag-pakete-faelle.json.gz)
+Die Quellenprüfung bindet jede Paketaussage an `agg-gii-xml-20260506175555` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/agg-manifest.json) · [Maschinenlesbarer Bericht](agg-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](agg-pakete-faelle.json.gz)
 
-19 der 76 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 39 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 0 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 0 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+23 der 42 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 84 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 12 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 12 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 36 Beweisterme und 49 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 83 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 54 Beweisterme und 110 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 70 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 23 der 39 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 22 der 84 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
-| 1 · Allgemeine Vorschriften | 12 | 4 | 8 |
-| 2 · Erlaubnis; Inhaber bedeutender Beteiligungen | 5 | 4 | 1 |
-| 3 · Eigenmittel, Absicherung im Haftungsfall | 2 | 2 | 0 |
-| 4 · Sicherungsanforderungen | 2 | 2 | 0 |
-| 5 · Vorschriften über die laufende Beaufsichtigung von Instituten | 12 | 4 | 8 |
-| 6 · Sondervorschriften für das E-Geld-Geschäft und den Vertrieb und die Rücktauschbarkeit | 3 | 0 | 3 |
-| 7 · Sonderbestimmungen für Kontoinformationsdienste | 4 | 0 | 4 |
-| 8 · Europäischer Pass, Zweigniederlassung und grenzüberschreitender Dienstleistungsverkehr, Zweigstellen aus Drittstaaten | 5 | 0 | 5 |
-| 9 · Register | 2 | 0 | 2 |
-| 10 · Gemeinsame Bestimmungen für alle Zahlungsdienstleister | 16 | 3 | 13 |
-| 11 · Datenschutz | 1 | 0 | 1 |
-| 12 · Beschwerden; Außergerichtliche Streitbeilegung und kollektive Verbraucherinformation | 4 | 0 | 4 |
-| 13 · Strafvorschriften, Bußgeldvorschriften | 4 | 0 | 4 |
-| 14 · Übergangsvorschriften | 4 | 0 | 4 |
+| 1 · Allgemeiner Teil | 5 | 5 | 0 |
+| 2 · Schutz der Beschäftigten vor Benachteiligung | 13 | 12 | 1 |
+| 3 · Schutz vor Benachteiligung im Zivilrechtsverkehr | 3 | 3 | 0 |
+| 4 · Rechtsschutz | 2 | 2 | 0 |
+| 5 · Sonderregelungen für öffentlich-rechtliche Dienstverhältnisse | 1 | 0 | 1 |
+| 6 · Antidiskriminierungsstelle des Bundes und Unabhängige Bundesbeauftragte oder Unabhängiger Bundesbeauftragter für Antidiskriminierung | 15 | 0 | 15 |
+| 7 · Schlussvorschriften | 3 | 1 | 2 |
 
-## Begriffsbestimmungen und Ausnahmen vom Anwendungsbereich nach §§ 1, 2 ZAG
+## Zivilrechtliches Benachteiligungsverbot, zulässige unterschiedliche Behandlung, Ansprüche und Beweislast nach §§ 19–22 AGG
 
-[Quellenzuordnung](../sources/agg-packages/definitions-and-scope.json) · [Lean-Modul](../GermanLegalLean/Statutes/ZAG/DefinitionsAndScope.lean)
+[Quellenzuordnung](../sources/agg-packages/civil-non-discrimination.json) · [Lean-Modul](../GermanLegalLean/Statutes/AGG/CivilNonDiscrimination.lean)
 
 | Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
 |---|---:|---:|---:|---:|---|
-| § 1 | 5 | 3 | 0 | 0 | Teilinventar |
-| § 2 | 2 | 0 | 0 | 0 | Teilinventar |
+| § 19 | 8 | 3 | 0 | 0 | Teilinventar |
+| § 20 | 3 | 0 | 0 | 0 | Teilinventar |
+| § 21 | 8 | 0 | 0 | 0 | Teilinventar |
+| § 22 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
-- Die weiteren Begriffsbestimmungen des § 1 (unter anderem Zahlungsdienstleister, Zahlungsdienste, E-Geld, Zahlungsvorgang und die übrigen Nummern) sind nicht modelliert.
-- Die Einstufung als Zahlungsinstitut oder E-Geld-Institut im Einzelfall, einschließlich Erlaubnis- und Zulassungsvoraussetzungen, ist Eingabe; modelliert ist nur die Sammeldefinition des § 1 Abs. 3 in Verbindung mit der festgestellten gewerbsmäßigen Tätigkeit.
-- Die Unabhängigkeit der Authentifizierungselemente im Sinne des § 1 Abs. 24 Satz 1 und die Kategorien Besitz und Inhärenz sind nicht als eigene Prüfung modelliert; die Zahl unabhängiger Elemente und die Kategorie Wissen sind Eingaben.
-- Die Zusammensetzung des Kernkapitals nach der Verordnung (EU) Nr. 575/2013, insbesondere hartes Kernkapital nach Artikel 50, ist nicht modelliert; nur die Prozent- und Drittelgrenzen des § 1 Abs. 29 werden an festgestellten Beträgen geprüft.
-- Die übrigen Ausnahmen des § 2 Abs. 1 (Nummern 2 bis 4 und 6 bis 15), die Anzeigepflichten nach § 2 Abs. 2 und 3 sowie die Verordnungsermächtigung nach § 2 Abs. 5 sind nicht modelliert.
+- Der Benachteiligungsgrund ist als Zahl codiert (1 = Rasse oder ethnische Herkunft, 2 = Geschlecht, 3 = Religion, 4 = Behinderung, 5 = Alter, 6 = sexuelle Identität in der Reihenfolge des § 19 Abs. 1). Ob ein Schuldverhältnis zu § 2 Abs. 1 Nr. 5 bis 8 gehört und ob ein sachlicher Grund, ein Massengeschäft oder eine privatrechtliche Versicherung vorliegt, ist festgestellte Eingabe.
+- § 19 Abs. 5 Satz 2 (Beispiel des Wohnens auf demselben Grundstück) ist kein eigener Zweig. § 19 Abs. 5 Satz 3 ist eine Regelvermutung („in der Regel“); ihr Vorliegen und die Vermietung zum nicht nur vorübergehenden Gebrauch sind Eingaben, die Zahl von 50 Wohnungen ist die einzige numerisch geprüfte Grenze.
+- § 20 Abs. 1 Nr. 1 bis 4 sind nicht einzeln modelliert; der sachliche Grund ist Eingabe. Bei § 20 Abs. 2 Satz 2 prüft der Zweig nur den Grundcode 2 bis 6 und die risikoadäquate Kalkulation; ob der konkrete Grund in der Aufzählung des Satzes 2 (ohne Geschlecht und Rasse) steht und ob eine versicherungsmathematisch ermittelte Risikobewertung unter Heranziehung statistischer Erhebungen vorliegt, ist Eingabe.
+- § 21 Abs. 3 (Ansprüche aus unerlaubter Handlung) ist nicht modelliert, daher ist das Inventar des § 21 unvollständig. Die Fristzweige stellen Verstoß und Monatszahl fest; Art und Zeitpunkt der Geltendmachung sind Eingabe. Das Vertretenmüssen und alle Schadensarten sind festgestellte Eingaben.
+- § 22 modelliert nur die Beweislastverteilung beim Beweis von Indizien. Ob Indizien eine Benachteiligung vermuten lassen und ob die andere Partei einen Verstoß widerlegt, ist Eingabe; der Gegenbeweis ist keine Guard-Bedingung.
 
 | Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
 |---|---|---|---:|---:|
-| `zag-1-institute-definition` | Die Beispiel GmbH erbringt gewerbsmäßig Zahlungsdienste. | Institut im Sinne dieses Gesetzes: Zahlungsinstitut oder E-Geld-Institut | 2 | 3 |
-| `zag-1-institute-not-established` | Ob die Beispiel GmbH gewerbsmäßig Zahlungsdienste erbringt, ist nicht festgestellt. | — | 2 | 4 |
-| `zag-1-knowledge-category` | Ein Element der Kategorie Wissen, das nur der Nutzer weiß, wird eingesetzt. | Kategorie Wissen: etwas, das nur der Nutzer weiß | 2 | 3 |
-| `zag-1-knowledge-category-not-established` | Ob ein Element der Kategorie Wissen eingesetzt wird, ist nicht festgestellt. | — | 2 | 4 |
-| `zag-1-strong-authentication-two-elements` | Zwei voneinander unabhängige Authentifizierungselemente werden herangezogen. | Starke Kundenauthentifizierung mit 2 voneinander unabhängigen Elementen | 1 | 4 |
-| `zag-1-strong-authentication-one-element` | Nur ein Authentifizierungselement wird herangezogen. | — | 2 | 4 |
-| `zag-1-own-funds-composition-ok` | Kernkapital 100000 Euro, davon 80000 Euro hartes Kernkapital, und 20000 Euro Ergänzungskapital sind festgestellt. | Eigenmittel: 80000 Euro hartes Kernkapital von 100000 Euro Kernkapital und 20000 Euro Ergänzungskapital | 1 | 4 |
-| `zag-1-own-funds-75-percent-too-low` | Von 100000 Euro Kernkapital sind nur 70000 Euro hartes Kernkapital; das Ergänzungskapital beträgt 20000 Euro. | — | 2 | 4 |
-| `zag-1-own-funds-supplementary-too-high` | Von 100000 Euro Kernkapital sind 80000 Euro hartes Kernkapital; das Ergänzungskapital beträgt 30000 Euro. | — | 2 | 4 |
-| `zag-2-cash-direct-not-a-payment-service` | Der Zahlungsvorgang erfolgt ohne zwischengeschaltete Stellen ausschließlich als unmittelbare Bargeldzahlung vom Zahler an den Zahlungsempfänger. | Kein Zahlungsdienst: unmittelbare Bargeldzahlung ohne zwischengeschaltete Stellen | 2 | 3 |
-| `zag-2-cash-direct-not-established` | Ob der Zahlungsvorgang ausschließlich als unmittelbare Bargeldzahlung ohne zwischengeschaltete Stellen erfolgt, ist nicht festgestellt. | — | 2 | 4 |
-| `zag-2-cash-money-exchange-not-a-payment-service` | Ein Geldwechselgeschäft wird bar abgewickelt. | Kein Zahlungsdienst: bar abgewickeltes Geldwechselgeschäft | 2 | 3 |
-| `zag-2-cash-money-exchange-not-established` | Ob ein Geldwechselgeschäft bar abgewickelt wird, ist nicht festgestellt. | — | 2 | 4 |
+| `agg-civil-19-mass` | Ein Massengeschäft wird ohne Ansehen der Person verweigert; Ausschlussgründe liegen nicht vor. | Die Benachteiligung ist bei einem Massengeschäft unzulässig. | 9 | 0 |
+| `agg-civil-19-insurance` | Eine privatrechtliche Versicherung wird wegen eines in § 19 Abs. 1 genannten Grundes verweigert; Ausschlussgründe liegen nicht vor. | Die Benachteiligung bei einer privatrechtlichen Versicherung ist unzulässig. | 9 | 0 |
+| `agg-civil-19-race-other` | Ein sonstiges Schuldverhältnis im Sinne des § 2 Abs. 1 Nr. 5 bis 8 wird aus Gründen der Rasse oder wegen der ethnischen Herkunft verweigert. | Die Benachteiligung aus Gründen der Rasse oder wegen der ethnischen Herkunft ist auch bei diesem sonstigen Schuldverhältnis unzulässig. | 9 | 0 |
+| `agg-civil-19-housing` | Bei der Vermietung von Wohnraum dient die unterschiedliche Behandlung ausgewogenen Siedlungsstrukturen. | Die unterschiedliche Behandlung bei der Vermietung von Wohnraum ist zulässig. | 9 | 0 |
+| `agg-civil-19-family` | Das Schuldverhältnis ist ein familienrechtliches Schuldverhältnis. | Die Vorschriften dieses Abschnitts finden auf das familien- oder erbrechtliche Schuldverhältnis keine Anwendung. | 9 | 0 |
+| `agg-civil-19-closeness` | Die Parteien begründen ein besonderes Nähe- oder Vertrauensverhältnis. | Die Vorschriften dieses Abschnitts finden wegen des besonderen Nähe- oder Vertrauensverhältnisses keine Anwendung. | 9 | 0 |
+| `agg-civil-19-small-landlord` | Der Vermieter vermietet insgesamt 50 Wohnungen zum nicht nur vorübergehenden Gebrauch. | Die Vermietung ist in der Regel kein Geschäft im Sinne des § 19 Abs. 1 Nr. 1. | 9 | 0 |
+| `agg-civil-20-objective` | Für eine unterschiedliche Behandlung wegen der Religion (Code 3) liegt ein sachlicher Grund vor. | Eine Verletzung des Benachteiligungsverbots ist nicht gegeben. | 9 | 0 |
+| `agg-civil-20-pregnancy` | Kosten im Zusammenhang mit Schwangerschaft und Mutterschaft sollen zu unterschiedlichen Prämien führen. | Schwangerschafts- und Mutterschaftskosten dürfen nicht zu unterschiedlichen Prämien oder Leistungen führen. | 9 | 0 |
+| `agg-civil-20-insurance-risk` | Eine Versicherung behandelt wegen einer Behinderung (Code 4) unterschiedlich und beruft sich auf risikoadäquate Kalkulation. | Die Benachteiligung bei einer privatrechtlichen Versicherung ist unzulässig. · Die unterschiedliche Behandlung bei der Versicherung ist zulässig. | 8 | 0 |
+| `agg-civil-21-damages-timely` | Wegen eines festgestellten Verstoßes ist ein Schaden entstanden; der Benachteiligende hat ihn zu vertreten und der Anspruch wird nach einem Monat geltend gemacht. | Der Benachteiligte kann die Beseitigung der Beeinträchtigung verlangen. · Der Benachteiligende ist verpflichtet, den entstandenen Schaden zu ersetzen. · Der Anspruch ist innerhalb der Frist von zwei Monaten geltend gemacht. | 4 | 0 |
+| `agg-civil-21-injunction-nonpecuniary` | Wegen eines Verstoßes sind weitere Beeinträchtigungen zu besorgen und ein Nichtvermögensschaden ist entstanden; der Anspruch wird nach einem Monat geltend gemacht. | Der Benachteiligte kann die Beseitigung der Beeinträchtigung verlangen. · Der Benachteiligte kann auf Unterlassung klagen. · Der Benachteiligte kann eine angemessene Entschädigung in Geld verlangen. · Der Anspruch ist innerhalb der Frist von zwei Monaten geltend gemacht. | 3 | 0 |
+| `agg-civil-21-no-invocation` | Der Benachteiligende beruft sich auf eine vom Benachteiligungsverbot abweichende Vereinbarung. | Der Benachteiligte kann die Beseitigung der Beeinträchtigung verlangen. · Der Benachteiligende kann sich auf die abweichende Vereinbarung nicht berufen. · Der Anspruch ist innerhalb der Frist von zwei Monaten geltend gemacht. | 4 | 0 |
+| `agg-civil-21-late-without-fault` | Der Anspruch wird erst nach drei Monaten geltend gemacht; die Benachteiligte war ohne Verschulden an der Frist verhindert. | Der Benachteiligte kann die Beseitigung der Beeinträchtigung verlangen. · Der Benachteiligende ist verpflichtet, den entstandenen Schaden zu ersetzen. · Nach Ablauf der Frist kann der Anspruch geltend gemacht werden, weil der Benachteiligte ohne Verschulden verhindert war. | 4 | 0 |
+| `agg-civil-22-burden-shift` | Eine Partei beweist Indizien, die eine Benachteiligung vermuten lassen. | Die andere Partei trägt die Beweislast dafür, dass kein Verstoß gegen die Bestimmungen zum Schutz vor Benachteiligung vorgelegen hat. | 0 | 0 |
+| `agg-civil-22-no-indicia` | Eine Partei beweist keine Indizien, die eine Benachteiligung vermuten lassen. | — | 1 | 0 |
 
-## Erlaubnis für Zahlungsdienste und E-Geld-Geschäfte, Geschäftsplan und Geschäftsleiter nach §§ 10, 11 ZAG
+## Begriffsbestimmungen, mehrgründige Behandlung und positive Maßnahmen nach §§ 3–5 AGG
 
-[Quellenzuordnung](../sources/agg-packages/licensing.json) · [Lean-Modul](../GermanLegalLean/Statutes/ZAG/Licensing.lean)
+[Quellenzuordnung](../sources/agg-packages/definitions.json) · [Lean-Modul](../GermanLegalLean/Statutes/AGG/Definitions.lean)
 
 | Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
 |---|---:|---:|---:|---:|---|
-| § 10 | 2 | 1 | 0 | 0 | Teilinventar |
-| § 11 | 3 | 2 | 0 | 0 | Teilinventar |
+| § 3 | 8 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 4 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 5 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
-- Die übrigen Antragsunterlagen des § 10 Abs. 2 Satz 1 Nummern 1 und 3 bis 17 sowie die übrigen Verfahrensregeln des § 10 und des § 11 sind nicht modelliert.
-- Zuverlässigkeit, Kenntnisse und Leitungserfahrung der Geschäftsleiter, das Anfangskapital und die Eignung der Systeme, Mittel und Verfahren sind nicht modelliert und bleiben Eingaben.
-- Die Entscheidung der Bundesanstalt über die Erteilung oder Versagung der Erlaubnis, Auflagen und Beschränkungen sowie die Fristen des § 10 Abs. 3 sind nicht modelliert.
-- Die geringe Größe eines Unternehmens im Sinne des § 11 Abs. 2 Satz 4 ist eine als Bool eingegebene Falltatsache; eine Schwelle für die geringe Größe ist nicht modelliert.
-- Die Ausnahmen für Zahlungsdienstleister und E-Geld-Emittenten im Sinne des § 1 sowie der Umfang der von der Erlaubnis umfassten Nebendienstleistungen sind nicht modelliert; das Inlandsziel ist eine Evidence-Eingabe.
+- Die in § 1 genannten Gründe werden nicht einzeln aufgezählt; ob ein Grund in § 1 genannt ist, ist eine festgestellte Prämisse (Evidence). Ebenso sind weniger günstige Behandlung, vergleichbare Situation, Würdeverletzung, Umfeld, bezweckt-oder-bewirkt-Wirkung und die Eignung beziehungsweise Angemessenheit von Maßnahmen einzelfällig festzustellende Evidence-Werte, keine ableitbaren Rechtsfragen.
+- Die Rechtfertigung einer mittelbaren Benachteiligung (§ 3 Abs. 2 Satz 1) wird aus den drei festgestellten Elementen rechtmäßiges Ziel, sachliche Rechtfertigung und angemessene/erforderliche Mittel zu einem Evidence-Wert justificationEstablished zusammengefasst: nur drei bejahte Elemente ergeben ein bejahtes Ergebnis, ein verneintes Element ein verneintes, sonst bleibt der Stand offen. Welche Elemente der Rechtfertigung im Einzelnen tragen oder fehlen, ist nicht gesondert ausgewiesen.
+- Das Feld nach § 2 Abs. 1 Nr. 1 bis 4 ist nur eine Nat-Zahl mit der Prüfung 1 ≤ Feld ≤ 4; der Anwendungsbereich des § 2 selbst wird nicht modelliert. Für die sexuelle Belästigung (§ 3 Abs. 4) wird das gekennzeichnete Umfeld nicht als eigenes Tatbestandsmerkmal verlangt, weil der Wortlaut es mit insbesondere einführt; verlangt werden Feld, unerwünschtes sexuell bestimmtes Verhalten, bezweckt-oder-bewirkt-Wirkung und Würdeverletzung.
+- § 4 wird nur als Deckungsregel modelliert: Bei mindestens zwei Gründen ist eine Rechtfertigung nur möglich, wenn sie sich auf alle Gründe erstreckt. Die Rechtfertigungsgründe der §§ 8 bis 10 und 20 selbst und die Frage, ob sie im Einzelnen eingreifen, sind nicht Teil dieses Pakets; die Zahl der Gründe ist eine Nat-Eingabe, die Gründe werden nicht einzeln benannt.
+- § 5 wird nur als Zulässigkeitsroute modelliert (geeignete und angemessene Maßnahme mit dem Ziel, bestehende Nachteile zu verhindern oder auszugleichen). Ob ein Nachteil besteht und ob die Maßnahme geeignet und angemessen ist, sind festgestellte Prämissen.
 
 | Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
 |---|---|---|---:|---:|
-| `zag-10-payment-services-licence-required` | Die Beispiel GmbH will im Inland gewerbsmäßig Zahlungsdienste erbringen. | Schriftliche oder elektronische Erlaubnis der Bundesanstalt für das Erbringen von Zahlungsdiensten erforderlich | 2 | 1 |
-| `zag-10-payment-services-licence-not-established` | Ob die Beispiel GmbH im Inland Zahlungsdienste erbringen will, ist nicht festgestellt. | — | 2 | 2 |
-| `zag-11-emoney-licence-required` | Die Beispiel GmbH will im Inland das E-Geld-Geschäft betreiben. | Schriftliche oder elektronische Erlaubnis der Bundesanstalt für das Betreiben des E-Geld-Geschäfts erforderlich | 2 | 1 |
-| `zag-11-emoney-licence-not-established` | Ob die Beispiel GmbH im Inland das E-Geld-Geschäft betreiben will, ist nicht festgestellt. | — | 2 | 2 |
-| `zag-10-business-plan-three-years` | Der Geschäftsplan enthält eine Budgetplanung für drei Geschäftsjahre. | Budgetplanung für 3 Geschäftsjahre; erforderlich ist ein Geschäftsplan mit einer Budgetplanung für die ersten drei Geschäftsjahre | 1 | 2 |
-| `zag-10-business-plan-two-years` | Der Geschäftsplan enthält eine Budgetplanung nur für zwei Geschäftsjahre. | — | 2 | 2 |
-| `zag-11-two-managing-directors` | Es sind zwei Geschäftsleiter bestellt. | Es sind mindestens zwei Geschäftsleiter zu bestellen; bei Unternehmen mit geringer Größe genügt ein Geschäftsleiter (2 Geschäftsleiter bestellt) | 1 | 2 |
-| `zag-11-one-managing-director` | Es ist nur ein Geschäftsleiter bestellt; eine geringe Größe ist nicht festgestellt. | — | 2 | 2 |
-| `zag-11-small-company-one-managing-director` | Bei geringer Größe ist ein Geschäftsleiter bestellt. | Es sind mindestens zwei Geschäftsleiter zu bestellen; bei Unternehmen mit geringer Größe genügt ein Geschäftsleiter (1 Geschäftsleiter bestellt) | 1 | 2 |
-| `zag-11-no-managing-director` | Es ist kein Geschäftsleiter bestellt. | — | 2 | 2 |
+| `agg-definitions-direct` | Weniger günstige Behandlung wegen eines §-1-Grunds gegenüber einer vergleichbaren Situation. | Unmittelbare Benachteiligung | 1 | 0 |
+| `agg-definitions-pregnancy` | Ungünstigere Behandlung einer Frau wegen Schwangerschaft in Bezug auf § 2 Abs. 1 Nr. 2. | Unmittelbare Benachteiligung wegen Schwangerschaft oder Mutterschaft | 1 | 0 |
+| `agg-definitions-indirect` | Neutrale Teilzeitregel kann Personen wegen eines §-1-Grunds besonders benachteiligen; eine Rechtfertigung ist verneint. | Mittelbare Benachteiligung | 1 | 0 |
+| `agg-definitions-indirect-justified` | Dieselbe neutrale Regel ist durch ein rechtmäßiges Ziel sachlich gerechtfertigt und die Mittel sind angemessen und erforderlich. | Keine mittelbare Benachteiligung (sachlich gerechtfertigt) | 1 | 0 |
+| `agg-definitions-harassment` | Unerwünschte Verhaltensweisen mit Grundbezug verletzen die Würde und schaffen ein gekennzeichnetes Umfeld. | Belästigung als Benachteiligung | 0 | 0 |
+| `agg-definitions-sexual` | Unerwünschtes sexuell bestimmtes Verhalten in Bezug auf § 2 Abs. 1 Nr. 2 verletzt die Würde. | Sexuelle Belästigung als Benachteiligung in Bezug auf § 2 Abs. 1 Nr. 1 bis 4 | 0 | 0 |
+| `agg-definitions-sexual-field-5` | Gleiches sexuell bestimmtes Verhalten, aber außerhalb von § 2 Abs. 1 Nr. 1 bis 4 (Feld 5). | — | 1 | 0 |
+| `agg-definitions-instruction` | Eine Anweisung zur Benachteiligung aus einem §-1-Grund ist erteilt. | Anweisung zur Benachteiligung gilt als Benachteiligung | 1 | 0 |
+| `agg-definitions-instruction-employee-nr1-to-4` | Anweisung in Bezug auf § 2 Abs. 1 Nr. 3, einen Beschäftigten zu benachteiligen. | Anweisung zur Benachteiligung gilt als Benachteiligung · Anweisung in Bezug auf § 2 Abs. 1 Nr. 1 bis 4 liegt insbesondere vor | 0 | 0 |
+| `agg-definitions-multiple-grounds-covers-all` | Behandlung wegen zweier Gründe; die Rechtfertigung erstreckt sich auf beide. | Rechtfertigung ist möglich, weil sie sich auf alle Gründe erstreckt | 1 | 0 |
+| `agg-definitions-multiple-grounds-not-covers-all` | Behandlung wegen dreier Gründe; die Rechtfertigung erstreckt sich nicht auf alle Gründe. | Keine Rechtfertigung über diesen Weg, weil sich die Rechtfertigung nicht auf alle Gründe erstreckt | 1 | 0 |
+| `agg-definitions-positive-measures` | Geeignete und angemessene Maßnahme, um bestehende Nachteile wegen eines §-1-Grunds auszugleichen. | Unterschiedliche Behandlung ist zulässig (positive Maßnahme) | 0 | 0 |
 
-## Laufende Pflichten und Vorfallmeldungen nach §§ 27, 28, 53, 54, 55 ZAG
+## Maßnahmen und Pflichten des Arbeitgebers, Beschwerderecht, Leistungsverweigerungsrecht und Entschädigung nach §§ 11–15 AGG
 
-[Quellenzuordnung](../sources/agg-packages/ongoing-duties-and-incidents.json) · [Lean-Modul](../GermanLegalLean/Statutes/ZAG/OngoingDutiesAndIncidents.lean)
+[Quellenzuordnung](../sources/agg-packages/employer-duties.json) · [Lean-Modul](../GermanLegalLean/Statutes/AGG/EmployerDuties.lean)
 
 | Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
 |---|---:|---:|---:|---:|---|
-| § 27 | 1 | 0 | 0 | 0 | Teilinventar |
-| § 28 | 1 | 1 | 0 | 0 | Teilinventar |
-| § 53 | 2 | 1 | 0 | 0 | Teilinventar |
-| § 54 | 1 | 0 | 0 | 0 | Teilinventar |
-| § 55 | 3 | 0 | 0 | 0 | Teilinventar |
+| § 11 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 12 | 6 | 0 | 0 | 0 | Teilinventar |
+| § 13 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 14 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 15 | 8 | 4 | 0 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
-- Die im Einzelnen erforderliche Ausgestaltung einer ordnungsgemäßen Geschäftsorganisation (§ 27 Abs. 1 Satz 3, Abs. 2 bis 4) ist nicht modelliert; sie ist Eingabe.
-- Die übrigen Anzeigepflichten des § 28 Abs. 1 Nummern 1 bis 4 und 6 bis 10 sowie Abs. 2 bis 4 sind nicht modelliert.
-- Die Angemessenheit und Wirksamkeit der Risikominderungsmaßnahmen und Kontrollmaßnahmen (§ 53) sowie eine von der Bundesanstalt angeordnete kürzere Übermittlungsfrist (§ 53 Abs. 2 Satz 2) sind nicht modelliert; sie sind Eingaben.
-- Die Unterrichtung anderer Stellen, die Benachrichtigung der Zahlungsdienstnutzer und die Statistik zu Betrugsfällen (§ 54 Abs. 1 Satz 2 und 3, Abs. 2 bis 6) sind nicht modelliert.
-- Die Ausnahmen für Zahlungsdienstleister nach § 1 Abs. 1 Satz 1 Nummern 1 bis 3 (§ 54 Abs. 7, § 53 Abs. 1 Satz 3) sind nicht modelliert; die Nummern des § 55 Abs. 1 Satz 1 sind nur als festgestellter Auslöse-Tatbestand modelliert.
-- Die Vorschriften zu Zahlungsauslösediensten und Kontoinformationsdiensten (§ 55 Abs. 3 und 4) sowie der delegierte Rechtsakt nach § 55 Abs. 5 sind nicht modelliert.
-- Ob eine Bewertung aktuell und umfassend ist, ob ein Vorfall schwerwiegend ist und ob eine Verknüpfung dynamisch erfolgt, sind festgestellte Eingaben; modelliert sind nur die Schwellen von 25 Prozent und zwölf Monaten an festgestellten Zahlen.
+- § 12 Abs. 2 Satz 1 ist eine Soll-Vorschrift und wird nicht als harte Pflicht modelliert; modelliert ist nur Abs. 2 Satz 2 (Schulung als Erfüllung nach Abs. 1). Die Art der Bekanntmachung (§ 12 Abs. 5 Satz 2) ist nicht modelliert.
+- § 15 Abs. 5 bleibt unberücksichtigt; ein Anspruch aus anderen Rechtsvorschriften (otherLawClaim) ist nur Eingabe. § 15 Abs. 6 ist ohne die Ausnahme für einen anderen Rechtsgrund modelliert.
+- Die Zwei-Monate-Frist (§ 15 Abs. 4) wird über die Eingabe monthsElapsed ab dem festgestellten Beginn nach Abs. 4 Satz 2 gezählt; eine Kalenderberechnung und abweichende Tarifvereinbarungen sind nicht modelliert.
+- Monatsgehalt, Entschädigung und Schaden sind Eingaben; die Angemessenheit der Entschädigung und die Schadenshöhe werden nicht berechnet (§ 15 Abs. 1, Abs. 2 Satz 1), nur die Drei-Monats-Obergrenze des Abs. 2 Satz 2 geprüft.
+- Alle Tatbestandsmerkmale (Verstoß, Verursachung, Vertretenmüssen, Belästigung, Erforderlichkeit, Eignung und Angemessenheit der Maßnahmen) sind festgestellte Evidence-Eingaben; Beweislastregeln (§ 22), § 13 Abs. 2 und § 273 BGB (§ 14) sind nicht Teil des Pakets.
 
 | Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
 |---|---|---|---:|---:|
-| `zag-27-proper-business-organisation` | Eine ordnungsgemäße Geschäftsorganisation ist festgestellt. | Das Institut muss über eine ordnungsgemäße Geschäftsorganisation verfügen | 1 | 5 |
-| `zag-27-proper-business-organisation-not-established` | Ob eine ordnungsgemäße Geschäftsorganisation besteht, ist nicht festgestellt. | — | 1 | 6 |
-| `zag-28-loss-25-percent` | Ein Verlust von 25 Prozent der Eigenmittel ist festgestellt. | Unverzüglich anzuzeigen: Verlust von 25 Prozent der Eigenmittel | 0 | 6 |
-| `zag-28-loss-24-percent` | Ein Verlust von 24 Prozent der Eigenmittel ist festgestellt. | — | 1 | 6 |
-| `zag-53-risk-mitigation-controls` | Angemessene Risikominderungsmaßnahmen und Kontrollmechanismen sind eingerichtet, werden aufrechterhalten und angewandt. | Angemessene Risikominderungsmaßnahmen und Kontrollmechanismen sind einzurichten, aufrechtzuerhalten und anzuwenden | 1 | 5 |
-| `zag-53-risk-mitigation-controls-not-established` | Ob Risikominderungsmaßnahmen und Kontrollmechanismen eingerichtet sind, ist nicht festgestellt. | — | 1 | 6 |
-| `zag-53-annual-risk-assessment-12-months` | Die jährliche Risikobewertung ist übermittelt; zwölf Monate sind seit der letzten Bewertung vergangen. | Jährliche Bewertung der operationellen und sicherheitsrelevanten Risiken übermittelt; 12 Monate seit der letzten Bewertung | 1 | 5 |
-| `zag-53-annual-risk-assessment-13-months` | Die jährliche Risikobewertung ist übermittelt; dreizehn Monate sind seit der letzten Bewertung vergangen. | — | 2 | 5 |
-| `zag-54-serious-incident` | Ein schwerwiegender Betriebs- oder Sicherheitsvorfall ist eingetreten. | Die Bundesanstalt ist unverzüglich über einen schwerwiegenden Betriebs- oder Sicherheitsvorfall zu unterrichten | 1 | 5 |
-| `zag-54-serious-incident-not-established` | Ob ein schwerwiegender Betriebs- oder Sicherheitsvorfall eingetreten ist, ist nicht festgestellt. | — | 1 | 6 |
-| `zag-55-strong-authentication-required` | Ein Auslösetatbestand für die starke Kundenauthentifizierung ist festgestellt. | Starke Kundenauthentifizierung ist zu verlangen | 1 | 5 |
-| `zag-55-strong-authentication-not-established` | Ob ein Auslösetatbestand für die starke Kundenauthentifizierung vorliegt, ist nicht festgestellt. | — | 1 | 6 |
-| `zag-55-dynamic-linking-remote-payment` | Ein elektronischer Fernzahlungsvorgang liegt vor und die Elemente verknüpfen ihn dynamisch mit einem bestimmten Betrag und einem bestimmten Zahlungsempfänger. | Starke Kundenauthentifizierung mit dynamischer Verknüpfung mit einem bestimmten Betrag und einem bestimmten Zahlungsempfänger | 1 | 5 |
-| `zag-55-dynamic-linking-not-established` | Ein elektronischer Fernzahlungsvorgang liegt vor; ob die dynamische Verknüpfung angewandt wird, ist nicht festgestellt. | — | 1 | 6 |
+| `agg-employer-ad-violates` | Die Ausschreibung verstößt gegen § 7 Abs. 1. | Arbeitsplatz darf nicht unter Verstoß gegen § 7 Abs. 1 ausgeschrieben werden | 0 | 0 |
+| `agg-employer-training-fulfilment` | Die Beschäftigten sind zum Zwecke der Verhinderung von Benachteiligung geschult; erforderliche und vorbeugende Maßnahmen sind getroffen und die Bekanntmachung ist erfolgt. | Die erforderlichen Maßnahmen zum Schutz vor Benachteiligungen sind getroffen; der Schutz umfasst auch vorbeugende Maßnahmen · Die Schulung gilt als Erfüllung der Pflichten des Arbeitgebers nach § 12 Abs. 1 · Dieses Gesetz und die Informationen über die zuständigen Beschwerdestellen sind im Betrieb oder in der Dienststelle bekannt gemacht | 2 | 0 |
+| `agg-employer-stop-breach` | Beschäftigte verstoßen gegen das Benachteiligungsverbot; der Arbeitgeber ergreift geeignete Maßnahmen zur Unterbindung. | Die erforderlichen Maßnahmen zum Schutz vor Benachteiligungen sind getroffen; der Schutz umfasst auch vorbeugende Maßnahmen · Der Arbeitgeber ergreift die im Einzelfall geeigneten, erforderlichen und angemessenen Maßnahmen zur Unterbindung der Benachteiligung · Dieses Gesetz und die Informationen über die zuständigen Beschwerdestellen sind im Betrieb oder in der Dienststelle bekannt gemacht | 2 | 0 |
+| `agg-employer-third-party-protection` | Beschäftigte werden durch Dritte benachteiligt; der Arbeitgeber ergreift Schutzmaßnahmen. | Die erforderlichen Maßnahmen zum Schutz vor Benachteiligungen sind getroffen; der Schutz umfasst auch vorbeugende Maßnahmen · Der Arbeitgeber ergreift die im Einzelfall geeigneten, erforderlichen und angemessenen Maßnahmen zum Schutz der Beschäftigten vor Benachteiligung durch Dritte · Dieses Gesetz und die Informationen über die zuständigen Beschwerdestellen sind im Betrieb oder in der Dienststelle bekannt gemacht | 2 | 0 |
+| `agg-employer-complaint-notified` | Die Beschwerde ist geprüft und das Ergebnis ist mitgeteilt. | Die Beschäftigten haben das Recht, sich bei den zuständigen Stellen des Betriebs zu beschweren, wenn sie sich benachteiligt fühlen · Die Beschwerde ist geprüft und das Ergebnis ist der beschwerdeführenden Person mitgeteilt | 0 | 0 |
+| `agg-employer-refusal-of-work` | Der Arbeitgeber bleibt untätig; die betroffene Person stellt ihre Tätigkeit zum eigenen Schutz ein. | Die betroffenen Beschäftigten sind berechtigt, ihre Tätigkeit ohne Verlust des Arbeitsentgelts einzustellen, soweit dies zu ihrem Schutz erforderlich ist | 0 | 0 |
+| `agg-employer-damages-timely-written` | Der Anspruch wird innerhalb von zwei Monaten schriftlich geltend gemacht; die Entschädigung bleibt unter drei Monatsgehältern. | Der Arbeitgeber ist verpflichtet, den durch den Verstoß entstandenen Schaden zu ersetzen · Wegen eines Schadens, der kein Vermögensschaden ist, kann eine angemessene Entschädigung in Geld verlangt werden · Die Entschädigung darf bei einer Nichteinstellung drei Monatsgehälter nicht übersteigen · Bei Anwendung kollektivrechtlicher Vereinbarungen besteht eine Entschädigungspflicht nur bei Vorsatz oder grober Fahrlässigkeit, die hier vorliegen · Der Anspruch ist innerhalb von zwei Monaten schriftlich geltend gemacht · kein Anspruch auf Begründung des Beschäftigungsverhältnisses | 1 | 0 |
+| `agg-employer-cap-exceeded` | Die Entschädigung von 4.000 Euro übersteigt drei Monatsgehälter von je 1.000 Euro. | Der Arbeitgeber ist verpflichtet, den durch den Verstoß entstandenen Schaden zu ersetzen · Wegen eines Schadens, der kein Vermögensschaden ist, kann eine angemessene Entschädigung in Geld verlangt werden · Bei Anwendung kollektivrechtlicher Vereinbarungen besteht eine Entschädigungspflicht nur bei Vorsatz oder grober Fahrlässigkeit, die hier vorliegen · Der Anspruch ist innerhalb von zwei Monaten schriftlich geltend gemacht · kein Anspruch auf Begründung des Beschäftigungsverhältnisses | 2 | 0 |
+| `agg-employer-late-claim` | Der Anspruch wird erst nach drei Monaten geltend gemacht. | Der Arbeitgeber ist verpflichtet, den durch den Verstoß entstandenen Schaden zu ersetzen · Wegen eines Schadens, der kein Vermögensschaden ist, kann eine angemessene Entschädigung in Geld verlangt werden · Die Entschädigung darf bei einer Nichteinstellung drei Monatsgehälter nicht übersteigen · Bei Anwendung kollektivrechtlicher Vereinbarungen besteht eine Entschädigungspflicht nur bei Vorsatz oder grober Fahrlässigkeit, die hier vorliegen · kein Anspruch auf Begründung des Beschäftigungsverhältnisses | 2 | 0 |
+| `agg-employer-non-responsible` | Der Arbeitgeber hat die Pflichtverletzung nicht zu vertreten. | Kein Schadensersatzanspruch nach § 15 Abs. 1, wenn der Arbeitgeber die Pflichtverletzung nicht zu vertreten hat · Wegen eines Schadens, der kein Vermögensschaden ist, kann eine angemessene Entschädigung in Geld verlangt werden · Die Entschädigung darf bei einer Nichteinstellung drei Monatsgehälter nicht übersteigen · Bei Anwendung kollektivrechtlicher Vereinbarungen besteht eine Entschädigungspflicht nur bei Vorsatz oder grober Fahrlässigkeit, die hier vorliegen · Der Anspruch ist innerhalb von zwei Monaten schriftlich geltend gemacht · kein Anspruch auf Begründung des Beschäftigungsverhältnisses | 1 | 0 |
 
-## Eigenmittel, vierteljährliche Meldung, Absicherung für Zahlungsauslösedienste und Sicherungsanforderungen nach §§ 15 bis 18 ZAG
+## Persönlicher Anwendungsbereich, Benachteiligungsverbot und Rechtfertigungen nach §§ 6–10 AGG
 
-[Quellenzuordnung](../sources/agg-packages/own-funds-and-safeguarding.json) · [Lean-Modul](../GermanLegalLean/Statutes/ZAG/OwnFundsAndSafeguarding.lean)
+[Quellenzuordnung](../sources/agg-packages/employment-prohibition.json) · [Lean-Modul](../GermanLegalLean/Statutes/AGG/EmploymentProhibition.lean)
 
 | Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
 |---|---:|---:|---:|---:|---|
-| § 15 | 3 | 3 | 0 | 0 | Teilinventar |
-| § 16 | 1 | 1 | 0 | 0 | Teilinventar |
-| § 17 | 1 | 1 | 0 | 0 | Teilinventar |
-| § 18 | 1 | 1 | 0 | 0 | Teilinventar |
+| § 6 | 6 | 0 | 0 | 0 | Teilinventar |
+| § 7 | 4 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 8 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 9 | 2 | 0 | 0 | 0 | Teilinventar |
+| § 10 | 2 | 2 | 0 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
-- Die Berechnung des Anfangskapitals nach § 12 Nummer 3 und des Betrags nach der Rechtsverordnung zu Absatz 3 sind Eingaben; modelliert ist nur, ob die festgestellten Eigenmittel den jeweils höheren Betrag erreichen.
-- Die Angemessenheit der Eigenmittel im Übrigen, die Kreditverhältnisse nach § 15 Abs. 1 Satz 2, die Gruppen- und Korrekturpostenregeln sowie die Verordnungsermächtigung nach § 15 Abs. 3 sind nicht modelliert.
-- Der andere Meldezeitraum nach einer Rechtsverordnung (§ 15 Abs. 2 Satz 2) ist nicht modelliert; modelliert ist nur die vierteljährliche Einreichung mit höchstens drei Monaten seit der Meldung.
-- Die Bewertungsgrundlagen der Bundesanstalt für eine Abweichung nach § 15 Abs. 2 Satz 3 sind Eingabe; modelliert ist nur die 20-Prozent-Grenze bei festgestellter Vorschrift.
-- Umfang, Gebiets- und Haftungserstreckung sowie die Mitteilungspflichten bei der Absicherung nach § 16 Abs. 1 Satz 2 bis Abs. 4 und die Verordnungsermächtigung sind nicht modelliert.
-- Die inhaltlichen Anforderungen der Methoden 1 und 2 in § 17 Abs. 1 Satz 2, die Anteile nach § 17 Abs. 2 und der Nachweis nach § 17 Abs. 3 sind nicht modelliert; modelliert ist nur die Wahl einer der beiden Methoden bei festgestellter Entgegennahme.
-- Die Gutschrift oder Bereitstellung auf dem Zahlungskonto im Sinne des § 18 und die entsprechende Geltung des § 17 sind nicht modelliert; modelliert ist nur die Fünf-Geschäftstage-Grenze bei Zahlung mittels Zahlungsinstrument.
+- Die Einordnung einer Person in die Kategorien des § 6 Abs. 1 Satz 1, als Bewerberin oder Bewerber beziehungsweise ehemalige Beschäftigte, als Selbstständige oder Organmitglied sowie der Bezug zu Zugang zur Erwerbstätigkeit oder beruflichem Aufstieg sind Evidence-Eingaben. § 6 Abs. 1 Satz 1 Nr. 2 und Nr. 3 werden in dieser Kategorie gebündelt und nicht als eigene Aussagen verankert; daher ist die Inventarisierung zu § 6 unvollständig.
+- Wer Arbeitgeber im Sinne des § 6 Abs. 2 ist, wer Beschäftigte einem Dritten zur Arbeitsleistung überlässt und wer Auftraggeber oder Zwischenmeister für in Heimarbeit Beschäftigte ist, sind Evidence-Eingaben.
+- Ob eine Benachteiligung wegen eines Grundes nach § 1 erfolgt, ob dieser Grund nur angenommen wird, ob eine Bestimmung gegen § 7 Abs. 1 verstößt und ob Arbeitgeber oder Beschäftigte benachteiligen, sind Evidence-Eingaben.
+- Bei § 8 Abs. 2 wird das gesetzlich angeordnete negative Ergebnis modelliert: Die geringere Vergütung für gleiche oder gleichwertige Arbeit und die Berufung auf besondere Schutzvorschriften sind Evidence-Eingaben; der Zweig sagt aus, dass die geringere Vergütung dadurch nicht gerechtfertigt wird.
+- Alle Rechtfertigungsvoraussetzungen der §§ 8 bis 10 sind Evidence-Eingaben und müssen für den jeweiligen Zweig ausdrücklich mit .yes festgestellt sein: wesentliche und entscheidende berufliche Anforderung, rechtmäßiger Zweck und angemessene Anforderung (§ 8 Abs. 1); Arbeitgeber nach § 9 Abs. 1 und gerechtfertigte berufliche Anforderung wegen einer bestimmten Religion oder Weltanschauung (§ 9 Abs. 2 verlangt zusätzlich das verlangte loyale und aufrichtige Verhalten); objektive und angemessene Behandlung, legitimes Ziel sowie angemessene und erforderliche Mittel (§ 10).
+- Die Inventarisierung zu § 9 ist unvollständig: Die übrigen tatbestandlichen Elemente des § 9 Abs. 1 und Abs. 2, insbesondere die einbezogenen Religionsgemeinschaften, zugeordneten Einrichtungen und Vereinigungen sowie Selbstverständnis und Selbstbestimmungsrecht, werden nicht gesondert modelliert, sondern in den Evidence-Eingaben gebündelt.
+- Die Inventarisierung zu § 10 ist unvollständig: Nur die Sätze 1 und 2 sind modelliert; die in Satz 3 mit Nr. 1 bis 6 beispielhaft genannten unterschiedlichen Behandlungen sind nicht modelliert.
 
 | Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
 |---|---|---|---:|---:|
-| `zag-15-own-funds-sufficient-ok` | Eigenmittel von 125000 Euro erreichen den maßgebenden höheren Betrag von 125000 Euro. | Eigenmittel von 125000 Euro erreichen den maßgebenden höheren Betrag von 125000 Euro | 1 | 4 |
-| `zag-15-own-funds-below-required` | Eigenmittel von 124999 Euro liegen unter dem maßgebenden höheren Betrag von 125000 Euro. | — | 2 | 4 |
-| `zag-15-quarterly-reporting-ok` | Die vierteljährlichen Angaben sind eingereicht; seit der Meldung sind drei Monate vergangen. | Eigenmittel von 0 Euro erreichen den maßgebenden höheren Betrag von 0 Euro · Vierteljährlich eingereichte Angaben zur Eigenmittelausstattung, vor 3 Monaten gemeldet | 1 | 3 |
-| `zag-15-quarterly-reporting-too-old` | Die vierteljährlichen Angaben sind eingereicht; seit der Meldung sind vier Monate vergangen. | Eigenmittel von 0 Euro erreichen den maßgebenden höheren Betrag von 0 Euro | 2 | 3 |
-| `zag-15-quarterly-reporting-not-established` | Ob die vierteljährlichen Angaben eingereicht wurden, ist nicht festgestellt. | Eigenmittel von 0 Euro erreichen den maßgebenden höheren Betrag von 0 Euro | 1 | 4 |
-| `zag-15-deviation-20-percent-ok` | Die Bundesanstalt hat eine Abweichung von 20 Prozent von den Solvabilitätsgrundsätzen vorgeschrieben. | Eigenmittel von 0 Euro erreichen den maßgebenden höheren Betrag von 0 Euro · Von der Bundesanstalt vorgeschriebene Abweichung von 20 Prozent von den Solvabilitätsgrundsätzen | 1 | 3 |
-| `zag-15-deviation-21-percent` | Die Bundesanstalt hat eine Abweichung von 21 Prozent von den Solvabilitätsgrundsätzen vorgeschrieben. | Eigenmittel von 0 Euro erreichen den maßgebenden höheren Betrag von 0 Euro | 2 | 3 |
-| `zag-15-deviation-not-established` | Ob die Bundesanstalt eine Abweichung von den Solvabilitätsgrundsätzen vorgeschrieben hat, ist nicht festgestellt. | Eigenmittel von 0 Euro erreichen den maßgebenden höheren Betrag von 0 Euro | 1 | 4 |
-| `zag-16-payment-initiation-insurance-ok` | Ein Zahlungsauslösedienst wird erbracht; eine Berufshaftpflichtversicherung oder gleichwertige Garantie ist abgeschlossen. | Eigenmittel von 0 Euro erreichen den maßgebenden höheren Betrag von 0 Euro · Berufshaftpflichtversicherung oder andere gleichwertige Garantie ist abzuschließen und aufrechtzuerhalten | 1 | 3 |
-| `zag-16-payment-initiation-insurance-not-established` | Ob ein Zahlungsauslösedienst erbracht wird und eine Versicherung oder Garantie abgeschlossen ist, ist nicht festgestellt. | Eigenmittel von 0 Euro erreichen den maßgebenden höheren Betrag von 0 Euro | 1 | 4 |
-| `zag-16-payment-initiation-no-insurance` | Ein Zahlungsauslösedienst wird erbracht; eine Berufshaftpflichtversicherung oder gleichwertige Garantie ist nicht abgeschlossen. | Eigenmittel von 0 Euro erreichen den maßgebenden höheren Betrag von 0 Euro | 2 | 3 |
-| `zag-17-safeguarding-method-1` | Entgegengenommene Geldbeträge werden nach Methode 1 gesichert. | Eigenmittel von 0 Euro erreichen den maßgebenden höheren Betrag von 0 Euro · Entgegengenommene Geldbeträge sind nach Methode 1 zu sichern | 0 | 4 |
-| `zag-17-safeguarding-method-2` | Entgegengenommene Geldbeträge werden nach Methode 2 gesichert. | Eigenmittel von 0 Euro erreichen den maßgebenden höheren Betrag von 0 Euro · Entgegengenommene Geldbeträge sind nach Methode 2 zu sichern | 0 | 4 |
-| `zag-17-safeguarding-method-3` | Entgegengenommene Geldbeträge sollen nach Methode 3 gesichert werden. | Eigenmittel von 0 Euro erreichen den maßgebenden höheren Betrag von 0 Euro | 1 | 4 |
-| `zag-17-safeguarding-method-0` | Entgegengenommene Geldbeträge sollen nach Methode 0 gesichert werden. | Eigenmittel von 0 Euro erreichen den maßgebenden höheren Betrag von 0 Euro | 1 | 4 |
-| `zag-18-emoney-five-business-days-ok` | Geldbeträge für die Ausgabe von E-Geld über ein Zahlungsinstrument werden innerhalb von fünf Geschäftstagen gesichert. | Eigenmittel von 0 Euro erreichen den maßgebenden höheren Betrag von 0 Euro · Für die Ausgabe von E-Geld entgegengenommene Geldbeträge sind innerhalb von 5 Geschäftstagen zu sichern | 1 | 3 |
-| `zag-18-emoney-six-business-days` | Geldbeträge für die Ausgabe von E-Geld über ein Zahlungsinstrument werden innerhalb von sechs Geschäftstagen gesichert. | Eigenmittel von 0 Euro erreichen den maßgebenden höheren Betrag von 0 Euro | 2 | 3 |
-| `zag-18-emoney-not-established` | Ob Geldbeträge zum Zweck der Ausgabe von E-Geld durch Zahlung mittels eines Zahlungsinstruments entgegengenommen wurden, ist nicht festgestellt. | Eigenmittel von 0 Euro erreichen den maßgebenden höheren Betrag von 0 Euro | 1 | 4 |
+| `agg-employment-employee` | Eine Arbeitnehmerin ist Beschäftigte nach § 6 Abs. 1. | Mara Lehmann ist Beschäftigte oder Beschäftigter im Sinne von § 6 Abs. 1 | 2 | 0 |
+| `agg-employment-applicant` | Ein Bewerber für ein Beschäftigungsverhältnis gilt als Beschäftigter nach § 6 Abs. 1 Satz 2. | Ben Aydın gilt als Beschäftigte oder Beschäftigter im Sinne von § 6 Abs. 1 Satz 2 | 2 | 0 |
+| `agg-employment-employer` | Eine juristische Person beschäftigt Personen nach § 6 Abs. 1 und ist Arbeitgeberin. | Beispiel GmbH ist Arbeitgeber im Sinne von § 6 Abs. 2 Satz 1 | 2 | 0 |
+| `agg-employment-lender-as-employer` | Beschäftigte werden einem Dritten zur Arbeitsleistung überlassen; auch der Dritte gilt als Arbeitgeber. | Verleih AG gilt als Arbeitgeber, weil Beschäftigte einem Dritten zur Arbeitsleistung überlassen werden (§ 6 Abs. 2 Satz 2) | 2 | 0 |
+| `agg-employment-homework-principal` | Für in Heimarbeit Beschäftigte tritt der Auftraggeber an die Stelle des Arbeitgebers. | An die Stelle des Arbeitgebers tritt für die in Heimarbeit Beschäftigten der Auftraggeber oder Zwischenmeister: Auftraggeber Heimtextil (§ 6 Abs. 2 Satz 3) | 2 | 0 |
+| `agg-employment-self-employed-access` | Eine Selbstständige ist nur bei Bedingungen für den Zugang zur Erwerbstätigkeit betroffen. | Für Selbstständige Carla Roth gelten die Vorschriften dieses Abschnitts bei Zugang zur Erwerbstätigkeit und beruflichem Aufstieg entsprechend (§ 6 Abs. 3) | 2 | 0 |
+| `agg-employment-must-not-disadvantage` | Eine Beschäftigte wird wegen eines § 1-Grundes benachteiligt; das ist verboten. | Nora Seidel darf wegen eines in § 1 genannten Grundes nicht benachteiligt werden (§ 7 Abs. 1) | 3 | 0 |
+| `agg-employment-assumed-ground` | Die benachteiligende Person nimmt einen § 1-Grund nur an; das Verbot gilt trotzdem. | Nora Seidel darf wegen eines in § 1 genannten Grundes nicht benachteiligt werden (§ 7 Abs. 1) · Der Schutz des § 7 Abs. 1 gilt für Nora Seidel auch, wenn der Grund nach § 1 nur angenommen wurde | 2 | 0 |
+| `agg-employment-clause-ineffective` | Eine Bestimmung in einer Vereinbarung verstößt gegen § 7 Abs. 1 und ist unwirksam. | Klausel im Arbeitsvertrag von Nora Seidel darf wegen eines in § 1 genannten Grundes nicht benachteiligt werden (§ 7 Abs. 1) · Die Bestimmung bei Klausel im Arbeitsvertrag von Nora Seidel ist unwirksam (§ 7 Abs. 2) | 2 | 0 |
+| `agg-employment-breach-of-duties` | Die Benachteiligung durch den Arbeitgeber verletzt vertragliche Pflichten. | Nora Seidel darf wegen eines in § 1 genannten Grundes nicht benachteiligt werden (§ 7 Abs. 1) · Die Benachteiligung von Nora Seidel ist eine Verletzung vertraglicher Pflichten (§ 7 Abs. 3) | 2 | 0 |
+| `agg-employment-essential-justified` | Eine wesentliche und entscheidende berufliche Anforderung mit rechtmäßigem Zweck und angemessener Anforderung rechtfertigt die Behandlung (§ 8 Abs. 1). | Die unterschiedliche Behandlung von Tischler mit Leitungsaufgabe ist nach § 8 Abs. 1 zulässig | 4 | 0 |
+| `agg-employment-lower-pay-protective-rules` | Für gleiche Arbeit wird weniger gezahlt und dies mit besonderen Schutzvorschriften versucht zu rechtfertigen; das rechtfertigt die geringere Vergütung nicht (§ 8 Abs. 2). | Die geringere Vergütung für Beschäftigte mit geringerem Lohn wird durch besondere Schutzvorschriften nicht gerechtfertigt (§ 8 Abs. 2) | 4 | 0 |
+| `agg-employment-religion-justified` | Eine bestimmte Religion stellt bei einem Arbeitgeber nach § 9 Abs. 1 eine gerechtfertigte berufliche Anforderung dar. | Die unterschiedliche Behandlung von Gemeindereferentin wegen der Religion ist nach § 9 Abs. 1 zulässig | 4 | 0 |
+| `agg-employment-loyal-conduct` | Ein loyales und aufrichtiges Verhalten wird im Sinne des Selbstverständnisses verlangt; § 9 Abs. 2 lässt das Verlangen unberührt. | § 9 Abs. 2 berührt nicht das Recht, von Gemeindereferentin ein loyales und aufrichtiges Verhalten zu verlangen | 4 | 0 |
+| `agg-employment-age-justified` | Die Behandlung wegen des Alters ist objektiv und angemessen, durch ein legitimes Ziel gerechtfertigt und die Mittel sind angemessen und erforderlich (§ 10). | Die unterschiedliche Behandlung von ältere Bewerberin wegen des Alters ist nach § 10 zulässig | 4 | 0 |
+| `agg-employment-age-not-necessary` | Die Behandlung wegen des Alters ist objektiv und angemessen und hat ein legitimes Ziel, aber die Mittel sind nicht erforderlich. | — | 5 | 0 |
 
-## Versagung der Erlaubnis, Erlöschen und Aufhebung der Erlaubnis nach §§ 12, 13 ZAG
+## Maßregelungsverbot, Mitgliedschaft in Vereinigungen, Antidiskriminierungsverbände und Unabdingbarkeit nach §§ 16, 18, 23, 31 AGG
 
-[Quellenzuordnung](../sources/agg-packages/refusal-and-expiry.json) · [Lean-Modul](../GermanLegalLean/Statutes/ZAG/RefusalAndExpiry.lean)
+[Quellenzuordnung](../sources/agg-packages/retaliation-and-associations.json) · [Lean-Modul](../GermanLegalLean/Statutes/AGG/RetaliationAndAssociations.lean)
 
 | Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
 |---|---:|---:|---:|---:|---|
-| § 12 | 5 | 5 | 0 | 0 | Teilinventar |
-| § 13 | 2 | 2 | 0 | 0 | Teilinventar |
+| § 16 | 4 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 18 | 2 | 0 | 0 | 0 | Teilinventar |
+| § 23 | 4 | 1 | 0 | 0 | Teilinventar |
+| § 31 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
-- Die übrigen Versagungsgründe des § 12 Nr. 2 und Nr. 4 bis 12 sind nicht modelliert; modelliert sind nur die Rechtsform nach § 12 Nr. 1 und das Anfangskapital nach § 12 Nr. 3 Buchstabe a bis d.
-- Der höhere Betrag nach § 12 Nr. 3 Satz 2 für Institute im Sinne des Kreditwesengesetzes oder des Wertpapierinstitutsgesetzes ist nicht modelliert.
-- Die Einstufung der Institutsart (nur Finanztransfergeschäft, nur Zahlungsauslösedienste, Zahlungsdienste nach § 1 Abs. 1 Satz 2 Nr. 1 bis 5 oder E-Geld-Geschäft) und das vorhandene Anfangskapital in Euro sind Eingaben; Mischformen sind nicht modelliert.
-- Die Feststellung der Rechtsform, des Nichtgebrauchs innerhalb eines Jahres und der Aufhebung durch die Bundesanstalt ist Evidence-Eingabe; das Ermessen der Bundesanstalt nach § 13 Abs. 2 („kann“) wird nicht selbst geprüft.
-- Verzicht und Umwandlung mit Sitzverlegung (§ 13 Abs. 1 Satz 2 und 3), die übrigen Aufhebungsgründe (§ 13 Abs. 2 Nr. 2 bis 5), § 13 Abs. 3 und die Bekanntmachung nach § 13 Abs. 4 sind nicht modelliert.
+- Die tatsächlichen Voraussetzungen – Inanspruchnahme oder Weigerung, Benachteiligung, Unterstützung oder Zeugenaussage, Zurückweisung oder Duldung und die darauf gestützte Entscheidung, die Indizien, der Verstoß gegen § 7 Abs. 1, die Eigenschaften des Verbands und die Zugehörigkeit zu den geschützten Personen – sind festgestellte Vorgaben als Evidence oder Zahlen; ihre Würdigung und die Kausalität sind nicht modelliert.
+- § 22 ist in diesem Paket nicht modelliert; § 16 Abs. 3 verweist entsprechend auf die Beweislastregel des § 22, die im Zivilpaket modelliert ist. Der Zweig dieses Pakets stützt sich nur auf die in § 16 Abs. 3 selbst genannte entsprechende Geltung und zitiert keine Aussage zu § 22 aus einem anderen Paket.
+- § 18 Abs. 1: Die Aufzählung der Vereinigungsarten in Absatz 1 Nr. 1 und 2 sowie ihrer Zusammenschlüsse ist nicht einzeln modelliert, sondern als eine festgestellte Angabe zur Art der Vereinigung zusammen mit dem grundlegenden Interesse erfasst; die Inventur für § 18 ist deshalb unvollständig.
+- § 23 Abs. 4 (besondere Klagerechte und Vertretungsbefugnisse von Verbänden zugunsten behinderter Menschen) und § 23 Abs. 2 Satz 2 (die übrigen Vorschriften der Verfahrensordnungen, insbesondere zum Ausschluss weiteren Vortrags von Beiständen) sind nicht modelliert; die Inventur für § 23 ist deshalb unvollständig. Die Mitglieder- und Verbandszahlen sind Eingaben.
 
 | Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
 |---|---|---|---:|---:|
-| `zag-12-legal-form-refusal` | Der Antragsteller ist weder juristische Person noch Personenhandelsgesellschaft. | Erlaubnis zu versagen: keine juristische Person oder Personenhandelsgesellschaft · Anfangskapital ausreichend: mindestens 125000 Euro stehen zur Verfügung (vorhanden: 125000 Euro) | 2 | 0 |
-| `zag-12-legal-form-established` | Der Antragsteller ist eine juristische Person. | Anfangskapital ausreichend: mindestens 125000 Euro stehen zur Verfügung (vorhanden: 125000 Euro) | 3 | 0 |
-| `zag-12-initial-capital-money-transfer-sufficient` | Nur Finanztransfergeschäft: 20000 Euro Anfangskapital sind vorhanden. | Anfangskapital ausreichend: mindestens 20000 Euro stehen zur Verfügung (vorhanden: 20000 Euro) | 3 | 0 |
-| `zag-12-initial-capital-money-transfer-too-low` | Nur Finanztransfergeschäft: nur 19999 Euro Anfangskapital sind vorhanden. | — | 4 | 0 |
-| `zag-12-initial-capital-payment-initiation-sufficient` | Nur Zahlungsauslösedienste: 50000 Euro Anfangskapital sind vorhanden. | Anfangskapital ausreichend: mindestens 50000 Euro stehen zur Verfügung (vorhanden: 50000 Euro) | 3 | 0 |
-| `zag-12-initial-capital-payment-initiation-too-low` | Nur Zahlungsauslösedienste: nur 49999 Euro Anfangskapital sind vorhanden. | — | 4 | 0 |
-| `zag-12-initial-capital-payment-services-sufficient` | Zahlungsdienste nach § 1 Abs. 1 Satz 2 Nr. 1 bis 5: 125000 Euro Anfangskapital sind vorhanden. | Anfangskapital ausreichend: mindestens 125000 Euro stehen zur Verfügung (vorhanden: 125000 Euro) | 3 | 0 |
-| `zag-12-initial-capital-payment-services-too-low` | Zahlungsdienste nach § 1 Abs. 1 Satz 2 Nr. 1 bis 5: nur 124999 Euro Anfangskapital sind vorhanden. | — | 4 | 0 |
-| `zag-12-initial-capital-emoney-sufficient` | E-Geld-Geschäft: 350000 Euro Anfangskapital sind vorhanden. | Anfangskapital ausreichend: mindestens 350000 Euro stehen zur Verfügung (vorhanden: 350000 Euro) | 3 | 0 |
-| `zag-12-initial-capital-emoney-too-low` | E-Geld-Geschäft: nur 349999 Euro Anfangskapital sind vorhanden. | — | 4 | 0 |
-| `zag-13-licence-lapses` | Die Erlaubnis wird nicht innerhalb eines Jahres seit Erteilung genutzt; seit Erteilung sind 13 Monate vergangen. | Anfangskapital ausreichend: mindestens 125000 Euro stehen zur Verfügung (vorhanden: 125000 Euro) · Erlaubnis erlischt | 2 | 0 |
-| `zag-13-licence-lapses-twelve-months` | Seit Erteilung der Erlaubnis sind erst 12 Monate vergangen. | Anfangskapital ausreichend: mindestens 125000 Euro stehen zur Verfügung (vorhanden: 125000 Euro) | 3 | 0 |
-| `zag-13-licence-lapses-not-established` | Ob die Erlaubnis innerhalb eines Jahres seit Erteilung genutzt wurde, ist nicht festgestellt. | Anfangskapital ausreichend: mindestens 125000 Euro stehen zur Verfügung (vorhanden: 125000 Euro) | 2 | 1 |
-| `zag-13-revocation-inactive-over-six-months` | Der Geschäftsbetrieb wird seit sieben Monaten nicht mehr ausgeübt. | Anfangskapital ausreichend: mindestens 125000 Euro stehen zur Verfügung (vorhanden: 125000 Euro) · Bundesanstalt kann aufheben | 2 | 0 |
-| `zag-13-revocation-inactive-six-months` | Der Geschäftsbetrieb wird seit sechs Monaten nicht mehr ausgeübt. | Anfangskapital ausreichend: mindestens 125000 Euro stehen zur Verfügung (vorhanden: 125000 Euro) | 3 | 0 |
-| `zag-13-revocation-inactive-not-established` | Ob die Bundesanstalt die Erlaubnis wegen Nichtausübung aufhebt, ist nicht festgestellt. | Anfangskapital ausreichend: mindestens 125000 Euro stehen zur Verfügung (vorhanden: 125000 Euro) | 2 | 1 |
+| `agg-retaliation-rights-exercised` | Eine Beschäftigte nimmt Rechte nach diesem Abschnitt in Anspruch und wird deswegen benachteiligt. | Benachteiligung wegen der Inanspruchnahme von Rechten oder wegen der Weigerung, eine gegen diesen Abschnitt verstoßende Anweisung auszuführen, ist verboten. | 0 | 3 |
+| `agg-retaliation-witness-retaliation` | Eine Zeugin wird wegen ihrer Aussage für die Beschäftigte benachteiligt. | Gleiches Maßregelungsverbot für Personen, die Beschäftigte hierbei unterstützen oder als Zeuginnen oder Zeugen aussagen. | 1 | 2 |
+| `agg-retaliation-tolerance-as-basis` | Die Duldung benachteiligenden Verhaltens soll Grundlage einer diese Beschäftigte berührenden Entscheidung werden. | Die Zurückweisung oder Duldung benachteiligender Verhaltensweisen darf nicht als Grundlage für eine Entscheidung herangezogen werden, die diese Beschäftigten berührt. | 0 | 3 |
+| `agg-retaliation-burden-corresponding` | Die Indizien für eine Maßregelung sind bewiesen; § 22 soll entsprechend gelten. | Für die Beweislast gilt § 22 entsprechend. | 0 | 3 |
+| `agg-retaliation-membership-claim` | Die Ablehnung der Mitgliedschaft verstößt gegen § 7 Abs. 1; die Vereinigung fällt unter § 18 Abs. 1 und ein grundlegendes Interesse besteht. | Die Vorschriften dieses Abschnitts gelten entsprechend für die Mitgliedschaft oder die Mitwirkung in der bezeichneten Vereinigung. · Anspruch auf Mitgliedschaft oder Mitwirkung in den in Absatz 1 genannten Vereinigungen. | 0 | 0 |
+| `agg-retaliation-association-75-members-beistand` | Ein Antidiskriminierungsverband mit 75 Mitgliedern tritt im Rahmen seines Satzungszwecks als Beistand auf. | Die Befugnisse nach den Absätzen 2 bis 4 stehen dem Antidiskriminierungsverband zu. · Der Antidiskriminierungsverband ist befugt, im Rahmen seines Satzungszwecks in gerichtlichen Verfahren als Beistand Benachteiligter in der Verhandlung aufzutreten. · Dem Antidiskriminierungsverband ist im Rahmen seines Satzungszwecks die Besorgung von Rechtsangelegenheiten Benachteiligter gestattet. | 0 | 0 |
+| `agg-retaliation-association-seven-associations-rechtsbesorgung` | Ein Zusammenschluss aus sieben Verbänden besorgt im Rahmen seines Satzungszwecks Rechtsangelegenheiten Benachteiligter. | Die Befugnisse nach den Absätzen 2 bis 4 stehen dem Antidiskriminierungsverband zu. · Der Antidiskriminierungsverband ist befugt, im Rahmen seines Satzungszwecks in gerichtlichen Verfahren als Beistand Benachteiligter in der Verhandlung aufzutreten. · Dem Antidiskriminierungsverband ist im Rahmen seines Satzungszwecks die Besorgung von Rechtsangelegenheiten Benachteiligter gestattet. | 0 | 0 |
+| `agg-retaliation-association-below-threshold` | Ein Verband mit 74 Mitgliedern und sechs Mitgliedsverbänden erreicht die Schwelle des § 23 Abs. 1 Satz 2 nicht. | — | 3 | 0 |
+| `agg-retaliation-deviation-to-disadvantage` | Von diesem Gesetz soll zuungunsten einer geschützten Person abgewichen werden. | Von den Vorschriften dieses Gesetzes kann nicht zu Ungunsten der geschützten Personen abgewichen werden. | 0 | 0 |
 
-## Aufsicht und Maßnahmen der Bundesanstalt nach §§ 4, 7, 19, 21 ZAG
+## Ziel, Gründe und Anwendungsbereich nach §§ 1, 2 AGG
 
-[Quellenzuordnung](../sources/agg-packages/supervision-measures.json) · [Lean-Modul](../GermanLegalLean/Statutes/ZAG/SupervisionMeasures.lean)
+[Quellenzuordnung](../sources/agg-packages/scope-and-goals.json) · [Lean-Modul](../GermanLegalLean/Statutes/AGG/ScopeAndGoals.lean)
 
 | Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
 |---|---:|---:|---:|---:|---|
-| § 4 | 2 | 0 | 0 | 0 | Teilinventar |
-| § 7 | 1 | 0 | 0 | 0 | Teilinventar |
-| § 19 | 1 | 0 | 0 | 0 | Teilinventar |
-| § 21 | 2 | 2 | 0 | 0 | Teilinventar |
+| § 1 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2 | 8 | 5 | 0 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
-- Die Zusammenarbeit mit der Deutschen Bundesbank, die Entscheidung in Zweifelsfällen und die übrigen Aufgaben und Befugnisse des § 4 Abs. 3 bis 5 sind nicht modelliert.
-- Die Eignung und Erforderlichkeit der Anordnungen nach § 4 Abs. 2 ist eine festzustellende Eingabe (Evidence); ihre inhaltliche Prüfung ist nicht modelliert.
-- Die Weisungen für die Abwicklung, die Bestellung eines Abwicklers und die Bekanntmachung nach § 7 Abs. 1 Satz 2 und 3 sowie die Absätze 2 bis 4 sind nicht modelliert; modelliert ist nur die Anordnung der Einstellung und Abwicklung.
-- Die zur Auskunft verpflichteten Personen, die Vorlage von Unterlagen, die Prüfungsbefugnisse und die übrigen Regelungen des § 19 Abs. 1 Satz 2 bis 6 und der Absätze 2 bis 6 sind nicht modelliert; modelliert ist nur die Auskunft auf Verlangen.
-- Die erforderliche Höhe der Eigenmittel selbst ist Eingabe; modelliert ist nur der Vergleich mit den festgestellten Eigenmitteln. Die Maßnahme des § 21 Abs. 1 Nr. 2 und die Absätze 2 bis 5 sind nicht modelliert.
-- Die Ermessensentscheidung der Bundesanstalt nach § 21 ist eine festzustellende Eingabe (Evidence); ihre inhaltliche Prüfung ist nicht modelliert.
+- Die sechs Gründe des § 1 werden als Nummerncode 1 bis 6 und die Felder des § 2 Abs. 1 als Nummerncode 1 bis 8 erfasst. Nur Nr. 1, 2 und 8 sind einzeln als Aussage modelliert; Nr. 3 bis 7 sind nicht einzeln benannt, die Feldliste ist daher nur als Bereich 1 bis 8 modelliert und die Inventur für § 2 ist unvollständig.
+- Ob eine Benachteiligung aus dem Grund vorliegt, ist als Gegenstand unterstellt und nicht gesondert als Evidence erfasst. Ob eine Kündigung, eine Leistung nach dem Sozialgesetzbuch oder betriebliche Altersvorsorge vorliegt, ist eine festgestellte Einstufung (Evidence); bei unknown bleibt die Unzulässigkeit offen.
+- Rechtfertigungen (§§ 8 ff., 20 AGG), die Benachteiligung selbst und § 2 Abs. 3 Satz 2 sind nicht modelliert; § 2 Abs. 3 wird nur als Grundsatzast mit benanntem Gegenstand und gelistetem Grund abgebildet.
 
 | Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
 |---|---|---|---:|---:|
-| `zag-4-bafin-supervision` | Die Beispiel GmbH ist Zahlungsdienstleister und unterliegt der Aufsicht der Bundesanstalt. | Die Bundesanstalt übt die Aufsicht über das Institut aus | 1 | 3 |
-| `zag-4-bafin-supervision-not-established` | Ob die Beispiel GmbH Zahlungsdienstleister oder E-Geld-Emittent ist, ist nicht festgestellt. | — | 1 | 4 |
-| `zag-4-preventive-orders` | Die Anordnungen sind geeignet und erforderlich, um Verstöße zu verhindern oder zu unterbinden. | Die Bundesanstalt trifft die geeigneten und erforderlichen Anordnungen, um Verstöße zu verhindern oder zu unterbinden | 1 | 3 |
-| `zag-4-preventive-orders-not-established` | Ob die Anordnungen geeignet und erforderlich sind, ist nicht festgestellt. | — | 1 | 4 |
-| `zag-7-shutdown-unauthorised` | Zahlungsdienste werden ohne die erforderliche Erlaubnis erbracht. | Die Bundesanstalt kann die sofortige Einstellung des Geschäftsbetriebs und die unverzügliche Abwicklung anordnen | 1 | 3 |
-| `zag-7-shutdown-not-established` | Ob Zahlungsdienste ohne die erforderliche Erlaubnis erbracht werden, ist nicht festgestellt. | — | 1 | 4 |
-| `zag-19-information-duty` | Die Bundesanstalt verlangt Auskünfte über alle Geschäftsangelegenheiten. | Das Institut hat auf Verlangen Auskünfte über alle Geschäftsangelegenheiten zu erteilen | 1 | 3 |
-| `zag-19-information-duty-not-established` | Ob Auskünfte auf Verlangen verlangt werden, ist nicht festgestellt. | — | 1 | 4 |
-| `zag-21-own-funds-measures` | Eigenmittel von 40000 Euro stehen Anforderungen von 50000 Euro gegenüber und die Bundesanstalt hält die Maßnahme für geboten. | Bei Eigenmitteln von 40000 Euro gegenüber Anforderungen von 50000 Euro kann die Bundesanstalt Entnahmen und die Ausschüttung von Gewinnen untersagen oder beschränken | 0 | 4 |
-| `zag-21-own-funds-equal-to-required` | Eigenmittel und Anforderungen betragen jeweils 50000 Euro. | — | 1 | 4 |
-| `zag-21-own-funds-above-required` | Eigenmittel von 60000 Euro stehen Anforderungen von 50000 Euro gegenüber. | — | 1 | 4 |
-| `zag-21-own-funds-measures-not-established` | Eigenmittel von 40000 Euro stehen Anforderungen von 50000 Euro gegenüber, aber ob die Maßnahme geboten ist, ist nicht festgestellt. | — | 0 | 5 |
+| `agg-scope-hiring-access` | Rasse oder ethnische Herkunft (Code 1) beim Zugang zu Erwerbstätigkeit (Nr. 1). | Ziel des Gesetzes ist, Benachteiligungen wegen Rasse oder ethnische Herkunft zu verhindern oder zu beseitigen · Benachteiligung aus einem in § 1 genannten Grund ist nach Maßgabe dieses Gesetzes unzulässig · Unzulässig ist die Benachteiligung beim Zugang zu unselbstständiger und selbstständiger Erwerbstätigkeit · Sonstige Benachteiligungsverbote bleiben unberührt | 5 | 0 |
+| `agg-scope-employment-conditions` | Geschlecht (Code 2) bei den Beschäftigungsbedingungen (Nr. 2). | Ziel des Gesetzes ist, Benachteiligungen wegen Geschlecht zu verhindern oder zu beseitigen · Benachteiligung aus einem in § 1 genannten Grund ist nach Maßgabe dieses Gesetzes unzulässig · Unzulässig ist die Benachteiligung bei den Beschäftigungs- und Arbeitsbedingungen · Sonstige Benachteiligungsverbote bleiben unberührt | 5 | 0 |
+| `agg-scope-goods-services-housing` | Sexuelle Identität (Code 6) beim Zugang zu Wohnraum (Nr. 8). | Ziel des Gesetzes ist, Benachteiligungen wegen sexuelle Identität zu verhindern oder zu beseitigen · Benachteiligung aus einem in § 1 genannten Grund ist nach Maßgabe dieses Gesetzes unzulässig · Unzulässig ist die Benachteiligung beim Zugang zu Gütern und Dienstleistungen einschließlich Wohnraum · Sonstige Benachteiligungsverbote bleiben unberührt | 5 | 0 |
+| `agg-scope-dismissal` | Es liegt eine Kündigung vor; es gilt ausschließlich der Kündigungsschutz. | Ziel des Gesetzes ist, Benachteiligungen wegen Rasse oder ethnische Herkunft zu verhindern oder zu beseitigen · Sonstige Benachteiligungsverbote bleiben unberührt · Für Kündigungen gelten ausschließlich die Bestimmungen zum allgemeinen und besonderen Kündigungsschutz | 6 | 0 |
+| `agg-scope-sgb-benefit` | Leistung nach dem Sozialgesetzbuch im Feld Sozialschutz (Nr. 5). | Ziel des Gesetzes ist, Benachteiligungen wegen Behinderung zu verhindern oder zu beseitigen · Für Leistungen nach dem Sozialgesetzbuch gelten § 33c des Ersten Buches und § 19a des Vierten Buches Sozialgesetzbuch · Sonstige Benachteiligungsverbote bleiben unberührt | 6 | 0 |
+| `agg-scope-occupational-pension` | Betriebliche Altersvorsorge im Feld der Beschäftigungsbedingungen (Nr. 2). | Ziel des Gesetzes ist, Benachteiligungen wegen Alter zu verhindern oder zu beseitigen · Für die betriebliche Altersvorsorge gilt das Betriebsrentengesetz · Sonstige Benachteiligungsverbote bleiben unberührt | 6 | 0 |
+| `agg-scope-boundary` | Grundcode 7 und Feld 9 liegen außerhalb der Listen der §§ 1, 2 Abs. 1. | — | 9 | 0 |
