@@ -15,9 +15,9 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 | `020030` | Straftaten gegen ausländische Staaten | 3 | 3 | 0 | 0 |
 | `020040` | Straftaten gegen Verfassungsorgane sowie bei Wahlen und Abstimmungen | 14 | 14 | 0 | 0 |
 | `020050` | Straftaten gegen die Landesverteidigung | 9 | 9 | 0 | 0 |
-| `020060` | Widerstand gegen die Staatsgewalt | 6 | 2 | 0 | 4 |
+| `020060` | Widerstand gegen die Staatsgewalt | 6 | 6 | 0 | 0 |
 | `020070` | Straftaten gegen die öffentliche Ordnung | 27 | 24 | 3 | 0 |
-| `020080` | Geld- und Wertzeichenfälschung | 10 | 9 | 0 | 1 |
+| `020080` | Geld- und Wertzeichenfälschung | 10 | 10 | 0 | 0 |
 | `020090` | Falsche uneidliche Aussage und Meineid | 10 | 10 | 0 | 0 |
 | `020100` | Falsche Verdächtigung | 2 | 1 | 1 | 0 |
 | `020110` | Straftaten, welche sich auf Religion und Weltanschauung beziehen | 4 | 4 | 0 | 0 |
@@ -32,7 +32,7 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 | `020200` | Raub und Erpressung | 7 | 6 | 0 | 1 |
 | `020210` | Begünstigung und Hehlerei | 8 | 3 | 2 | 3 |
 | `020220` | Betrug und Untreue | 13 | 4 | 3 | 6 |
-| `020230` | Urkundenfälschung | 15 | 14 | 0 | 1 |
+| `020230` | Urkundenfälschung | 15 | 15 | 0 | 0 |
 | `020240` | Insolvenzstraftaten | 5 | 5 | 0 | 0 |
 | `020250` | Strafbarer Eigennutz | 13 | 11 | 0 | 2 |
 | `020260` | Straftaten gegen den Wettbewerb | 6 | 6 | 0 | 0 |

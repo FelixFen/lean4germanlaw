@@ -1,0 +1,964 @@
+{
+  "schemaVersion": 1,
+  "id": "state-authority",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.StateAuthority",
+  "limits": [
+    "Modelliert sind § 111 Abs. 1 und 2, § 115 Abs. 1 bis 3, § 120 Abs. 1 bis 4, § 121 Abs. 1 bis 4, § 152c Abs. 1 und 2 und § 282 Satz 1 und 2 StGB. §§ 113 und 114 sind im Paket resisting-officers erfasst, §§ 110, 112 und 122 sind weggefallen. Jeder Absatz, Satz und jede Nummer dieser sechs Paragraphen hat eine Aussage (inventoryComplete).",
+    "Vorsatz, Öffentlichkeit der Aufforderung, Erfolg der Aufforderung, Eigenschaft als Gefangener, Amtsträger- und Polizeistellung, Vollstreckungshandlung, Rechtmäßigkeit der Diensthandlung, Gewalt, Zusammenrottung, Gesamtwürdigung, Regelwirkung, Gefahrenabwendung und Bezug des Gegenstands zur Straftat sind Eingaben (`Evidence`) mit Voreinstellung unbekannt und werden nicht hergeleitet; eine unbekannte oder bestrittene Tatsache stellt keinen Befund fest. Strafrahmen sind als `Mitigation.Range` ausgegeben.",
+    "§ 111: Die Strafbarkeit wie ein Anstifter nach Absatz 1 verlangt den Erfolg der Aufforderung (zumindest strafbarer Versuch der Haupttat), Absatz 2 das festgestellte Ausbleiben des Erfolgs; der Strafrahmen der Haupttat ist Eingabe. Die Höchststrafe nach Absatz 2 Satz 2 ist als Minimum aus fünf Jahren und dem nach § 49 Abs. 1 Nr. 2 auf drei Viertel gekürzten Höchstmaß der Haupttat gebildet; Mindeststrafe und Geldstrafenrahmen der Haupttat sind nicht berücksichtigt (Geldstrafe stets bis 360 Tagessätze).",
+    "§ 115: Die Gleichstellung ist durch eigene Befunde für die entsprechende Anwendung von § 113 (Gewalt oder Drohung mit Gewalt bei rechtmäßiger Vollstreckungshandlung, Absatz 3) und § 114 (tätlicher Angriff bei einer Diensthandlung, Rechtmäßigkeit nur bei Vollstreckungshandlungen) abgebildet, ohne das Paket resisting-officers vorauszusetzen; die Irrtumsregel des § 113 Abs. 4 und die besonders schweren Fälle des § 113 Abs. 2 sind nicht nachgebildet. Bei § 115 Abs. 3 ist die Rechtmäßigkeit der Hilfeleistung nicht Voraussetzung.",
+    "§ 120: Die Strafe nach Absatz 1 setzt festgestellt `nein` bei der Verpflichtung zur Verhinderung des Entweichens voraus, Absatz 2 diese als festgestellt `ja`. Absatz 4 ist als Gleichstellung der auf behördliche Anordnung in einer Anstalt Verwahrten mit Gefangenen gelesen.",
+    "§ 121: Der besonders schwere Fall nach Absatz 3 Satz 1 folgt der als Eingabe geführten Gesamtwürdigung; das Regelbeispiel nach Satz 2 ist als eigener Befund mit widerlegbarer Regelwirkung ausgegeben (Eingabe `ruleRebutted`, festgestellt `nein` erforderlich). Das Mitführen und die Verwendungsabsicht, auch bei einem anderen Beteiligten, sind je eine Eingabe.",
+    "§ 152c: Die Verweisung auf § 149 Abs. 2 und 3 ist als Straflosigkeit bei freiwilliger Aufgabe mit Gefahrenabwendung oder bei ernsthaftem Bemühen und Beseitigung der noch brauchbaren Mittel abgebildet; die Alternativen des Herstellens, Verschaffens und Überlassens sind als eine Eingabe zusammengefasst. § 152a Abs. 4 ist als Eingabe zur Sicherung der Zahlungsinstrumente gegen Nachahmung geführt und Voraussetzung der Strafbarkeit.",
+    "§ 282: Satz 1 ist eine Kannvorschrift; modelliert sind nur die Voraussetzungen (Gegenstand, auf den sich eine der genannten Straftaten bezieht), nicht die Ermessensausübung und nicht die Einziehungsvorschriften des Allgemeinen Teils. Satz 2 (zwingende Einziehung der Fälschungsmittel nach § 275, auch in Verbindung mit § 276a) verlangt den Bezug als festgestellte Eingabe. Die Straftaten nach den §§ 267, 268, 271, 273, 275, 276, 276a und 279 werden nicht hergeleitet."
+  ],
+  "sections": [
+    {
+      "paragraph": "111",
+      "xmlDocumentId": "BJNR001270871BJNE026103360",
+      "sha256": "1309fa5d22b974583a167ee645a42fc662ebd4b97ad6411a6ae081b8f845079b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.111.1.1.public-call-by-assembly-or-content-to-an-unlawful-act",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer öffentlich, in einer Versammlung oder durch Verbreiten eines Inhalts (§ 11 Absatz 3) zu einer rechtswidrigen Tat auffordert",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.call111",
+            "GermanLegalLean.StGB.StateAuthority.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.calls_need_a_public_form_an_unlawful_deed_and_success_decides_between_the_ranges"
+          ],
+          "caseIds": [
+            "stgb-111-success",
+            "stgb-111-assembly",
+            "stgb-111-no-success",
+            "stgb-111-private",
+            "stgb-111-lawful"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.111.1.1.punishment-like-an-instigator",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird wie ein Anstifter (§ 26) bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.succeeded111",
+            "GermanLegalLean.StGB.StateAuthority.Act.call111"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.calls_need_a_public_form_an_unlawful_deed_and_success_decides_between_the_ranges"
+          ],
+          "caseIds": [
+            "stgb-111-success",
+            "stgb-111-assembly",
+            "stgb-111-no-success",
+            "stgb-111-private"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.111.2.1.call-without-success",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bleibt die Aufforderung ohne Erfolg, so ist die Strafe Freiheitsstrafe bis zu fünf Jahren oder Geldstrafe",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.failed111",
+            "GermanLegalLean.StGB.StateAuthority.Act.call111",
+            "GermanLegalLean.StGB.StateAuthority.fiveYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.calls_need_a_public_form_an_unlawful_deed_and_success_decides_between_the_ranges"
+          ],
+          "caseIds": [
+            "stgb-111-no-success",
+            "stgb-111-success",
+            "stgb-111-assembly"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.111.2.2.cap-at-the-penalty-for-a-successful-call",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Strafe darf nicht schwerer sein als die, die für den Fall angedroht ist, daß die Aufforderung Erfolg hat (Absatz 1)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.failed111",
+            "GermanLegalLean.StGB.StateAuthority.failedCall"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.calls_need_a_public_form_an_unlawful_deed_and_success_decides_between_the_ranges"
+          ],
+          "caseIds": [
+            "stgb-111-no-success",
+            "stgb-111-success",
+            "stgb-111-assembly"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.111.2.2.mitigation-under-section-49-paragraph-1-number-2",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 49 Abs. 1 Nr. 2 ist anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.failed111",
+            "GermanLegalLean.StGB.StateAuthority.failedCall"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.calls_need_a_public_form_an_unlawful_deed_and_success_decides_between_the_ranges"
+          ],
+          "caseIds": [
+            "stgb-111-no-success",
+            "stgb-111-success",
+            "stgb-111-assembly"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "115",
+      "xmlDocumentId": "BJNR001270871BJNE026407360",
+      "sha256": "6475250b23a1906f47cab8e1bf181d62adeab31c8431dba9f43cab6fb83a01ad",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.115.1.1.protection-of-police-powers-holders-and-investigators",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zum Schutz von Personen, die die Rechte und Pflichten eines Polizeibeamten haben oder Ermittlungspersonen der Staatsanwaltschaft sind, ohne Amtsträger zu sein, gelten die §§ 113 und 114 entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.police115",
+            "GermanLegalLean.StGB.StateAuthority.Act.res115",
+            "GermanLegalLean.StGB.StateAuthority.Act.att115",
+            "GermanLegalLean.StGB.StateAuthority.Act.res113",
+            "GermanLegalLean.StGB.StateAuthority.Act.att114",
+            "GermanLegalLean.StGB.StateAuthority.threeYearsOrFine",
+            "GermanLegalLean.StGB.StateAuthority.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.protection_extends_113_and_114_to_the_listed_persons_and_rescue_workers"
+          ],
+          "caseIds": [
+            "stgb-115-police",
+            "stgb-115-investigator",
+            "stgb-115-assault",
+            "stgb-115-assistant",
+            "stgb-115-official"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.115.2.1.protection-of-persons-called-in-to-assist",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zum Schutz von Personen, die zur Unterstützung bei der Diensthandlung hinzugezogen sind, gelten die §§ 113 und 114 entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.assist115",
+            "GermanLegalLean.StGB.StateAuthority.Act.res115",
+            "GermanLegalLean.StGB.StateAuthority.Act.att115",
+            "GermanLegalLean.StGB.StateAuthority.Act.res113",
+            "GermanLegalLean.StGB.StateAuthority.Act.att114",
+            "GermanLegalLean.StGB.StateAuthority.threeYearsOrFine",
+            "GermanLegalLean.StGB.StateAuthority.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.protection_extends_113_and_114_to_the_listed_persons_and_rescue_workers"
+          ],
+          "caseIds": [
+            "stgb-115-assistant",
+            "stgb-115-police",
+            "stgb-115-investigator"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.115.3.1.resistance-to-rescue-workers",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach § 113 wird auch bestraft, wer bei Unglücksfällen, gemeiner Gefahr oder Not Hilfeleistende der Feuerwehr, des Katastrophenschutzes, eines Rettungsdienstes, eines ärztlichen Notdienstes oder einer Notaufnahme durch Gewalt oder durch Drohung mit Gewalt behindert",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.rescueRes115",
+            "GermanLegalLean.StGB.StateAuthority.Act.rescue115",
+            "GermanLegalLean.StGB.StateAuthority.threeYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.protection_extends_113_and_114_to_the_listed_persons_and_rescue_workers"
+          ],
+          "caseIds": [
+            "stgb-115-rescue-hindrance",
+            "stgb-115-police",
+            "stgb-115-investigator"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.115.3.2.assault-on-rescue-workers",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Nach § 114 wird bestraft, wer die Hilfeleistenden in diesen Situationen tätlich angreift",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.rescueAtt115",
+            "GermanLegalLean.StGB.StateAuthority.Act.rescue115",
+            "GermanLegalLean.StGB.StateAuthority.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.protection_extends_113_and_114_to_the_listed_persons_and_rescue_workers"
+          ],
+          "caseIds": [
+            "stgb-115-rescue-assault",
+            "stgb-115-police",
+            "stgb-115-investigator"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "120",
+      "xmlDocumentId": "BJNR001270871BJNE027002307",
+      "sha256": "98af49e8e6e1b16bff93e316aaaaadc6ec524a190cc55b187f6c24a6d98dd137",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.120.1.1.freeing-inducing-or-aiding-the-escape-of-a-prisoner",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einen Gefangenen befreit, ihn zum Entweichen verleitet oder dabei fördert",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.abs1_120",
+            "GermanLegalLean.StGB.StateAuthority.Act.prisoner120"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.freeing_a_prisoner_needs_a_prisoner_or_equated_detainee_and_a_duty_raises_the_range"
+          ],
+          "caseIds": [
+            "stgb-120-freeing",
+            "stgb-120-inducing",
+            "stgb-120-aiding",
+            "stgb-120-bound-official",
+            "stgb-120-attempt",
+            "stgb-120-no-prisoner"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.120.1.1.punishment-for-freeing-a-prisoner",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.basic120",
+            "GermanLegalLean.StGB.StateAuthority.Act.abs1_120",
+            "GermanLegalLean.StGB.StateAuthority.threeYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.freeing_a_prisoner_needs_a_prisoner_or_equated_detainee_and_a_duty_raises_the_range"
+          ],
+          "caseIds": [
+            "stgb-120-freeing",
+            "stgb-120-inducing",
+            "stgb-120-aiding",
+            "stgb-120-attempt",
+            "stgb-120-detainee",
+            "stgb-120-bound-official",
+            "stgb-120-no-prisoner"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.120.2.1.offender-bound-to-prevent-the-escape",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist der Täter als Amtsträger oder als für den öffentlichen Dienst besonders Verpflichteter gehalten, das Entweichen des Gefangenen zu verhindern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.duty120"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.freeing_a_prisoner_needs_a_prisoner_or_equated_detainee_and_a_duty_raises_the_range"
+          ],
+          "caseIds": [
+            "stgb-120-bound-official",
+            "stgb-120-freeing",
+            "stgb-120-inducing"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.120.2.1.punishment-of-the-bound-offender",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so ist die Strafe Freiheitsstrafe bis zu fünf Jahren oder Geldstrafe",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.qual120",
+            "GermanLegalLean.StGB.StateAuthority.Act.abs1_120",
+            "GermanLegalLean.StGB.StateAuthority.Act.duty120",
+            "GermanLegalLean.StGB.StateAuthority.fiveYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.freeing_a_prisoner_needs_a_prisoner_or_equated_detainee_and_a_duty_raises_the_range"
+          ],
+          "caseIds": [
+            "stgb-120-bound-official",
+            "stgb-120-freeing",
+            "stgb-120-inducing"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.120.3.1.attempt-punishable",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.attempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.freeing_a_prisoner_needs_a_prisoner_or_equated_detainee_and_a_duty_raises_the_range"
+          ],
+          "caseIds": [
+            "stgb-120-attempt",
+            "stgb-120-freeing",
+            "stgb-120-inducing"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.120.4.1.persons-detained-by-official-order-equated",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Einem Gefangenen im Sinne der Absätze 1 und 2 steht gleich, wer sonst auf behördliche Anordnung in einer Anstalt verwahrt wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.equated120",
+            "GermanLegalLean.StGB.StateAuthority.Act.prisoner120"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.freeing_a_prisoner_needs_a_prisoner_or_equated_detainee_and_a_duty_raises_the_range"
+          ],
+          "caseIds": [
+            "stgb-120-detainee",
+            "stgb-120-freeing",
+            "stgb-120-inducing"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "121",
+      "xmlDocumentId": "BJNR001270871BJNE027104360",
+      "sha256": "526ca530c460a2a4eaf56abea727d6481985eaa0f796048a36b0305a48042359",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.121.1.1.prisoners-banding-together-with-united-forces",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gefangene, die sich zusammenrotten und mit vereinten Kräften",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.band121",
+            "GermanLegalLean.StGB.StateAuthority.Act.prisoner121"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.mutiny_needs_a_prisoner_banding_together_and_one_of_the_acts_and_the_rule_example_can_be_rebutted"
+          ],
+          "caseIds": [
+            "stgb-121-coercion",
+            "stgb-121-attack",
+            "stgb-121-breakout",
+            "stgb-121-helping",
+            "stgb-121-preventive-detention",
+            "stgb-121-no-banding"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.121.1.1.1.coercing-or-assaulting-an-official",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "einen Anstaltsbeamten, einen anderen Amtsträger oder einen mit ihrer Beaufsichtigung, Betreuung oder Untersuchung Beauftragten nötigen (§ 240) oder tätlich angreifen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.n1_121"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.mutiny_needs_a_prisoner_banding_together_and_one_of_the_acts_and_the_rule_example_can_be_rebutted"
+          ],
+          "caseIds": [
+            "stgb-121-coercion",
+            "stgb-121-attack",
+            "stgb-121-preventive-detention",
+            "stgb-121-no-banding",
+            "stgb-121-attempt",
+            "stgb-121-breakout",
+            "stgb-121-helping"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.121.1.1.2.breaking-out-by-force",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "gewaltsam ausbrechen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.n2_121"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.mutiny_needs_a_prisoner_banding_together_and_one_of_the_acts_and_the_rule_example_can_be_rebutted"
+          ],
+          "caseIds": [
+            "stgb-121-breakout",
+            "stgb-121-coercion",
+            "stgb-121-attack"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.121.1.1.3.helping-another-prisoner-break-out-by-force",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "gewaltsam einem von ihnen oder einem anderen Gefangenen zum Ausbruch verhelfen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.n3_121"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.mutiny_needs_a_prisoner_banding_together_and_one_of_the_acts_and_the_rule_example_can_be_rebutted"
+          ],
+          "caseIds": [
+            "stgb-121-helping",
+            "stgb-121-coercion",
+            "stgb-121-attack"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.121.1.1.punishment-for-prisoner-mutiny",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "werden mit Freiheitsstrafe von drei Monaten bis zu fünf Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.abs1_121",
+            "GermanLegalLean.StGB.StateAuthority.Act.band121",
+            "GermanLegalLean.StGB.StateAuthority.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.mutiny_needs_a_prisoner_banding_together_and_one_of_the_acts_and_the_rule_example_can_be_rebutted"
+          ],
+          "caseIds": [
+            "stgb-121-coercion",
+            "stgb-121-attack",
+            "stgb-121-breakout",
+            "stgb-121-helping",
+            "stgb-121-preventive-detention",
+            "stgb-121-no-banding"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.121.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.attempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.mutiny_needs_a_prisoner_banding_together_and_one_of_the_acts_and_the_rule_example_can_be_rebutted"
+          ],
+          "caseIds": [
+            "stgb-121-attempt",
+            "stgb-121-coercion",
+            "stgb-121-attack"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.121.3.1.especially-serious-case",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen wird die Meuterei mit Freiheitsstrafe von sechs Monaten bis zu zehn Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.severe121",
+            "GermanLegalLean.StGB.StateAuthority.Act.abs1_121",
+            "GermanLegalLean.StGB.StateAuthority.sixMonthsToTen"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.mutiny_needs_a_prisoner_banding_together_and_one_of_the_acts_and_the_rule_example_can_be_rebutted"
+          ],
+          "caseIds": [
+            "stgb-121-severe",
+            "stgb-121-coercion",
+            "stgb-121-attack"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.121.3.2.regular-examples-of-especially-serious-cases",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein besonders schwerer Fall liegt in der Regel vor, wenn der Täter oder ein anderer Beteiligter",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.regular121",
+            "GermanLegalLean.StGB.StateAuthority.Act.abs1_121",
+            "GermanLegalLean.StGB.StateAuthority.Act.r1_121",
+            "GermanLegalLean.StGB.StateAuthority.Act.r2_121",
+            "GermanLegalLean.StGB.StateAuthority.Act.r3_121"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.mutiny_needs_a_prisoner_banding_together_and_one_of_the_acts_and_the_rule_example_can_be_rebutted"
+          ],
+          "caseIds": [
+            "stgb-121-firearm",
+            "stgb-121-weapon",
+            "stgb-121-danger",
+            "stgb-121-coercion",
+            "stgb-121-attack"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.121.3.2.1.carrying-a-firearm",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "eine Schußwaffe bei sich führt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.r1_121"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.mutiny_needs_a_prisoner_banding_together_and_one_of_the_acts_and_the_rule_example_can_be_rebutted"
+          ],
+          "caseIds": [
+            "stgb-121-firearm",
+            "stgb-121-rebutted",
+            "stgb-121-coercion",
+            "stgb-121-attack"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.121.3.2.2.carrying-another-weapon-to-use-it",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "eine andere Waffe oder ein anderes gefährliches Werkzeug bei sich führt, um diese oder dieses bei der Tat zu verwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.r2_121"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.mutiny_needs_a_prisoner_banding_together_and_one_of_the_acts_and_the_rule_example_can_be_rebutted"
+          ],
+          "caseIds": [
+            "stgb-121-weapon",
+            "stgb-121-coercion",
+            "stgb-121-attack"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.121.3.2.3.endangering-life-or-health-by-violence",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": 3,
+          "excerpt": "durch eine Gewalttätigkeit einen anderen in die Gefahr des Todes oder einer schweren Gesundheitsschädigung bringt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.r3_121"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.mutiny_needs_a_prisoner_banding_together_and_one_of_the_acts_and_the_rule_example_can_be_rebutted"
+          ],
+          "caseIds": [
+            "stgb-121-danger",
+            "stgb-121-coercion",
+            "stgb-121-attack"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.121.4.1.persons-in-preventive-detention-equated",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gefangener im Sinne der Absätze 1 bis 3 ist auch, wer in der Sicherungsverwahrung untergebracht ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.prisoner121"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.mutiny_needs_a_prisoner_banding_together_and_one_of_the_acts_and_the_rule_example_can_be_rebutted"
+          ],
+          "caseIds": [
+            "stgb-121-preventive-detention",
+            "stgb-121-coercion",
+            "stgb-121-attack"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "152c",
+      "xmlDocumentId": "BJNR001270871BJNE069100360",
+      "sha256": "d3e708a1a35f2a7bac16710f6e527ed897f4cc9252913bb0f0d3c78d75593f87",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.152c.1.1.preparing-a-theft-or-embezzlement-of-payment-instruments",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine Straftat nach § 242 oder § 246, die auf die Erlangung inländischer oder ausländischer Zahlungskarten, Schecks, Wechsel oder anderer körperlicher unbarer Zahlungsinstrumente gerichtet ist, vorbereitet, indem er",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.target152c",
+            "GermanLegalLean.StGB.StateAuthority.Act.vors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.preparing_a_card_theft_needs_the_target_offence_the_means_and_secured_instruments_and_withdrawal_exempts_and_confiscation_depends_on_the_offence"
+          ],
+          "caseIds": [
+            "stgb-152c-programs",
+            "stgb-152c-codes",
+            "stgb-152c-withdrawal",
+            "stgb-152c-effort",
+            "stgb-152c-unsecured",
+            "stgb-152c-no-theft"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.152c.1.1.1.programs-or-devices-for-the-offence",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Computerprogramme oder Vorrichtungen, deren Zweck die Begehung einer solchen Tat ist, herstellt, sich oder einem anderen verschafft oder einem anderen überlässt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.n1_152c"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.preparing_a_card_theft_needs_the_target_offence_the_means_and_secured_instruments_and_withdrawal_exempts_and_confiscation_depends_on_the_offence"
+          ],
+          "caseIds": [
+            "stgb-152c-programs",
+            "stgb-152c-withdrawal",
+            "stgb-152c-effort",
+            "stgb-152c-no-theft",
+            "stgb-152c-unsecured",
+            "stgb-152c-codes"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.152c.1.1.2.passwords-or-security-codes",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Passwörter oder sonstige Sicherungscodes, die zur Begehung einer solchen Tat geeignet sind, herstellt, sich oder einem anderen verschafft oder einem anderen überlässt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.n2_152c"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.preparing_a_card_theft_needs_the_target_offence_the_means_and_secured_instruments_and_withdrawal_exempts_and_confiscation_depends_on_the_offence"
+          ],
+          "caseIds": [
+            "stgb-152c-codes",
+            "stgb-152c-programs",
+            "stgb-152c-withdrawal"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.152c.1.1.punishment-for-preparing-the-theft-of-payment-instruments",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.pun152c",
+            "GermanLegalLean.StGB.StateAuthority.Act.abs1_152c",
+            "GermanLegalLean.StGB.StateAuthority.twoYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.preparing_a_card_theft_needs_the_target_offence_the_means_and_secured_instruments_and_withdrawal_exempts_and_confiscation_depends_on_the_offence"
+          ],
+          "caseIds": [
+            "stgb-152c-programs",
+            "stgb-152c-codes",
+            "stgb-152c-withdrawal",
+            "stgb-152c-effort"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.152c.2.1.voluntary-withdrawal-by-reference-to-section-149",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 149 Absatz 2 und 3 gilt entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.exempt152c",
+            "GermanLegalLean.StGB.StateAuthority.Act.repent152c"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.preparing_a_card_theft_needs_the_target_offence_the_means_and_secured_instruments_and_withdrawal_exempts_and_confiscation_depends_on_the_offence"
+          ],
+          "caseIds": [
+            "stgb-152c-withdrawal",
+            "stgb-152c-effort",
+            "stgb-152c-programs",
+            "stgb-152c-codes"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.152c.2.2.secured-instruments-by-reference-to-section-152a",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 152a Absatz 4 ist anwendbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.secured152c"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.preparing_a_card_theft_needs_the_target_offence_the_means_and_secured_instruments_and_withdrawal_exempts_and_confiscation_depends_on_the_offence"
+          ],
+          "caseIds": [
+            "stgb-152c-programs",
+            "stgb-152c-codes",
+            "stgb-152c-withdrawal",
+            "stgb-152c-effort",
+            "stgb-152c-no-theft",
+            "stgb-152c-unsecured"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "282",
+      "xmlDocumentId": "BJNR001270871BJNE047505123",
+      "sha256": "27be8c64e9384426c5843a07c55f60476eeb7729d8b1f468e7acdc0d73f54d3a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.282.1.objects-of-the-listed-forgery-offences",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gegenstände, auf die sich eine Straftat nach § 267, § 268, § 271 Abs. 2 und 3, § 273 oder § 276, dieser auch in Verbindung mit § 276a, oder nach § 279 bezieht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.listed282"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.preparing_a_card_theft_needs_the_target_offence_the_means_and_secured_instruments_and_withdrawal_exempts_and_confiscation_depends_on_the_offence"
+          ],
+          "caseIds": [
+            "stgb-282-267",
+            "stgb-282-279",
+            "stgb-282-not-listed",
+            "stgb-282-means"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.282.1.may-be-confiscated",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "können eingezogen werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.listed282"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.preparing_a_card_theft_needs_the_target_offence_the_means_and_secured_instruments_and_withdrawal_exempts_and_confiscation_depends_on_the_offence"
+          ],
+          "caseIds": [
+            "stgb-282-267",
+            "stgb-282-279",
+            "stgb-282-not-listed",
+            "stgb-282-means"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.282.2.cases-of-section-275",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In den Fällen des § 275, auch in Verbindung mit § 276a",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.means282"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.preparing_a_card_theft_needs_the_target_offence_the_means_and_secured_instruments_and_withdrawal_exempts_and_confiscation_depends_on_the_offence"
+          ],
+          "caseIds": [
+            "stgb-282-means",
+            "stgb-282-no-means",
+            "stgb-282-267",
+            "stgb-282-279"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.282.2.forgery-means-must-be-confiscated",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "werden die dort bezeichneten Fälschungsmittel eingezogen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.StateAuthority.Act.means282"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.StateAuthority.Examples.preparing_a_card_theft_needs_the_target_offence_the_means_and_secured_instruments_and_withdrawal_exempts_and_confiscation_depends_on_the_offence"
+          ],
+          "caseIds": [
+            "stgb-282-means",
+            "stgb-282-267",
+            "stgb-282-279"
+          ],
+          "premises": [
+            "Vorsatz, Öffentlichkeit, Tatfolgen, Eigenschaft der Personen und Gegenstände, Rechtmäßigkeit der Diensthandlung, Regelwirkung und Rücktrittsvoraussetzungen sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}
