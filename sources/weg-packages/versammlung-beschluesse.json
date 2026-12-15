@@ -1,0 +1,478 @@
+{
+  "schemaVersion": 1,
+  "id": "versammlung-beschluesse",
+  "normSet": "weg-gii-xml-20260506174720",
+  "leanModule": "GermanLegalLean.Statutes.WEG.VersammlungBeschluesse",
+  "limits": [
+    "§ 21 Abs. 2 Nr. 1 wird dahin modelliert, dass mehr als zwei Drittel der abgegebenen Stimmen (jaStimmen * 3 > abgegebeneStimmen * 2) und mehr als die Hälfte aller Miteigentumsanteile (jaAnteil * 2 > gesamtAnteil) verlangt werden; das mehr als wird als Modellprämisse auf beide Teile übertragen.",
+    "§ 25 Abs. 1 wird mit jaStimmenMehrheit > neinStimmen modelliert; als Modellprämisse gilt, dass die abgegebenen Stimmen genau ja plus nein sind. Enthaltungen sind nicht erfasst.",
+    "§ 19 Abs. 2 Nr. 6: Die Ausnahme verlangt weniger als neun Sondereigentumsrechte als Nat-Prüfung, einen zum Verwalter bestellten Wohnungseigentümer als festgestellte Tatsache und weniger als ein Drittel verlangende Personen (verlangendePersonen * 3 < gesamtPersonen, streng).",
+    "Qualitative Begriffe sind festgestellt (Evidence), nicht aus dem Gesetzestext abgeleitet: ordnungsmäßige Verwaltung und Benutzung, billiges Ermessen, Angemessenheit und Zweckdienlichkeit nach § 20 Abs. 2 Nr. 1–5 (als ein festgestellter Zweck gebündelt), grundlegende Umgestaltung, unbillige Benachteiligung ohne Einverständnis, unverhältnismäßige Kosten, Vergleichbarkeit der virtuellen Versammlung mit einer Präsenzversammlung und besondere Dringlichkeit.",
+    "§ 22: Der Schaden gilt als nicht gedeckt, wenn schadenGedeckt mit Evidence.no festgestellt ist (Modellierung über die Verneinung der Deckung). § 24 Abs. 4 Satz 2 ist erfüllt bei mindestens drei Wochen Einberufungsfrist oder bei einem festgestellten Fall besonderer Dringlichkeit.",
+    "Die Absätze und Nummern der §§ 18–25 sind nicht vollständig inventarisiert (inventoryComplete=false); modelliert sind nur die aufgeführten Aussagen, insbesondere ist jeder Zweck des § 20 Abs. 2 Nr. 1–5 nicht gesondert modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "18",
+      "xmlDocumentId": "BJNR001750951BJNE008101360",
+      "sha256": "e09a9c99f538dea42b8737552bc9d715848e7b3fac30a072f9df92e9dbfe18b3",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.18.1.verwaltung-obliegt-gemeinschaft",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Verwaltung des gemeinschaftlichen Eigentums obliegt der Gemeinschaft der Wohnungseigentümer.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Verwaltung.obliegtGuard",
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Verwaltung.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Examples.verwaltungCases"
+          ],
+          "caseIds": [
+            "weg-18-1-verwaltung-obliegt"
+          ],
+          "premises": [
+            "Die Gemeinschaft ist bezeichnet und die Zuständigkeit ist festgestellt."
+          ]
+        },
+        {
+          "id": "weg.18.2.ordnungsmaessige-verwaltung-verlangen",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die dem Interesse der Gesamtheit der Wohnungseigentümer nach billigem Ermessen (ordnungsmäßige Verwaltung und Benutzung)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Verwaltung.verlangenGuard",
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Verwaltung.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Examples.verwaltungCases"
+          ],
+          "caseIds": [
+            "weg-18-1-verwaltung-obliegt",
+            "weg-18-2-nicht-ordnungsmaessig"
+          ],
+          "premises": [
+            "Das Verlangen und die Übereinstimmung mit dem Interesse der Gesamtheit nach billigem Ermessen sowie mit gesetzlichen Regelungen, Vereinbarungen und Beschlüssen sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "19",
+      "xmlDocumentId": "BJNR001750951BJNE003103360",
+      "sha256": "e96ac6775e40fb6831b3d937c8148d57b9a170f7e8c986c9c2bc9aaa2e52a4bd",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.19.1.beschluss-ordnungsmaessige-verwaltung",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit die Verwaltung des gemeinschaftlichen Eigentums und die Benutzung des gemeinschaftlichen Eigentums und des Sondereigentums nicht durch Vereinbarung der Wohnungseigentümer geregelt sind, beschließen die Wohnungseigentümer eine ordnungsmäßige Verwaltung und Benutzung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Verwaltung.beschlussGuard",
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Verwaltung.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Examples.verwaltungCases"
+          ],
+          "caseIds": [
+            "weg-18-1-verwaltung-obliegt",
+            "weg-18-2-nicht-ordnungsmaessig"
+          ],
+          "premises": [
+            "Es ist festgestellt, dass keine Regelung durch Vereinbarung besteht und dass eine ordnungsmäßige Verwaltung und Benutzung beschlossen wird."
+          ]
+        },
+        {
+          "id": "weg.19.2.zertifizierter-verwalter-ausnahme",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "es sei denn, es bestehen weniger als neun Sondereigentumsrechte, ein Wohnungseigentümer wurde zum Verwalter bestellt und weniger als ein Drittel der Wohnungseigentümer (§ 25 Absatz 2) verlangt die Bestellung eines zertifizierten Verwalters.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Verwaltung.ausnahmeGuard",
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Verwaltung.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Examples.ausnahmeCases"
+          ],
+          "caseIds": [
+            "weg-19-2-ausnahme-acht-rechte",
+            "weg-19-2-ausnahme-neun-rechte",
+            "weg-19-2-ausnahme-exakt-ein-drittel"
+          ],
+          "premises": [
+            "Weniger als neun Sondereigentumsrechte sind als Nat-Zahl festgestellt; die Bestellung eines Eigentümers zum Verwalter ist festgestellt; weniger als ein Drittel verlangt einen zertifizierten Verwalter (verlangendePersonen * 3 < gesamtPersonen)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "20",
+      "xmlDocumentId": "BJNR001750951BJNE003203125",
+      "sha256": "66b65557545b7ccbb60c9baf1e6803e2977c001a4dd60251eb3214da9066f44d",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.20.1.bauliche-veraenderung-begriff",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Maßnahmen, die über die ordnungsmäßige Erhaltung des gemeinschaftlichen Eigentums hinausgehen (bauliche Veränderungen), können beschlossen oder einem Wohnungseigentümer durch Beschluss gestattet werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Bau.begriffGuard",
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Bau.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Examples.baulicheVeraenderungCases"
+          ],
+          "caseIds": [
+            "weg-20-bauliche-veraenderung-ok"
+          ],
+          "premises": [
+            "Das Hinausgehen über die ordnungsmäßige Erhaltung und die Möglichkeit von Beschluss oder Gestattung sind festgestellt."
+          ]
+        },
+        {
+          "id": "weg.20.2.angemessene-veraenderungen-verlangen",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Jeder Wohnungseigentümer kann angemessene bauliche Veränderungen verlangen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Bau.angemessenVerlangenGuard",
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Bau.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Examples.baulicheVeraenderungCases"
+          ],
+          "caseIds": [
+            "weg-20-bauliche-veraenderung-ok",
+            "weg-20-2-nicht-angemessen"
+          ],
+          "premises": [
+            "Die Angemessenheit und das Dienen einem Zweck des Absatzes 2 Nummer 1 bis 5 sind festgestellt; die einzelnen Zwecke sind nicht gesondert modelliert."
+          ]
+        },
+        {
+          "id": "weg.20.3.einverstaendnis-aller-betroffenen",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Unbeschadet des Absatzes 2 kann jeder Wohnungseigentümer verlangen, dass ihm eine bauliche Veränderung gestattet wird, wenn alle Wohnungseigentümer, deren Rechte durch die bauliche Veränderung über das bei einem geordneten Zusammenleben unvermeidliche Maß hinaus beeinträchtigt werden, einverstanden sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Bau.einverstaendnisGuard",
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Bau.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Examples.baulicheVeraenderungCases"
+          ],
+          "caseIds": [
+            "weg-20-bauliche-veraenderung-ok",
+            "weg-20-3-nicht-einverstanden"
+          ],
+          "premises": [
+            "Das Einverständnis aller über das unvermeidliche Maß hinaus betroffenen Wohnungseigentümer ist festgestellt."
+          ]
+        },
+        {
+          "id": "weg.20.4.grundlegende-umgestaltung-verboten",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bauliche Veränderungen, die die Wohnanlage grundlegend umgestalten oder einen Wohnungseigentümer ohne sein Einverständnis gegenüber anderen unbillig benachteiligen, dürfen nicht beschlossen und gestattet werden; sie können auch nicht verlangt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Bau.verbotenGuard",
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Bau.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Examples.verbotenCases"
+          ],
+          "caseIds": [
+            "weg-20-4-grundlegend-verboten",
+            "weg-20-bauliche-veraenderung-ok"
+          ],
+          "premises": [
+            "Die grundlegende Umgestaltung oder die unbillige Benachteiligung ohne Einverständnis ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "21",
+      "xmlDocumentId": "BJNR001750951BJNE003303360",
+      "sha256": "509957544555b9d621c70f216128ebbffe266ce1cb40a5fa23b24a031799c03e",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.21.2.kosten-bei-zwei-dritteln-und-haelfte",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die mit mehr als zwei Dritteln der abgegebenen Stimmen und der Hälfte aller Miteigentumsanteile beschlossen wurde, es sei denn, die bauliche Veränderung ist mit unverhältnismäßigen Kosten verbunden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Bau.kostenGuard",
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Bau.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Examples.kostenCases"
+          ],
+          "caseIds": [
+            "weg-20-bauliche-veraenderung-ok",
+            "weg-21-2-exakt-zwei-drittel",
+            "weg-21-2-exakt-haelfte-anteile"
+          ],
+          "premises": [
+            "Mehr als zwei Drittel der abgegebenen Stimmen und mehr als die Hälfte aller Miteigentumsanteile sind als Nat-Verhältnisse festgestellt (das mehr als wird als Modellprämisse auf beide Teile übertragen); unverhältnismäßige Kosten liegen nicht vor (Evidence.no)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "22",
+      "xmlDocumentId": "BJNR001750951BJNE003404360",
+      "sha256": "205265c03904df74dcb33b3bbd5cb4614dbf894d7d18ce5a66280f2aff910e2c",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.22.1.wiederaufbau-ueber-haelfte-ausgeschlossen",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist das Gebäude zu mehr als der Hälfte seines Wertes zerstört und ist der Schaden nicht durch eine Versicherung oder in anderer Weise gedeckt, so kann der Wiederaufbau nicht beschlossen oder verlangt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Bau.wiederaufbauGuard",
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Bau.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Examples.wiederaufbauCases"
+          ],
+          "caseIds": [
+            "weg-20-bauliche-veraenderung-ok",
+            "weg-22-exakt-haelfte-zerstoert",
+            "weg-22-schaden-gedeckt"
+          ],
+          "premises": [
+            "Mehr als die Hälfte des Wertes ist zerstört (zerstoertWert * 2 > gesamtWert); die fehlende Deckung des Schadens ist festgestellt (schadenGedeckt mit Evidence.no)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "23",
+      "xmlDocumentId": "BJNR001750951BJNE003504125",
+      "sha256": "86f9d98fcb89bc9bc224113f8c7857b6a0570e0b9277f4581179be471bc0e6a5",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.23.1a.virtuelle-versammlung",
+          "absatz": "1a",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Wohnungseigentümer können mit mindestens drei Vierteln der abgegebenen Stimmen beschließen, dass die Versammlung innerhalb eines Zeitraums von längstens drei Jahren ab Beschlussfassung ohne physische Präsenz der Wohnungseigentümer und des Verwalters an einem Versammlungsort stattfindet oder stattfinden kann (virtuelle Wohnungseigentümerversammlung).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Versammlung.virtuellGuard",
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Versammlung.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Examples.virtuelleCases"
+          ],
+          "caseIds": [
+            "weg-23-1a-virtuell",
+            "weg-23-1a-zeitraum-vier-jahre"
+          ],
+          "premises": [
+            "Mindestens drei Viertel der abgegebenen Stimmen stimmen zu (jaStimmen * 4 >= abgegebeneStimmen * 3), der Zeitraum beträgt längstens drei Jahre, und die Vergleichbarkeit mit einer Präsenzversammlung ist festgestellt."
+          ]
+        },
+        {
+          "id": "weg.23.3.beschluss-ohne-versammlung",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auch ohne Versammlung ist ein Beschluss gültig, wenn alle Wohnungseigentümer ihre Zustimmung zu diesem Beschluss in Textform erklären.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Versammlung.ohneVersammlungGuard",
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Versammlung.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Examples.versammlungBeschlussCases"
+          ],
+          "caseIds": [
+            "weg-23-1a-virtuell",
+            "weg-23-3-nicht-alle-zustimmung"
+          ],
+          "premises": [
+            "Die Zustimmung aller Wohnungseigentümer in Textform ist festgestellt."
+          ]
+        },
+        {
+          "id": "weg.23.4.nichtigkeit-des-beschlusses",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Beschluss, der gegen eine Rechtsvorschrift verstößt, auf deren Einhaltung rechtswirksam nicht verzichtet werden kann, ist nichtig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Versammlung.nichtigkeitGuard",
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Versammlung.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Examples.versammlungBeschlussCases"
+          ],
+          "caseIds": [
+            "weg-23-4-nichtig",
+            "weg-23-1a-virtuell"
+          ],
+          "premises": [
+            "Der Verstoß gegen eine nicht verzichtbare Rechtsvorschrift ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "24",
+      "xmlDocumentId": "BJNR001750951BJNE003604360",
+      "sha256": "a5d7dcd3c76a4a875c74ffa4ab31747b74233b92e8919767882d2fb94e53e939",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.24.1.mindestens-einmal-jaehrlich",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Versammlung der Wohnungseigentümer wird von dem Verwalter mindestens einmal im Jahr einberufen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Versammlung.jaehrlichGuard",
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Versammlung.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Examples.einberufungCases"
+          ],
+          "caseIds": [
+            "weg-24-2-mehr-als-viertel",
+            "weg-24-1-keine-versammlung"
+          ],
+          "premises": [
+            "Die Versammlungen pro Jahr sind als Nat-Zahl festgestellt (mindestens einmal im Jahr)."
+          ]
+        },
+        {
+          "id": "weg.24.2.einberufung-auf-verlangen-eines-viertels",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Versammlung der Wohnungseigentümer muss von dem Verwalter in den durch Vereinbarung der Wohnungseigentümer bestimmten Fällen, im Übrigen dann einberufen werden, wenn dies in Textform unter Angabe des Zwecks und der Gründe von mehr als einem Viertel der Wohnungseigentümer verlangt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Versammlung.viertelVerlangenGuard",
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Versammlung.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Examples.einberufungCases"
+          ],
+          "caseIds": [
+            "weg-24-2-mehr-als-viertel",
+            "weg-24-2-exakt-ein-viertel"
+          ],
+          "premises": [
+            "Mehr als ein Viertel verlangt die Einberufung (verlangendePersonen * 4 > gesamtPersonen); das Verlangen in Textform unter Angabe des Zwecks und der Gründe ist festgestellt."
+          ]
+        },
+        {
+          "id": "weg.24.4.einberufungsfrist-drei-wochen",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Frist der Einberufung soll, sofern nicht ein Fall besonderer Dringlichkeit vorliegt, mindestens drei Wochen betragen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Versammlung.fristGuard",
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Versammlung.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Examples.fristCases"
+          ],
+          "caseIds": [
+            "weg-23-1a-virtuell",
+            "weg-24-4-zwei-wochen",
+            "weg-24-4-zwei-wochen-dringlich"
+          ],
+          "premises": [
+            "Die Einberufungsfrist beträgt mindestens drei Wochen oder es liegt ein Fall besonderer Dringlichkeit vor."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "25",
+      "xmlDocumentId": "BJNR001750951BJNE003702360",
+      "sha256": "ba58b2f31d97ebf12a9b0d581e40a61a243c8bc81a71f56576f1b80d9f4221aa",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.25.1.mehrheit-der-abgegebenen-stimmen",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei der Beschlussfassung entscheidet die Mehrheit der abgegebenen Stimmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Versammlung.mehrheitGuard",
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Versammlung.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Examples.abstimmungCases"
+          ],
+          "caseIds": [
+            "weg-23-1a-virtuell",
+            "weg-25-1-stimmengleichheit"
+          ],
+          "premises": [
+            "Die Ja-Stimmen sind mehr als die Nein-Stimmen; modelliert wird, dass die abgegebenen Stimmen genau ja plus nein sind."
+          ]
+        },
+        {
+          "id": "weg.25.2.jede-person-eine-stimme",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Jeder Wohnungseigentümer hat eine Stimme.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Versammlung.eineStimmeGuard",
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Versammlung.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.VersammlungBeschluesse.Examples.abstimmungCases"
+          ],
+          "caseIds": [
+            "weg-23-1a-virtuell",
+            "weg-25-2-nicht-jeder-eine-stimme"
+          ],
+          "premises": [
+            "Es ist festgestellt, dass jeder Wohnungseigentümer eine Stimme hat."
+          ]
+        }
+      ]
+    }
+  ]
+}

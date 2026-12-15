@@ -1,0 +1,605 @@
+{
+  "schemaVersion": 1,
+  "id": "estate-and-claims",
+  "normSet": "inso-gii-xml-20261204215518",
+  "leanModule": "GermanLegalLean.Statutes.InsO.EstateAndClaims",
+  "limits": [
+    "Die Zugehörigkeit von Gegenständen zur Insolvenzmasse (§§ 35 bis 37) beruht auf festgestellten Angaben zu Eröffnung, Erwerb während des Verfahrens, Pfändbarkeit, Gegenstandsart, Hausrat und Verwaltung des Gesamtguts; diese Angaben gehen als Evidence-Prämissen ein und werden nicht aus anderen Feldern oder Beträgen abgeleitet.",
+    "Die Einordnung einer Forderung als Forderung eines Insolvenzgläubigers (§ 38), ihr Rang (§ 39) und die Ausnahmen für Gesellschafterdarlehen beruhen auf festgestellten Evidence-Prämissen zu Begründung bei Eröffnung, Förderbank, Geschäftsführung und Gesellschaftsform sowie vereinbartem Nachrang. Die festgestellte Beteiligungshöhe in Prozent wird nur mit der in § 39 Abs. 5 genannten Grenze von 10 Prozent verglichen.",
+    "§ 35 Abs. 2 und 3 wird nur als Erklärungs- und Antwortpflicht innerhalb eines Monats abgebildet; die festgestellte Antwortdauer in Monaten wird nur mit dem im Gesetz genannten einen Monat verglichen. § 295a, die gerichtliche Anordnung der Unwirksamkeit einer Erklärung und die öffentliche Bekanntmachung sind nicht Teil des Pakets.",
+    "Familienrechtliche Unterhaltsansprüche (§ 40) und nicht fällige Forderungen (§ 41) beruhen auf festgestellten Evidence-Prämissen (Haftung als Erbe, Nichtfälligkeit und Unverzinslichkeit). Eine Abzinsungsberechnung nach § 41 Abs. 2 Satz 2 einschließlich der gesetzlichen Zinsen wird nicht modelliert.",
+    "Masseverbindlichkeiten, die Verwertung einzelner Gegenstände, die Auseinandersetzung des Gesamtguts, die fortgesetzte Gütergemeinschaft und die Lebenspartnerschaft (§ 37 Abs. 3 und 4) sowie die in § 36 Abs. 1 Satz 2 und Abs. 4 genannten Vorschriften der Zivilprozessordnung im Einzelnen sind ausgeschlossen."
+  ],
+  "sections": [
+    {
+      "paragraph": "35",
+      "xmlDocumentId": "BJNR286600994BJNE003804125",
+      "sha256": "d85ab4a12d29c0f5822e6ec24c9688a443d9cc7e9b8c855e42fa078ad9ecf1a1",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.35.1.1.estate-definition",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Insolvenzverfahren erfaßt das gesamte Vermögen, das dem Schuldner zur Zeit der Eröffnung des Verfahrens gehört und das er während des Verfahrens erlangt (Insolvenzmasse).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.Asset.ownedOrAcquired",
+            "GermanLegalLean.InsO.EstateAndClaims.Asset.belongsToEstate",
+            "GermanLegalLean.InsO.EstateAndClaims.Asset.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.owned_or_acquired_belongs_to_estate"
+          ],
+          "caseIds": [
+            "inso-35-1-owned",
+            "inso-35-1-acquired",
+            "inso-36-1-exempt"
+          ],
+          "premises": [
+            "Zugehörigkeit des Gegenstands zur Zeit der Eröffnung oder Erwerb während des Verfahrens ist festgestellt."
+          ]
+        },
+        {
+          "id": "inso.35.2.1.self-employment-declaration",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Übt der Schuldner eine selbstständige Tätigkeit aus oder beabsichtigt er, demnächst eine solche Tätigkeit auszuüben, hat der Insolvenzverwalter ihm gegenüber zu erklären, ob Vermögen aus der selbstständigen Tätigkeit zur Insolvenzmasse gehört und ob Ansprüche aus dieser Tätigkeit im Insolvenzverfahren geltend gemacht werden können.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.SelfEmployment.declarationDuty",
+            "GermanLegalLean.InsO.EstateAndClaims.SelfEmployment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.self_employment_declaration_and_release_deadline"
+          ],
+          "caseIds": [
+            "inso-35-2-declaration",
+            "inso-35-3-release-timely"
+          ],
+          "premises": [
+            "Die Ausübung oder die beabsichtigte demnächste Ausübung einer selbstständigen Tätigkeit ist festgestellt."
+          ]
+        },
+        {
+          "id": "inso.35.3.1.release-request-one-month",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "hat sich der Verwalter unverzüglich, spätestens nach einem Monat zu dem Ersuchen zu erklären",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.SelfEmployment.releaseResponseTimely",
+            "GermanLegalLean.InsO.EstateAndClaims.SelfEmployment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.self_employment_declaration_and_release_deadline"
+          ],
+          "caseIds": [
+            "inso-35-3-release-timely",
+            "inso-35-3-release-late"
+          ],
+          "premises": [
+            "Das Ersuchen des Schuldners um Freigabe und die Antwortdauer des Verwalters in Monaten sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "36",
+      "xmlDocumentId": "BJNR286600994BJNE003907125",
+      "sha256": "9451cb36859c6f8096fd068d50d8c26fd161f585644532f73c8c95b69c8bff8f",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.36.1.1.exempt-objects-excluded",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gegenstände, die nicht der Zwangsvollstreckung unterliegen, gehören nicht zur Insolvenzmasse.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.Asset.exemptExcluded",
+            "GermanLegalLean.InsO.EstateAndClaims.Asset.belongsToEstate",
+            "GermanLegalLean.InsO.EstateAndClaims.Asset.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.exempt_objects_and_section_36_2_overrides"
+          ],
+          "caseIds": [
+            "inso-36-1-exempt",
+            "inso-36-2-business-books",
+            "inso-36-3-household"
+          ],
+          "premises": [
+            "Die fehlende Unterwerfung des Gegenstands unter die Zwangsvollstreckung ist festgestellt."
+          ]
+        },
+        {
+          "id": "inso.36.2.1.business-books-belong",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Geschäftsbücher des Schuldners",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.Asset.belongsToEstate",
+            "GermanLegalLean.InsO.EstateAndClaims.Asset.ownedOrAcquired",
+            "GermanLegalLean.InsO.EstateAndClaims.Asset.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.exempt_objects_and_section_36_2_overrides"
+          ],
+          "caseIds": [
+            "inso-36-2-business-books"
+          ],
+          "premises": [
+            "Die Gegenstandseigenschaft als Geschäftsbücher des Schuldners und die Zugehörigkeit zum Vermögen sind festgestellt."
+          ]
+        },
+        {
+          "id": "inso.36.2.2.self-employment-items-belong",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "im Fall einer selbständigen Tätigkeit des Schuldners die Sachen nach § 811 Absatz 1 Nummer 1 Buchstabe b und Tiere nach § 811 Absatz 1 Nummer 8 Buchstabe b der Zivilprozessordnung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.Asset.belongsToEstate",
+            "GermanLegalLean.InsO.EstateAndClaims.Asset.ownedOrAcquired",
+            "GermanLegalLean.InsO.EstateAndClaims.Asset.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.exempt_objects_and_section_36_2_overrides"
+          ],
+          "caseIds": [
+            "inso-36-2-self-employment-item"
+          ],
+          "premises": [
+            "Die Gegenstandseigenschaft nach § 36 Abs. 2 Nr. 2 und die Zugehörigkeit zum Vermögen sind festgestellt."
+          ]
+        },
+        {
+          "id": "inso.36.3.1.household-goods-negligible",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sachen, die zum gewöhnlichen Hausrat gehören und im Haushalt des Schuldners gebraucht werden, gehören nicht zur Insolvenzmasse, wenn ohne weiteres ersichtlich ist, daß durch ihre Verwertung nur ein Erlös erzielt werden würde, der zu dem Wert außer allem Verhältnis steht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.Asset.householdExcluded",
+            "GermanLegalLean.InsO.EstateAndClaims.Asset.belongsToEstate",
+            "GermanLegalLean.InsO.EstateAndClaims.Asset.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.household_goods_with_negligible_proceeds_excluded"
+          ],
+          "caseIds": [
+            "inso-36-3-household",
+            "inso-35-1-owned"
+          ],
+          "premises": [
+            "Die Zugehörigkeit zum gewöhnlichen Hausrat ist festgestellt; das ohne weiteres ersichtliche Missverhältnis des erzielbaren Erlöses zum Wert ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "37",
+      "xmlDocumentId": "BJNR286600994BJNE004001311",
+      "sha256": "4d70ea7f21af36c2d2f0e31eeb267946a3f514e980cb4d6c630c31e078b74117",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.37.1.1.joint-estate-sole-administration",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird bei dem Güterstand der Gütergemeinschaft das Gesamtgut von einem Ehegatten allein verwaltet und über das Vermögen dieses Ehegatten das Insolvenzverfahren eröffnet, so gehört das Gesamtgut zur Insolvenzmasse.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.Asset.jointEstateInEstate",
+            "GermanLegalLean.InsO.EstateAndClaims.Asset.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.joint_estate_administration_rules"
+          ],
+          "caseIds": [
+            "inso-37-1-joint-sole",
+            "inso-37-2-joint-joint"
+          ],
+          "premises": [
+            "Die alleinige Verwaltung des Gesamtguts durch einen Ehegatten und die Eröffnung über dessen Vermögen sind festgestellt."
+          ]
+        },
+        {
+          "id": "inso.37.2.1.joint-estate-joint-administration-unaffected",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verwalten die Ehegatten das Gesamtgut gemeinschaftlich, so wird das Gesamtgut durch das Insolvenzverfahren über das Vermögen eines Ehegatten nicht berührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.Asset.jointEstateNotAffected",
+            "GermanLegalLean.InsO.EstateAndClaims.Asset.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.joint_estate_administration_rules"
+          ],
+          "caseIds": [
+            "inso-37-2-joint-joint",
+            "inso-37-1-joint-sole"
+          ],
+          "premises": [
+            "Die gemeinschaftliche Verwaltung des Gesamtguts durch die Ehegatten ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "38",
+      "xmlDocumentId": "BJNR286600994BJNE004100000",
+      "sha256": "96a5f56c028f9b6dd8ab9727a58232cd98530ed87d4c989d625323d54d6a92fa",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.38.1.1.insolvency-creditor-definition",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Insolvenzmasse dient zur Befriedigung der persönlichen Gläubiger, die einen zur Zeit der Eröffnung des Insolvenzverfahrens begründeten Vermögensanspruch gegen den Schuldner haben (Insolvenzgläubiger).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.isInsolvencyCreditor",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.insolvency_creditor_at_opening"
+          ],
+          "caseIds": [
+            "inso-38-ordinary-creditor",
+            "inso-38-not-at-opening"
+          ],
+          "premises": [
+            "Die Begründung eines Vermögensanspruchs zur Zeit der Eröffnung ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "39",
+      "xmlDocumentId": "BJNR286600994BJNE004203125",
+      "sha256": "55b900b9f68bb257c099900047af9d655ff8c9c6d64a80d2d0a72500cef5f974",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.39.1.1.subordinate-rank-intro",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Rang nach den übrigen Forderungen der Insolvenzgläubiger werden in folgender Rangfolge, bei gleichem Rang nach dem Verhältnis ihrer Beträge, berichtigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.subordinateRank",
+            "GermanLegalLean.InsO.EstateAndClaims.ClaimKind",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.subordinateRankMeasured",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.subordinate_rank_ordering",
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.subordinate_numbers_1_to_5_are_subordinate"
+          ],
+          "caseIds": [
+            "inso-39-1-interest",
+            "inso-38-ordinary-creditor"
+          ],
+          "premises": [
+            "Die Forderung ist eine Forderung eines Insolvenzgläubigers; ihre Art ist festgestellt."
+          ]
+        },
+        {
+          "id": "inso.39.1.1.post-opening-interest",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die seit der Eröffnung des Insolvenzverfahrens laufenden Zinsen und Säumniszuschläge auf Forderungen der Insolvenzgläubiger",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.subordinateRank",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.subordinateRankMeasured",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.specificSubordinateSources",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.subordinate_numbers_1_to_5_are_subordinate",
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.subordinate_rank_ordering"
+          ],
+          "caseIds": [
+            "inso-39-1-interest"
+          ],
+          "premises": [
+            "Die Forderung besteht aus seit der Eröffnung laufenden Zinsen oder Säumniszuschlägen."
+          ]
+        },
+        {
+          "id": "inso.39.1.2.participation-costs",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "die Kosten, die den einzelnen Insolvenzgläubigern durch ihre Teilnahme am Verfahren erwachsen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.subordinateRank",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.subordinateRankMeasured",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.specificSubordinateSources",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.subordinate_numbers_1_to_5_are_subordinate",
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.subordinate_rank_ordering"
+          ],
+          "caseIds": [
+            "inso-39-1-participation-costs"
+          ],
+          "premises": [
+            "Die Forderung besteht aus Kosten durch die Teilnahme des Gläubigers am Verfahren."
+          ]
+        },
+        {
+          "id": "inso.39.1.3.fines-and-penalties",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "Geldstrafen, Geldbußen, Ordnungsgelder und Zwangsgelder sowie solche Nebenfolgen einer Straftat oder Ordnungswidrigkeit, die zu einer Geldzahlung verpflichten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.subordinateRank",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.subordinateRankMeasured",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.specificSubordinateSources",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.subordinate_numbers_1_to_5_are_subordinate",
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.subordinate_rank_ordering"
+          ],
+          "caseIds": [
+            "inso-39-1-fines"
+          ],
+          "premises": [
+            "Die Forderung ist eine Geldstrafe, Geldbuße, ein Ordnungsgeld, ein Zwangsgeld oder eine entsprechende Nebenfolge."
+          ]
+        },
+        {
+          "id": "inso.39.1.4.gratuitous-performance-claims",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "Forderungen auf eine unentgeltliche Leistung des Schuldners",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.subordinateRank",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.subordinateRankMeasured",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.specificSubordinateSources",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.subordinate_numbers_1_to_5_are_subordinate",
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.subordinate_rank_ordering"
+          ],
+          "caseIds": [
+            "inso-39-1-gratuitous"
+          ],
+          "premises": [
+            "Die Forderung geht auf eine unentgeltliche Leistung des Schuldners."
+          ]
+        },
+        {
+          "id": "inso.39.1.5.shareholder-loan-claims",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 5,
+          "excerpt": "Forderungen auf Rückgewähr eines Gesellschafterdarlehens oder Forderungen aus Rechtshandlungen, die einem solchen Darlehen wirtschaftlich entsprechen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.subordinateRank",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.subordinateRankMeasured",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.specificSubordinateSources",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.subordinate_numbers_1_to_5_are_subordinate",
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.subordinate_rank_ordering"
+          ],
+          "caseIds": [
+            "inso-39-1-shareholder-loan",
+            "inso-39-1-6-state-bank",
+            "inso-39-5-small-shareholder"
+          ],
+          "premises": [
+            "Die Forderung geht auf Rückgewähr eines Gesellschafterdarlehens oder auf eine wirtschaftlich entsprechende Rechtshandlung; die Ausnahmen sind nicht festgestellt."
+          ]
+        },
+        {
+          "id": "inso.39.1.6.state-development-bank-exception",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Satz 1 Nummer 5 ist nicht anzuwenden, wenn eine staatliche Förderbank",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.stateBankExceptionApplies",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.notSubordinateStateBank",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.shareholderExceptionApplies",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.subordinateRankMeasured",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.state_bank_exception_displaces_number_5"
+          ],
+          "caseIds": [
+            "inso-39-1-6-state-bank",
+            "inso-39-1-shareholder-loan"
+          ],
+          "premises": [
+            "Die Darlehensgewährung durch eine staatliche Förderbank oder ihr Tochterunternehmen an ein beteiligtes Unternehmen ist festgestellt."
+          ]
+        },
+        {
+          "id": "inso.39.2.1.agreed-subordination-after-abs1",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Forderungen, für die zwischen Gläubiger und Schuldner der Nachrang im Insolvenzverfahren vereinbart worden ist, werden im Zweifel nach den in Absatz 1 bezeichneten Forderungen berichtigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.agreedSubordinate",
+            "GermanLegalLean.InsO.EstateAndClaims.subordinateRank",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.agreed_subordination_after_absatz_1"
+          ],
+          "caseIds": [
+            "inso-39-2-agreed",
+            "inso-39-1-interest"
+          ],
+          "premises": [
+            "Die Vereinbarung des Nachrangs im Insolvenzverfahren zwischen Gläubiger und Schuldner ist festgestellt."
+          ]
+        },
+        {
+          "id": "inso.39.3.1.subordinate-interest-same-rank",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Zinsen der Forderungen nachrangiger Insolvenzgläubiger und die Kosten, die diesen Gläubigern durch ihre Teilnahme am Verfahren entstehen, haben den gleichen Rang wie die Forderungen dieser Gläubiger.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.SubordinateCost.sameRankAsPrincipal",
+            "GermanLegalLean.InsO.EstateAndClaims.SubordinateCost.findings",
+            "GermanLegalLean.InsO.EstateAndClaims.subordinateRank"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.subordinate_interest_shares_principal_rank"
+          ],
+          "caseIds": [
+            "inso-39-3-subordinate-costs"
+          ],
+          "premises": [
+            "Die Hauptforderung ist nachrangig; die geltend gemachte Forderung besteht aus deren Zinsen oder aus Teilnahmekosten dieses Gläubigers."
+          ]
+        },
+        {
+          "id": "inso.39.5.1.small-shareholder-exception",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Absatz 1 Nr. 5 gilt nicht für den nicht geschäftsführenden Gesellschafter einer Gesellschaft im Sinne des Absatzes 4 Satz 1, der mit 10 Prozent oder weniger am Haftkapital beteiligt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.smallShareholderExceptionApplies",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.notSubordinateSmallShareholder",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.shareholderExceptionApplies",
+            "GermanLegalLean.InsO.EstateAndClaims.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.small_shareholder_exception_displaces_number_5"
+          ],
+          "caseIds": [
+            "inso-39-5-small-shareholder",
+            "inso-39-1-shareholder-loan"
+          ],
+          "premises": [
+            "Die fehlende Geschäftsführung, die Gesellschaft im Sinne des Absatzes 4 Satz 1 und die Beteiligungshöhe sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "40",
+      "xmlDocumentId": "BJNR286600994BJNE004301307",
+      "sha256": "213fa403a903a8cfdfd3198d191be13d6d5fd83cc1cb8f312577644f1c82c9eb",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.40.1.1.maintenance-only-as-heir",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Familienrechtliche Unterhaltsansprüche gegen den Schuldner können im Insolvenzverfahren für die Zeit nach der Eröffnung nur geltend gemacht werden, soweit der Schuldner als Erbe des Verpflichteten haftet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.MaintenanceClaim.mayAssertAfterOpening",
+            "GermanLegalLean.InsO.EstateAndClaims.MaintenanceClaim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.maintenance_requires_heir_liability_after_opening"
+          ],
+          "caseIds": [
+            "inso-40-heir",
+            "inso-40-not-heir"
+          ],
+          "premises": [
+            "Die Haftung des Schuldners als Erbe des Verpflichteten ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "41",
+      "xmlDocumentId": "BJNR286600994BJNE004400000",
+      "sha256": "a57f5cc06191e146cd4788f5af80d6bd745c519b119b031eb8f15291e4431708",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.41.1.1.not-yet-due-deemed-due",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nicht fällige Forderungen gelten als fällig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.DueClaim.deemedDue",
+            "GermanLegalLean.InsO.EstateAndClaims.DueClaim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.not_yet_due_claims_deemed_due_and_discounted"
+          ],
+          "caseIds": [
+            "inso-41-1-not-yet-due",
+            "inso-41-2-discounted"
+          ],
+          "premises": [
+            "Die fehlende Fälligkeit der Forderung ist festgestellt."
+          ]
+        },
+        {
+          "id": "inso.41.2.1.non-interest-bearing-discounted",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind sie unverzinslich, so sind sie mit dem gesetzlichen Zinssatz abzuzinsen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.EstateAndClaims.DueClaim.discounted",
+            "GermanLegalLean.InsO.EstateAndClaims.DueClaim.deemedDue",
+            "GermanLegalLean.InsO.EstateAndClaims.DueClaim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.EstateAndClaims.Examples.not_yet_due_claims_deemed_due_and_discounted"
+          ],
+          "caseIds": [
+            "inso-41-2-discounted",
+            "inso-41-1-not-yet-due"
+          ],
+          "premises": [
+            "Die fehlende Fälligkeit und die fehlende Verzinslichkeit der Forderung sind festgestellt.",
+            "Eine Berechnung des abgezinsten Betrags wird nicht modelliert."
+          ]
+        }
+      ]
+    }
+  ]
+}

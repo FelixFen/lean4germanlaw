@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "id": "scope-coordination",
+  "normSet": "gewschg-gii-xml-20260904215504",
+  "leanModule": "GermanLegalLean.Statutes.GewSchG.ScopeCoordination",
+  "limits": [
+    "§ 1a hat im gepinnten Normstand keinen Normtext (zukünftig, Inkrafttreten 1.7.2027 laut Fußnote); § 1b Abs. 1–2 betreffen diese zukünftige Anordnung, während § 1b Abs. 3 früher wirksam ist — die zeitliche Anwendbarkeit wird nicht modelliert und das Bestehen einer Anordnung nach § 1a ist nur eine Evidence-Prämisse (order1aExists).",
+    "Landesrecht, Gerichtssitz und die Zuständigkeit der Koordinierungsstellen sowie ihre Bestimmung durch Rechtsverordnung sind Evidence-Eingaben; die einschlägigen Landesvorschriften selbst sind nicht modelliert.",
+    "Die im Verhältnis zu Eltern und sorgeberechtigten Personen maßgebenden Sorgerechts-, Vormundschafts- oder Pflegschaftsvorschriften (§ 3 Abs. 1) sind selbst nicht modelliert.",
+    "Die Fristen nach § 1a Abs. 4 Satz 1 und 2, auf deren Ablauf § 1b Abs. 2 hinweist, sind im gepinnten Text nicht enthalten und nicht modelliert; modelliert ist nur der Mindestvorlauf von drei Wochen als Nat-Feld noticeLeadWeeks.",
+    "Weitergehende Ansprüche (§ 3 Abs. 2) werden nur als durch dieses Gesetz unberührt festgestellt, nicht inhaltlich ausgestaltet; Koordination, Überwachung und Übertragung sind Evidence-Eingaben der Koordinierungsstelle."
+  ],
+  "sections": [
+    {
+      "paragraph": "3",
+      "xmlDocumentId": "BJNR351310001BJNE000301125",
+      "sha256": "6c0351df2b51f925bc78b67a2b4a83f7bdeb1139c8255d55b9fa8efe51488fda",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gewschg.3.1.minor-under-care-at-act",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Steht die verletzte oder bedrohte Person im Zeitpunkt einer Tat nach § 1 Abs. 1 oder Abs. 2 Satz 1 unter elterlicher Sorge, Vormundschaft oder unter Pflegschaft für Minderjährige,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.ScopeCoordination.Facts.careDisplacement",
+            "GermanLegalLean.GewSchG.ScopeCoordination.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.ScopeCoordination.Examples.care_displacement_requires_care_and_parent_relation"
+          ],
+          "caseIds": [
+            "scope-coordination-3-care-displacement",
+            "scope-coordination-3-care-refuted",
+            "scope-coordination-3-care-open"
+          ],
+          "premises": [
+            "Der Zeitpunkt der Tat und das Sorge-, Vormundschafts- oder Pflegschaftsverhältnis der verletzten oder bedrohten Person sind festgestellt."
+          ]
+        },
+        {
+          "id": "gewschg.3.1.care-rules-replace-1-and-2",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so treten im Verhältnis zu den Eltern und zu sorgeberechtigten Personen an die Stelle von §§ 1 und 2 die für das Sorgerechts-, Vormundschafts- oder Pflegschaftsverhältnis maßgebenden Vorschriften.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.ScopeCoordination.Facts.careDisplacement",
+            "GermanLegalLean.GewSchG.ScopeCoordination.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.ScopeCoordination.Examples.care_displacement_requires_care_and_parent_relation"
+          ],
+          "caseIds": [
+            "scope-coordination-3-care-displacement",
+            "scope-coordination-3-care-refuted",
+            "scope-coordination-3-care-open"
+          ],
+          "premises": [
+            "Das Verhältnis zu den Eltern oder zu sorgeberechtigten Personen ist festgestellt."
+          ]
+        },
+        {
+          "id": "gewschg.3.2.further-claims-unaffected",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Weitergehende Ansprüche der verletzten Person werden durch dieses Gesetz nicht berührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.ScopeCoordination.Facts.furtherClaimsUnaffected",
+            "GermanLegalLean.GewSchG.ScopeCoordination.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.ScopeCoordination.Examples.further_claims_unaffected_if_established"
+          ],
+          "caseIds": [
+            "scope-coordination-3-further-claims"
+          ],
+          "premises": [
+            "Das Bestehen weitergehender Ansprüche der verletzten Person ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1b",
+      "xmlDocumentId": "BJNR351310001BJNE000600360",
+      "sha256": "bc57aa6ab286648e144467055ce93f9bd7d89132b089a575a0d3e3ca855f782c",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gewschg.1b.1.coordination-office-executes-1a-order",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Fall einer Anordnung nach § 1a führen eine oder mehrere nach dem Recht des Landes, in dem das entscheidende Gericht seinen Sitz hat, zuständige Stellen (Koordinierungsstellen) die Anordnung nach § 1a durch.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.ScopeCoordination.Facts.officeExecutes",
+            "GermanLegalLean.GewSchG.ScopeCoordination.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.ScopeCoordination.Examples.office_executes_and_coordinates_1a_order"
+          ],
+          "caseIds": [
+            "scope-coordination-1b-office-coordination",
+            "scope-coordination-1b-transfer"
+          ],
+          "premises": [
+            "Das Bestehen einer Anordnung nach § 1a und die landesrechtlich zuständige Stelle im Land des Gerichtssitzes sind als Evidence-Prämissen festgestellt."
+          ]
+        },
+        {
+          "id": "gewschg.1b.1.coordination-and-monitoring",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Koordinierungsstelle koordiniert die Durchführung der Anordnung mit dem Gericht, den beteiligten Stellen und den Beteiligten und überwacht die Einhaltung der Anordnung durch den Täter.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.ScopeCoordination.Facts.coordinationMonitoring",
+            "GermanLegalLean.GewSchG.ScopeCoordination.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.ScopeCoordination.Examples.office_executes_and_coordinates_1a_order"
+          ],
+          "caseIds": [
+            "scope-coordination-1b-office-coordination"
+          ],
+          "premises": [
+            "Das Bestehen einer Anordnung nach § 1a sowie die Koordinierung und die Überwachung der Einhaltung sind festgestellt."
+          ]
+        },
+        {
+          "id": "gewschg.1b.1.tasks-may-be-transferred",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Aufgaben der Koordinierungsstelle können ganz oder teilweise auch auf andere Stellen übertragen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.ScopeCoordination.Facts.transferTasks",
+            "GermanLegalLean.GewSchG.ScopeCoordination.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.ScopeCoordination.Examples.tasks_may_be_transferred_with_1a_order"
+          ],
+          "caseIds": [
+            "scope-coordination-1b-transfer"
+          ],
+          "premises": [
+            "Das Bestehen einer Anordnung nach § 1a und die Übertragung der Aufgaben auf andere Stellen sind festgestellt."
+          ]
+        },
+        {
+          "id": "gewschg.1b.2.three-weeks-notice-before-expiry",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Koordinierungsstelle weist die geschützte Person mit einem Vorlauf von mindestens drei Wochen auf den bevorstehenden Ablauf der Fristen nach § 1a Absatz 4 Satz 1 und 2 hin.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.ScopeCoordination.minNoticeWeeks",
+            "GermanLegalLean.GewSchG.ScopeCoordination.Facts.noticeWithinRequirement",
+            "GermanLegalLean.GewSchG.ScopeCoordination.Facts.threeWeeksNotice",
+            "GermanLegalLean.GewSchG.ScopeCoordination.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.ScopeCoordination.Examples.three_weeks_minimum_notice_lead"
+          ],
+          "caseIds": [
+            "scope-coordination-1b-three-weeks",
+            "scope-coordination-1b-three-weeks-refuted"
+          ],
+          "premises": [
+            "Das Bestehen einer Anordnung nach § 1a und der Vorlauf des Hinweises in Wochen sind festgestellt."
+          ]
+        },
+        {
+          "id": "gewschg.1b.3.state-governments-regulation-authorization",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Landesregierungen werden ermächtigt, durch Rechtsverordnung die für die Wahrnehmung der Aufgaben nach Absatz 1 zuständigen Stellen zu bestimmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.ScopeCoordination.Facts.regulationAuthorization",
+            "GermanLegalLean.GewSchG.ScopeCoordination.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.ScopeCoordination.Examples.regulation_authorization_established"
+          ],
+          "caseIds": [
+            "scope-coordination-1b-regulation"
+          ],
+          "premises": [
+            "Die Bestimmung der zuständigen Stellen durch Rechtsverordnung der Landesregierung ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,610 @@
+{
+  "schemaVersion": 1,
+  "id": "formation-and-capital",
+  "normSet": "gmbh-gii-xml-20261202215516",
+  "leanModule": "GermanLegalLean.Statutes.GmbHG.FormationAndCapital",
+  "limits": [
+    "Das Paket modelliert Gründung, Vertragsform und Pflichtinhalt, Firma und Sitz, Stammkapital, Unternehmergesellschaft, Anmeldungszahlungen und den Zustand vor der Eintragung. Nicht als eigene Statements modelliert sind die Videokommunikation (§ 2 Abs. 3), zeitliche Beschränkung und weitere Pflichten (§ 3 Abs. 2), die gGmbH-Abkürzung (§ 4 Satz 2), volle Euro und Mehrfachanteile (§ 5 Abs. 2), unterschiedliche Nennbeträge (§ 5 Abs. 3 Satz 1), der Sachgründungsbericht (§ 5 Abs. 4 Satz 2), § 5a Abs. 4 und 5 sowie § 7 Abs. 1.",
+    "Unbestimmte Rechtsbegriffe gehen als Evidence-Prämissen in die Fälle ein und werden nicht aus dem Gesetzestext abgeleitet: gesetzliche Zulässigkeit des Zwecks (§ 1), notarielle Form, Unterzeichnung und Vollmacht (§ 2), die Pflichtinhalte des Vertrags (§ 3), Firma und Sitz (§§ 4, 4a), die Festsetzung der Sacheinlage (§ 5 Abs. 4) sowie die freie Verfügung der Geschäftsführer (§ 7 Abs. 3).",
+    "Beträge sind Nat-Eurobeträge; volle Euro (§ 5 Abs. 2 Satz 1) ergeben sich aus dieser Darstellung und werden als positive Nennbeträge geprüft. Bar- und Sacheinlagen werden getrennt geführt (cashNominals/cashPaid für Geldeinlagen, inKindNominalTotal für Sacheinlagenennbeträge).",
+    "Die UG-Rücklage (§ 5a Abs. 3) wird nur als jährliche Zuführung abgebildet (viermal die Rücklage erreicht oder übersteigt den um den Verlustvortrag geminderten Überschuss); die Verwendungszwecke der Rücklage bleiben außerhalb."
+  ],
+  "sections": [
+    {
+      "paragraph": "1",
+      "xmlDocumentId": "BJNR004770892BJNE000301140",
+      "sha256": "8f4243fcec115a081018640826fb8d9172a08d87203731ff38f7117eed7eb581",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "gmbh.1.1.allowed-purpose-and-founder",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gesellschaften mit beschränkter Haftung können nach Maßgabe der Bestimmungen dieses Gesetzes zu jedem gesetzlich zulässigen Zweck durch eine oder mehrere Personen errichtet werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.lawfulFounders"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.standardFormationMeetsCoreRequirements"
+          ],
+          "caseIds": [
+            "gmbh-form-standard-exactly-25000",
+            "gmbh-form-ug-fully-paid"
+          ],
+          "premises": [
+            "Die Gründerzahl ist festgestellt.",
+            "Die gesetzliche Zulässigkeit des Zwecks ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2",
+      "xmlDocumentId": "BJNR004770892BJNE000404360",
+      "sha256": "d789f66be8cd4bbf15a0e0f1b5cbb8e5b7c7865730c7a4689a1dd1afb3e4dc1d",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.2.1.1.notarial-form",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Gesellschaftsvertrag bedarf notarieller Form.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.contractForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.standardFormationMeetsCoreRequirements",
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.preRegistrationStateAndLiability"
+          ],
+          "caseIds": [
+            "gmbh-form-standard-exactly-25000",
+            "gmbh-form-form-unknown-open"
+          ],
+          "premises": [
+            "Die notarielle Beurkundung ist festgestellt oder offen."
+          ]
+        },
+        {
+          "id": "gmbh.2.1.2.all-shareholders-sign",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Er ist von sämtlichen Gesellschaftern zu unterzeichnen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.contractForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.standardFormationMeetsCoreRequirements"
+          ],
+          "caseIds": [
+            "gmbh-form-standard-exactly-25000",
+            "gmbh-form-simplified-eligible"
+          ],
+          "premises": [
+            "Die Unterzeichnung durch sämtliche Gesellschafter ist festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.2.1a.1.simplified-shareholder-and-director-limits",
+          "absatz": "1a",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Gesellschaft kann in einem vereinfachten Verfahren gegründet werden, wenn sie höchstens drei Gesellschafter und einen Geschäftsführer hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.simplifiedFormation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.simplifiedProcedureLimits"
+          ],
+          "caseIds": [
+            "gmbh-form-simplified-eligible",
+            "gmbh-form-simplified-four-shareholders"
+          ],
+          "premises": [
+            "Gesellschafter- und Geschäftsführerzahl sind festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.2.1a.2.musterprotokoll-to-be-used",
+          "absatz": "1a",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Für die Gründung im vereinfachten Verfahren ist das in Anlage 1 bestimmte Musterprotokoll zu verwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.simplifiedFormation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.simplifiedProcedureLimits"
+          ],
+          "caseIds": [
+            "gmbh-form-simplified-eligible"
+          ],
+          "premises": [
+            "Die Verwendung des Musterprotokolls ist festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.2.1a.3.no-deviating-provisions",
+          "absatz": "1a",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Darüber hinaus dürfen keine vom Gesetz abweichenden Bestimmungen getroffen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.simplifiedFormation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.simplifiedProcedureLimits"
+          ],
+          "caseIds": [
+            "gmbh-form-simplified-eligible"
+          ],
+          "premises": [
+            "Das Fehlen abweichender Bestimmungen ist festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.2.2.1.proxy-requires-notarial-power",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Unterzeichnung durch Bevollmächtigte ist nur auf Grund einer notariell errichteten oder beglaubigten Vollmacht zulässig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.contractForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.standardFormationMeetsCoreRequirements"
+          ],
+          "caseIds": [
+            "gmbh-form-standard-exactly-25000",
+            "gmbh-form-in-kind-formation"
+          ],
+          "premises": [
+            "Ob ein Bevollmächtigter unterzeichnet, ist festgestellt; anderenfalls ist die notarielle Vollmacht festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "3",
+      "xmlDocumentId": "BJNR004770892BJNE000501140",
+      "sha256": "19b4c2faacce2e92798a788a07d38c608964f2291463abd79cb70b4ec902186d",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.3.1.1.no1.firm-and-seat-in-contract",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Firma und den Sitz der Gesellschaft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.mandatoryContent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.standardFormationMeetsCoreRequirements"
+          ],
+          "caseIds": [
+            "gmbh-form-standard-exactly-25000",
+            "gmbh-form-in-kind-formation"
+          ],
+          "premises": [
+            "Firma und Sitz stehen im Gesellschaftsvertrag."
+          ]
+        },
+        {
+          "id": "gmbh.3.1.1.no2.enterprise-purpose-in-contract",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "den Gegenstand des Unternehmens",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.mandatoryContent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.standardFormationMeetsCoreRequirements",
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.preRegistrationStateAndLiability"
+          ],
+          "caseIds": [
+            "gmbh-form-standard-exactly-25000",
+            "gmbh-form-form-unknown-open"
+          ],
+          "premises": [
+            "Der Gegenstand des Unternehmens steht im Gesellschaftsvertrag oder ist offen."
+          ]
+        },
+        {
+          "id": "gmbh.3.1.1.no3.capital-amount-in-contract",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "den Betrag des Stammkapitals",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.mandatoryContent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.standardFormationMeetsCoreRequirements"
+          ],
+          "caseIds": [
+            "gmbh-form-standard-exactly-25000"
+          ],
+          "premises": [
+            "Der Betrag des Stammkapitals steht im Gesellschaftsvertrag."
+          ]
+        },
+        {
+          "id": "gmbh.3.1.1.no4.shares-and-nominals-in-contract",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "die Zahl und die Nennbeträge der Geschäftsanteile, die jeder Gesellschafter gegen Einlage auf das Stammkapital (Stammeinlage) übernimmt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.mandatoryContent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.standardFormationMeetsCoreRequirements"
+          ],
+          "caseIds": [
+            "gmbh-form-standard-exactly-25000"
+          ],
+          "premises": [
+            "Zahl und Nennbeträge der Geschäftsanteile stehen im Gesellschaftsvertrag."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "4",
+      "xmlDocumentId": "BJNR004770892BJNE000603308",
+      "sha256": "97523739e3e672563281ed9e0bf18396ffb966c49ad2b94c6e44cb756e8dba79",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.4.1.gmbh-firm-designation-required",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Firma der Gesellschaft muß, auch wenn sie nach § 22 des Handelsgesetzbuchs oder nach anderen gesetzlichen Vorschriften fortgeführt wird, die Bezeichnung \"Gesellschaft mit beschränkter Haftung\" oder eine allgemein verständliche Abkürzung dieser Bezeichnung enthalten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.firmAndSeat"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.standardFormationMeetsCoreRequirements"
+          ],
+          "caseIds": [
+            "gmbh-form-standard-exactly-25000",
+            "gmbh-form-simplified-eligible"
+          ],
+          "premises": [
+            "Die Firma enthält die Bezeichnung oder eine allgemein verständliche Abkürzung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "4a",
+      "xmlDocumentId": "BJNR004770892BJNE014601140",
+      "sha256": "379749d0c525bb8c99a5b67853e4557a154294b719e3370dbca21413e3910212",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "gmbh.4a.1.inland-seat-determined-by-contract",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sitz der Gesellschaft ist der Ort im Inland, den der Gesellschaftsvertrag bestimmt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.firmAndSeat"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.standardFormationMeetsCoreRequirements"
+          ],
+          "caseIds": [
+            "gmbh-form-standard-exactly-25000"
+          ],
+          "premises": [
+            "Der Gesellschaftsvertrag bestimmt einen Ort im Inland als Sitz."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "5",
+      "xmlDocumentId": "BJNR004770892BJNE000702140",
+      "sha256": "675c937f551ab1d69b65ca624e4d0b87f4bd8659cdcc4df41b5289cbd4f4d087",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.5.1.1.minimum-capital-25000",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Stammkapital der Gesellschaft muß mindestens fünfundzwanzigtausend Euro betragen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.capitalStructure"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.standardFormationMeetsCoreRequirements",
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.belowMinimumRequiresUgDesignation"
+          ],
+          "caseIds": [
+            "gmbh-form-standard-exactly-25000",
+            "gmbh-form-below-minimum-no-ug"
+          ],
+          "premises": [
+            "Der Stammkapitalbetrag ist eine festgestellte Nat-Zahl in Euro."
+          ]
+        },
+        {
+          "id": "gmbh.5.3.2.sum-of-nominals-equals-capital",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Summe der Nennbeträge aller Geschäftsanteile muss mit dem Stammkapital übereinstimmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.capitalStructure"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.standardFormationMeetsCoreRequirements"
+          ],
+          "caseIds": [
+            "gmbh-form-standard-exactly-25000"
+          ],
+          "premises": [
+            "Die Liste der Nennbeträge ist vollständig erfasst."
+          ]
+        },
+        {
+          "id": "gmbh.5.4.1.in-kind-object-and-nominal-fixed",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sollen Sacheinlagen geleistet werden, so müssen der Gegenstand der Sacheinlage und der Nennbetrag des Geschäftsanteils, auf den sich die Sacheinlage bezieht, im Gesellschaftsvertrag festgesetzt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.inKindFixed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.standardFormationMeetsCoreRequirements",
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.registrationPaymentThresholds"
+          ],
+          "caseIds": [
+            "gmbh-form-in-kind-formation",
+            "gmbh-form-standard-exactly-25000"
+          ],
+          "premises": [
+            "Ob Sacheinlagen vereinbart sind, ist festgestellt; gegebenenfalls sind Gegenstand und Nennbetrag im Vertrag festgesetzt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "5a",
+      "xmlDocumentId": "BJNR004770892BJNE014900140",
+      "sha256": "28e917f3011b59769d55eb59d5b4ecd63c4bd6351bed1b98a50c97f40cbcaccb",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.5a.1.1.ug-firm-designation-below-minimum",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Gesellschaft, die mit einem Stammkapital gegründet wird, das den Betrag des Mindeststammkapitals nach § 5 Abs. 1 unterschreitet, muss in der Firma abweichend von § 4 die Bezeichnung \"Unternehmergesellschaft (haftungsbeschränkt)\" oder \"UG (haftungsbeschränkt)\" führen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.ugFormation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.belowMinimumRequiresUgDesignation"
+          ],
+          "caseIds": [
+            "gmbh-form-ug-fully-paid",
+            "gmbh-form-below-minimum-no-ug"
+          ],
+          "premises": [
+            "Das Stammkapital unterschreitet 25000 Euro und die UG-Firma ist festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.5a.2.1.ug-registration-only-when-fully-paid",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Abweichend von § 7 Abs. 2 darf die Anmeldung erst erfolgen, wenn das Stammkapital in voller Höhe eingezahlt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.ugFormation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.belowMinimumRequiresUgDesignation"
+          ],
+          "caseIds": [
+            "gmbh-form-ug-fully-paid"
+          ],
+          "premises": [
+            "Die eingezahlten Geldeinlagen ergeben in der Summe das Stammkapital."
+          ]
+        },
+        {
+          "id": "gmbh.5a.2.2.ug-in-kind-contributions-excluded",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sacheinlagen sind ausgeschlossen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.ugFormation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.belowMinimumRequiresUgDesignation"
+          ],
+          "caseIds": [
+            "gmbh-form-ug-fully-paid"
+          ],
+          "premises": [
+            "Keine Sacheinlagen sind vereinbart."
+          ]
+        },
+        {
+          "id": "gmbh.5a.3.1.ug-statutory-reserve-one-quarter",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In der Bilanz des nach den §§ 242, 264 des Handelsgesetzbuchs aufzustellenden Jahresabschlusses ist eine gesetzliche Rücklage zu bilden, in die ein Viertel des um einen Verlustvortrag aus dem Vorjahr geminderten Jahresüberschusses einzustellen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.ugFormation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.belowMinimumRequiresUgDesignation"
+          ],
+          "caseIds": [
+            "gmbh-form-ug-fully-paid"
+          ],
+          "premises": [
+            "Überschuss nach Verlustvortrag und eingestellte Rücklage sind festgestellt; viermal die Rücklage erreicht den Überschuss."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "7",
+      "xmlDocumentId": "BJNR004770892BJNE009302140",
+      "sha256": "11814168981719405b2f6e2ba2c0ce50a002fc0a12a36827873d6dd8b8ba93df",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.7.2.1.one-quarter-of-each-cash-share",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Anmeldung darf erst erfolgen, wenn auf jeden Geschäftsanteil, soweit nicht Sacheinlagen vereinbart sind, ein Viertel des Nennbetrags eingezahlt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.registrationPayments"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.standardFormationMeetsCoreRequirements",
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.registrationPaymentThresholds"
+          ],
+          "caseIds": [
+            "gmbh-form-standard-exactly-25000",
+            "gmbh-form-in-kind-formation"
+          ],
+          "premises": [
+            "Nennbeträge der Bargeschäftsanteile und darauf gezahlte Beträge sind paarweise festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.7.2.2.half-of-minimum-capital-reached",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Insgesamt muß auf das Stammkapital mindestens soviel eingezahlt sein, daß der Gesamtbetrag der eingezahlten Geldeinlagen zuzüglich des Gesamtnennbetrags der Geschäftsanteile, für die Sacheinlagen zu leisten sind, die Hälfte des Mindeststammkapitals gemäß § 5 Abs. 1 erreicht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.registrationPayments"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.registrationPaymentThresholds"
+          ],
+          "caseIds": [
+            "gmbh-form-standard-exactly-25000",
+            "gmbh-form-in-kind-formation"
+          ],
+          "premises": [
+            "Gesamtbetrag der Geldeinlagen und Gesamtnennbetrag der Sacheinlagenanteile sind festgestellt und erreichen 12500 Euro."
+          ]
+        },
+        {
+          "id": "gmbh.7.3.1.in-kind-effected-before-registration-free-disposal",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Sacheinlagen sind vor der Anmeldung der Gesellschaft zur Eintragung in das Handelsregister so an die Gesellschaft zu bewirken, daß sie endgültig zur freien Verfügung der Geschäftsführer stehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.inKindEffected"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.registrationPaymentThresholds",
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.standardFormationMeetsCoreRequirements"
+          ],
+          "caseIds": [
+            "gmbh-form-in-kind-formation",
+            "gmbh-form-standard-exactly-25000"
+          ],
+          "premises": [
+            "Die endgültige freie Verfügung der Geschäftsführer über die Sacheinlagen ist festgestellt oder es sind keine Sacheinlagen geschuldet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "11",
+      "xmlDocumentId": "BJNR004770892BJNE001301140",
+      "sha256": "03be6658d615d156ce57f726ed474bedb11f04360c50d8bffa2bd5aefb87f951",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "gmbh.11.1.1.company-does-not-exist-before-registration",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Vor der Eintragung in das Handelsregister des Sitzes der Gesellschaft besteht die Gesellschaft mit beschränkter Haftung als solche nicht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.beforeRegistrationExistence"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.standardFormationMeetsCoreRequirements",
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.preRegistrationStateAndLiability"
+          ],
+          "caseIds": [
+            "gmbh-form-standard-exactly-25000",
+            "gmbh-form-pre-registration-acting"
+          ],
+          "premises": [
+            "Die Gesellschaft ist noch nicht eingetragen."
+          ]
+        },
+        {
+          "id": "gmbh.11.2.1.personally-jointly-liable-before-registration",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist vor der Eintragung im Namen der Gesellschaft gehandelt worden, so haften die Handelnden persönlich und solidarisch.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Facts.preRegistrationLiability"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.preRegistrationStateAndLiability",
+            "GermanLegalLean.GmbHG.FormationAndCapital.Examples.standardFormationMeetsCoreRequirements"
+          ],
+          "caseIds": [
+            "gmbh-form-pre-registration-acting"
+          ],
+          "premises": [
+            "Vor der Eintragung wurde im Namen der Gesellschaft gehandelt."
+          ]
+        }
+      ]
+    }
+  ]
+}
