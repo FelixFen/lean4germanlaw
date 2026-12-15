@@ -114,6 +114,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 77a, 77c, 77e, 294, 295** Strafantrag des Dienstvorgesetzten, wechselseitig begangene Taten, Ermächtigung und Strafverlangen, Strafantrag bei Wilderei, Einziehung bei Jagd- und Fischwilderei
 - **§§ 66c, 68–68g, 69b, 70–70b** Ausgestaltung der Sicherungsverwahrung, Führungsaufsicht (Weisungen, Dauer, Beendigung, Ruhen), Wirkung der ausländischen Fahrerlaubnisentziehung, Berufsverbot (Aussetzung, Widerruf, Erledigung)
 - **§§ 71, 72, 73d, 73e, 75, 76–76b** selbständige Anordnung und Verbindung von Maßregeln, Bestimmung des Wertes des Erlangten, Ausschluss der Einziehung, Wirkung der Einziehung, nachträgliche Anordnung des Wertersatzes, selbständige Einziehung, Verjährung
+- **§§ 174–174c, 176–176e** sexueller Missbrauch von Schutzbefohlenen, Gefangenen, behördlich Verwahrten, Kranken und unter Ausnutzung einer Amtsstellung, sexueller Missbrauch von Kindern (Grundtatbestand, ohne Körperkontakt, Vorbereitung, schwere Fälle, Todesfolge, Verbreitung von Anleitungen)
 - **§ 323c** Unterlassene Hilfeleistung mit eigener Gefahr und anderen wichtigen Pflichten als Grenzen, Behinderung von Helfern
 - **§§ 77, 77b, 77d** Strafantrag: Antragsfrist von drei Monaten mit Verschiebung über Wochenende und Feiertage, gesonderte Fristen, Rücknahme
 - **§§ 79–79b** Vollstreckungsverjährung: Fristen nach Strafart und -höhe, lebenslang unverjährbar, zugleich verhängte Strafen, Ruhen und Verlängerung um die Hälfte

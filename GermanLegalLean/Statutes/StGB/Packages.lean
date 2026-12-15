@@ -76,6 +76,7 @@ import GermanLegalLean.Statutes.StGB.Robbery
 import GermanLegalLean.Statutes.StGB.Sabotage
 import GermanLegalLean.Statutes.StGB.SelfDefenceAndNecessity
 import GermanLegalLean.Statutes.StGB.SentencingThresholds
+import GermanLegalLean.Statutes.StGB.SexualOffencesTwo
 import GermanLegalLean.Statutes.StGB.StateAuthority
 import GermanLegalLean.Statutes.StGB.StateProtection
 import GermanLegalLean.Statutes.StGB.StateProtectionFour
@@ -135,6 +136,7 @@ def packages : List BGB.Package := [TimeAndPlace.package, IntentMistakeAndCulpab
   ConsequencesTwo.package,
   ComplaintAndSelfInterest.package,
   ConsequencesThree.package,
-  ConsequencesFour.package]
+  ConsequencesFour.package,
+  SexualOffencesTwo.package]
 
 end GermanLegalLean.StGB
