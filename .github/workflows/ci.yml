@@ -68,7 +68,9 @@ jobs:
           python3 --version
 
       - name: Verify (incremental)
-        run: bash scripts/verify.sh
+        run: |
+          bash scripts/verify.sh
+          bash scripts/verify_additional_statutes.sh
 
       - name: Upload verification reports
         if: always()
@@ -117,7 +119,9 @@ jobs:
           python3 --version
 
       - name: Verify (clean)
-        run: bash scripts/verify.sh --clean
+        run: |
+          bash scripts/verify.sh --clean
+          bash scripts/verify_additional_statutes.sh
 
       - name: Upload verification reports
         if: always()

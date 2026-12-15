@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "id": "definitions",
+  "normSet": "agg-gii-xml-20260506175555",
+  "leanModule": "GermanLegalLean.Statutes.AGG.Definitions",
+  "limits": [
+    "Die in § 1 genannten Gründe werden nicht einzeln aufgezählt; ob ein Grund in § 1 genannt ist, ist eine festgestellte Prämisse (Evidence). Ebenso sind weniger günstige Behandlung, vergleichbare Situation, Würdeverletzung, Umfeld, bezweckt-oder-bewirkt-Wirkung und die Eignung beziehungsweise Angemessenheit von Maßnahmen einzelfällig festzustellende Evidence-Werte, keine ableitbaren Rechtsfragen.",
+    "Die Rechtfertigung einer mittelbaren Benachteiligung (§ 3 Abs. 2 Satz 1) wird aus den drei festgestellten Elementen rechtmäßiges Ziel, sachliche Rechtfertigung und angemessene/erforderliche Mittel zu einem Evidence-Wert justificationEstablished zusammengefasst: nur drei bejahte Elemente ergeben ein bejahtes Ergebnis, ein verneintes Element ein verneintes, sonst bleibt der Stand offen. Welche Elemente der Rechtfertigung im Einzelnen tragen oder fehlen, ist nicht gesondert ausgewiesen.",
+    "Das Feld nach § 2 Abs. 1 Nr. 1 bis 4 ist nur eine Nat-Zahl mit der Prüfung 1 ≤ Feld ≤ 4; der Anwendungsbereich des § 2 selbst wird nicht modelliert. Für die sexuelle Belästigung (§ 3 Abs. 4) wird das gekennzeichnete Umfeld nicht als eigenes Tatbestandsmerkmal verlangt, weil der Wortlaut es mit insbesondere einführt; verlangt werden Feld, unerwünschtes sexuell bestimmtes Verhalten, bezweckt-oder-bewirkt-Wirkung und Würdeverletzung.",
+    "§ 4 wird nur als Deckungsregel modelliert: Bei mindestens zwei Gründen ist eine Rechtfertigung nur möglich, wenn sie sich auf alle Gründe erstreckt. Die Rechtfertigungsgründe der §§ 8 bis 10 und 20 selbst und die Frage, ob sie im Einzelnen eingreifen, sind nicht Teil dieses Pakets; die Zahl der Gründe ist eine Nat-Eingabe, die Gründe werden nicht einzeln benannt.",
+    "§ 5 wird nur als Zulässigkeitsroute modelliert (geeignete und angemessene Maßnahme mit dem Ziel, bestehende Nachteile zu verhindern oder auszugleichen). Ob ein Nachteil besteht und ob die Maßnahme geeignet und angemessen ist, sind festgestellte Prämissen."
+  ],
+  "sections": [
+    {
+      "paragraph": "3",
+      "xmlDocumentId": "BJNR189710006BJNE000300000",
+      "sha256": "0f9a7d974b7bd80b03ce3395d67383c11c627186ec400ca119ef81c1dfb84cdc",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "agg.3.1.1.direct-disadvantage-definition",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine unmittelbare Benachteiligung liegt vor, wenn eine Person wegen eines in § 1 genannten Grundes eine weniger günstige Behandlung erfährt, als eine andere Person in einer vergleichbaren Situation erfährt, erfahren hat oder erfahren würde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.Definitions.DirectTreatment.directDisadvantage",
+            "GermanLegalLean.AGG.Definitions.DirectTreatment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.Definitions.Examples.direct_disadvantage_requires_ground_less_favourable_and_comparable"
+          ],
+          "caseIds": [
+            "agg-definitions-direct"
+          ],
+          "premises": [
+            "Der §-1-Grund, die weniger günstige Behandlung und die vergleichbare Situation sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.3.1.2.pregnancy-maternity-direct-disadvantage",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Eine unmittelbare Benachteiligung wegen des Geschlechts liegt in Bezug auf § 2 Abs. 1 Nr. 1 bis 4 auch im Falle einer ungünstigeren Behandlung einer Frau wegen Schwangerschaft oder Mutterschaft vor.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.Definitions.DirectTreatment.pregnancyDisadvantage",
+            "GermanLegalLean.AGG.Definitions.DirectTreatment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.Definitions.Examples.pregnancy_is_direct_disadvantage_in_field_1_to_4"
+          ],
+          "caseIds": [
+            "agg-definitions-pregnancy"
+          ],
+          "premises": [
+            "Geschlechtsbezug, Feld 1 bis 4 und die ungünstigere Behandlung wegen Schwangerschaft oder Mutterschaft sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.3.2.1.indirect-disadvantage-definition",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine mittelbare Benachteiligung liegt vor, wenn dem Anschein nach neutrale Vorschriften, Kriterien oder Verfahren Personen wegen eines in § 1 genannten Grundes gegenüber anderen Personen in besonderer Weise benachteiligen können",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.Definitions.IndirectRule.indirectDisadvantage",
+            "GermanLegalLean.AGG.Definitions.IndirectRule.justificationEstablished",
+            "GermanLegalLean.AGG.Definitions.IndirectRule.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.Definitions.Examples.indirect_disadvantage_unless_justified"
+          ],
+          "caseIds": [
+            "agg-definitions-indirect",
+            "agg-definitions-indirect-justified"
+          ],
+          "premises": [
+            "Die besondere Benachteiligungseignung der dem Anschein nach neutralen Vorschrift, des Kriteriums oder Verfahrens ist festgestellt."
+          ]
+        },
+        {
+          "id": "agg.3.2.1.indirect-justification-exception",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "es sei denn, die betreffenden Vorschriften, Kriterien oder Verfahren sind durch ein rechtmäßiges Ziel sachlich gerechtfertigt und die Mittel sind zur Erreichung dieses Ziels angemessen und erforderlich",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.Definitions.IndirectRule.justificationGuard",
+            "GermanLegalLean.AGG.Definitions.IndirectRule.justificationEstablished",
+            "GermanLegalLean.AGG.Definitions.IndirectRule.noIndirectDisadvantage",
+            "GermanLegalLean.AGG.Definitions.IndirectRule.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.Definitions.Examples.indirect_disadvantage_unless_justified"
+          ],
+          "caseIds": [
+            "agg-definitions-indirect-justified",
+            "agg-definitions-indirect"
+          ],
+          "premises": [
+            "Rechtmäßiges Ziel, sachliche Rechtfertigung sowie angemessene und erforderliche Mittel sind festgestellt oder verneint."
+          ]
+        },
+        {
+          "id": "agg.3.3.1.harassment-definition",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Belästigung ist eine Benachteiligung, wenn unerwünschte Verhaltensweisen, die mit einem in § 1 genannten Grund in Zusammenhang stehen, bezwecken oder bewirken, dass die Würde der betreffenden Person verletzt und ein von Einschüchterungen, Anfeindungen, Erniedrigungen, Entwürdigungen oder Beleidigungen gekennzeichnetes Umfeld geschaffen wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.Definitions.Harassment.isDisadvantage",
+            "GermanLegalLean.AGG.Definitions.Harassment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.Definitions.Examples.harassment_is_disadvantage_if_dignity_and_environment_affected"
+          ],
+          "caseIds": [
+            "agg-definitions-harassment"
+          ],
+          "premises": [
+            "Unerwünschtheit, Grundbezug, Bezwecken-oder-Bewirken, Würdeverletzung und gekennzeichnetes Umfeld sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.3.4.1.sexual-harassment-definition",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine sexuelle Belästigung ist eine Benachteiligung in Bezug auf § 2 Abs. 1 Nr. 1 bis 4",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.Definitions.SexualHarassment.isDisadvantage",
+            "GermanLegalLean.AGG.Definitions.SexualHarassment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.Definitions.Examples.sexual_harassment_only_in_field_1_to_4"
+          ],
+          "caseIds": [
+            "agg-definitions-sexual",
+            "agg-definitions-sexual-field-5"
+          ],
+          "premises": [
+            "Feld 1 bis 4, unerwünschtes sexuell bestimmtes Verhalten, Bezwecken-oder-Bewirken und Würdeverletzung sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.3.5.1.instruction-counts-as-disadvantage",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Anweisung zur Benachteiligung einer Person aus einem in § 1 genannten Grund gilt als Benachteiligung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.Definitions.Instruction.countsAsDisadvantage",
+            "GermanLegalLean.AGG.Definitions.Instruction.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.Definitions.Examples.instruction_counts_as_disadvantage"
+          ],
+          "caseIds": [
+            "agg-definitions-instruction",
+            "agg-definitions-instruction-employee-nr1-to-4"
+          ],
+          "premises": [
+            "Die Anweisung zur Benachteiligung aus einem §-1-Grund ist erteilt."
+          ]
+        },
+        {
+          "id": "agg.3.5.2.instruction-in-nr1-to-4-context",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Eine solche Anweisung liegt in Bezug auf § 2 Abs. 1 Nr. 1 bis 4 insbesondere vor",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.Definitions.Instruction.inFieldInstruction",
+            "GermanLegalLean.AGG.Definitions.Instruction.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.Definitions.Examples.instruction_counts_as_disadvantage"
+          ],
+          "caseIds": [
+            "agg-definitions-instruction-employee-nr1-to-4"
+          ],
+          "premises": [
+            "Feld 1 bis 4 und das Bestimmen zu einem Verhalten, das einen Beschäftigten wegen eines §-1-Grunds benachteiligt oder benachteiligen kann, sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "4",
+      "xmlDocumentId": "BJNR189710006BJNE000400000",
+      "sha256": "698fa9e380ecb2500f4b320e1ea4522d3e71959f675df7f5e0aca7489968b75e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "agg.4.1.justification-must-cover-all-grounds",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Erfolgt eine unterschiedliche Behandlung wegen mehrerer der in § 1 genannten Gründe, so kann diese unterschiedliche Behandlung nach den §§ 8 bis 10 und 20 nur gerechtfertigt werden, wenn sich die Rechtfertigung auf alle diese Gründe erstreckt, derentwegen die unterschiedliche Behandlung erfolgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.Definitions.MultipleGrounds.justificationPossible",
+            "GermanLegalLean.AGG.Definitions.MultipleGrounds.notJustifiedOnThatRoute",
+            "GermanLegalLean.AGG.Definitions.MultipleGrounds.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.Definitions.Examples.justification_for_multiple_grounds_must_cover_all"
+          ],
+          "caseIds": [
+            "agg-definitions-multiple-grounds-covers-all",
+            "agg-definitions-multiple-grounds-not-covers-all"
+          ],
+          "premises": [
+            "Die Zahl der Gründe ist festgestellt; ob sich die Rechtfertigung auf alle Gründe erstreckt, ist festgestellt oder verneint."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "5",
+      "xmlDocumentId": "BJNR189710006BJNE000500000",
+      "sha256": "b7ae8670913a3c0a3168d764b0cb1276e449cf9576135a5cbaa5895fc6ab1566",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "agg.5.1.positive-measures-permissible",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ist eine unterschiedliche Behandlung auch zulässig, wenn durch geeignete und angemessene Maßnahmen bestehende Nachteile wegen eines in § 1 genannten Grundes verhindert oder ausgeglichen werden sollen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.Definitions.PositiveMeasures.permissible",
+            "GermanLegalLean.AGG.Definitions.PositiveMeasures.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.Definitions.Examples.positive_measures_make_different_treatment_permissible"
+          ],
+          "caseIds": [
+            "agg-definitions-positive-measures"
+          ],
+          "premises": [
+            "Geeignetheit und Angemessenheit der Maßnahme sowie das Ziel, bestehende Nachteile wegen eines §-1-Grunds zu verhindern oder auszugleichen, sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

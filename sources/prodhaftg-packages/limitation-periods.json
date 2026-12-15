@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "id": "limitation-periods",
+  "normSet": "prodhaftg-gii-xml-20261027220026",
+  "leanModule": "GermanLegalLean.Statutes.ProdHaftG.LimitationPeriods",
+  "limits": [
+    "Die Fristen werden als Jahres-Ticks gerechnet (prüfbar: Anspruchs-Tick ≤ Kenntnis-/Inverkehrbringens-Tick + 3 bzw. + 10). Die kalendermäßige Fristberechnung nach §§ 187, 188 BGB und der Jahresend-Stichtag des § 12 Abs. 1 werden nicht nachgebildet.",
+    "Kenntnis oder Kennenmüssen von Schaden, Fehler und Ersatzpflichtigem (§ 12 Abs. 1), schwebende Verhandlungen und deren Verweigerung (§ 12 Abs. 2) sowie die Ausnahmen des § 13 sind festgestellte Evidence-Prämissen.",
+    "Nach Verweigerung der Verhandlungsfortsetzung wird die wiederaufgenommene Frist nicht nachgerechnet; die Hemmung ist ein eigenständiger, nicht zeitlich nachgerechneter Zustand. Die übrigen BGB-Verjährungsregeln (§ 12 Abs. 3) werden nur als Prämisse einbezogen."
+  ],
+  "sections": [
+    {
+      "paragraph": "12",
+      "xmlDocumentId": "BJNR021980989BJNE001200328",
+      "sha256": "6cb02579ac90b5f15ff6840e6cdabc481bcd528b371df27bb4dcb22301ad74ab",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "prodhaftg.12.1.three-years-from-knowledge",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Anspruch nach § 1 verjährt in drei Jahren von dem Zeitpunkt an, in dem der Ersatzberechtigte von dem Schaden, dem Fehler und von der Person des Ersatzpflichtigen Kenntnis erlangt hat oder hätte erlangen müssen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LimitationPeriods.withinLimitationRule",
+            "GermanLegalLean.ProdHaftG.LimitationPeriods.barredRule",
+            "GermanLegalLean.ProdHaftG.LimitationPeriods.withinThreeYears",
+            "GermanLegalLean.ProdHaftG.LimitationPeriods.afterThreeYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LimitationPeriods.Examples.three_year_limitation"
+          ],
+          "caseIds": [
+            "prodhaftg-12-within-three-years",
+            "prodhaftg-12-boundary-three-years",
+            "prodhaftg-12-after-three-years"
+          ],
+          "premises": [
+            "Kenntnis oder Kennenmüssen von Schaden, Fehler und Ersatzpflichtigem und die Jahres-Ticks sind festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.12.2.negotiations-suspend",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Schweben zwischen dem Ersatzpflichtigen und dem Ersatzberechtigten Verhandlungen über den zu leistenden Schadensersatz, so ist die Verjährung gehemmt, bis die Fortsetzung der Verhandlungen verweigert wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LimitationPeriods.suspensionRule",
+            "GermanLegalLean.ProdHaftG.LimitationPeriods.barredRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LimitationPeriods.Examples.negotiations_suspend"
+          ],
+          "caseIds": [
+            "prodhaftg-12-negotiations-pending",
+            "prodhaftg-12-negotiations-refused",
+            "prodhaftg-12-after-three-years"
+          ],
+          "premises": [
+            "Schwebende Verhandlungen und fehlende oder erfolgte Verweigerung der Fortsetzung sind festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.12.3.other-bgb-limitation-rules",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im übrigen sind die Vorschriften des Bürgerlichen Gesetzbuchs über die Verjährung anzuwenden.",
+          "status": "premise",
+          "leanRules": [],
+          "leanTheorems": [],
+          "caseIds": [],
+          "premises": [
+            "Die übrigen BGB-Verjährungsvorschriften werden als Prämisse einbezogen und nicht eigenständig modelliert."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "13",
+      "xmlDocumentId": "BJNR021980989BJNE001300328",
+      "sha256": "5e9e765a7347d75667fa3bed432584b41e7600e4c0e2f4eef5925a49a5b1bf9c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "prodhaftg.13.1.extinguished-after-ten-years",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Anspruch nach § 1 erlischt zehn Jahre nach dem Zeitpunkt, in dem der Hersteller das Produkt, das den Schaden verursacht hat, in den Verkehr gebracht hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LimitationPeriods.withinExpiryRule",
+            "GermanLegalLean.ProdHaftG.LimitationPeriods.extinguishedRule",
+            "GermanLegalLean.ProdHaftG.LimitationPeriods.withinTenYears",
+            "GermanLegalLean.ProdHaftG.LimitationPeriods.afterTenYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LimitationPeriods.Examples.ten_year_extinction_and_exceptions"
+          ],
+          "caseIds": [
+            "prodhaftg-13-within-ten-years",
+            "prodhaftg-13-after-ten-years"
+          ],
+          "premises": [
+            "Der Zeitpunkt des Inverkehrbringens und der Geltendmachung als Jahres-Ticks sind festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.13.1.litigation-or-dunning-pending",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht, wenn über den Anspruch ein Rechtsstreit oder ein Mahnverfahren anhängig ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LimitationPeriods.litigationExceptionRule",
+            "GermanLegalLean.ProdHaftG.LimitationPeriods.extinguishedRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LimitationPeriods.Examples.ten_year_extinction_and_exceptions"
+          ],
+          "caseIds": [
+            "prodhaftg-13-litigation-pending",
+            "prodhaftg-13-after-ten-years"
+          ],
+          "premises": [
+            "Die Anhängigkeit eines Rechtsstreits oder Mahnverfahrens ist festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.13.2.final-title-claims-exempt",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf den rechtskräftig festgestellten Anspruch oder auf den Anspruch aus einem anderen Vollstreckungstitel ist Absatz 1 Satz 1 nicht anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LimitationPeriods.titleExceptionRule",
+            "GermanLegalLean.ProdHaftG.LimitationPeriods.extinguishedRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LimitationPeriods.Examples.ten_year_extinction_and_exceptions"
+          ],
+          "caseIds": [
+            "prodhaftg-13-title",
+            "prodhaftg-13-after-ten-years"
+          ],
+          "premises": [
+            "Rechtskräftige Feststellung oder anderer Vollstreckungstitel sind festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.13.2.settlement-or-acknowledgement-exempt",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Gleiches gilt für den Anspruch, der Gegenstand eines außergerichtlichen Vergleichs ist oder der durch rechtsgeschäftliche Erklärung anerkannt wurde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LimitationPeriods.settlementExceptionRule",
+            "GermanLegalLean.ProdHaftG.LimitationPeriods.extinguishedRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LimitationPeriods.Examples.ten_year_extinction_and_exceptions"
+          ],
+          "caseIds": [
+            "prodhaftg-13-settlement",
+            "prodhaftg-13-after-ten-years"
+          ],
+          "premises": [
+            "Außergerichtlicher Vergleich oder rechtsgeschäftliche Anerkennung sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

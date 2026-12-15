@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "id": "general-clause-and-breach",
+  "normSet": "uwg-gii-xml-20261119215525",
+  "leanModule": "GermanLegalLean.Statutes.UWG.GeneralClauseAndBreach",
+  "limits": [
+    "§ 3 Abs. 4 Satz 2 (besonders schutzbedürftige Gruppe) ist nicht modelliert.",
+    "Der Katalog des Anhangs zu § 3 UWG ist nicht modelliert; ob eine Handlung im Anhang aufgeführt ist (listedInAnnex), ist eine Evidence-Prämisse.",
+    "Die Definition unternehmerischer Sorgfalt (§ 2 Abs. 1 Nr. 9 UWG) ist nicht modelliert; breachesEntrepreneurialCare ist eine Evidence-Prämisse.",
+    "Eignung zur wesentlichen Beeinflussung (§ 3 Abs. 2) und Spürbarkeit (§ 3a) werden nicht berechnet; capableOfSubstantiallyInfluencingConsumer und capableOfNoticeablyHarmingInterests sind benannte Evidence-Prämissen.",
+    "Die Unlauterkeit nach § 3 Abs. 1 (unfairAct) ist eine Evidence-Prämisse und wird nicht aus § 3 Abs. 2, Abs. 3 oder § 3a abgeleitet."
+  ],
+  "sections": [
+    {
+      "paragraph": "3",
+      "xmlDocumentId": "BJNR141400004BJNE000303123",
+      "sha256": "f93848ff65d425f02e716bd28b385d750441fb3d98a23f520f61309cb04c1113",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "uwg.3.1.unfair-acts-inadmissible",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Unlautere geschäftliche Handlungen sind unzulässig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.GeneralClauseAndBreach.Act.inadmissible",
+            "GermanLegalLean.UWG.GeneralClauseAndBreach.inadmissibleRule",
+            "GermanLegalLean.UWG.GeneralClauseAndBreach.Act.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.GeneralClauseAndBreach.Examples.inadmissibleCases"
+          ],
+          "caseIds": [
+            "uwg-3-inadmissible",
+            "uwg-3-not-unfair"
+          ],
+          "premises": [
+            "Die Handlung ist als unlauter festgestellt (unfairAct)."
+          ]
+        },
+        {
+          "id": "uwg.3.2.consumer-act-unfair-if-care-and-influence",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Geschäftliche Handlungen, die sich an Verbraucher richten oder diese erreichen, sind unlauter, wenn sie nicht der unternehmerischen Sorgfalt entsprechen und dazu geeignet sind, das wirtschaftliche Verhalten des Verbrauchers wesentlich zu beeinflussen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.GeneralClauseAndBreach.Act.consumerUnfair",
+            "GermanLegalLean.UWG.GeneralClauseAndBreach.consumerUnfairRule",
+            "GermanLegalLean.UWG.GeneralClauseAndBreach.Act.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.GeneralClauseAndBreach.Examples.consumerUnfairCases"
+          ],
+          "caseIds": [
+            "uwg-3-consumer-unfair",
+            "uwg-3-consumer-care-compliant",
+            "uwg-3-consumer-influence-open"
+          ],
+          "premises": [
+            "Die Handlung richtet sich an Verbraucher oder erreicht diese.",
+            "Sie entspricht nicht der unternehmerischen Sorgfalt.",
+            "Sie ist geeignet, das wirtschaftliche Verhalten des Verbrauchers wesentlich zu beeinflussen."
+          ]
+        },
+        {
+          "id": "uwg.3.3.annex-acts-always-inadmissible",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die im Anhang dieses Gesetzes aufgeführten geschäftlichen Handlungen gegenüber Verbrauchern sind stets unzulässig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.GeneralClauseAndBreach.Act.annexAlways",
+            "GermanLegalLean.UWG.GeneralClauseAndBreach.annexAlwaysRule",
+            "GermanLegalLean.UWG.GeneralClauseAndBreach.Act.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.GeneralClauseAndBreach.Examples.annexCases"
+          ],
+          "caseIds": [
+            "uwg-3-annex-always",
+            "uwg-3-annex-not-listed"
+          ],
+          "premises": [
+            "Die Handlung richtet sich an Verbraucher oder erreicht diese.",
+            "Sie ist im Anhang aufgeführt."
+          ]
+        },
+        {
+          "id": "uwg.3.4.average-consumer-standpoint",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei der Beurteilung von geschäftlichen Handlungen gegenüber Verbrauchern ist auf den durchschnittlichen Verbraucher oder, wenn sich die geschäftliche Handlung an eine bestimmte Gruppe von Verbrauchern wendet, auf ein durchschnittliches Mitglied dieser Gruppe abzustellen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.GeneralClauseAndBreach.Act.averageConsumer",
+            "GermanLegalLean.UWG.GeneralClauseAndBreach.averageConsumerRule",
+            "GermanLegalLean.UWG.GeneralClauseAndBreach.Act.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.GeneralClauseAndBreach.Examples.averageConsumerCases"
+          ],
+          "caseIds": [
+            "uwg-3-average-consumer",
+            "uwg-3-average-consumer-no"
+          ],
+          "premises": [
+            "Die Beurteilung erfolgt aus der Sicht des durchschnittlichen Verbrauchers oder eines durchschnittlichen Mitglieds der angesprochenen Gruppe."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "3a",
+      "xmlDocumentId": "BJNR141400004BJNE002500123",
+      "sha256": "789f042aaf156340144cfe26fd0b9678777ef6e2d02a00b3be3fdbd9ae64e09e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "uwg.3a.1.breach-of-market-law-is-unfair",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Unlauter handelt, wer einer gesetzlichen Vorschrift zuwiderhandelt, die auch dazu bestimmt ist, im Interesse der Marktteilnehmer das Marktverhalten zu regeln, und der Verstoß geeignet ist, die Interessen von Verbrauchern, sonstigen Marktteilnehmern oder Mitbewerbern spürbar zu beeinträchtigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.GeneralClauseAndBreach.Act.rechtsbruch",
+            "GermanLegalLean.UWG.GeneralClauseAndBreach.rechtsbruchRule",
+            "GermanLegalLean.UWG.GeneralClauseAndBreach.Act.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.GeneralClauseAndBreach.Examples.rechtsbruchCases",
+            "GermanLegalLean.UWG.GeneralClauseAndBreach.Examples.rechtsbruchRequiresAllThreePremises"
+          ],
+          "caseIds": [
+            "uwg-3a-rechtsbruch",
+            "uwg-3a-rechtsbruch-harm-open",
+            "uwg-3a-rechtsbruch-no-harm"
+          ],
+          "premises": [
+            "Die Handlung verstößt gegen eine gesetzliche Vorschrift.",
+            "Die Vorschrift ist auch dazu bestimmt, im Interesse der Marktteilnehmer das Marktverhalten zu regeln.",
+            "Der Verstoß ist geeignet, die Interessen von Verbrauchern, sonstigen Marktteilnehmern oder Mitbewerbern spürbar zu beeinträchtigen."
+          ]
+        }
+      ]
+    }
+  ]
+}

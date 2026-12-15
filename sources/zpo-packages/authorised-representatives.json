@@ -1,0 +1,425 @@
+{
+  "schemaVersion": 1,
+  "id": "authorised-representatives",
+  "normSet": "zpo-gii-xml-20261130215505",
+  "leanModule": "GermanLegalLean.Statutes.ZPO.AuthorisedRepresentatives",
+  "limits": [
+    "Gerichtszug und die Frage, ob Anwaltszwang besteht, sowie alle Vertretungsbefugnisse sind Eingaben; eine Prüfung der Zulassung einzelner Rechtsanwälte oder der Katalogfälle des § 79 Abs. 2 Satz 2 Nr. 1 bis 3 im Einzelnen ist nicht modelliert.",
+    "§ 78 Abs. 2 (Beschäftigte öffentlicher Stellen in der Nichtzulassungsbeschwerde), § 83, § 84, § 87 und der Beistand des § 90 sind nicht modelliert; § 79 Abs. 2 wird nur mit Satz 1 (Rechtsanwalt als Bevollmächtigter) erfasst."
+  ],
+  "sections": [
+    {
+      "paragraph": "78",
+      "xmlDocumentId": "BJNR005330950BJNE009216160",
+      "sha256": "d7e6968a6d4cdd9720b59ccbe6b4e5a317f1f3e10ca3b4947e0f6ec35243125f",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.78.1.1.mandatory-lawyer-at-landgericht-und-oberlandesgericht",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Vor den Landgerichten und Oberlandesgerichten müssen sich die Parteien durch einen Rechtsanwalt vertreten lassen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Representation.mandatoryLawyer"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Examples.mandatoryLawyerChecked"
+          ],
+          "caseIds": [
+            "zpo-rep-landgericht"
+          ],
+          "premises": [
+            "Gerichtszug und anwaltliche Vertretung sind festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.78.1.3.mandatory-lawyer-admitted-at-bgh",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Vor dem Bundesgerichtshof müssen sich die Parteien durch einen bei dem Bundesgerichtshof zugelassenen Rechtsanwalt vertreten lassen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Representation.mandatoryAtBGH"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Examples.mandatoryLawyerChecked"
+          ],
+          "caseIds": [
+            "zpo-rep-bgh"
+          ],
+          "premises": [
+            "BGH-Zug und Zulassung sind festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.78.3.1.lawyer-requirement-not-for-commissioned-judge-or-clerk",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Diese Vorschriften sind auf das Verfahren vor einem beauftragten oder ersuchten Richter sowie auf Prozesshandlungen, die vor dem Urkundsbeamten der Geschäftsstelle vorgenommen werden können, nicht anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Representation.lawyerRequirementException"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Examples.mandatoryLawyerChecked"
+          ],
+          "caseIds": [
+            "zpo-rep-commissioned"
+          ],
+          "premises": [
+            "Die Handlung vor beauftragtem Richter oder Urkundsbeamten ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.78.4.1.entitled-lawyer-may-represent-himself",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Rechtsanwalt, der nach Maßgabe der Absätze 1 und 2 zur Vertretung berechtigt ist, kann sich selbst vertreten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Representation.lawyerSelfRepresentation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Examples.mandatoryLawyerChecked"
+          ],
+          "caseIds": [
+            "zpo-rep-self-lawyer"
+          ],
+          "premises": [
+            "Die Berechtigung zur Vertretung ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "79",
+      "xmlDocumentId": "BJNR005330950BJNE153504125",
+      "sha256": "9ed5810694f5e12d91ab65d0ded9176d038738f44c7b119396575151251f1ac3",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.79.1.1.party-may-conduct-case-where-no-lawyer-required",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit eine Vertretung durch Rechtsanwälte nicht geboten ist, können die Parteien den Rechtsstreit selbst führen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Representation.partyConducts"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Examples.partyProcessChecked"
+          ],
+          "caseIds": [
+            "zpo-rep-party-process"
+          ],
+          "premises": [
+            "Dass keine anwaltliche Vertretung geboten ist, ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.79.2.1.party-may-use-lawyer-as-agent",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Parteien können sich durch einen Rechtsanwalt als Bevollmächtigten vertreten lassen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Representation.lawyerAsAgent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Examples.partyProcessChecked"
+          ],
+          "caseIds": [
+            "zpo-rep-party-process"
+          ],
+          "premises": [
+            "Die anwaltliche Bevollmächtigung ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.79.3.1.court-rejects-unauthorised-agent",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht weist Bevollmächtigte, die nicht nach Maßgabe des Absatzes 2 vertretungsbefugt sind, durch unanfechtbaren Beschluss zurück.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Representation.rejectUnauthorised"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Examples.partyProcessChecked"
+          ],
+          "caseIds": [
+            "zpo-rep-unauthorised"
+          ],
+          "premises": [
+            "Die fehlende Vertretungsbefugnis ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.79.3.2.acts-of-unauthorised-agent-effective-until-rejection",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Prozesshandlungen eines nicht vertretungsbefugten Bevollmächtigten und Zustellungen oder Mitteilungen an diesen Bevollmächtigten sind bis zu seiner Zurückweisung wirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Representation.actsUntilRejection"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Examples.partyProcessChecked"
+          ],
+          "caseIds": [
+            "zpo-rep-unauthorised"
+          ],
+          "premises": [
+            "Handlungen vor der Zurückweisung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "80",
+      "xmlDocumentId": "BJNR005330950BJNE153601301",
+      "sha256": "d83fd518b3beefced951414ac85b0667ae5d9e0b4f2f7d0ba47b06e2e912b1f2",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.80.1.power-of-attorney-to-be-filed-in-writing",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vollmacht ist schriftlich zu den Gerichtsakten einzureichen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Representation.powerFiled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Examples.partyProcessChecked"
+          ],
+          "caseIds": [
+            "zpo-rep-power-filed"
+          ],
+          "premises": [
+            "Die schriftliche Einreichung ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.80.2.power-may-be-filed-later-with-deadline",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sie kann nachgereicht werden; hierfür kann das Gericht eine Frist bestimmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Representation.powerLater"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Examples.partyProcessChecked"
+          ],
+          "caseIds": [
+            "zpo-rep-power-filed"
+          ],
+          "premises": [
+            "Die Möglichkeit der Nachreichung ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "81",
+      "xmlDocumentId": "BJNR005330950BJNE153700301",
+      "sha256": "0085b3fe53ba98080edf25442ce59624111ae461835c43466916ee1a0293aab5",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.81.1.power-covers-all-proceedings-acts",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Prozessvollmacht ermächtigt zu allen den Rechtsstreit betreffenden Prozesshandlungen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Representation.powerScope",
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Representation.ancillaryCovered"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Examples.powerEffectChecked"
+          ],
+          "caseIds": [
+            "zpo-rep-power-scope"
+          ],
+          "premises": [
+            "Der Umfang der Vollmacht ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "82",
+      "xmlDocumentId": "BJNR005330950BJNE153800301",
+      "sha256": "59726fec2008ab346662f58d601cc48a848e8837bb47643424a072f99a750089",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.82.1.main-power-covers-ancillary-proceedings",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vollmacht für den Hauptprozess umfasst die Vollmacht für das eine Hauptintervention, einen Arrest oder eine einstweilige Verfügung betreffende Verfahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Representation.ancillaryCovered"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Examples.powerEffectChecked"
+          ],
+          "caseIds": [
+            "zpo-rep-power-scope"
+          ],
+          "premises": [
+            "Hauptvollmacht und Nebenverfahren sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "85",
+      "xmlDocumentId": "BJNR005330950BJNE154000301",
+      "sha256": "aa418cadd53379f4705414f8165b18e8763edd79164db3f3feae19c0a0c90707",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.85.1.1.agent-acts-bind-party",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die von dem Bevollmächtigten vorgenommenen Prozesshandlungen sind für die Partei in gleicher Art verpflichtend, als wenn sie von der Partei selbst vorgenommen wären.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Representation.agentActsBind"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Examples.powerEffectChecked"
+          ],
+          "caseIds": [
+            "zpo-rep-binding"
+          ],
+          "premises": [
+            "Die Prozesshandlungen des Bevollmächtigten sind festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.85.2.1.agent-fault-equals-party-fault",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Verschulden des Bevollmächtigten steht dem Verschulden der Partei gleich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Representation.agentFaultEquals"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Examples.powerEffectChecked"
+          ],
+          "caseIds": [
+            "zpo-rep-binding"
+          ],
+          "premises": [
+            "Das Verschulden des Bevollmächtigten ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "86",
+      "xmlDocumentId": "BJNR005330950BJNE154100301",
+      "sha256": "1390a35a4d65d2247b7a49db9d618144fbe139519602ceded1869793f5622616",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.86.1.power-survives-death-or-change-of-capacity",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vollmacht wird weder durch den Tod des Vollmachtgebers noch durch eine Veränderung in seiner Prozessfähigkeit oder seiner gesetzlichen Vertretung aufgehoben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Representation.powerSurvives"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Examples.powerEffectChecked"
+          ],
+          "caseIds": [
+            "zpo-rep-binding"
+          ],
+          "premises": [
+            "Der Fortbestand trotz Veränderung ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "88",
+      "xmlDocumentId": "BJNR005330950BJNE154300301",
+      "sha256": "1882d1f1bde8455503beb74e6f7750bf3b7f80d63f509ac5f695ec64a1b957dc",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.88.1.1.opponent-may-object-to-lack-of-power",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Mangel der Vollmacht kann von dem Gegner in jeder Lage des Rechtsstreits gerügt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Representation.opponentObjection"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Examples.powerEffectChecked"
+          ],
+          "caseIds": [
+            "zpo-rep-lack"
+          ],
+          "premises": [
+            "Die Rüge des Gegners ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "89",
+      "xmlDocumentId": "BJNR005330950BJNE154400301",
+      "sha256": "912c90219a505943f51cb075f838c6b0997702449ff9b5462a5f83fc5a78b787",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.89.2.1.party-bound-by-oral-power-or-approval",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Partei muss die Prozessführung gegen sich gelten lassen, wenn sie auch nur mündlich Vollmacht erteilt oder wenn sie die Prozessführung ausdrücklich oder stillschweigend genehmigt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Representation.partyBoundByOralPower"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.AuthorisedRepresentatives.Examples.powerEffectChecked"
+          ],
+          "caseIds": [
+            "zpo-rep-lack"
+          ],
+          "premises": [
+            "Mündliche Vollmacht oder Genehmigung ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -5,9 +5,9 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 
 | Teil und Abschnitt | Titel | Normtext | Modelliert | Teilweise | Ausstehend |
 |---|---|---:|---:|---:|---:|
-| `010010` | Das Strafgesetz | 12 | 9 | 3 | 0 |
+| `010010` | Das Strafgesetz | 12 | 12 | 0 | 0 |
 | `010020` | Die Tat | 25 | 25 | 0 | 0 |
-| `010030` | Rechtsfolgen der Tat | 88 | 23 | 19 | 46 |
+| `010030` | Rechtsfolgen der Tat | 88 | 36 | 18 | 34 |
 | `010040` | Strafantrag, Ermächtigung, Strafverlangen | 6 | 3 | 3 | 0 |
 | `010050` | Verjährung | 7 | 1 | 6 | 0 |
 | `020010` | Friedensverrat, Hochverrat und Gefährdung des demokratischen Rechtsstaates | 25 | 22 | 3 | 0 |
