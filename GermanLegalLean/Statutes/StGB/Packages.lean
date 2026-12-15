@@ -78,6 +78,7 @@ import GermanLegalLean.Statutes.StGB.Robbery
 import GermanLegalLean.Statutes.StGB.Sabotage
 import GermanLegalLean.Statutes.StGB.SelfDefenceAndNecessity
 import GermanLegalLean.Statutes.StGB.SentencingThresholds
+import GermanLegalLean.Statutes.StGB.SexualOffencesThree
 import GermanLegalLean.Statutes.StGB.SexualOffencesTwo
 import GermanLegalLean.Statutes.StGB.StateAuthority
 import GermanLegalLean.Statutes.StGB.StateProtection
@@ -141,6 +142,7 @@ def packages : List BGB.Package := [TimeAndPlace.package, IntentMistakeAndCulpab
   ConsequencesFour.package,
   SexualOffencesTwo.package,
   ConsequencesFive.package,
-  RailAirInterference.package]
+  RailAirInterference.package,
+  SexualOffencesThree.package]
 
 end GermanLegalLean.StGB
