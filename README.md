@@ -118,6 +118,54 @@ python3 scripts/verify_hgb.py --section 010020
 python3 scripts/verify_hgb.py --inventory
 ```
 
+## Weitere Rechtsgebiete (Piloten)
+
+Zu den zwölf Arbeitsgebieten der [Rechtsgebietsübersicht](docs/rechtsgebiete.md) sind erste Normpakete zu je einem Leitgesetz angelegt. Jedes folgt demselben Muster: gepinntes GiI-XML (DSGVO: EUR-Lex-Fassung), Quellenmanifest, Pakete mit ausführbaren Regeln und Fällen, eigener Verifier mit Typ- und Axiomprüfung. Wertungen bleiben festgestellte Fallprämissen; berechenbare Schwellen werden ausgerechnet.
+
+| Gesetz | Erfasster Kern | Pakete | Fälle |
+| --- | --- | ---: | ---: |
+| AGG | §§ 1–16, 18–23, 31 (Benachteiligungsverbote, Beweislast, Verbandsklage) | 6 | 70 |
+| GmbHG | 49 von 114 Paragraphen (Gründung, Einlagen, Geschäftsführung, Kapitaländerungen, Auflösung) | 7 | 60 |
+| ProdHaftG | §§ 1–19 vollständig (Fehler, Herstellerstatus, Schaden, Verjährung; Aufhebungscode § 19 im gepinnten Stand) | 5 | 56 |
+| WEG | 36 von 52 Paragraphen mit Normtext (Begründung, Verwaltung, Beschlussanfechtung) | 6 | 100 |
+| GewSchG | §§ 1–4 (Schutzanordnungen, Wohnung, Zuwiderhandlung; § 1a ist im gepinnten Stand noch ohne Normtext) | 6 | 54 |
+| KSchG | alle 28 Paragraphen (soziale Rechtfertigung, Klagefristen, Abfindung, Anwendungsbereich) | 6 | 58 |
+| UWG | §§ 1–10 (Generalklausel, Irreführung, Belästigung, Ansprüche) | 7 | 80 |
+| ZAG | 19 von 76 Paragraphen (Begriffe, Erlaubnis, Eigenmittel, Aufsicht) | 6 | 83 |
+| InsO | 37 von 407 Paragraphen (Eröffnungsgründe/-verfahren, Masse und Forderungen, Verwalter) | 6 | 95 |
+| ZPO | Verfahrensgrundlagen (Parteifähigkeit, Prozesskosten, Zustellung, Wiedereinsetzung, Klageerhebung) | 8 | 62 |
+| DSGVO | Art. 4–35 in sechs Gruppen (Begriffe, Rechtmäßigkeit, Einwilligung, Betroffenenrechte, Sicherheit/Meldung) | 6 | 88 |
+| BDSG | 24 von 86 Paragraphen (Anwendungsbereich, Datenschutzbeauftragte, Beschäftigtendaten, Scoring, Aufsicht) | 6 | 69 |
+
+```bash
+lake exe agg-demo --json
+lake exe gmbh-demo --json
+lake exe prodhaftg-demo --json
+lake exe weg-demo --json
+lake exe gewschg-demo --json
+lake exe kschg-demo --json
+lake exe uwg-demo --json
+lake exe zag-demo --json
+lake exe inso-demo --json
+lake exe zpo-demo --json
+lake exe dsgvo-demo --json
+lake exe bdsg-demo --json
+python3 scripts/verify_agg.py
+python3 scripts/verify_gmbh.py
+python3 scripts/verify_prodhaftg.py
+python3 scripts/verify_weg.py
+python3 scripts/verify_gewschg.py
+python3 scripts/verify_kschg.py
+python3 scripts/verify_uwg.py
+python3 scripts/verify_zag.py
+python3 scripts/verify_inso.py
+python3 scripts/verify_zpo.py
+python3 scripts/verify_dsgvo.py
+python3 scripts/verify_bdsg.py
+```
+
+Die Inventare und Paketberichte der zwölf Gesetze liegen unter `reports/<code>-inventar.*` und `reports/<code>-pakete.*`; die Quellenmanifests unter `sources/<code>-manifest.json`, die Quellenakten unter `sources/<code>-packages/`.
+
 ## Ausführen
 
 Vorausgesetzt sind Lean und Lake aus der stabilen Toolchain **Lean 4.19.0**, beispielsweise über Elan mit der Datei `lean-toolchain`. Der formale Kern verwendet Init und Std. Für Quellenprüfung und Markdown-Ausgabe kommt die Python-3-Standardbibliothek hinzu. Nach Einrichtung der Toolchain läuft der Build mit den gespeicherten Quellen offline.

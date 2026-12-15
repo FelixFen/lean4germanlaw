@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "id": "licensing",
+  "normSet": "zag-gii-xml-20260702-215526",
+  "leanModule": "GermanLegalLean.Statutes.ZAG.Licensing",
+  "limits": [
+    "Die übrigen Antragsunterlagen des § 10 Abs. 2 Satz 1 Nummern 1 und 3 bis 17 sowie die übrigen Verfahrensregeln des § 10 und des § 11 sind nicht modelliert.",
+    "Zuverlässigkeit, Kenntnisse und Leitungserfahrung der Geschäftsleiter, das Anfangskapital und die Eignung der Systeme, Mittel und Verfahren sind nicht modelliert und bleiben Eingaben.",
+    "Die Entscheidung der Bundesanstalt über die Erteilung oder Versagung der Erlaubnis, Auflagen und Beschränkungen sowie die Fristen des § 10 Abs. 3 sind nicht modelliert.",
+    "Die geringe Größe eines Unternehmens im Sinne des § 11 Abs. 2 Satz 4 ist eine als Bool eingegebene Falltatsache; eine Schwelle für die geringe Größe ist nicht modelliert.",
+    "Die Ausnahmen für Zahlungsdienstleister und E-Geld-Emittenten im Sinne des § 1 sowie der Umfang der von der Erlaubnis umfassten Nebendienstleistungen sind nicht modelliert; das Inlandsziel ist eine Evidence-Eingabe."
+  ],
+  "sections": [
+    {
+      "paragraph": "10",
+      "xmlDocumentId": "BJNR244610017BJNE001103128",
+      "sha256": "b28dcb7b4683b932410b8bd25b434b15de4e3e0eb2a227bb61a76c3d878a1034",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zag.10.1.1.payment-services-licence-required",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bedarf der schriftlichen oder elektronischen Erlaubnis der Bundesanstalt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.Licensing.Facts.paymentLicenceRequired",
+            "GermanLegalLean.ZAG.Licensing.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.Licensing.Examples.payment_services_licence_required_if_wants_inland_payment_services"
+          ],
+          "caseIds": [
+            "zag-10-payment-services-licence-required",
+            "zag-10-payment-services-licence-not-established"
+          ],
+          "premises": [
+            "Der Antragsteller ist bezeichnet.",
+            "Das Erbringen von Zahlungsdiensten im Inland gewerbsmäßig oder in einem Umfang, der einen in kaufmännischer Weise eingerichteten Geschäftsbetrieb erfordert, ist festgestellt."
+          ]
+        },
+        {
+          "id": "zag.10.2.2.business-plan-first-three-years",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "einen Geschäftsplan mit einer Budgetplanung für die ersten drei Geschäftsjahre",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.Licensing.Facts.businessPlanCoversFirstThreeYears",
+            "GermanLegalLean.ZAG.Licensing.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.Licensing.Examples.business_plan_covers_first_three_years"
+          ],
+          "caseIds": [
+            "zag-10-business-plan-three-years",
+            "zag-10-business-plan-two-years"
+          ],
+          "premises": [
+            "Die Zahl der von der Budgetplanung erfassten Geschäftsjahre ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "11",
+      "xmlDocumentId": "BJNR244610017BJNE001205119",
+      "sha256": "24c50af859bd174bb8004ad4c6b94f2d4d5d0c1988d623a1fed0cf2ae997d012",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zag.11.1.1.emoney-business-licence-required",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bedarf der schriftlichen oder elektronischen Erlaubnis der Bundesanstalt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.Licensing.Facts.emoneyLicenceRequired",
+            "GermanLegalLean.ZAG.Licensing.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.Licensing.Examples.emoney_business_licence_required_if_wants_inland_emoney_business"
+          ],
+          "caseIds": [
+            "zag-11-emoney-licence-required",
+            "zag-11-emoney-licence-not-established"
+          ],
+          "premises": [
+            "Der Antragsteller ist bezeichnet.",
+            "Das Betreiben des E-Geld-Geschäfts im Inland ist festgestellt."
+          ]
+        },
+        {
+          "id": "zag.11.2.4.at-least-two-managing-directors",
+          "absatz": "2",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Der Antragsteller hat mindestens zwei Geschäftsleiter zu bestellen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.Licensing.Facts.managersOk",
+            "GermanLegalLean.ZAG.Licensing.Facts.managingDirectorsSufficient",
+            "GermanLegalLean.ZAG.Licensing.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.Licensing.Examples.managing_directors_at_least_two_or_one_for_small_company"
+          ],
+          "caseIds": [
+            "zag-11-two-managing-directors",
+            "zag-11-one-managing-director"
+          ],
+          "premises": [
+            "Die Zahl der bestellten Geschäftsleiter ist festgestellt."
+          ]
+        },
+        {
+          "id": "zag.11.2.4.small-company-one-managing-director-suffices",
+          "absatz": "2",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "bei Unternehmen mit geringer Größe genügt ein Geschäftsleiter",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.Licensing.Facts.managersOk",
+            "GermanLegalLean.ZAG.Licensing.Facts.managingDirectorsSufficient",
+            "GermanLegalLean.ZAG.Licensing.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.Licensing.Examples.managing_directors_at_least_two_or_one_for_small_company"
+          ],
+          "caseIds": [
+            "zag-11-small-company-one-managing-director",
+            "zag-11-one-managing-director",
+            "zag-11-no-managing-director"
+          ],
+          "premises": [
+            "Die Zahl der bestellten Geschäftsleiter ist festgestellt.",
+            "Ob es sich um ein Unternehmen mit geringer Größe handelt, ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

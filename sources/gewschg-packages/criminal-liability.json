@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "id": "criminal-liability",
+  "normSet": "gewschg-gii-xml-20260904215504",
+  "leanModule": "GermanLegalLean.Statutes.GewSchG.CriminalLiability",
+  "limits": [
+    "Die Bestätigung eines Vergleichs nach § 214a Satz 1 FamFG in Verbindung mit § 1 wird nur als Evidence-Prämisse aus dem Wortlaut des § 4 Nr. 2 übernommen; das Verfahren nach § 214a FamFG selbst ist nicht modelliert.",
+    "Höhe und Tagessätze einer Geldstrafe sind in § 4 nicht geregelt und nicht modelliert; fineImposed ist nur eine Bool-Eingabe, die Höhe der Geldstrafe bleibt offen.",
+    "Bestimmtheit und Vollstreckbarkeit der Anordnung, Vorsatz, Zuwiderhandlung und die Voraussetzungen einer Anordnung nach § 1 sind Evidence-Eingaben und werden nicht aus § 1 abgeleitet.",
+    "Die Strafzumessung bleibt offen; prisonMonths ist eine eingegebene Freiheitsstrafe in Monaten und wird nur gegen das Höchstmaß von zwei Jahren (24 Monaten) geprüft.",
+    "Welche Strafbarkeit nach anderen Vorschriften in Betracht kommt, ist nicht modelliert; § 4 Satz 2 wird nur als Vorbehalt ohne Ausschluss anderer Vorschriften abgebildet."
+  ],
+  "sections": [
+    {
+      "paragraph": "4",
+      "xmlDocumentId": "BJNR351310001BJNE000402360",
+      "sha256": "9a3d0453d7b5b16dc246e463d23b41ce1c15e1116c661588d6b4dae8c8b80605",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gewschg.4.1.penalty-two-years-or-fine",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe wird bestraft, wer einer bestimmten vollstreckbaren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.CriminalLiability.penaltyText",
+            "GermanLegalLean.GewSchG.CriminalLiability.prisonWithinFrame",
+            "GermanLegalLean.GewSchG.CriminalLiability.maxPrisonMonths",
+            "GermanLegalLean.GewSchG.CriminalLiability.Facts.orderLiability",
+            "GermanLegalLean.GewSchG.CriminalLiability.Facts.settlementLiability",
+            "GermanLegalLean.GewSchG.CriminalLiability.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.CriminalLiability.Examples.prison_frame_is_two_years",
+            "GermanLegalLean.GewSchG.CriminalLiability.Examples.order_liability_and_other_provisions_supported",
+            "GermanLegalLean.GewSchG.CriminalLiability.Examples.fine_instead_of_prison_keeps_order_liability",
+            "GermanLegalLean.GewSchG.CriminalLiability.Examples.confirmed_settlement_liability_supported"
+          ],
+          "caseIds": [
+            "gewschg-4-order-supported",
+            "gewschg-4-order-fine",
+            "gewschg-4-order-frame-exceeded",
+            "gewschg-4-settlement-supported"
+          ],
+          "premises": [
+            "Die Anordnung oder der bestätigte Vergleich und die Zuwiderhandlung sind festgestellt.",
+            "Die verhängte Freiheitsstrafe ist in Monaten eingegeben."
+          ]
+        },
+        {
+          "id": "gewschg.4.1.contravention-of-specific-enforceable-order",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Anordnung nach § 1 Absatz 1 Satz 1 oder 3, jeweils auch in Verbindung mit Absatz 2 Satz 1, zuwiderhandelt oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.CriminalLiability.prisonWithinFrame",
+            "GermanLegalLean.GewSchG.CriminalLiability.Facts.orderLiability",
+            "GermanLegalLean.GewSchG.CriminalLiability.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.CriminalLiability.Examples.order_liability_and_other_provisions_supported",
+            "GermanLegalLean.GewSchG.CriminalLiability.Examples.prison_above_frame_refutes_order_but_not_other_provisions",
+            "GermanLegalLean.GewSchG.CriminalLiability.Examples.absent_order_contravention_is_refuted"
+          ],
+          "caseIds": [
+            "gewschg-4-order-supported",
+            "gewschg-4-order-fine",
+            "gewschg-4-order-frame-exceeded",
+            "gewschg-4-order-refuted"
+          ],
+          "premises": [
+            "Die Anordnung nach § 1 ist bestimmt und vollstreckbar.",
+            "Die Zuwiderhandlung ist festgestellt."
+          ]
+        },
+        {
+          "id": "gewschg.4.1.contravention-of-confirmed-settlement",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Verpflichtung aus einem Vergleich zuwiderhandelt, soweit der Vergleich nach § 214a Satz 1 des Gesetzes über das Verfahren in Familiensachen und in den Angelegenheiten der freiwilligen Gerichtsbarkeit in Verbindung mit § 1 Absatz 1 Satz 1 oder 3 dieses Gesetzes, jeweils auch in Verbindung mit § 1 Absatz 2 Satz 1 dieses Gesetzes, bestätigt worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.CriminalLiability.prisonWithinFrame",
+            "GermanLegalLean.GewSchG.CriminalLiability.Facts.settlementLiability",
+            "GermanLegalLean.GewSchG.CriminalLiability.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.CriminalLiability.Examples.confirmed_settlement_liability_supported",
+            "GermanLegalLean.GewSchG.CriminalLiability.Examples.unconfirmed_settlement_refuted_and_unknown_confirmation_open"
+          ],
+          "caseIds": [
+            "gewschg-4-settlement-supported",
+            "gewschg-4-settlement-refuted",
+            "gewschg-4-settlement-open"
+          ],
+          "premises": [
+            "Die Verpflichtung aus dem Vergleich ist festgestellt.",
+            "Die Bestätigung des Vergleichs nach § 214a Satz 1 FamFG in Verbindung mit § 1 ist festgestellt."
+          ]
+        },
+        {
+          "id": "gewschg.4.1.other-criminal-provisions-unaffected",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Strafbarkeit nach anderen Vorschriften bleibt unberührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.CriminalLiability.Facts.otherProvisions",
+            "GermanLegalLean.GewSchG.CriminalLiability.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.CriminalLiability.Examples.order_liability_and_other_provisions_supported",
+            "GermanLegalLean.GewSchG.CriminalLiability.Examples.prison_above_frame_refutes_order_but_not_other_provisions",
+            "GermanLegalLean.GewSchG.CriminalLiability.Examples.confirmed_settlement_liability_supported"
+          ],
+          "caseIds": [
+            "gewschg-4-order-supported",
+            "gewschg-4-order-fine",
+            "gewschg-4-order-frame-exceeded",
+            "gewschg-4-settlement-supported",
+            "gewschg-4-settlement-refuted"
+          ],
+          "premises": [
+            "Eine Zuwiderhandlung gegen eine Anordnung nach § 1 oder gegen eine bestätigte Vergleichsverpflichtung ist festgestellt.",
+            "Die Strafbarkeit nach anderen Vorschriften ist nicht Gegenstand der Strafrahmenprüfung."
+          ]
+        }
+      ]
+    }
+  ]
+}

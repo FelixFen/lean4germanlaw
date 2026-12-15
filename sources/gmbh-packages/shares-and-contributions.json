@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "id": "shares-and-contributions",
+  "normSet": "gmbh-gii-xml-20261202215516",
+  "leanModule": "GermanLegalLean.Statutes.GmbHG.SharesAndContributions",
+  "limits": [
+    "§ 13 Abs. 3, § 15 Abs. 1 und 2, § 16 Abs. 3 Satz 4 und 5 sowie § 19 Abs. 1, Abs. 2 Satz 3, Abs. 4 Satz 2 bis 5, Abs. 5 und Abs. 6 Satz 2 sind nicht modelliert; die betroffenen Abschnitte sind daher nicht als vollständiges Inventar gekennzeichnet.",
+    "Unbestimmte Begriffe wie unverzüglich, die Zurechenbarkeit der Unrichtigkeit der Liste, Kenntnis und grobe Fahrlässigkeit des Erwerbers sowie die Bewertung der verdeckten Sacheinlage gehen als Evidence-Prämissen ein und werden nicht aus dem Gesetzestext abgeleitet.",
+    "Die Zehnjahresverjährung wird mit der Nat-Prüfung modelliert, dass weniger als zehn volle Jahre seit der Entstehung vergangen sind; die genaue Fristberechnung an der Zehnjahresgrenze wird nicht nachgebildet.",
+    "Beträge und Jahre sind synthetische Nat-Fallprämissen. § 19 Abs. 2 Satz 1 wird an der beanspruchten Befreiung und § 19 Abs. 4 Satz 1 an der festgestellten verdeckten Sacheinlage geprüft; ohne eine solche Prämisse ist der jeweilige Zweig nicht gestützt."
+  ],
+  "sections": [
+    {
+      "paragraph": "13",
+      "xmlDocumentId": "BJNR004770892BJNE001601140",
+      "sha256": "37f0556e887af53438f2e0b578c70c4aac70b54e3b5473b29b638abc772a60e8",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.13.1.1.legal-person-own-rights-and-duties",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Gesellschaft mit beschränkter Haftung als solche hat selbständig ihre Rechte und Pflichten; sie kann Eigentum und andere dingliche Rechte an Grundstücken erwerben, vor Gericht klagen und verklagt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.legalPersonRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.Examples.legalPersonAndRegisterCases"
+          ],
+          "caseIds": [
+            "gmbh-shares-notarial-assignment"
+          ],
+          "premises": [
+            "Gegenstand ist die Gesellschaft mit beschränkter Haftung.",
+            "Die selbständige Rechtsfähigkeit der Gesellschaft ist festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.13.2.1.creditors-rely-only-on-company-assets",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Verbindlichkeiten der Gesellschaft haftet den Gläubigern derselben nur das Gesellschaftsvermögen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.onlyCompanyAssetsRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.Examples.legalPersonAndRegisterCases"
+          ],
+          "caseIds": [
+            "gmbh-shares-notarial-assignment"
+          ],
+          "premises": [
+            "Gegenstand ist die Gesellschaft mit beschränkter Haftung.",
+            "Dass nur das Gesellschaftsvermögen haftet, ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "14",
+      "xmlDocumentId": "BJNR004770892BJNE001701140",
+      "sha256": "4417b991cbb798b851ea4a09007e36d20bc84790ee06c08bf125e6c4e3534951",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "gmbh.14.1.contribution-on-every-share",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf jeden Geschäftsanteil ist eine Einlage zu leisten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.contributionEveryShareRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.Examples.contributionCases"
+          ],
+          "caseIds": [
+            "gmbh-shares-notarial-assignment"
+          ],
+          "premises": [
+            "Der Gesellschafter und sein Geschäftsanteil sind bezeichnet.",
+            "Die Einlagepflicht für den Anteil ist festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.14.2.amount-by-nominal-at-formation",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Höhe der zu leistenden Einlage richtet sich nach dem bei der Errichtung der Gesellschaft im Gesellschaftsvertrag festgesetzten Nennbetrag des Geschäftsanteils.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.amountByFormationNominalRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.Examples.contributionCases"
+          ],
+          "caseIds": [
+            "gmbh-shares-notarial-assignment"
+          ],
+          "premises": [
+            "Der Nennbetrag bei Errichtung und die Einlagehöhe sind als Nat-Werte festgestellt und gleich.",
+            "Die Maßgeblichkeit des Nennbetrags bei Errichtung ist festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.14.3.amount-by-nominal-on-capital-increase",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Im Fall der Kapitalerhöhung bestimmt sich die Höhe der zu leistenden Einlage nach dem in der Übernahmeerklärung festgesetzten Nennbetrag des Geschäftsanteils.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.amountByCapitalIncreaseNominalRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.Examples.contributionCases"
+          ],
+          "caseIds": [
+            "gmbh-shares-capital-increase-register-open"
+          ],
+          "premises": [
+            "Eine Kapitalerhöhung mit Übernahmeerklärung liegt vor.",
+            "Der Nennbetrag der Übernahmeerklärung und die Einlagehöhe sind als Nat-Werte festgestellt und gleich."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "15",
+      "xmlDocumentId": "BJNR004770892BJNE001801140",
+      "sha256": "85ee10a1139dab0cfdd626129f82b7ca9cc991bad20fbfa9fda01aaca0e05d60",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.15.3.1.notarial-form-for-assignment",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zur Abtretung von Geschäftsanteilen durch Gesellschafter bedarf es eines in notarieller Form geschlossenen Vertrags.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.notarialAssignmentRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.Examples.transferFormCases"
+          ],
+          "caseIds": [
+            "gmbh-shares-notarial-assignment"
+          ],
+          "premises": [
+            "Der Abtretungsvertrag wurde in notarieller Form geschlossen."
+          ]
+        },
+        {
+          "id": "gmbh.15.4.1.notarial-form-for-obligation-to-assign",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der notariellen Form bedarf auch eine Vereinbarung, durch welche die Verpflichtung eines Gesellschafters zur Abtretung eines Geschäftsanteils begründet wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.obligationDirectRule",
+            "GermanLegalLean.GmbHG.SharesAndContributions.obligationCuredRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.Examples.transferFormCases"
+          ],
+          "caseIds": [
+            "gmbh-shares-notarial-assignment",
+            "gmbh-shares-obligation-cured"
+          ],
+          "premises": [
+            "Die Notarielle Form der Verpflichtungsvereinbarung ist festgestellt oder als fehlend festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.15.4.2.cure-by-later-notarial-assignment",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Eine ohne diese Form getroffene Vereinbarung wird jedoch durch den nach Maßgabe des vorigen Absatzes geschlossenen Abtretungsvertrag gültig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.obligationCuredRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.Examples.transferFormCases"
+          ],
+          "caseIds": [
+            "gmbh-shares-obligation-cured"
+          ],
+          "premises": [
+            "Die Verpflichtungsvereinbarung wurde ohne notarielle Form getroffen.",
+            "Der Abtretungsvertrag wurde später in notarieller Form geschlossen."
+          ]
+        },
+        {
+          "id": "gmbh.15.5.1.contract-may-add-assignment-requirements",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Durch den Gesellschaftsvertrag kann die Abtretung der Geschäftsanteile an weitere Voraussetzungen geknüpft, insbesondere von der Genehmigung der Gesellschaft abhängig gemacht werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.contractRequirementsRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.Examples.legalPersonAndRegisterCases"
+          ],
+          "caseIds": [
+            "gmbh-shares-notarial-assignment"
+          ],
+          "premises": [
+            "Der Gesellschaftsvertrag knüpft die Abtretung an weitere Voraussetzungen oder an die Genehmigung der Gesellschaft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "16",
+      "xmlDocumentId": "BJNR004770892BJNE001901140",
+      "sha256": "2564455e7aca9a20ab52147d1effbd608e742a5c0660c63f410281e547cabd30",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.16.1.1.only-listed-person-counts-as-holder",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Verhältnis zur Gesellschaft gilt im Fall einer Veränderung in den Personen der Gesellschafter oder des Umfangs ihrer Beteiligung als Inhaber eines Geschäftsanteils nur, wer als solcher in der im Handelsregister aufgenommenen Gesellschafterliste (§ 40) eingetragen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.listedOnlyRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.Examples.legalPersonAndRegisterCases"
+          ],
+          "caseIds": [
+            "gmbh-shares-notarial-assignment"
+          ],
+          "premises": [
+            "Die Person ist als Inhaber in der aufgenommenen Gesellschafterliste eingetragen."
+          ]
+        },
+        {
+          "id": "gmbh.16.1.2.act-valid-if-list-filed-without-delay",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Eine vom Erwerber in Bezug auf das Gesellschaftsverhältnis vorgenommene Rechtshandlung gilt als von Anfang an wirksam, wenn die Liste unverzüglich nach Vornahme der Rechtshandlung in das Handelsregister aufgenommen wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.actFromStartRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.Examples.legalPersonAndRegisterCases"
+          ],
+          "caseIds": [
+            "gmbh-shares-notarial-assignment"
+          ],
+          "premises": [
+            "Der Erwerber nahm eine Rechtshandlung in Bezug auf das Gesellschaftsverhältnis vor.",
+            "Die unverzügliche Aufnahme der Liste ist festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.16.2.1.acquirer-liable-for-arrears-beside-transferor",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für Einlageverpflichtungen, die in dem Zeitpunkt rückständig sind, ab dem der Erwerber gemäß Absatz 1 Satz 1 im Verhältnis zur Gesellschaft als Inhaber des Geschäftsanteils gilt, haftet der Erwerber neben dem Veräußerer.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.acquirerLiableForArrearsRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.Examples.legalPersonAndRegisterCases"
+          ],
+          "caseIds": [
+            "gmbh-shares-notarial-assignment"
+          ],
+          "premises": [
+            "Der Erwerber gilt ab dem maßgeblichen Zeitpunkt als Inhaber.",
+            "Einlageverpflichtungen waren zu diesem Zeitpunkt rückständig."
+          ]
+        },
+        {
+          "id": "gmbh.16.3.1.good-faith-acquisition-from-non-entitled",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erwerber kann einen Geschäftsanteil oder ein Recht daran durch Rechtsgeschäft wirksam vom Nichtberechtigten erwerben, wenn der Veräußerer als Inhaber des Geschäftsanteils in der im Handelsregister aufgenommenen Gesellschafterliste eingetragen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.goodFaithAcquisitionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.Examples.goodFaithAcquisitionCases"
+          ],
+          "caseIds": [
+            "gmbh-shares-good-faith-three-years"
+          ],
+          "premises": [
+            "Der Veräußerer ist in der aufgenommenen Gesellschafterliste eingetragen.",
+            "Der Erwerb erfolgt durch Rechtsgeschäft vom Nichtberechtigten.",
+            "Kein Ausnahmetatbestand nach § 16 Abs. 3 Satz 2 oder 3 ist festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.16.3.2.exception-for-incorrect-list-under-three-years",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht, wenn die Liste zum Zeitpunkt des Erwerbs hinsichtlich des Geschäftsanteils weniger als drei Jahre unrichtig und die Unrichtigkeit dem Berechtigten nicht zuzurechnen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.goodFaithAcquisitionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.Examples.goodFaithAcquisitionCases"
+          ],
+          "caseIds": [
+            "gmbh-shares-good-faith-three-years",
+            "gmbh-shares-good-faith-exception"
+          ],
+          "premises": [
+            "Die Dauer der Unrichtigkeit der Liste in Jahren ist als Nat-Wert festgestellt.",
+            "Ob die Unrichtigkeit dem Berechtigten nicht zuzurechnen ist, ist festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.16.3.3.no-good-faith-on-knowledge-or-gross-negligence",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Ein gutgläubiger Erwerb ist ferner nicht möglich, wenn dem Erwerber die mangelnde Berechtigung bekannt oder infolge grober Fahrlässigkeit unbekannt ist oder der Liste ein Widerspruch zugeordnet ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.goodFaithAcquisitionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.Examples.goodFaithAcquisitionCases"
+          ],
+          "caseIds": [
+            "gmbh-shares-good-faith-three-years",
+            "gmbh-shares-good-faith-gross-negligence"
+          ],
+          "premises": [
+            "Kenntnis oder grob fahrlässige Unkenntnis des Erwerbers sind festgestellt.",
+            "Ob der Liste ein Widerspruch zugeordnet ist, ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "19",
+      "xmlDocumentId": "BJNR004770892BJNE009903140",
+      "sha256": "013803c0888c65d347c2023a4156bc263ac2c371a3e489ce97fab4d6e39a076e",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.19.2.1.no-exemption-from-contribution-duty",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Von der Verpflichtung zur Leistung der Einlagen können die Gesellschafter nicht befreit werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.noExemptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.Examples.contributionCases"
+          ],
+          "caseIds": [
+            "gmbh-shares-notarial-assignment"
+          ],
+          "premises": [
+            "Eine Befreiung von der Einlagepflicht wurde beansprucht."
+          ]
+        },
+        {
+          "id": "gmbh.19.2.2.setoff-only-with-agreed-in-kind-claim",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Gegen den Anspruch der Gesellschaft ist die Aufrechnung nur zulässig mit einer Forderung aus der Überlassung von Vermögensgegenständen, deren Anrechnung auf die Einlageverpflichtung nach § 5 Abs. 4 Satz 1 vereinbart worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.setOffRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.Examples.contributionCases"
+          ],
+          "caseIds": [
+            "gmbh-shares-notarial-assignment",
+            "gmbh-shares-setoff-refused"
+          ],
+          "premises": [
+            "Die Forderung stammt aus der Überlassung von Vermögensgegenständen, deren Anrechnung auf die Einlage vereinbart wurde."
+          ]
+        },
+        {
+          "id": "gmbh.19.3.1.exemption-by-capital-reduction-capped-at-reduction",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Durch eine Kapitalherabsetzung können die Gesellschafter von der Verpflichtung zur Leistung von Einlagen höchstens in Höhe des Betrags befreit werden, um den das Stammkapital herabgesetzt worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.capitalReductionCapRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.Examples.capitalAndLimitationCases"
+          ],
+          "caseIds": [
+            "gmbh-shares-notarial-assignment"
+          ],
+          "premises": [
+            "Eine Kapitalherabsetzung ist festgestellt.",
+            "Herabsetzungsbetrag und befreiter Betrag sind als Nat-Werte festgestellt; der befreite Betrag übersteigt den Herabsetzungsbetrag nicht."
+          ]
+        },
+        {
+          "id": "gmbh.19.4.1.concealed-in-kind-does-not-free-cash-contribution",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist eine Geldeinlage eines Gesellschafters bei wirtschaftlicher Betrachtung und aufgrund einer im Zusammenhang mit der Übernahme der Geldeinlage getroffenen Abrede vollständig oder teilweise als Sacheinlage zu bewerten (verdeckte Sacheinlage), so befreit dies den Gesellschafter nicht von seiner Einlageverpflichtung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.concealedInKindRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.Examples.capitalAndLimitationCases"
+          ],
+          "caseIds": [
+            "gmbh-shares-notarial-assignment"
+          ],
+          "premises": [
+            "Die Geldeinlage ist bei wirtschaftlicher Betrachtung als Sacheinlage zu bewerten."
+          ]
+        },
+        {
+          "id": "gmbh.19.6.1.limitation-ten-years-from-origin",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Anspruch der Gesellschaft auf Leistung der Einlagen verjährt in zehn Jahren von seiner Entstehung an.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.limitationRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.SharesAndContributions.Examples.capitalAndLimitationCases"
+          ],
+          "caseIds": [
+            "gmbh-shares-notarial-assignment"
+          ],
+          "premises": [
+            "Die Zahl der seit der Entstehung vergangenen vollen Jahre ist als Nat-Wert festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "id": "works-council-protection",
+  "normSet": "kschg-gii-xml-20260506174759",
+  "leanModule": "GermanLegalLean.Statutes.KSchG.WorksCouncilProtection",
+  "limits": [
+    "Rollenzugehörigkeit und Mitgliedschaft (Rolle, memberKind, electionMember), Organstellung und Betrieb einer juristischen Person oder Personengesamtheit (§ 14 Abs. 1), Befugnis zur selbständigen Einstellung oder Entlassung (§ 14 Abs. 2), wichtiger Grund, Zustimmung nach § 103 BetrVG bzw. nach Personalvertretungsrecht und deren gerichtliche Ersetzung, gerichtliche Beendigung der Mitgliedschaft, Ersetzung des Wahlvorstands, Einladung oder Antragstellung, Vorbereitungshandlungen und beglaubigte Erklärung, personen- oder verhaltensbedingte Kündigungsgründe, Stilllegung, Übernahmemöglichkeit, zwingende betriebliche Erfordernisse, Feststellung der Unwirksamkeit durch das Gericht und Eingehung eines neuen Arbeitsverhältnisses sind Evidence-Eingaben (.fact mit Quellenangabe).",
+    "Monatsfristen sind abstrakte Nat-Monatszahlen ab dem jeweiligen Ereignis (Beendigung der Amtszeit, Bekanntgabe des Wahlergebnisses, Einladung oder Antragstellung, Abgabe der Erklärung): § 15 Abs. 1 Satz 2 zwölf Monate für Betriebsrat, Jugend- und Auszubildendenvertretung und Seebetriebsrat, sechs Monate für die Bordvertretung (limitFor); § 15 Abs. 2 Satz 2 ein Jahr; § 15 Abs. 3 Satz 2 sechs Monate nach Bekanntgabe des Wahlergebnisses; § 15 Abs. 3a Satz 2 und § 15 Abs. 3b längstens drei Monate. Keine Kalenderumrechnung von Monaten und keine Tageszählung.",
+    "§ 15 Abs. 3a: Die Listenposition ist eine Nat-Eingabe; der Schutz gilt für Position ≤ 6 bei der Einladung und ≤ 3 bei der Antragstellung (withinPositionLimit, isFirstSix, isFirstThree). Die Phase bis zur Bekanntgabe des Wahlergebnisses (beforeElectionResult) und die Phase bei Nichtwahl (electionHeld = nein, monthsSinceInvitation ≤ 3) sind alternative Zweige (.any).",
+    "§ 15 Abs. 3b: Der Zeitpunkt der Einladung zu einer Betriebs-, Wahl- oder Bordversammlung ist durch beforeInvitation als Bool-Eingabe abstrahiert; die Drei-Monats-Grenze ab Abgabe der Erklärung ist ein Nat-Vergleich (monthsSinceDeclaration ≤ 3).",
+    "§ 16: Ticks sind abstrakte Nat-Tageszahlen; die Ein-Wochen-Frist ist der Nat-Vergleich erklaerungTick ≤ rechtskraftTick + 7 (withinOneWeek). Monats-, Wochen- und Tick-Fristen werden nicht kalendarisch ineinander umgerechnet.",
+    "§ 15 Abs. 4 und Abs. 5: Stillegungs- und Kündigungszeitpunkt sind abstrakte Ticks mit Nat-Vergleich closureTick ≤ terminationTick.",
+    "§ 15 Abs. 1 Satz 1 (während der Amtszeit: wichtiger Grund und Zustimmung nach § 103 BetrVG) und Satz 2 (nach der Amtszeit: nur wichtiger Grund) sind bewusst getrennte Zweige. § 15 Abs. 2 und Abs. 3 sind jeweils als Alternative aus der Phase während bzw. bis zur Bekanntgabe und der Phase danach modelliert (.any).",
+    "§ 14 Abs. 2: Die Ausnahme des § 3 und die Maßgabe des § 9 Abs. 1 Satz 2 erscheinen nur im Zweigtext und sind keine eigenen .fact-Prämissen. Jugend- und Auszubildendenvertretung sowie Jugendvertretung werden in der Rolle jugendVertretung zusammengefasst."
+  ],
+  "sections": [
+    {
+      "paragraph": "14",
+      "xmlDocumentId": "BJNR004990951BJNE001800311",
+      "sha256": "a15b6065d3bb44d1ac0002e6144162a388b897bd03e4785f7bbf8857cdb30a62",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.14.1.organs-excluded",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in Betrieben einer juristischen Person für die Mitglieder des Organs, das zur gesetzlichen Vertretung der juristischen Person berufen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.organsExcluded",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.WorksCouncilProtection.Examples.organs_excluded_and_managing_directors_exception"
+          ],
+          "caseIds": [
+            "kschg-14-1-organs",
+            "kschg-14-2-managing-director"
+          ],
+          "premises": [
+            "Betrieb einer juristischen Person oder Personengesamtheit und Organmitgliedschaft bzw. berufene Vertretungsperson sind festgestellt (Evidence).",
+            "Die Rolle ist Organmitglied (Nat-/Rollenprüfung über die Rolle organ)."
+          ]
+        },
+        {
+          "id": "kschg.14.2.managing-directors-exception",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf Geschäftsführer, Betriebsleiter und ähnliche leitende Angestellte, soweit diese zur selbständigen Einstellung oder Entlassung von Arbeitnehmern berechtigt sind, finden die Vorschriften dieses Abschnitts mit Ausnahme des § 3 Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.managingDirectorException",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.WorksCouncilProtection.Examples.organs_excluded_and_managing_directors_exception"
+          ],
+          "caseIds": [
+            "kschg-14-2-managing-director",
+            "kschg-14-1-organs"
+          ],
+          "premises": [
+            "Die Berechtigung zur selbständigen Einstellung oder Entlassung von Arbeitnehmern ist festgestellt (Evidence).",
+            "Die Ausnahme des § 3 und die Maßgabe des § 9 Abs. 1 Satz 2 sind im Zweigtext genannt, aber keine eigenen Prämissen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "15",
+      "xmlDocumentId": "BJNR004990951BJNE001904311",
+      "sha256": "1501d69e8d53bfd16b29b79a32581c84b19c5e66be8a3a7d9f28adf66a5182a6",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.15.1.council-member-during-term",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Kündigung eines Mitglieds eines Betriebsrats, einer Jugend- und Auszubildendenvertretung, einer Bordvertretung oder eines Seebetriebsrats ist unzulässig, es sei denn, daß Tatsachen vorliegen, die den Arbeitgeber zur Kündigung aus wichtigem Grund ohne Einhaltung einer Kündigungsfrist berechtigen, und daß die nach § 103 des Betriebsverfassungsgesetzes erforderliche Zustimmung vorliegt oder durch gerichtliche Entscheidung ersetzt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.duringTermProtection",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.WorksCouncilProtection.Examples.during_term_needs_important_reason_and_consent"
+          ],
+          "caseIds": [
+            "kschg-15-1-during-term",
+            "kschg-15-1-after-term-and-16"
+          ],
+          "premises": [
+            "Mitgliedschaft in einem Betriebsrat, einer Jugend- und Auszubildendenvertretung, einer Bordvertretung oder einem Seebetriebsrat während der Amtszeit ist festgestellt (Evidence und Rolle).",
+            "Wichtiger Grund und Zustimmung nach § 103 BetrVG oder deren gerichtliche Ersetzung sind Evidence-Eingaben; beide zusammen schließen den Schutz aus."
+          ]
+        },
+        {
+          "id": "kschg.15.1.after-term-one-year",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Nach Beendigung der Amtszeit ist die Kündigung eines Mitglieds eines Betriebsrats, einer Jugend- und Auszubildendenvertretung oder eines Seebetriebsrats innerhalb eines Jahres, die Kündigung eines Mitglieds einer Bordvertretung innerhalb von sechs Monaten, jeweils vom Zeitpunkt der Beendigung der Amtszeit an gerechnet, unzulässig, es sei denn, daß Tatsachen vorliegen, die den Arbeitgeber zur Kündigung aus wichtigem Grund ohne Einhaltung einer Kündigungsfrist berechtigen; dies gilt nicht, wenn die Beendigung der Mitgliedschaft auf einer gerichtlichen Entscheidung beruht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.afterTermProtection",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.withinMonths",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.withinMonthsFor",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.limitFor",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.WorksCouncilProtection.Examples.after_term_within_one_year_and_bord_six_months",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.Examples.month_and_week_limits"
+          ],
+          "caseIds": [
+            "kschg-15-1-after-term-and-16",
+            "kschg-15-1-during-term"
+          ],
+          "premises": [
+            "Mitgliedschaft und Beendigung der Amtszeit sind festgestellt; die Monate seit Amtszeitende sind eine Nat-Eingabe (≤ 12, Bordvertretung ≤ 6 über limitFor).",
+            "Nur der wichtige Grund (Evidence) schließt den Schutz aus; eine Zustimmung ist in Satz 2 nicht erforderlich.",
+            "Die gerichtliche Entscheidung über die Beendigung der Mitgliedschaft ist eine Evidence-Eingabe."
+          ]
+        },
+        {
+          "id": "kschg.15.2.personalrat",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Kündigung eines Mitglieds einer Personalvertretung, einer Jugend- und Auszubildendenvertretung oder einer Jugendvertretung ist unzulässig, es sei denn, daß Tatsachen vorliegen, die den Arbeitgeber zur Kündigung aus wichtigem Grund ohne Einhaltung einer Kündigungsfrist berechtigen, und daß die nach dem Personalvertretungsrecht erforderliche Zustimmung vorliegt oder durch gerichtliche Entscheidung ersetzt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.personalratProtection",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.personalratDuringTerm",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.personalratAfterTerm",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.withinMonthsFor",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.limitFor",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.WorksCouncilProtection.Examples.personalrat_protection_during_and_after_term"
+          ],
+          "caseIds": [
+            "kschg-15-2-personalrat",
+            "kschg-15-1-during-term"
+          ],
+          "premises": [
+            "Mitgliedschaft in einer Personalvertretung oder Jugendvertretung ist festgestellt (Evidence und Rolle); Jugendrollen sind zusammengefasst.",
+            "Während der Amtszeit schließen wichtiger Grund und erforderliche Zustimmung nach Personalvertretungsrecht gemeinsam den Schutz aus; nach der Amtszeit gilt innerhalb eines Jahres (Nat-Monate seit Amtszeitende) nur der wichtige Grund.",
+            "Gerichtliche Beendigung der Mitgliedschaft ist eine Evidence-Eingabe."
+          ]
+        },
+        {
+          "id": "kschg.15.3.election-board-candidates",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Kündigung eines Mitglieds eines Wahlvorstands ist vom Zeitpunkt seiner Bestellung an, die Kündigung eines Wahlbewerbers vom Zeitpunkt der Aufstellung des Wahlvorschlags an, jeweils bis zur Bekanntgabe des Wahlergebnisses unzulässig, es sei denn, daß Tatsachen vorliegen, die den Arbeitgeber zur Kündigung aus wichtigem Grund ohne Einhaltung einer Kündigungsfrist berechtigen, und daß die nach § 103 des Betriebsverfassungsgesetzes oder nach dem Personalvertretungsrecht erforderliche Zustimmung vorliegt oder durch eine gerichtliche Entscheidung ersetzt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.electionBoardProtection",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.electionBoardBeforeResult",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.electionBoardAfterResult",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.withinMonthsFor",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.limitFor",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.WorksCouncilProtection.Examples.election_board_protection_before_and_after_result",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.Examples.month_and_week_limits"
+          ],
+          "caseIds": [
+            "kschg-15-3-election-board",
+            "kschg-15-3a-inviter"
+          ],
+          "premises": [
+            "Mitgliedschaft in einem Wahlvorstand oder Eigenschaft als Wahlbewerber ist festgestellt (Evidence und Rolle).",
+            "Bestellung beziehungsweise Aufstellung des Wahlvorschlags und die Bekanntgabe des Wahlergebnisses werden über beforeElectionResult (Bool) abstrahiert.",
+            "Bis zur Bekanntgabe schließen wichtiger Grund und erforderliche Zustimmung gemeinsam den Schutz aus; danach gilt innerhalb von sechs Monaten nach Bekanntgabe (Nat-Monate, limitFor) nur der wichtige Grund.",
+            "Die Ersetzung des Wahlvorstands durch gerichtliche Entscheidung ist eine Evidence-Eingabe."
+          ]
+        },
+        {
+          "id": "kschg.15.3a.inviter-protection",
+          "absatz": "3a",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ist vom Zeitpunkt der Einladung oder Antragstellung an bis zur Bekanntgabe des Wahlergebnisses unzulässig, es sei denn, dass Tatsachen vorliegen, die den Arbeitgeber zur Kündigung aus wichtigem Grund ohne Einhaltung einer Kündigungsfrist berechtigen; der Kündigungsschutz gilt für die ersten sechs in der Einladung oder die ersten drei in der Antragstellung aufgeführten Arbeitnehmer.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.inviterProtection",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.inviterUntilResult",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.inviterNotElected",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.withinPositionLimit",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.isFirstSix",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.isFirstThree",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.withinMonths",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.WorksCouncilProtection.Examples.inviter_protection_first_six_first_three_and_not_elected_three_months",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.Examples.month_and_week_limits"
+          ],
+          "caseIds": [
+            "kschg-15-3a-inviter",
+            "kschg-15-3-election-board"
+          ],
+          "premises": [
+            "Einladung zu einer Versammlung oder Antrag auf Bestellung eines Wahlvorstands ist festgestellt (Evidence).",
+            "Die Position in der Einladung (≤ 6) oder Antragstellung (≤ 3) ist eine Nat-Eingabe über withinPositionLimit.",
+            "Wichtiger Grund ist eine Evidence-Eingabe. Wird nicht gewählt (electionHeld = nein), besteht der Schutz drei Monate ab Einladung oder Antragstellung (Nat-Monate).",
+            "Die Bekanntgabe des Wahlergebnisses wird über beforeElectionResult abstrahiert."
+          ]
+        },
+        {
+          "id": "kschg.15.3b.preparatory-acts",
+          "absatz": "3b",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Kündigung eines Arbeitnehmers, der Vorbereitungshandlungen zur Errichtung eines Betriebsrats oder einer Bordvertretung unternimmt und eine öffentlich beglaubigte Erklärung mit dem Inhalt abgegeben hat, dass er die Absicht hat, einen Betriebsrat oder eine Bordvertretung zu errichten, ist unzulässig, soweit sie aus Gründen erfolgt, die in der Person oder in dem Verhalten des Arbeitnehmers liegen, es sei denn, dass Tatsachen vorliegen, die den Arbeitgeber zur Kündigung aus wichtigem Grund ohne Einhaltung einer Kündigungsfrist berechtigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.preparatoryProtection",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.withinMonths",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.WorksCouncilProtection.Examples.preparatory_acts_protection",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.Examples.month_and_week_limits"
+          ],
+          "caseIds": [
+            "kschg-15-3b-preparatory",
+            "kschg-15-3a-inviter"
+          ],
+          "premises": [
+            "Vorbereitungshandlungen, Abgabe der öffentlich beglaubigten Erklärung und personen- oder verhaltensbedingter Kündigungsgrund sind Evidence-Eingaben.",
+            "Der Schutz gilt von der Abgabe der Erklärung bis zur Einladung zu einer Versammlung, längstens drei Monate (beforeInvitation als Bool, Monate seit Erklärung als Nat ≤ 3).",
+            "Wichtiger Grund ist eine Evidence-Eingabe."
+          ]
+        },
+        {
+          "id": "kschg.15.4.closure-of-business",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird der Betrieb stillgelegt, so ist die Kündigung der in den Absätzen 1 bis 3a genannten Personen frühestens zum Zeitpunkt der Stillegung zulässig, es sei denn, daß ihre Kündigung zu einem früheren Zeitpunkt durch zwingende betriebliche Erfordernisse bedingt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.closureProtection",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.WorksCouncilProtection.Examples.closure_and_transfer_protection"
+          ],
+          "caseIds": [
+            "kschg-15-4-closure",
+            "kschg-15-5-transfer"
+          ],
+          "premises": [
+            "Stilllegung des Betriebs und Zugehörigkeit zu den in § 15 Abs. 1 bis 3a genannten Personen sind Evidence-Eingaben.",
+            "Stillegungs- und Kündigungszeitpunkt sind abstrakte Ticks mit Nat-Vergleich closureTick ≤ terminationTick.",
+            "Zwingende betriebliche Erfordernisse für eine frühere Kündigung sind eine Evidence-Eingabe."
+          ]
+        },
+        {
+          "id": "kschg.15.5.transfer-other-department",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird eine der in den Absätzen 1 bis 3a genannten Personen in einer Betriebsabteilung beschäftigt, die stillgelegt wird, so ist sie in eine andere Betriebsabteilung zu übernehmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.transferProtection",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.transferToOtherDepartment",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.transferAbs4Fallback",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.WorksCouncilProtection.Examples.closure_and_transfer_protection"
+          ],
+          "caseIds": [
+            "kschg-15-5-transfer",
+            "kschg-15-4-closure"
+          ],
+          "premises": [
+            "Beschäftigung in einer stillzulegenden Abteilung und Zugehörigkeit zu § 15 Abs. 1 bis 3a sind Evidence-Eingaben.",
+            "Die Möglichkeit der Übernahme in eine andere Abteilung ist eine Evidence-Eingabe; ist sie ausgeschlossen, findet Absatz 4 sinngemäß Anwendung (Tick-Vergleich und zwingende betriebliche Erfordernisse als Evidence).",
+            "Stillegungs- und Kündigungszeitpunkt sind abstrakte Ticks mit Nat-Vergleich closureTick ≤ terminationTick."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "16",
+      "xmlDocumentId": "BJNR004990951BJNE002002311",
+      "sha256": "d1d30698cc0facb335970f53c65f2b9ffef4f623aa82f9e8ea2d8befe6b81d0b",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.16.1.new-employment-one-week",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Stellt das Gericht die Unwirksamkeit der Kündigung einer der in § 15 Absatz 1 bis 3b genannten Personen fest, so kann diese Person, falls sie inzwischen ein neues Arbeitsverhältnis eingegangen ist, binnen einer Woche nach Rechtskraft des Urteils durch Erklärung gegenüber dem alten Arbeitgeber die Weiterbeschäftigung bei diesem verweigern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.newEmploymentProtection",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.withinOneWeek",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.CouncilProtection.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.WorksCouncilProtection.Examples.new_employment_refusal_within_one_week",
+            "GermanLegalLean.KSchG.WorksCouncilProtection.Examples.month_and_week_limits"
+          ],
+          "caseIds": [
+            "kschg-15-1-after-term-and-16",
+            "kschg-15-1-during-term"
+          ],
+          "premises": [
+            "Gerichtliche Feststellung der Unwirksamkeit der Kündigung, Eingehung eines neuen Arbeitsverhältnisses und Zugehörigkeit zu § 15 Abs. 1 bis 3b sind Evidence-Eingaben.",
+            "Rechtskraft- und Erklärungszeitpunkt sind abstrakte Nat-Tageszahlen; die Erklärung muss binnen einer Woche nach Rechtskraft erfolgen (erklaerungTick ≤ rechtskraftTick + 7).",
+            "Die entsprechende Anwendung des § 11 und des § 12 Satz 2 bis 4 (Satz 2) ist nicht modelliert."
+          ]
+        }
+      ]
+    }
+  ]
+}

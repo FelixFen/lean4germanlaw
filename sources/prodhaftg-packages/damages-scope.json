@@ -1,0 +1,407 @@
+{
+  "schemaVersion": 1,
+  "id": "damages-scope",
+  "normSet": "prodhaftg-gii-xml-20261027220026",
+  "leanModule": "GermanLegalLean.Statutes.ProdHaftG.DamagesScope",
+  "limits": [
+    "Die Mitverschuldensquote (§ 254 BGB über § 6 Abs. 1) und die Angemessenheit von Entschädigungen (§ 7 Abs. 3, § 8 Satz 2) sind festgestellte Prämissen; eine Quoten- oder Billigkeitsberechnung findet nicht statt.",
+    "Berechenbar sind nur der Höchstbetrag von 85 Mio. EUR mit anteiliger Kürzung (§ 10, ganzzahlige Division in EUR) und der Selbstbehalt von 500 EUR bei Sachschaden (§ 11: min(Schaden; 500)).",
+    "§ 843 Abs. 2 bis 4 BGB (§ 9 Abs. 2) wird nur als Prämisse einbezogen; die Geldrente selbst (Beginn, Höhe, Abfindung) wird nicht nachgerechnet."
+  ],
+  "sections": [
+    {
+      "paragraph": "6",
+      "xmlDocumentId": "BJNR021980989BJNE000600328",
+      "sha256": "04b3d155697342f223d3472fd5b06956b6569bb7ff4b59129ff1faf7ee95b391",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "prodhaftg.6.1.contributory-fault-bgb254",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat bei der Entstehung des Schadens ein Verschulden des Geschädigten mitgewirkt, so gilt § 254 des Bürgerlichen Gesetzbuchs",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.contributoryRule",
+            "GermanLegalLean.ProdHaftG.DamagesScope.holderFaultRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.Examples.contributory_and_holder_and_no_reduction"
+          ],
+          "caseIds": [
+            "prodhaftg-6-contributory-fault",
+            "prodhaftg-6-holder-fault-property"
+          ],
+          "premises": [
+            "Das Mitwirken eines Verschuldens des Geschädigten bei der Schadensentstehung und die §-254-Quote sind festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.6.1.property-holder-fault-equated",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "im Falle der Sachbeschädigung steht das Verschulden desjenigen, der die tatsächliche Gewalt über die Sache ausübt, dem Verschulden des Geschädigten gleich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.holderFaultRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.Examples.contributory_and_holder_and_no_reduction"
+          ],
+          "caseIds": [
+            "prodhaftg-6-holder-fault-property"
+          ],
+          "premises": [
+            "Sachbeschädigung und Mitwirken des Gewaltinhabers sind festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.6.2.no-reduction-third-party-cause",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Haftung des Herstellers wird nicht gemindert, wenn der Schaden durch einen Fehler des Produkts und zugleich durch die Handlung eines Dritten verursacht worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.noReductionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.Examples.contributory_and_holder_and_no_reduction"
+          ],
+          "caseIds": [
+            "prodhaftg-6-third-party-no-reduction"
+          ],
+          "premises": [
+            "Fehlerursache und gleichzeitige Drittursache sind festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.6.2.internal-allocation-correspondingly",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 5 Satz 2 gilt entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.noReductionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.Examples.contributory_and_holder_and_no_reduction"
+          ],
+          "caseIds": [
+            "prodhaftg-6-third-party-no-reduction"
+          ],
+          "premises": [
+            "Die entsprechende Innenzuordnung nach § 5 Satz 2 ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "7",
+      "xmlDocumentId": "BJNR021980989BJNE000701123",
+      "sha256": "6a0066b22b4491bc08cfb04d03626e7cbc3d7b247426820ddd26ac061cd923c0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "prodhaftg.7.1.death-healing-and-assets-loss",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Falle der Tötung ist Ersatz der Kosten einer versuchten Heilung sowie des Vermögensnachteils zu leisten, den der Getötete dadurch erlitten hat, daß während der Krankheit seine Erwerbsfähigkeit aufgehoben oder gemindert war oder seine Bedürfnisse vermehrt waren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.deathRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.Examples.death_scope_and_maintenance"
+          ],
+          "caseIds": [
+            "prodhaftg-7-death-scope"
+          ],
+          "premises": [
+            "Tötung mit Heilungskosten und Erwerbs- oder Bedürfnisnachteil während der Krankheit sind festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.7.1.funeral-costs",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Ersatzpflichtige hat außerdem die Kosten der Beerdigung demjenigen zu ersetzen, der diese Kosten zu tragen hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.funeralRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.Examples.death_scope_and_maintenance"
+          ],
+          "caseIds": [
+            "prodhaftg-7-death-scope"
+          ],
+          "premises": [
+            "Die Kostenpflicht der Person für die Beerdigung ist festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.7.2.maintenance-loss-of-third-party",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Stand der Getötete zur Zeit der Verletzung zu einem Dritten in einem Verhältnis, aus dem er diesem gegenüber kraft Gesetzes unterhaltspflichtig war oder unterhaltspflichtig werden konnte, und ist dem Dritten infolge der Tötung das Recht auf Unterhalt entzogen, so hat der Ersatzpflichtige dem Dritten insoweit Schadensersatz zu leisten, als der Getötete während der mutmaßlichen Dauer seines Lebens zur Gewährung des Unterhalts verpflichtet gewesen wäre.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.maintenanceRule",
+            "GermanLegalLean.ProdHaftG.DamagesScope.unbornRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.Examples.death_scope_and_maintenance"
+          ],
+          "caseIds": [
+            "prodhaftg-7-maintenance-unborn"
+          ],
+          "premises": [
+            "Gesetzliche Unterhaltspflicht, Entziehung des Unterhalts durch die Tötung und mutmaßliche Dauer sind festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.7.2.unborn-third-party",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Ersatzpflicht tritt auch ein, wenn der Dritte zur Zeit der Verletzung gezeugt, aber noch nicht geboren war.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.unbornRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.Examples.death_scope_and_maintenance"
+          ],
+          "caseIds": [
+            "prodhaftg-7-maintenance-unborn"
+          ],
+          "premises": [
+            "Der Dritte war zur Zeit der Verletzung gezeugt, aber noch nicht geboren."
+          ]
+        },
+        {
+          "id": "prodhaftg.7.3.close-person-grief-compensation",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Ersatzpflichtige hat dem Hinterbliebenen, der zur Zeit der Verletzung zu dem Getöteten in einem besonderen persönlichen Näheverhältnis stand, für das dem Hinterbliebenen zugefügte seelische Leid eine angemessene Entschädigung in Geld zu leisten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.griefRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.Examples.death_scope_and_maintenance"
+          ],
+          "caseIds": [
+            "prodhaftg-7-death-scope",
+            "prodhaftg-7-close-other-person"
+          ],
+          "premises": [
+            "Besonderes persönliches Näheverhältnis und seelisches Leid sind festgestellt; die Angemessenheit ist Prämisse."
+          ]
+        },
+        {
+          "id": "prodhaftg.7.3.close-relative-presumption",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein besonderes persönliches Näheverhältnis wird vermutet, wenn der Hinterbliebene der Ehegatte, der Lebenspartner, ein Elternteil oder ein Kind des Getöteten war.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.presumptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.Examples.death_scope_and_maintenance"
+          ],
+          "caseIds": [
+            "prodhaftg-7-death-scope",
+            "prodhaftg-7-close-other-person"
+          ],
+          "premises": [
+            "Die Beziehungskategorie (Ehegatte, Lebenspartner, Elternteil, Kind) ist als Aufzählungswert festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "8",
+      "xmlDocumentId": "BJNR021980989BJNE000801377",
+      "sha256": "00367d86b454178afa44ec59e9f4ab924206372ac737ba3b9d2c008deafc5592",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "prodhaftg.8.1.bodily-injury-healing-and-assets",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Falle der Verletzung des Körpers oder der Gesundheit ist Ersatz der Kosten der Heilung sowie des Vermögensnachteils zu leisten, den der Verletzte dadurch erleidet, daß infolge der Verletzung zeitweise oder dauernd seine Erwerbsfähigkeit aufgehoben oder gemindert ist oder seine Bedürfnisse vermehrt sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.bodilyInjuryRule",
+            "GermanLegalLean.ProdHaftG.DamagesScope.nonPecuniaryRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.Examples.bodily_injury_annuity_and_nonpecuniary"
+          ],
+          "caseIds": [
+            "prodhaftg-8-9-bodily-annuity"
+          ],
+          "premises": [
+            "Körper- oder Gesundheitsverletzung mit Heilungskosten und Erwerbs- oder Bedürfnisnachteil sind festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.8.1.nonpecuniary-fair-compensation",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wegen des Schadens, der nicht Vermögensschaden ist, kann auch eine billige Entschädigung in Geld gefordert werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.nonPecuniaryRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.Examples.bodily_injury_annuity_and_nonpecuniary"
+          ],
+          "caseIds": [
+            "prodhaftg-8-9-bodily-annuity"
+          ],
+          "premises": [
+            "Ein nicht vermögensrechtlicher Schaden und die Billigkeit der Entschädigung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "9",
+      "xmlDocumentId": "BJNR021980989BJNE000900328",
+      "sha256": "b2ee908e25b2d8c74ee318ef56e600d32496a2db63a6002f6dfab49035b1ce22",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "prodhaftg.9.1.future-loss-as-money-annuity",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Schadensersatz wegen Aufhebung oder Minderung der Erwerbsfähigkeit und wegen vermehrter Bedürfnisse des Verletzten sowie der nach § 7 Abs. 2 einem Dritten zu gewährende Schadensersatz ist für die Zukunft durch eine Geldrente zu leisten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.annuityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.Examples.bodily_injury_annuity_and_nonpecuniary"
+          ],
+          "caseIds": [
+            "prodhaftg-8-9-bodily-annuity"
+          ],
+          "premises": [
+            "Zukünftiger Erwerbs-, Bedürfnis- oder Unterhaltsschaden ist festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.9.2.bgb-843-correspondingly",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 843 Abs. 2 bis 4 des Bürgerlichen Gesetzbuchs ist entsprechend anzuwenden.",
+          "status": "premise",
+          "leanRules": [],
+          "leanTheorems": [],
+          "caseIds": [],
+          "premises": [
+            "§ 843 Abs. 2 bis 4 BGB gilt entsprechend; die Vorschrift wird nur als Prämisse einbezogen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "10",
+      "xmlDocumentId": "BJNR021980989BJNE001001377",
+      "sha256": "63f3f6911c271b0798aeea2577c1ae4fc7cb0b0daacca6293bf3f35ac1855516",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "prodhaftg.10.1.personal-injury-cap-85-million",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind Personenschäden durch ein Produkt oder gleiche Produkte mit demselben Fehler verursacht worden, so haftet der Ersatzpflichtige nur bis zu einem Höchstbetrag von 85 Millionen Euro.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.capRule",
+            "GermanLegalLean.ProdHaftG.DamagesScope.cappedTotal"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.Examples.cap_and_proportional_reduction"
+          ],
+          "caseIds": [
+            "prodhaftg-10-cap-proportional",
+            "prodhaftg-10-cap-not-exceeded"
+          ],
+          "premises": [
+            "Gleiche Produkte mit demselben Fehler und die Gesamtpersonenschäden in EUR sind festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.10.2.proportional-reduction-above-cap",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Übersteigen die den mehreren Geschädigten zu leistenden Entschädigungen den in Absatz 1 vorgesehenen Höchstbetrag, so verringern sich die einzelnen Entschädigungen in dem Verhältnis, in dem ihr Gesamtbetrag zu dem Höchstbetrag steht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.proportionalRule",
+            "GermanLegalLean.ProdHaftG.DamagesScope.proportionalShare"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.Examples.cap_and_proportional_reduction"
+          ],
+          "caseIds": [
+            "prodhaftg-10-cap-proportional"
+          ],
+          "premises": [
+            "Gesamtbetrag und Einzelansprüche in EUR sind festgestellt; die anteilige Kürzung ist ganzzahlig (EUR) gerechnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "11",
+      "xmlDocumentId": "BJNR021980989BJNE001101377",
+      "sha256": "770f1b366cd0b6aa22b277e361be8c7efe84bf66cb97a3aa30fd610ef37a55a3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "prodhaftg.11.1.property-victim-bears-500-euro",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Falle der Sachbeschädigung hat der Geschädigte einen Schaden bis zu einer Höhe von 500 Euro selbst zu tragen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.selfRetentionRule",
+            "GermanLegalLean.ProdHaftG.DamagesScope.selfBorneProperty",
+            "GermanLegalLean.ProdHaftG.DamagesScope.recoverableProperty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.DamagesScope.Examples.self_retention_500_euro"
+          ],
+          "caseIds": [
+            "prodhaftg-11-property-1500",
+            "prodhaftg-11-property-500-boundary"
+          ],
+          "premises": [
+            "Sachbeschädigung und Schadenshöhe in EUR sind festgestellt; selbst zu tragen ist min(Schaden, 500)."
+          ]
+        }
+      ]
+    }
+  ]
+}
