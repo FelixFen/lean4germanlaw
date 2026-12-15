@@ -56,7 +56,6 @@ import GermanLegalLean.Statutes.StGB.OfficeOffences
 import GermanLegalLean.Statutes.StGB.OfficeOffencesTwo
 import GermanLegalLean.Statutes.StGB.Obstruction
 import GermanLegalLean.Statutes.StGB.PerjuryOffences
-import GermanLegalLean.Statutes.StGB.PersonalFreedomTwo
 import GermanLegalLean.Statutes.StGB.PrivacyOffences
 import GermanLegalLean.Statutes.StGB.PrivateSphere
 import GermanLegalLean.Statutes.StGB.Probation
@@ -82,11 +81,46 @@ import GermanLegalLean.Statutes.StGB.TrafficOffences
 import GermanLegalLean.Statutes.StGB.TrafficInterference
 import GermanLegalLean.Statutes.StGB.TrespassAndDamage
 import GermanLegalLean.Statutes.StGB.WageWithholding
+import GermanLegalLean.Statutes.StGB.BodilyHarmDetails
+import GermanLegalLean.Statutes.StGB.DocumentOffences
+import GermanLegalLean.Statutes.StGB.EmbezzlementDetails
+import GermanLegalLean.Statutes.StGB.FalseTestimony
+import GermanLegalLean.Statutes.StGB.Forfeiture
+import GermanLegalLean.Statutes.StGB.FraudDetails
+import GermanLegalLean.Statutes.StGB.HomicideDetails
+import GermanLegalLean.Statutes.StGB.InsultDetails
+import GermanLegalLean.Statutes.StGB.Measures
+import GermanLegalLean.Statutes.StGB.PersonalConcepts
+import GermanLegalLean.Statutes.StGB.PersonalFreedomTwo
+import GermanLegalLean.Statutes.StGB.Sentencing
+import GermanLegalLean.Statutes.StGB.Suspension
+import GermanLegalLean.Statutes.StGB.TerritorialScope
 
 namespace GermanLegalLean.StGB
 
 def pinnedNormSet : String := "stgb-gii-xml-20260928220002"
 
-def packages : List BGB.Package := [TimeAndPlace.package, IntentMistakeAndCulpability.package, AttemptAndWithdrawal.package, Participation.package, OmissionAgencyAndParliament.package, Limitation.package, Mitigation.package, CriminalComplaint.package, Concurrence.package, EnforcementLimitation.package, Probation.package, Fine.package, SentencingThresholds.package, ForeignActs.package, DrivingBan.package, MeasureDuration.package, Theft.package, BodilyHarm.package, Homicide.package, Fraud.package, TrespassAndDamage.package, Robbery.package, LibertyOffences.package, Insult.package, Forgery.package, TrafficOffences.package, Extortion.package, Embezzlement.package, Arson.package, DataOffences.package, CommitmentOrders.package, FailureToRescue.package, ObtainingServices.package, FalseReport.package, Breach.package, PerjuryOffences.package, ResistingOfficers.package, ProtectedInterestsAbroad.package, MoneyLaundering.package, Confiscation.package, Definitions.package, Bribery.package, FailureToReport.package, Obstruction.package, Intoxication.package, TrafficInterference.package, HostageTaking.package, Gambling.package, Insolvency.package, WageWithholding.package, InsuranceAndCreditFraud.package, PrivacyOffences.package, Sabotage.package, EnvironmentalOffences.package, PublicOrder.package, EnvironmentalOffencesTwo.package, Abduction.package, HumanTrafficking.package, EnforcementAndPoaching.package, CommercialCorruption.package, FamilyOffences.package, PublicDanger.package, InstallationsAndConstruction.package, ElectionOffences.package, NationalDefence.package, PublicOrderTwo.package, PublicOrderThree.package, StateProtection.package, StateProtectionTwo.package, StateProtectionThree.package, StateProtectionFour.package, FalseStatements.package, PrivateSphere.package, LifeAndReligion.package, BodilyHarmTwo.package, Counterfeiting.package, DocumentForgery.package, StateAuthority.package, DefamationTwo.package, OfficeOffences.package, PersonalFreedomTwo.package, OfficeOffencesTwo.package, PublicDangerTwo.package, SelfDefenceAndNecessity.package]
+def packages : List BGB.Package := [TimeAndPlace.package, IntentMistakeAndCulpability.package, AttemptAndWithdrawal.package, Participation.package, OmissionAgencyAndParliament.package, Limitation.package, Mitigation.package, CriminalComplaint.package, Concurrence.package, EnforcementLimitation.package, Probation.package, Fine.package, SentencingThresholds.package, ForeignActs.package, DrivingBan.package, MeasureDuration.package, Theft.package, BodilyHarm.package, Homicide.package, Fraud.package, TrespassAndDamage.package, Robbery.package, LibertyOffences.package, Insult.package, Forgery.package, TrafficOffences.package, Extortion.package, Embezzlement.package, Arson.package, DataOffences.package, CommitmentOrders.package, FailureToRescue.package, ObtainingServices.package, FalseReport.package, Breach.package, PerjuryOffences.package, ResistingOfficers.package, ProtectedInterestsAbroad.package, MoneyLaundering.package, Confiscation.package, Definitions.package, Bribery.package, FailureToReport.package, Obstruction.package, Intoxication.package, TrafficInterference.package, HostageTaking.package, Gambling.package, Insolvency.package, WageWithholding.package, InsuranceAndCreditFraud.package, PrivacyOffences.package, Sabotage.package, EnvironmentalOffences.package, PublicOrder.package, EnvironmentalOffencesTwo.package, Abduction.package, HumanTrafficking.package, EnforcementAndPoaching.package, CommercialCorruption.package, FamilyOffences.package, PublicDanger.package, InstallationsAndConstruction.package, ElectionOffences.package, NationalDefence.package, PublicOrderTwo.package, PublicOrderThree.package, StateProtection.package, StateProtectionTwo.package, StateProtectionThree.package, StateProtectionFour.package, FalseStatements.package, PrivateSphere.package, LifeAndReligion.package, BodilyHarmTwo.package, SelfDefenceAndNecessity.package,
+  BodilyHarmDetails.package,
+  DocumentOffences.package,
+  EmbezzlementDetails.package,
+  FalseTestimony.package,
+  Forfeiture.package,
+  FraudDetails.package,
+  HomicideDetails.package,
+  InsultDetails.package,
+  Measures.package,
+  PersonalConcepts.package,
+  Sentencing.package,
+  Suspension.package,
+  TerritorialScope.package,
+  Counterfeiting.package,
+  DocumentForgery.package,
+  StateAuthority.package,
+  DefamationTwo.package,
+  OfficeOffences.package,
+  PersonalFreedomTwo.package,
+  OfficeOffencesTwo.package,
+  PublicDangerTwo.package]
 
 end GermanLegalLean.StGB

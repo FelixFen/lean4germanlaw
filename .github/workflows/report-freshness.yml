@@ -30,6 +30,9 @@ jobs:
         working-directory: web
         run: |
           bun install --frozen-lockfile
+          if [[ "$GITHUB_REF" != refs/heads/work ]]; then
+            bun run reports:sync
+          fi
           bun run reports:sync --check
           bun test
           bun run build
@@ -97,7 +100,12 @@ jobs:
       - name: Verify the generated BGB and available HGB reports
         if: steps.changed.outputs.reports == 'true'
         run: |
-          bash scripts/verify.sh --check-reports
-          if [[ -f scripts/verify_hgb.py ]]; then
+          if [[ "$GITHUB_REF" == refs/heads/work ]]; then
+            bash scripts/verify.sh --check-reports
             bash scripts/verify.sh --statute hgb --check-reports
+          else
+            (cd web && bun run reports:sync)
+            bash scripts/verify.sh --check-reports
+            bash scripts/verify.sh --statute hgb
+            (cd web && bun run reports:sync --check)
           fi

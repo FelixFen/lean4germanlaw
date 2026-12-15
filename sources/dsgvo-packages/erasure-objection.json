@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 1,
+  "id": "erasure-objection",
+  "normSet": "dsgvo-oj-l119-fmx4-20160504",
+  "leanModule": "GermanLegalLean.Statutes.DSGVO.ErasureAndObjection",
+  "limits": [
+    "Ob ein Löschgrund vorliegt (Nicht-mehr-Notwendigkeit, Unrechtmäßigkeit, fehlende anderweitige Rechtsgrundlage), ob Gründe aus der besonderen Situation vorliegen und ob zwingende Gründe überwiegen, sind Evidence-Eingaben; eine eigenständige Bewertung dieser offenen Tatbestandsmerkmale ist nicht modelliert.",
+    "Die Bool-Eingaben basisIsEOrF, directMarketingPurpose und scientificResearchPurpose sind grobe Klassifikationen; Profiling nach Art. 21 Abs. 1 und 2, die Ausübung über automatisierte Verfahren nach Art. 21 Abs. 5 und die Detailvoraussetzungen der Art. 8 und 9 sind nicht modelliert.",
+    "Zu Art. 17 Abs. 2 werden Angemessenheit, verfügbare Technologie und Implementierungskosten nicht bewertet; der Branch setzt nur öffentlich gemachte Daten und eine geschuldete Löschung voraus und modelliert keine Auswahl der zu informierenden Verantwortlichen.",
+    "Nicht modelliert sind die Einschränkung der Verarbeitung (Art. 18), Mitteilungspflichten (Art. 19), Berichtigung (Art. 16), konkrete Fristen für ‚unverzüglich‘, Rechtsbehelfe und die Durchsetzung gegenüber Verantwortlichen.",
+    "Die Berichtigung ABl. L 314 vom 22.11.2016, S. 72, ist nicht Teil der archivierten FMX4-Manifestation und wird in diesem Paket nicht berücksichtigt."
+  ],
+  "sections": [
+    {
+      "article": "17",
+      "articleIdentifier": "017",
+      "sha256": "84c7a5b0e81f49dcb6b90b4c81d578a2c3a9ea0e78203ff78990a7965b75ea30",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "dsgvo.art17.1.immediate-erasure-right-and-duty",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Die betroffene Person hat das Recht, von dem Verantwortlichen zu verlangen, dass sie betreffende personenbezogene Daten unverzüglich gelöscht werden, und der Verantwortliche ist verpflichtet, personenbezogene Daten unverzüglich zu löschen, sofern einer der folgenden Gründe zutrifft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureDue",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureGrounds",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Examples.consent_withdrawn_erasure_due",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Examples.no_longer_necessary_erasure_due"
+          ],
+          "caseIds": [
+            "erasure-objection-consent-withdrawn",
+            "erasure-objection-no-longer-necessary-public"
+          ],
+          "premises": [
+            "Die betroffene Person verlangt die Löschung; einer der Gründe nach Abs. 1 lit. a bis f ist festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art17.1.a-no-longer-necessary",
+          "absatz": "1",
+          "satz": null,
+          "nummer": null,
+          "buchstabe": "a",
+          "excerpt": "Die personenbezogenen Daten sind für die Zwecke, für die sie erhoben oder auf sonstige Weise verarbeitet wurden, nicht mehr notwendig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureGrounds",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureDue",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Examples.no_longer_necessary_erasure_due"
+          ],
+          "caseIds": [
+            "erasure-objection-no-longer-necessary-public"
+          ],
+          "premises": [
+            "Die Daten sind für die ursprünglichen Zwecke nicht mehr notwendig."
+          ]
+        },
+        {
+          "id": "dsgvo.art17.1.b-consent-withdrawn-no-other-basis",
+          "absatz": "1",
+          "satz": null,
+          "nummer": null,
+          "buchstabe": "b",
+          "excerpt": "Die betroffene Person widerruft ihre Einwilligung, auf die sich die Verarbeitung gemäß Artikel 6 Absatz 1 Buchstabe a oder Artikel 9 Absatz 2 Buchstabe a stützte, und es fehlt an einer anderweitigen Rechtsgrundlage für die Verarbeitung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureGrounds",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureDue",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Examples.consent_withdrawn_erasure_due"
+          ],
+          "caseIds": [
+            "erasure-objection-consent-withdrawn",
+            "erasure-objection-legal-claims-exception"
+          ],
+          "premises": [
+            "Die Einwilligung ist widerrufen und es fehlt an einer anderweitigen Rechtsgrundlage."
+          ]
+        },
+        {
+          "id": "dsgvo.art17.1.c-objection-no-override-or-direct-marketing",
+          "absatz": "1",
+          "satz": null,
+          "nummer": null,
+          "buchstabe": "c",
+          "excerpt": "Die betroffene Person legt gemäß Artikel 21 Absatz 1 Widerspruch gegen die Verarbeitung ein und es liegen keine vorrangigen berechtigten Gründe für die Verarbeitung vor, oder die betroffene Person legt gemäß Artikel 21 Absatz 2 Widerspruch gegen die Verarbeitung ein.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureGrounds",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureDue",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Examples.objection_ground_erasure_due"
+          ],
+          "caseIds": [
+            "erasure-objection-objection-erasure-ground"
+          ],
+          "premises": [
+            "Ein Widerspruch nach Art. 21 Abs. 1 ohne vorrangige Gründe oder nach Art. 21 Abs. 2 liegt vor."
+          ]
+        },
+        {
+          "id": "dsgvo.art17.1.d-unlawfully-processed",
+          "absatz": "1",
+          "satz": null,
+          "nummer": null,
+          "buchstabe": "d",
+          "excerpt": "Die personenbezogenen Daten wurden unrechtmäßig verarbeitet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureGrounds",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureDue",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Examples.unlawful_processing_erasure_due"
+          ],
+          "caseIds": [
+            "erasure-objection-unlawful-processing",
+            "erasure-objection-legal-duty-exception"
+          ],
+          "premises": [
+            "Die Daten wurden unrechtmäßig verarbeitet."
+          ]
+        },
+        {
+          "id": "dsgvo.art17.1.e-legal-erasure-duty",
+          "absatz": "1",
+          "satz": null,
+          "nummer": null,
+          "buchstabe": "e",
+          "excerpt": "Die Löschung der personenbezogenen Daten ist zur Erfüllung einer rechtlichen Verpflichtung nach dem Unionsrecht oder dem Recht der Mitgliedstaaten erforderlich, dem der Verantwortliche unterliegt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureGrounds",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureDue",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Examples.legal_erasure_duty_erasure_due"
+          ],
+          "caseIds": [
+            "erasure-objection-legal-erasure-duty"
+          ],
+          "premises": [
+            "Die Löschung ist zur Erfüllung einer rechtlichen Verpflichtung erforderlich."
+          ]
+        },
+        {
+          "id": "dsgvo.art17.1.f-information-society-services",
+          "absatz": "1",
+          "satz": null,
+          "nummer": null,
+          "buchstabe": "f",
+          "excerpt": "Die personenbezogenen Daten wurden in Bezug auf angebotene Dienste der Informationsgesellschaft gemäß Artikel 8 Absatz 1 erhoben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureGrounds",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureDue",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Examples.info_society_erasure_due"
+          ],
+          "caseIds": [
+            "erasure-objection-info-society-services"
+          ],
+          "premises": [
+            "Die Daten wurden in Bezug auf Dienste der Informationsgesellschaft nach Art. 8 Abs. 1 erhoben."
+          ]
+        },
+        {
+          "id": "dsgvo.art17.2.inform-other-controllers-after-publication",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Hat der Verantwortliche die personenbezogenen Daten öffentlich gemacht und ist er gemäß Absatz 1 zu deren Löschung verpflichtet, so trifft er unter Berücksichtigung der verfügbaren Technologie und der Implementierungskosten angemessene Maßnahmen, auch technischer Art, um für die Datenverarbeitung Verantwortliche, die die personenbezogenen Daten verarbeiten, darüber zu informieren",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.informOtherControllers",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Examples.public_made_triggers_notification_duty"
+          ],
+          "caseIds": [
+            "erasure-objection-no-longer-necessary-public"
+          ],
+          "premises": [
+            "Der Verantwortliche hat die Daten öffentlich gemacht und ist zu ihrer Löschung verpflichtet; Angemessenheit, Technologie und Kosten bleiben Prämissen."
+          ]
+        },
+        {
+          "id": "dsgvo.art17.3.exceptions-intro-paragraphs-1-and-2-do-not-apply",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Die Absätze 1 und 2 gelten nicht, soweit die Verarbeitung erforderlich ist",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureExceptions",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.exceptionApplies",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Examples.erasure_exceptions_block_and_apply"
+          ],
+          "caseIds": [
+            "erasure-objection-legal-claims-exception",
+            "erasure-objection-freedom-expression-exception"
+          ],
+          "premises": [
+            "Absätze 1 und 2 gelten nicht, soweit eine Verarbeitung nach Abs. 3 lit. a bis e erforderlich ist; die Erforderlichkeit ist festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art17.3.a-freedom-of-expression-and-information",
+          "absatz": "3",
+          "satz": null,
+          "nummer": null,
+          "buchstabe": "a",
+          "excerpt": "zur Ausübung des Rechts auf freie Meinungsäußerung und Information",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureExceptions",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.exceptionApplies",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureDue",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Examples.erasure_exceptions_block_and_apply"
+          ],
+          "caseIds": [
+            "erasure-objection-freedom-expression-exception"
+          ],
+          "premises": [
+            "Die Verarbeitung ist zur Ausübung der Meinungsfreiheit erforderlich."
+          ]
+        },
+        {
+          "id": "dsgvo.art17.3.b-legal-duty-or-public-task",
+          "absatz": "3",
+          "satz": null,
+          "nummer": null,
+          "buchstabe": "b",
+          "excerpt": "zur Erfüllung einer rechtlichen Verpflichtung, die die Verarbeitung nach dem Recht der Union oder der Mitgliedstaaten, dem der Verantwortliche unterliegt, erfordert, oder zur Wahrnehmung einer Aufgabe, die im öffentlichen Interesse liegt oder in Ausübung öffentlicher Gewalt erfolgt, die dem Verantwortlichen übertragen wurde",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureExceptions",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.exceptionApplies",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureDue",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Examples.erasure_exceptions_block_and_apply"
+          ],
+          "caseIds": [
+            "erasure-objection-legal-duty-exception"
+          ],
+          "premises": [
+            "Die Verarbeitung ist zur rechtlichen Pflicht oder zur öffentlichen Aufgabe erforderlich."
+          ]
+        },
+        {
+          "id": "dsgvo.art17.3.c-public-health",
+          "absatz": "3",
+          "satz": null,
+          "nummer": null,
+          "buchstabe": "c",
+          "excerpt": "aus Gründen des öffentlichen Interesses im Bereich der öffentlichen Gesundheit gemäß Artikel 9 Absatz 2 Buchstaben h und i sowie Artikel 9 Absatz 3",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureExceptions",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.exceptionApplies",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureDue",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Examples.erasure_exceptions_block_and_apply"
+          ],
+          "caseIds": [
+            "erasure-objection-health-archiving-exception"
+          ],
+          "premises": [
+            "Die Verarbeitung ist aus Gründen des öffentlichen Interesses im Bereich der öffentlichen Gesundheit erforderlich (Prämisse)."
+          ]
+        },
+        {
+          "id": "dsgvo.art17.3.d-archiving-research-statistics",
+          "absatz": "3",
+          "satz": null,
+          "nummer": null,
+          "buchstabe": "d",
+          "excerpt": "für im öffentlichen Interesse liegende Archivzwecke, wissenschaftliche oder historische Forschungszwecke oder für statistische Zwecke gemäß Artikel 89 Absatz 1, soweit das in Absatz 1 genannte Recht voraussichtlich die Verwirklichung der Ziele dieser Verarbeitung unmöglich macht oder ernsthaft beeinträchtigt",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureExceptions",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.exceptionApplies",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureDue",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Examples.erasure_exceptions_block_and_apply"
+          ],
+          "caseIds": [
+            "erasure-objection-health-archiving-exception"
+          ],
+          "premises": [
+            "Die Verarbeitung dient Archiv-, Forschungs- oder Statistikzwecken und würde durch das Löschrecht voraussichtlich unmöglich oder ernsthaft beeinträchtigt (Prämisse)."
+          ]
+        },
+        {
+          "id": "dsgvo.art17.3.e-legal-claims-exception",
+          "absatz": "3",
+          "satz": null,
+          "nummer": null,
+          "buchstabe": "e",
+          "excerpt": "zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureExceptions",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.exceptionApplies",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.erasureDue",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Examples.erasure_exceptions_block_and_apply"
+          ],
+          "caseIds": [
+            "erasure-objection-legal-claims-exception"
+          ],
+          "premises": [
+            "Die Verarbeitung ist zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen erforderlich."
+          ]
+        }
+      ]
+    },
+    {
+      "article": "21",
+      "articleIdentifier": "021",
+      "sha256": "371ddd091ef4df77c9ba11295072bd18b91d17ad12a9103dca8ab4c2d557206e",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "dsgvo.art21.1.sentence1-objection-special-situation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Die betroffene Person hat das Recht, aus Gründen, die sich aus ihrer besonderen Situation ergeben, jederzeit gegen die Verarbeitung sie betreffender personenbezogener Daten, die aufgrund von Artikel 6 Absatz 1 Buchstaben e oder f erfolgt, Widerspruch einzulegen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.objectionStopsProcessing",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Examples.special_objection_stops_unless_overridden"
+          ],
+          "caseIds": [
+            "erasure-objection-special-situation-objection",
+            "erasure-objection-special-objection-overridden"
+          ],
+          "premises": [
+            "Gründe aus der besonderen Situation und eine Verarbeitung nach Art. 6 Abs. 1 lit. e oder f sind festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art21.1.sentence2-no-processing-unless-override-or-legal-claims",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Der Verantwortliche verarbeitet die personenbezogenen Daten nicht mehr, es sei denn, er kann zwingende schutzwürdige Gründe für die Verarbeitung nachweisen, die die Interessen, Rechte und Freiheiten der betroffenen Person überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.objectionStopsProcessing",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Examples.special_objection_stops_unless_overridden"
+          ],
+          "caseIds": [
+            "erasure-objection-special-situation-objection",
+            "erasure-objection-special-objection-overridden"
+          ],
+          "premises": [
+            "Zwingende schutzwürdige Gründe oder ein Rechtsanspruchszweck sind als nicht vorliegend festgestellt oder werden als Gegengründe eingegeben."
+          ]
+        },
+        {
+          "id": "dsgvo.art21.2.direct-marketing-objection-at-any-time",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Werden personenbezogene Daten verarbeitet, um Direktwerbung zu betreiben, so hat die betroffene Person das Recht, jederzeit Widerspruch gegen die Verarbeitung sie betreffender personenbezogener Daten zum Zwecke derartiger Werbung einzulegen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.directMarketingMustStop",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Examples.direct_marketing_objection_is_absolute"
+          ],
+          "caseIds": [
+            "erasure-objection-direct-marketing-absolute"
+          ],
+          "premises": [
+            "Die Verarbeitung dient der Direktwerbung und die betroffene Person widerspricht."
+          ]
+        },
+        {
+          "id": "dsgvo.art21.3.direct-marketing-processing-stops",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Widerspricht die betroffene Person der Verarbeitung für Zwecke der Direktwerbung, so werden die personenbezogenen Daten nicht mehr für diese Zwecke verarbeitet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.directMarketingMustStop",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Examples.direct_marketing_objection_is_absolute"
+          ],
+          "caseIds": [
+            "erasure-objection-direct-marketing-absolute"
+          ],
+          "premises": [
+            "Die betroffene Person widerspricht der Verarbeitung für Zwecke der Direktwerbung."
+          ]
+        },
+        {
+          "id": "dsgvo.art21.4.notice-at-first-communication",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Die betroffene Person muss spätestens zum Zeitpunkt der ersten Kommunikation mit ihr ausdrücklich auf das in den Absätzen 1 und 2 genannte Recht hingewiesen werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.noticeRequired",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Examples.notice_required_at_first_communication"
+          ],
+          "caseIds": [
+            "erasure-objection-first-communication-notice"
+          ],
+          "premises": [
+            "Die erste Kommunikation mit der betroffenen Person steht an; Form und Trennung des Hinweises sind nicht modelliert."
+          ]
+        },
+        {
+          "id": "dsgvo.art21.6.research-objection-unless-public-task",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Die betroffene Person hat das Recht, aus Gründen, die sich aus ihrer besonderen Situation ergeben, gegen die sie betreffende Verarbeitung sie betreffender personenbezogener Daten, die zu wissenschaftlichen oder historischen Forschungszwecken oder zu statistischen Zwecken gemäß Artikel 89 Absatz 1 erfolgt, Widerspruch einzulegen, es sei denn, die Verarbeitung ist zur Erfüllung einer im öffentlichen Interesse liegenden Aufgabe erforderlich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.researchObjectionStops",
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ErasureAndObjection.Examples.research_objection_unless_public_task"
+          ],
+          "caseIds": [
+            "erasure-objection-research-objection",
+            "erasure-objection-research-public-task-bar"
+          ],
+          "premises": [
+            "Besondere Situation und Forschungszweck sind festgestellt; ob eine öffentliche Aufgabe die Verarbeitung erfordert, ist als Evidence eingegeben."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": []
+}

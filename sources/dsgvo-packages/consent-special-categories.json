@@ -1,0 +1,485 @@
+{
+  "schemaVersion": 1,
+  "id": "consent-special-categories",
+  "normSet": "dsgvo-oj-l119-fmx4-20160504",
+  "leanModule": "GermanLegalLean.Statutes.DSGVO.ConsentAndSpecialCategories",
+  "limits": [
+    "Nachweisbarkeit, Abgrenzbarkeit, Freiwilligkeit, Einfachheit des Widerrufs und die Voraussetzungen der Ausnahmen sind Evidence-Eingaben; ihre Prüfung im Einzelfall ist nicht modelliert.",
+    "Das Zeitmodell vergleicht nur Tick-Zeitpunkte von Erteilung, Widerruf und Verarbeitung; Löschung, Speicherung nach Widerruf, Informationspflichten und die Erforderlichkeit der Verarbeitung für den Vertrag sind nicht modelliert.",
+    "Die tatbestandlichen Voraussetzungen innerhalb des Art. 9 Abs. 2 lit. a-j (insbesondere Erforderlichkeit, Garantien und Rechtsgrundlagen des Unions- oder Mitgliedstaatenrechts) sind nicht geprüft; modelliert sind nur die Ausnahmestruktur, die Hebungsbedingung in lit. a und das Berufsgeheimnis nach Abs. 3 als Eingaben.",
+    "Art. 7 Abs. 2 Satz 2, Art. 9 Abs. 2 Einleitung und Art. 9 Abs. 4 sind nur Prämissen; mitgliedstaatliches Zusatzrecht und die §§ 22 ff. BDSG sind nicht Teil des Pakets.",
+    "Die Definitionen des Art. 4 DSGVO (u. a. Einwilligung Nr. 11 und besondere Kategorien Nr. 13-15) sowie Folgen für Verantwortliche und Auftragsverarbeiter sind nicht modelliert."
+  ],
+  "sections": [
+    {
+      "article": "7",
+      "articleIdentifier": "007",
+      "sha256": "ecd541e597d0b4e169045e1f8a1c3d425ffef572f9fc1f8c645feebc1080676c",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "dsgvo.art7.1.evidenced-consent",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Beruht die Verarbeitung auf einer Einwilligung, muss der Verantwortliche nachweisen können, dass die betroffene Person in die Verarbeitung ihrer personenbezogenen Daten eingewilligt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.ConsentFacts.consentEvidenced",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.ConsentBundle.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.Examples.evidenced_consent_and_voluntariness"
+          ],
+          "caseIds": [
+            "dsgvo-consent-evidenced",
+            "dsgvo-consent-processing-before-withdrawal"
+          ],
+          "premises": [
+            "Die Einwilligung ist nachweisbar festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art7.2.distinguishable-request",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Erfolgt die Einwilligung der betroffenen Person durch eine schriftliche Erklärung, die noch andere Sachverhalte betrifft, so muss das Ersuchen um Einwilligung in verständlicher und leicht zugänglicher Form in einer klaren und einfachen Sprache so erfolgen, dass es von den anderen Sachverhalten klar zu unterscheiden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.ConsentFacts.consentEvidenced",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.ConsentBundle.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.Examples.evidenced_consent_and_voluntariness"
+          ],
+          "caseIds": [
+            "dsgvo-consent-evidenced",
+            "dsgvo-consent-processing-before-withdrawal"
+          ],
+          "premises": [
+            "Das Ersuchen ist verständlich, leicht zugänglich und klar abgrenzbar festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art7.2.non-binding-parts",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Teile der Erklärung sind dann nicht verbindlich, wenn sie einen Verstoß gegen diese Verordnung darstellen.",
+          "status": "premise",
+          "leanRules": [],
+          "leanTheorems": [],
+          "caseIds": [],
+          "premises": [
+            "Nicht verbindliche Erklärungsteile werden nicht modelliert; sie sind Prämisse des Falls."
+          ]
+        },
+        {
+          "id": "dsgvo.art7.3.withdrawal-at-any-time",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Die betroffene Person hat das Recht, ihre Einwilligung jederzeit zu widerrufen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.ConsentFacts.withdrawalGuaranteed",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.ConsentBundle.basisGoneGuard",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.ConsentBundle.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.Examples.evidenced_consent_and_voluntariness",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.Examples.processing_before_withdrawal_remains_lawful_basis_gone_after"
+          ],
+          "caseIds": [
+            "dsgvo-consent-evidenced",
+            "dsgvo-consent-withdrawal-before-processing"
+          ],
+          "premises": [
+            "Das Widerrufsrecht ist ausübbar festgestellt; der Widerrufszeitpunkt ist eine Tick-Eingabe."
+          ]
+        },
+        {
+          "id": "dsgvo.art7.3.prior-processing-unaffected",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Durch den Widerruf der Einwilligung wird die Rechtmäßigkeit der aufgrund der Einwilligung bis zum Widerruf erfolgten Verarbeitung nicht berührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.ConsentTimeline.processingBeforeWithdrawalUnaffected",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.ConsentBundle.priorProcessingGuard",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.ConsentBundle.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.Examples.processing_before_withdrawal_remains_lawful_basis_gone_after"
+          ],
+          "caseIds": [
+            "dsgvo-consent-processing-before-withdrawal",
+            "dsgvo-consent-evidenced"
+          ],
+          "premises": [
+            "Die Verarbeitung liegt vor dem Widerruf oder kein Widerruf vorliegt; die Zeitpunkte sind Tick-Eingaben."
+          ]
+        },
+        {
+          "id": "dsgvo.art7.3.withdrawal-as-easy-as-giving",
+          "absatz": "3",
+          "satz": 4,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Der Widerruf der Einwilligung muss so einfach wie die Erteilung der Einwilligung sein.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.ConsentFacts.withdrawalGuaranteed",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.ConsentBundle.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.Examples.evidenced_consent_and_voluntariness"
+          ],
+          "caseIds": [
+            "dsgvo-consent-evidenced",
+            "dsgvo-consent-processing-before-withdrawal"
+          ],
+          "premises": [
+            "Die gleich einfache Widerrufsmöglichkeit ist festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art7.4.voluntariness-coupling",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Bei der Beurteilung, ob die Einwilligung freiwillig erteilt wurde, muss dem Umstand in größtmöglichem Umfang Rechnung getragen werden, ob unter anderem die Erfüllung eines Vertrags, einschließlich der Erbringung einer Dienstleistung, von der Einwilligung zu einer Verarbeitung von personenbezogenen Daten abhängig ist, die für die Erfüllung des Vertrags nicht erforderlich sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.ConsentFacts.voluntarinessAssessed",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.ConsentBundle.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.Examples.evidenced_consent_and_voluntariness"
+          ],
+          "caseIds": [
+            "dsgvo-consent-evidenced",
+            "dsgvo-consent-coupled-unnecessary"
+          ],
+          "premises": [
+            "Ob die Vertragserfüllung von nicht erforderlicher Einwilligungsdatenverarbeitung abhängt, ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "article": "9",
+      "articleIdentifier": "009",
+      "sha256": "ee896576dbb94578e70e5484d3ccb48aad934915c82c529abbbc7d59a311282a",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "dsgvo.art9.1.prohibition",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Die Verarbeitung personenbezogener Daten, aus denen die rassische und ethnische Herkunft, politische Meinungen, religiöse oder weltanschauliche Überzeugungen oder die Gewerkschaftszugehörigkeit hervorgehen, sowie die Verarbeitung von genetischen Daten, biometrischen Daten zur eindeutigen Identifizierung einer natürlichen Person, Gesundheitsdaten oder Daten zum Sexualleben oder der sexuellen Orientierung einer natürlichen Person ist untersagt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.specialProhibited",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.Examples.special_category_without_exception_is_prohibited"
+          ],
+          "caseIds": [
+            "dsgvo-special-prohibited-no-exception"
+          ],
+          "premises": [
+            "Eine besondere Kategorie liegt vor und keine Ausnahme ist festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art9.2.exceptions-intro",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Absatz 1 gilt nicht in folgenden Fällen",
+          "status": "premise",
+          "leanRules": [],
+          "leanTheorems": [],
+          "caseIds": [],
+          "premises": [
+            "Die Ausnahmensystematik des Absatzes 2 wird als Prämisse vorausgesetzt."
+          ]
+        },
+        {
+          "id": "dsgvo.art9.2.a-explicit-consent",
+          "absatz": "2",
+          "satz": null,
+          "nummer": null,
+          "buchstabe": "a",
+          "excerpt": "Die betroffene Person hat in die Verarbeitung der genannten personenbezogenen Daten für einen oder mehrere festgelegte Zwecke ausdrücklich eingewilligt, es sei denn, nach Unionsrecht oder dem Recht der Mitgliedstaaten kann das Verbot nach Absatz 1 durch die Einwilligung der betroffenen Person nicht aufgehoben werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.explicitConsentException",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.anyException",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.Examples.explicit_consent_and_other_exceptions_lift_prohibition"
+          ],
+          "caseIds": [
+            "dsgvo-special-explicit-consent-a"
+          ],
+          "premises": [
+            "Ausdrückliche Einwilligung und aufhebbare Verbotslage sind festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art9.2.b-employment-law",
+          "absatz": "2",
+          "satz": null,
+          "nummer": null,
+          "buchstabe": "b",
+          "excerpt": "die Verarbeitung ist erforderlich, damit der Verantwortliche oder die betroffene Person die ihm bzw. ihr aus dem Arbeitsrecht und dem Recht der sozialen Sicherheit und des Sozialschutzes erwachsenden Rechte ausüben und seinen bzw. ihren diesbezüglichen Pflichten nachkommen kann, soweit dies nach Unionsrecht oder dem Recht der Mitgliedstaaten oder einer Kollektivvereinbarung nach dem Recht der Mitgliedstaaten, das geeignete Garantien für die Grundrechte und die Interessen der betroffenen Person vorsieht, zulässig ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.anyException",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.Examples.explicit_consent_and_other_exceptions_lift_prohibition"
+          ],
+          "caseIds": [
+            "dsgvo-special-employment-b"
+          ],
+          "premises": [
+            "Die arbeits- und sozialrechtliche Ausnahme ist festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art9.2.c-vital-interests",
+          "absatz": "2",
+          "satz": null,
+          "nummer": null,
+          "buchstabe": "c",
+          "excerpt": "die Verarbeitung ist zum Schutz lebenswichtiger Interessen der betroffenen Person oder einer anderen natürlichen Person erforderlich und die betroffene Person ist aus körperlichen oder rechtlichen Gründen außerstande, ihre Einwilligung zu geben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.anyException",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.Examples.explicit_consent_and_other_exceptions_lift_prohibition"
+          ],
+          "caseIds": [
+            "dsgvo-special-vital-interests-c"
+          ],
+          "premises": [
+            "Lebenswichtige Interessen und Einwilligungsunfähigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art9.2.d-nonprofit-bodies",
+          "absatz": "2",
+          "satz": null,
+          "nummer": null,
+          "buchstabe": "d",
+          "excerpt": "die Verarbeitung erfolgt auf der Grundlage geeigneter Garantien durch eine politisch, weltanschaulich, religiös oder gewerkschaftlich ausgerichtete Stiftung, Vereinigung oder sonstige Organisation ohne Gewinnerzielungsabsicht im Rahmen ihrer rechtmäßigen Tätigkeiten und unter der Voraussetzung, dass sich die Verarbeitung ausschließlich auf die Mitglieder oder ehemalige Mitglieder der Organisation oder auf Personen, die im Zusammenhang mit deren Tätigkeitszweck regelmäßige Kontakte mit ihr unterhalten, bezieht und die personenbezogenen Daten nicht ohne Einwilligung der betroffenen Personen nach außen offengelegt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.anyException",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.Examples.explicit_consent_and_other_exceptions_lift_prohibition"
+          ],
+          "caseIds": [
+            "dsgvo-special-nonprofit-d"
+          ],
+          "premises": [
+            "Die Ausnahme für nicht gewinnorientierte Organisationen ist festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art9.2.e-manifestly-public",
+          "absatz": "2",
+          "satz": null,
+          "nummer": null,
+          "buchstabe": "e",
+          "excerpt": "die Verarbeitung bezieht sich auf personenbezogene Daten, die die betroffene Person offensichtlich öffentlich gemacht hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.anyException",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.Examples.explicit_consent_and_other_exceptions_lift_prohibition"
+          ],
+          "caseIds": [
+            "dsgvo-special-manifestly-public-e"
+          ],
+          "premises": [
+            "Das offensichtliche Öffentlichmachen ist festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art9.2.f-legal-claims",
+          "absatz": "2",
+          "satz": null,
+          "nummer": null,
+          "buchstabe": "f",
+          "excerpt": "die Verarbeitung ist zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen oder bei Handlungen der Gerichte im Rahmen ihrer justiziellen Tätigkeit erforderlich",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.anyException",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.Examples.explicit_consent_and_other_exceptions_lift_prohibition"
+          ],
+          "caseIds": [
+            "dsgvo-special-legal-claims-f"
+          ],
+          "premises": [
+            "Die Erforderlichkeit für Rechtsansprüche oder gerichtliche Tätigkeit ist festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art9.2.g-substantial-public-interest",
+          "absatz": "2",
+          "satz": null,
+          "nummer": null,
+          "buchstabe": "g",
+          "excerpt": "die Verarbeitung ist auf der Grundlage des Unionsrechts oder des Rechts eines Mitgliedstaats, das in angemessenem Verhältnis zu dem verfolgten Ziel steht, den Wesensgehalt des Rechts auf Datenschutz wahrt und angemessene und spezifische Maßnahmen zur Wahrung der Grundrechte und Interessen der betroffenen Person vorsieht, aus Gründen eines erheblichen öffentlichen Interesses erforderlich",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.anyException",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.Examples.explicit_consent_and_other_exceptions_lift_prohibition"
+          ],
+          "caseIds": [
+            "dsgvo-special-public-interest-g"
+          ],
+          "premises": [
+            "Das erhebliche öffentliche Interesse mit Rechtsgrundlage ist festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art9.2.h-health-care",
+          "absatz": "2",
+          "satz": null,
+          "nummer": null,
+          "buchstabe": "h",
+          "excerpt": "die Verarbeitung ist für Zwecke der Gesundheitsvorsorge oder der Arbeitsmedizin, für die Beurteilung der Arbeitsfähigkeit des Beschäftigten, für die medizinische Diagnostik, die Versorgung oder Behandlung im Gesundheits- oder Sozialbereich oder für die Verwaltung von Systemen und Diensten im Gesundheits- oder Sozialbereich auf der Grundlage des Unionsrechts oder des Rechts eines Mitgliedstaats oder aufgrund eines Vertrags mit einem Angehörigen eines Gesundheitsberufs und vorbehaltlich der in Absatz 3 genannten Bedingungen und Garantien erforderlich",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.anyException",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.specialLawfulByHealthProfession",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.Examples.explicit_consent_and_other_exceptions_lift_prohibition",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.Examples.health_profession_requires_professional_secrecy"
+          ],
+          "caseIds": [
+            "dsgvo-special-health-profession-h"
+          ],
+          "premises": [
+            "Der Gesundheitszweck nach lit. h ist festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art9.2.i-public-health",
+          "absatz": "2",
+          "satz": null,
+          "nummer": null,
+          "buchstabe": "i",
+          "excerpt": "die Verarbeitung ist aus Gründen des öffentlichen Interesses im Bereich der öffentlichen Gesundheit, wie dem Schutz vor schwerwiegenden grenzüberschreitenden Gesundheitsgefahren oder zur Gewährleistung hoher Qualitäts- und Sicherheitsstandards bei der Gesundheitsversorgung und bei Arzneimitteln und Medizinprodukten, auf der Grundlage des Unionsrechts oder des Rechts eines Mitgliedstaats, das angemessene und spezifische Maßnahmen zur Wahrung der Rechte und Freiheiten der betroffenen Person, insbesondere des Berufsgeheimnisses, vorsieht, erforderlich",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.anyException",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.Examples.explicit_consent_and_other_exceptions_lift_prohibition"
+          ],
+          "caseIds": [
+            "dsgvo-special-public-health-i"
+          ],
+          "premises": [
+            "Das öffentliche Gesundheitsinteresse ist festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art9.2.j-archiving-research",
+          "absatz": "2",
+          "satz": null,
+          "nummer": null,
+          "buchstabe": "j",
+          "excerpt": "die Verarbeitung ist auf der Grundlage des Unionsrechts oder des Rechts eines Mitgliedstaats, das in angemessenem Verhältnis zu dem verfolgten Ziel steht, den Wesensgehalt des Rechts auf Datenschutz wahrt und angemessene und spezifische Maßnahmen zur Wahrung der Grundrechte und Interessen der betroffenen Person vorsieht, für im öffentlichen Interesse liegende Archivzwecke, für wissenschaftliche oder historische Forschungszwecke oder für statistische Zwecke gemäß Artikel 89 Absatz 1 erforderlich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.anyException",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.Examples.explicit_consent_and_other_exceptions_lift_prohibition"
+          ],
+          "caseIds": [
+            "dsgvo-special-research-j"
+          ],
+          "premises": [
+            "Archiv-, Forschungs- oder statistischer Zweck mit Rechtsgrundlage ist festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art9.3.professional-secrecy",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Die in Absatz 1 genannten personenbezogenen Daten dürfen zu den in Absatz 2 Buchstabe h genannten Zwecken verarbeitet werden, wenn diese Daten von Fachpersonal oder unter dessen Verantwortung verarbeitet werden und dieses Fachpersonal nach dem Unionsrecht oder dem Recht eines Mitgliedstaats oder den Vorschriften nationaler zuständiger Stellen dem Berufsgeheimnis unterliegt, oder wenn die Verarbeitung durch eine andere Person erfolgt, die ebenfalls nach dem Unionsrecht oder dem Recht eines Mitgliedstaats oder den Vorschriften nationaler zuständiger Stellen einer Geheimhaltungspflicht unterliegt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.specialLawfulByHealthProfession",
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.SpecialFacts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.DSGVO.ConsentAndSpecialCategories.Examples.health_profession_requires_professional_secrecy"
+          ],
+          "caseIds": [
+            "dsgvo-special-health-profession-h"
+          ],
+          "premises": [
+            "Fachpersonal oder gleichermaßen zur Geheimhaltung verpflichtete Person ist festgestellt."
+          ]
+        },
+        {
+          "id": "dsgvo.art9.4.member-state-conditions",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Die Mitgliedstaaten können zusätzliche Bedingungen, einschließlich Beschränkungen, einführen oder aufrechterhalten, soweit die Verarbeitung von genetischen, biometrischen oder Gesundheitsdaten betroffen ist.",
+          "status": "premise",
+          "leanRules": [],
+          "leanTheorems": [],
+          "caseIds": [],
+          "premises": [
+            "Mitgliedstaatliche Zusatzbedingungen werden nicht modelliert; sie sind Prämisse des Falls."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": []
+}
