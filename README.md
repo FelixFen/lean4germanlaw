@@ -103,6 +103,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 353b–358** Verletzung des Dienstgeheimnisses und einer besonderen Geheimhaltungspflicht, verbotene Mitteilungen über Gerichtsverhandlungen, Verletzung des Steuergeheimnisses, Parteiverrat, Verleitung eines Untergebenen zu einer Straftat, Nebenfolgen
 - **§§ 306e–323b** tätige Reue und Herbeiführen einer Brandgefahr, Gefährdung des Bahn-, Schiffs- und Luftverkehrs, verbotene Kraftfahrzeugrennen (Einziehung), Schienenbahnen im Straßenverkehr, Angriffe auf den Luft- und Seeverkehr, Gefährdung einer Entziehungskur
 - **§§ 264, 264a, 265c–265e, 266b** Subventionsbetrug, Kapitalanlagebetrug, Sportwettbetrug, Manipulation von berufssportlichen Wettbewerben, besonders schwere Fälle, Missbrauch von Scheck- und Kreditkarten
+- **§§ 325a, 330b–330d** Verursachen von Lärm, Erschütterungen und nichtionisierenden Strahlen, tätige Reue, Einziehung, Begriffsbestimmungen der Umweltstraftaten
 - **§ 323c** Unterlassene Hilfeleistung mit eigener Gefahr und anderen wichtigen Pflichten als Grenzen, Behinderung von Helfern
 - **§§ 77, 77b, 77d** Strafantrag: Antragsfrist von drei Monaten mit Verschiebung über Wochenende und Feiertage, gesonderte Fristen, Rücknahme
 - **§§ 79–79b** Vollstreckungsverjährung: Fristen nach Strafart und -höhe, lebenslang unverjährbar, zugleich verhängte Strafen, Ruhen und Verlängerung um die Hälfte

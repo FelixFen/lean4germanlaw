@@ -38,5 +38,5 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 | `020260` | Straftaten gegen den Wettbewerb | 6 | 6 | 0 | 0 |
 | `020270` | Sachbeschädigung | 7 | 6 | 1 | 0 |
 | `020280` | Gemeingefährliche Straftaten | 36 | 32 | 3 | 1 |
-| `020290` | Straftaten gegen die Umwelt | 13 | 5 | 4 | 4 |
+| `020290` | Straftaten gegen die Umwelt | 13 | 9 | 4 | 0 |
 | `020300` | Straftaten im Amt | 23 | 18 | 5 | 0 |
