@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 1,
+  "id": "personal-concepts",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.PersonalConcepts",
+  "limits": [
+    "§ 10 nennt selbst keine Altersgrenzen. Die Bänder Jugendlicher (14 bis unter 18 Jahre) und Heranwachsender (18 bis unter 21 Jahre) folgen den Begriffen des Jugendgerichtsgesetzes, auf das § 10 verweist, und werden als Nat-Prüfung auf die festgestellten vollendeten Lebensjahre zur Tatzeit angewendet. Ohne Altersfeststellung bleibt die §-10-Frage offen; der Inhalt des Jugendgerichtsgesetzes wird nicht geprüft, sondern nur festgestellt, ob es für die Tat etwas anderes bestimmt.",
+    "Die Kataloge des § 11 Abs. 1 Nr. 1, 2, 2a und 4 werden elementweise als Evidence-Prämissen modelliert. Verwandtschaftsgrade, Ehe, Lebenspartnerschaft oder ein Amtsverhältnis werden nicht aus Registern abgeleitet. Der gepinnte Wortlaut der Nr. 1a enthält keine Grad- oder Haushaltsgrenzen; solche Grenzen werden nicht ergänzt.",
+    "Die Fortgeltungsklausel der Nr. 1a (Ende der Ehe oder Lebenspartnerschaft beziehungsweise Erlöschen der Verwandtschaft oder Schwägerschaft) ist ein eigener Zweig und setzt die festgestellte begründende Beziehung voraus.",
+    "Nr. 5 bestimmt nur, dass eine rechtswidrige Tat den Tatbestand eines Strafgesetzes verwirklicht; Rechtswidrigkeit und Schuld der konkreten Tat entscheidet dieses Flag nicht. Bei § 11 Abs. 2 sind Verwirklichung, Handlungsvorsatz, verursachte besondere Folge und das Genügenlassen von Fahrlässigkeit getrennt festzustellen.",
+    "Bei § 11 Abs. 3 sind Trägervarianten und die Übertragung unabhängig von einer Speicherung getrennt festzustellen; ob eine andere Vorschrift auf diesen Absatz verweist, wird nicht geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "10",
+      "xmlDocumentId": "BJNR001270871BJNE007702307",
+      "sha256": "b267f651807c75d6e41cf30373e09c7ab8f38c0dd3ddc7af2ec0bfe00fa16188",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.10.1.juvenile-and-young-adult-law-via-jgg",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für Taten von Jugendlichen und Heranwachsenden gilt dieses Gesetz nur, soweit im Jugendgerichtsgesetz nichts anderes bestimmt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalConcepts.jggPrevailsRule",
+            "GermanLegalLean.StGB.PersonalConcepts.stgbAppliesToYouthRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalConcepts.youthLawCases"
+          ],
+          "caseIds": [
+            "pc-youth-jgg-otherwise",
+            "pc-young-adult-stgb-applies",
+            "pc-adult-at-twentyone",
+            "pc-under-fourteen",
+            "pc-age-undetermined"
+          ],
+          "premises": [
+            "Das Alter der Person in vollendeten Lebensjahren zur Tatzeit ist festzustellen; die Altersbänder 14 bis unter 18 (Jugendlicher) und 18 bis unter 21 (Heranwachsender) folgen den JGG-Begriffen und stehen nicht in § 10 selbst.",
+            "Ob das Jugendgerichtsgesetz für die konkrete Tat etwas anderes bestimmt, ist getrennt festzustellen; ohne Altersfeststellung bleibt die Frage offen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "11",
+      "xmlDocumentId": "BJNR001270871BJNE007811360",
+      "sha256": "17f04b5fc6f08576220ff817cedcea67c0fa81ae65dde85937e167fc59cd294b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.11.1.1.a.relative-catalogue",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Verwandte und Verschwägerte gerader Linie, der Ehegatte, der Lebenspartner, der Verlobte, Geschwister, Ehegatten oder Lebenspartner der Geschwister, Geschwister der Ehegatten oder Lebenspartner, und zwar auch dann, wenn die Ehe oder die Lebenspartnerschaft, welche die Beziehung begründet hat, nicht mehr besteht oder wenn die Verwandtschaft oder Schwägerschaft erloschen ist,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalConcepts.relativeDirectLineRule",
+            "GermanLegalLean.StGB.PersonalConcepts.relativeSpouseOrPartnerRule",
+            "GermanLegalLean.StGB.PersonalConcepts.relativeFianceRule",
+            "GermanLegalLean.StGB.PersonalConcepts.relativeSiblingRule",
+            "GermanLegalLean.StGB.PersonalConcepts.relativeSiblingSpouseOrPartnerRule",
+            "GermanLegalLean.StGB.PersonalConcepts.relativeSpousePartnerSiblingRule",
+            "GermanLegalLean.StGB.PersonalConcepts.relativeDespiteEndedRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalConcepts.relativeAndOfficialCases"
+          ],
+          "caseIds": [
+            "pc-relative-direct-line",
+            "pc-relative-spouse-or-partner",
+            "pc-relative-former-spouse-persists",
+            "pc-relative-fiance",
+            "pc-relative-sibling",
+            "pc-relative-siblings-spouse-or-partner",
+            "pc-relative-spouse-partners-sibling",
+            "pc-relative-membership-open"
+          ],
+          "premises": [
+            "Jede aufgeführte Beziehungskategorie (gerade Linie, Ehegatte oder Lebenspartner, Verlobte, Geschwister, Ehegatten oder Lebenspartner der Geschwister, Geschwister der Ehegatten oder Lebenspartner) ist als eigene Feststellung zu belegen; ein Zweig je Element.",
+            "Das Ende der begründenden Ehe oder Lebenspartnerschaft beziehungsweise das Erlöschen der Verwandtschaft oder Schwägerschaft ist eine eigene Feststellung und lässt die Angehörigeneigenschaft nach dem Wortlaut unberührt."
+          ],
+          "buchstabe": "a"
+        },
+        {
+          "id": "stgb.11.1.1.b.foster-parents-and-foster-children",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Pflegeeltern und Pflegekinder;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalConcepts.fosterParentRule",
+            "GermanLegalLean.StGB.PersonalConcepts.fosterChildRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalConcepts.relativeAndOfficialCases"
+          ],
+          "caseIds": [
+            "pc-foster-parent",
+            "pc-foster-child"
+          ],
+          "premises": [
+            "Pflegeelternschaft und Pflegekindverhältnis sind getrennt festzustellen."
+          ],
+          "buchstabe": "b"
+        },
+        {
+          "id": "stgb.11.1.2.a.civil-servant-or-judge-under-german-law",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Beamter oder Richter ist,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalConcepts.officialCivilServantOrJudgeRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalConcepts.relativeAndOfficialCases"
+          ],
+          "caseIds": [
+            "pc-official-civil-servant-or-judge"
+          ],
+          "premises": [
+            "Die Stellung als Beamter oder Richter nach deutschem Recht ist festzustellen; die Einleitung der Nr. 2 (Amtsträger, wer nach deutschem Recht) gilt für alle Buchstaben."
+          ],
+          "buchstabe": "a"
+        },
+        {
+          "id": "stgb.11.1.2.b.other-public-law-service-relation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "in einem sonstigen öffentlich-rechtlichen Amtsverhältnis steht oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalConcepts.officialOtherPublicLawRelationRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalConcepts.relativeAndOfficialCases"
+          ],
+          "caseIds": [
+            "pc-official-other-public-law-relation"
+          ],
+          "premises": [
+            "Das sonstige öffentlich-rechtliche Amtsverhältnis ist festzustellen."
+          ],
+          "buchstabe": "b"
+        },
+        {
+          "id": "stgb.11.1.2.c.appointed-to-perform-public-admin-tasks",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "sonst dazu bestellt ist, bei einer Behörde oder bei einer sonstigen Stelle oder in deren Auftrag Aufgaben der öffentlichen Verwaltung unbeschadet der zur Aufgabenerfüllung gewählten Organisationsform wahrzunehmen;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalConcepts.officialAppointedRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalConcepts.relativeAndOfficialCases"
+          ],
+          "caseIds": [
+            "pc-official-appointed-for-admin"
+          ],
+          "premises": [
+            "Die sonstige Bestellung zur Wahrnehmung von Aufgaben der öffentlichen Verwaltung bei einer Behörde oder Stelle beziehungsweise in deren Auftrag ist festzustellen."
+          ],
+          "buchstabe": "c"
+        },
+        {
+          "id": "stgb.11.1.2a.a.member-of-eu-institution",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "2a",
+          "excerpt": "Mitglied der Europäischen Kommission, der Europäischen Zentralbank, des Rechnungshofs oder eines Gerichts der Europäischen Union ist,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalConcepts.europeanMemberRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalConcepts.relativeAndOfficialCases"
+          ],
+          "caseIds": [
+            "pc-european-official-member"
+          ],
+          "premises": [
+            "Die Mitgliedschaft in einer der aufgeführten Institutionen der Europäischen Union ist festzustellen."
+          ],
+          "buchstabe": "a"
+        },
+        {
+          "id": "stgb.11.1.2a.b.eu-official-or-employee",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "2a",
+          "excerpt": "Beamter oder sonstiger Bediensteter der Europäischen Union oder einer auf der Grundlage des Rechts der Europäischen Union geschaffenen Einrichtung ist oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalConcepts.europeanEmployeeRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalConcepts.relativeAndOfficialCases"
+          ],
+          "caseIds": [
+            "pc-european-official-employee"
+          ],
+          "premises": [
+            "Die Stellung als Beamter oder sonstiger Bediensteter der Europäischen Union oder einer auf EU-Recht geschaffenen Einrichtung ist festzustellen."
+          ],
+          "buchstabe": "b"
+        },
+        {
+          "id": "stgb.11.1.2a.c.commissioned-with-eu-tasks",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "2a",
+          "excerpt": "mit der Wahrnehmung von Aufgaben der Europäischen Union oder von Aufgaben einer auf der Grundlage des Rechts der Europäischen Union geschaffenen Einrichtung beauftragt ist;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalConcepts.europeanCommissionedRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalConcepts.relativeAndOfficialCases"
+          ],
+          "caseIds": [
+            "pc-european-official-commissioned"
+          ],
+          "premises": [
+            "Die Beauftragung mit der Wahrnehmung von Aufgaben der Europäischen Union oder einer EU-Einrichtung ist festzustellen."
+          ],
+          "buchstabe": "c"
+        },
+        {
+          "id": "stgb.11.1.3.professional-or-volunteer-judge",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "Richter:wer nach deutschem Recht Berufsrichter oder ehrenamtlicher Richter ist;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalConcepts.judgeRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalConcepts.relativeAndOfficialCases"
+          ],
+          "caseIds": [
+            "pc-judge-professional"
+          ],
+          "premises": [
+            "Berufsrichter oder ehrenamtlicher Richter nach deutschem Recht sind getrennt festzustellen; der Zweig greift bei jeder der beiden Stellungen."
+          ]
+        },
+        {
+          "id": "stgb.11.1.4.a.specially-obligated-at-authority-or-public-body",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "bei einer Behörde oder bei einer sonstigen Stelle, die Aufgaben der öffentlichen Verwaltung wahrnimmt, oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalConcepts.speciallyObligatedAtAuthorityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalConcepts.relativeAndOfficialCases"
+          ],
+          "caseIds": [
+            "pc-specially-obligated-at-authority",
+            "pc-specially-obligated-is-official"
+          ],
+          "premises": [
+            "Neben der Tätigkeit bei der Behörde oder Stelle gehören das Fehlen der Amtsträgereigenschaft (Einleitungstext der Nr. 4) und die förmliche Verpflichtung zur gewissenhaften Erfüllung der Obliegenheiten auf Grund eines Gesetzes als getrennte Feststellungen zum Zweig."
+          ],
+          "buchstabe": "a"
+        },
+        {
+          "id": "stgb.11.1.4.b.specially-obligated-via-intermediary-body",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "bei einem Verband oder sonstigen Zusammenschluß, Betrieb oder Unternehmen, die für eine Behörde oder für eine sonstige Stelle Aufgaben der öffentlichen Verwaltung ausführen,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalConcepts.speciallyObligatedViaBodyRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalConcepts.relativeAndOfficialCases"
+          ],
+          "caseIds": [
+            "pc-specially-obligated-via-body",
+            "pc-specially-obligated-is-official",
+            "pc-specially-obligated-open"
+          ],
+          "premises": [
+            "Neben der Tätigkeit über den Verband, Zusammenschluss, Betrieb oder das Unternehmen gehören das Fehlen der Amtsträgereigenschaft und die förmliche Verpflichtung als getrennte Feststellungen zum Zweig."
+          ],
+          "buchstabe": "b"
+        },
+        {
+          "id": "stgb.11.1.5.unlawful-act-realizes-statutory-elements",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 5,
+          "excerpt": "rechtswidrige Tat:nur eine solche, die den Tatbestand eines Strafgesetzes verwirklicht;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalConcepts.unlawfulActRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalConcepts.otherDefinitionsCases"
+          ],
+          "caseIds": [
+            "pc-act-attempt-and-remuneration",
+            "pc-intent-special-consequence"
+          ],
+          "premises": [
+            "Die Verwirklichung des Tatbestands eines Strafgesetzes ist festzustellen; weitergehende Rechtfertigungs- oder Schuldfragen sind nicht Gegenstand dieses Zweigs."
+          ]
+        },
+        {
+          "id": "stgb.11.1.6.undertaking-attempt-or-completion",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 6,
+          "excerpt": "Unternehmen einer Tat:deren Versuch und deren Vollendung;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalConcepts.undertakingRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalConcepts.otherDefinitionsCases"
+          ],
+          "caseIds": [
+            "pc-act-attempt-and-remuneration"
+          ],
+          "premises": [
+            "Versuch oder Vollendung der Tat sind getrennt festzustellen; der Zweig greift bei jeder der beiden Stufen."
+          ]
+        },
+        {
+          "id": "stgb.11.1.7.court-is-also-authority",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 7,
+          "excerpt": "Behörde:auch ein Gericht;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalConcepts.courtAuthorityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalConcepts.otherDefinitionsCases"
+          ],
+          "caseIds": [
+            "pc-court-and-measure"
+          ],
+          "premises": [
+            "Dass die Stelle ein Gericht ist, ist festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.11.1.8.measure-forfeiture-and-rendering-unusable",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 8,
+          "excerpt": "Maßnahme:jede Maßregel der Besserung und Sicherung, die Einziehung und die Unbrauchbarmachung;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalConcepts.measureRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalConcepts.otherDefinitionsCases"
+          ],
+          "caseIds": [
+            "pc-court-and-measure"
+          ],
+          "premises": [
+            "Maßregel der Besserung und Sicherung, Einziehung und Unbrauchbarmachung sind getrennt festzustellen; der Zweig greift bei jeder der drei Maßnahmen."
+          ]
+        },
+        {
+          "id": "stgb.11.1.9.remuneration-as-asset-advantage",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 9,
+          "excerpt": "Entgelt:jede in einem Vermögensvorteil bestehende Gegenleistung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalConcepts.remunerationRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalConcepts.otherDefinitionsCases"
+          ],
+          "caseIds": [
+            "pc-act-attempt-and-remuneration"
+          ],
+          "premises": [
+            "Dass die Gegenleistung in einem Vermögensvorteil besteht, ist festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.11.2.intent-despite-negligence-as-to-special-consequence",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Vorsätzlich im Sinne dieses Gesetzes ist eine Tat auch dann, wenn sie einen gesetzlichen Tatbestand verwirklicht, der hinsichtlich der Handlung Vorsatz voraussetzt, hinsichtlich einer dadurch verursachten besonderen Folge jedoch Fahrlässigkeit ausreichen läßt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalConcepts.intentExtendedRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalConcepts.otherDefinitionsCases"
+          ],
+          "caseIds": [
+            "pc-intent-special-consequence"
+          ],
+          "premises": [
+            "Verwirklichung des gesetzlichen Tatbestands, Vorsatzerfordernis hinsichtlich der Handlung, die dadurch verursachte besondere Folge und das Ausreichenlassen von Fahrlässigkeit hinsichtlich dieser Folge sind getrennt festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.11.3.contents-in-carriers-or-transmitted",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Inhalte im Sinne der Vorschriften, die auf diesen Absatz verweisen, sind solche, die in Schriften, auf Ton- oder Bildträgern, in Datenspeichern, Abbildungen oder anderen Verkörperungen enthalten sind oder auch unabhängig von einer Speicherung mittels Informations- oder Kommunikationstechnik übertragen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalConcepts.contentsRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalConcepts.otherDefinitionsCases"
+          ],
+          "caseIds": [
+            "pc-content-transmitted"
+          ],
+          "premises": [
+            "Das Enthaltensein in Schriften, auf Ton- oder Bildträgern, in Datenspeichern, in Abbildungen oder anderen Verkörperungen sowie die Übertragung unabhängig von einer Speicherung mittels Informations- oder Kommunikationstechnik sind getrennt festzustellen."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -20,7 +20,7 @@ python3 scripts/verify_hgb.py --inventory
 
 ## StGB-Pilot
 
-Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§§ 13–37) ist vollständig erfasst. Wertungen wie Erforderlichkeit, Vermeidbarkeit oder Freiwilligkeit bleiben festgestellte Fallprämissen; berechenbare Merkmale wie das Alter nach § 19 oder die Einteilung nach § 12 werden ausgerechnet. [Paketbericht](reports/stgb-pakete.md) · [Inventur](reports/stgb-inventar.md) · [Quellenzuordnung](sources/stgb-packages/)
+Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§§ 13–37) ist vollständig erfasst. Weitere Pakete erfassen die Kataloge der §§ 5 und 6, die Personenbegriffe der §§ 10 und 11, die Strafzumessungsgrundlagen (§§ 46, 46b), die Bewährungsdetails (§§ 56b–59c), die Maßregeln (§§ 61–67h) und die Einziehung (§§ 73–74f) sowie Delikte des Besonderen Teils (§§ 153–161, 185–193, 211–213, 223–228, 263–274). Wertungen wie Erforderlichkeit, Vermeidbarkeit oder Freiwilligkeit bleiben festgestellte Fallprämissen; berechenbare Merkmale wie das Alter nach § 19 oder die Einteilung nach § 12 werden ausgerechnet. [Paketbericht](reports/stgb-pakete.md) · [Inventur](reports/stgb-inventar.md) · [Quellenzuordnung](sources/stgb-packages/)
 
 - **§§ 1–4, 8, 9** Gesetzlichkeit, Fassung zur Zeit der Tat, mildestes Gesetz und Zeitgesetze aus synthetischen Fassungsdaten berechnet; Inlandstat, Flaggenprinzip, Tatort und Teilnahmeort
 - **§§ 5, 6** Auslandstaten gegen inländische und international geschützte Rechtsgüter (Struktur mit ausgewählten Nummern)
@@ -98,6 +98,19 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 77, 77b, 77d** Strafantrag: Antragsfrist von drei Monaten mit Verschiebung über Wochenende und Feiertage, gesonderte Fristen, Rücknahme
 - **§§ 79–79b** Vollstreckungsverjährung: Fristen nach Strafart und -höhe, lebenslang unverjährbar, zugleich verhängte Strafen, Ruhen und Verlängerung um die Hälfte
 - **§§ 78–78c** Verfolgungsverjährung: Frist aus dem Höchstmaß, Beginn mit Beendigung oder späterem Erfolg, Unterbrechung je Beschuldigtem, absolute Grenze und Urteil vor Fristablauf, mit taggenau berechnetem Fristende
+- **§§ 3–9** Geltungsbereich im Katalogdetail: §§ 5 und 6 einzeln je Nummer gebunden, Auslandstaten nach § 7, Tatzeit und Tatort mit Handlungs- und Erfolgsort
+- **§§ 10, 11** Jugendliche und Heranwachsende im Jugendstrafrecht; Personenbegriffe (Angehörige, Amtsträger, europäische Amtsträger, Richter, besonders Verpflichtete) einzeln
+- **§§ 46, 46a, 46b, 47** Strafzumessung: Schuldgrundlage und Erwägungskatalog, Täter-Opfer-Ausgleich, Kronzeugen-Offenbarung, kurze Freiheitsstrafe unter sechs Monaten
+- **§§ 56–59c** Strafaussetzung im Detail: Auflagen und Weisungen, Widerruf und nachträgliche Entscheidungen, Reststrafe, Verwarnung mit Strafvorbehalt
+- **§§ 61–67h** Maßregeln der Besserung und Sicherung: Katalog, Verhältnismäßigkeit, Unterbringung im psychiatrischen Krankenhaus und in der Entziehungsanstalt, Sicherungsverwahrung, Dauer und Aussetzung
+- **§§ 73–74f** Einziehung: Taterträge und Wertersatz, Gegenstände und Dritte, selbständige Wert- und Nutzungszweige, Verhältnismäßigkeit
+- **§§ 153–158, 161** Falschaussage: uneidliche Aussage, Meineid, eidesgleiche Bekräftigungen, falsche Versicherung an Eides statt, Aussagenotstand, Berichtigung, Fahrlässigkeit
+- **§§ 185–188, 193** Ehrdelikte: Beleidigung mit Tätlichkeitsqualifikation, üble Nachrede, Verleumdung, politische Personen, Wahrnehmung berechtigter Interessen
+- **§§ 211–213** Mord mit den acht Mordmerkmalen, Totschlag und minder schwerer Fall
+- **§§ 223–228** Körperverletzung, gefährliche und schwere Körperverletzung je Katalognummer, Misshandlung Schutzbefohlener, Todesfolge, Einwilligung
+- **§§ 263, 263a** Betrug als Kausalkette (Täuschung, Irrtum, Verfügung, Schaden) und Computerbetrug je Beeinflussungsart
+- **§§ 266, 266b** Untreue im Missbrauchs- und Treubruchtatbestand, Missbrauch von Scheck- und Kreditkarten
+- **§§ 267, 271, 273, 274** Urkundenfälschung in ihren Begehungsformen, mittelbare Falschbeurkundung, amtliche Ausweise, Urkundenunterdrückung (§ 272 ist weggefallen)
 
 ```bash
 lake exe stgb-demo --json
