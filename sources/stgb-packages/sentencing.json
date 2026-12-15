@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "id": "sentencing",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Sentencing",
+  "limits": [
+    "Ein § 47a ist im gepinnten StGB nicht vorhanden; das Paket umfasst §§ 46, 46a, 46b und 47.",
+    "Die Zumessung im Einzelnen ist richterliche Würdigung und bleibt Prämisse: Schuld (§ 46 Abs. 1), Abwägung und die Kataloggruppen des § 46 Abs. 2 werden als festgestellte Berücksichtigungen eingegeben; eine konkrete Strafe wird nicht berechnet.",
+    "§ 46 Abs. 2 wird in sechs Gruppen gebündelt (Beweggründe und Ziele einschließlich der menschenverachtenden Beweggründe; Gesinnung und aufgewendeter Wille; Maß der Pflichtwidrigkeit; Art der Ausführung und verschuldete Auswirkungen; Vorleben sowie persönliche und wirtschaftliche Verhältnisse; Verhalten nach der Tat einschließlich Wiedergutmachungs- und Ausgleichsbemühen). Die Gewichtung der Gruppen bleibt gerichtliche Würdigung.",
+    "Ob ein Umstand schon Merkmal des gesetzlichen Tatbestandes ist (§ 46 Abs. 3), ist eine eigene Feststellung; das Paket prüft kein Tatbestandsmerkmal selbst.",
+    "§ 46a: Ganz oder zum überwiegenden Teil, ernsthaftes Erstrebens und erhebliche persönliche Leistungen oder persönlicher Verzicht sind Feststellungen. Die verwirkte Strafe wird getrennt in Monaten (Freiheitsstrafe) und Tagessätzen (Geldstrafe) eingegeben; fehlt eine Feststellung, bleibt der zugehörige Absehenszweig offen, statt die Strafart zu vermuten. Der Milderungsrahmen des § 49 Abs. 1 wird nicht modelliert.",
+    "§ 46b: Der Katalog des § 100a Abs. 2 StPO wird nicht abgebildet; die bedrohte Tat, die Offenbarung und die Aufklärungswirkung sind Feststellungen. Die Einordnung als Straftat mit im Mindestmaß erhöhter Freiheitsstrafe (§ 46b Abs. 1 Satz 2: nur Schärfungen für besonders schwere Fälle, keine Milderungen) wird als Prämisse eingegeben und nicht aus Strafrahmen abgeleitet. Der Beitrag über den eigenen Tatbeitrag hinaus wird nur verlangt, wenn der Täter an der Tat beteiligt war. Die an die Stelle lebenslanger Freiheitsstrafe tretende Dauer und die verwirkte Dauer in Monaten sind Zahleingaben.",
+    "§ 47: Die festgesetzte Freiheitsstrafe wird in ganzen Monaten eingegeben. Besondere Umstände in Tat oder Persönlichkeit und die Unerläßlichkeit zur Einwirkung oder zur Verteidigung der Rechtsordnung sind Feststellungen; die Umrechnung des § 47 Abs. 2 Satz 2 (dreißig Tagessätze je Monat) wird nur geprüft, wenn beide Zahlen festgestellt sind."
+  ],
+  "sections": [
+    {
+      "paragraph": "46",
+      "xmlDocumentId": "BJNR001270871BJNE011507360",
+      "sha256": "0dd922c09b1fdfcf9abe1a6c3f6940fd7e4236c0068cc8351e6a220141047700",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.46.1.guilt-basis-and-future-effects",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Schuld des Täters ist Grundlage für die Zumessung der Strafe. Die Wirkungen, die von der Strafe für das künftige Leben des Täters in der Gesellschaft zu erwarten sind, sind zu berücksichtigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sentencing.guiltBasisRule",
+            "GermanLegalLean.StGB.Sentencing.futureLifeEffectsRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sentencing.frameworkCases"
+          ],
+          "caseIds": [
+            "se-guilt-weighing-full-catalogue",
+            "se-catalogue-partial-and-open",
+            "se-tatbestand-features-excluded"
+          ],
+          "premises": [
+            "Schuld des Täters und berücksichtigte Wirkungen der Strafe für sein künftiges Leben in der Gesellschaft sind getrennt festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.46.2.weighing-and-circumstances-catalogue",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei der Zumessung wägt das Gericht die Umstände, die für und gegen den Täter sprechen, gegeneinander ab. Dabei kommen namentlich in Betracht: die Beweggründe und die Ziele des Täters, besonders auch rassistische, fremdenfeindliche, antisemitische, geschlechtsspezifische, gegen die sexuelle Orientierung gerichtete oder sonstige menschenverachtende,die Gesinnung, die aus der Tat spricht, und der bei der Tat aufgewendete Wille,das Maß der Pflichtwidrigkeit,die Art der Ausführung und die verschuldeten Auswirkungen der Tat,das Vorleben des Täters, seine persönlichen und wirtschaftlichen Verhältnisse sowiesein Verhalten nach der Tat, besonders sein Bemühen, den Schaden wiedergutzumachen, sowie das Bemühen des Täters, einen Ausgleich mit dem Verletzten zu erreichen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sentencing.weighingRule",
+            "GermanLegalLean.StGB.Sentencing.motivesRule",
+            "GermanLegalLean.StGB.Sentencing.attitudeRule",
+            "GermanLegalLean.StGB.Sentencing.dutyViolationRule",
+            "GermanLegalLean.StGB.Sentencing.mannerRule",
+            "GermanLegalLean.StGB.Sentencing.priorLifeRule",
+            "GermanLegalLean.StGB.Sentencing.postOffenceRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sentencing.frameworkCases"
+          ],
+          "caseIds": [
+            "se-guilt-weighing-full-catalogue",
+            "se-catalogue-partial-and-open"
+          ],
+          "premises": [
+            "Die Abwägung für und gegen den Täter und jede Kataloggruppe des Absatzes 2 werden als getrennte Berücksichtigungen festgestellt; ihre Gewichtung bleibt richterliche Würdigung."
+          ]
+        },
+        {
+          "id": "stgb.46.3.tatbestand-features-not-counted-again",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Umstände, die schon Merkmale des gesetzlichen Tatbestandes sind, dürfen nicht berücksichtigt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sentencing.tatbestandFeaturesRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sentencing.frameworkCases"
+          ],
+          "caseIds": [
+            "se-tatbestand-features-excluded",
+            "se-guilt-weighing-full-catalogue"
+          ],
+          "premises": [
+            "Ob ein Umstand schon Merkmal des gesetzlichen Tatbestandes ist, ist für den konkreten Umstand festzustellen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "46a",
+      "xmlDocumentId": "BJNR001270871BJNE060601307",
+      "sha256": "69dbdf3a643afd1457354c1dea43027296c410566c414f1560366e8f91797794",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.46a.1.settlement-or-compensation-mitigation-or-waiver",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Täter 1.in dem Bemühen, einen Ausgleich mit dem Verletzten zu erreichen (Täter-Opfer-Ausgleich), seine Tat ganz oder zum überwiegenden Teil wiedergutgemacht oder deren Wiedergutmachung ernsthaft erstrebt oder 2.in einem Fall, in welchem die Schadenswiedergutmachung von ihm erhebliche persönliche Leistungen oder persönlichen Verzicht erfordert hat, das Opfer ganz oder zum überwiegenden Teil entschädigt, so kann das Gericht die Strafe nach § 49 Abs. 1 mildern oder, wenn keine höhere Strafe als Freiheitsstrafe bis zu einem Jahr oder Geldstrafe bis zu dreihundertsechzig Tagessätzen verwirkt ist, von Strafe absehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sentencing.settlementMitigationRule",
+            "GermanLegalLean.StGB.Sentencing.settlementWaiverPrisonRule",
+            "GermanLegalLean.StGB.Sentencing.settlementWaiverFineRule",
+            "GermanLegalLean.StGB.Sentencing.settlementPathGuard",
+            "GermanLegalLean.StGB.Sentencing.compensationPathGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sentencing.settlementCases",
+            "GermanLegalLean.StGB.Sentencing.numericBoundaries"
+          ],
+          "caseIds": [
+            "se-settlement-reparation-mitigation-open-waiver",
+            "se-settlement-waiver-prison-twelve-months",
+            "se-compensation-waiver-fine-360-rates",
+            "se-reparation-over-waiver-limits"
+          ],
+          "premises": [
+            "Ausgleichsbemühen, ganz oder überwiegende Wiedergutmachung beziehungsweise ernsthaftes Erstrebens (Nr. 1) und erhebliche Leistungen oder Verzicht mit überwiegender Entschädigung (Nr. 2) sind getrennt festzustellen.",
+            "Die verwirkte Strafe ist in Monaten Freiheitsstrafe oder Tagessätzen Geldstrafe festzustellen; ohne Feststellung bleibt der Absehenszweig offen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "46b",
+      "xmlDocumentId": "BJNR001270871BJNE066201360",
+      "sha256": "7e285632573d1d2d9869e5fe4ae2f88816e61ae3fa0901404bab771ea591d5d4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.46b.1.voluntary-disclosure-aiding-detection-or-prevention",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "(1) Wenn der Täter einer Straftat, die mit einer im Mindestmaß erhöhten Freiheitsstrafe oder mit lebenslanger Freiheitsstrafe bedroht ist, 1.durch freiwilliges Offenbaren seines Wissens wesentlich dazu beigetragen hat, dass eine Tat nach § 100a Abs. 2 der Strafprozessordnung, die mit seiner Tat im Zusammenhang steht, aufgedeckt werden konnte, oder2.freiwillig sein Wissen so rechtzeitig einer Dienststelle offenbart, dass eine Tat nach § 100a Abs. 2 der Strafprozessordnung, die mit seiner Tat im Zusammenhang steht und von deren Planung er weiß, noch verhindert werden kann,kann das Gericht die Strafe nach § 49 Abs. 1 mildern, wobei an die Stelle ausschließlich angedrohter lebenslanger Freiheitsstrafe eine Freiheitsstrafe nicht unter zehn Jahren tritt. Für die Einordnung als Straftat, die mit einer im Mindestmaß erhöhten Freiheitsstrafe bedroht ist, werden nur Schärfungen für besonders schwere Fälle und keine Milderungen berücksichtigt. War der Täter an der Tat beteiligt, muss sich sein Beitrag zur Aufklärung nach Satz 1 Nr. 1 über den eigenen Tatbeitrag hinaus erstrecken. Anstelle einer Milderung kann das Gericht von Strafe absehen, wenn die Straftat ausschließlich mit zeitiger Freiheitsstrafe bedroht ist und der Täter keine Freiheitsstrafe von mehr als drei Jahren verwirkt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sentencing.crownDetectionRule",
+            "GermanLegalLean.StGB.Sentencing.crownPreventionRule",
+            "GermanLegalLean.StGB.Sentencing.crownLifeReplacementRule",
+            "GermanLegalLean.StGB.Sentencing.crownWaiverRule",
+            "GermanLegalLean.StGB.Sentencing.crownDetectionGroundGuard",
+            "GermanLegalLean.StGB.Sentencing.crownPreventionGroundGuard",
+            "GermanLegalLean.StGB.Sentencing.beyondOwnGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sentencing.crownCases",
+            "GermanLegalLean.StGB.Sentencing.numericBoundaries",
+            "GermanLegalLean.StGB.Sentencing.participantWithoutBeyond_blocksDetection",
+            "GermanLegalLean.StGB.Sentencing.disclosureAfterOpening_blocksMitigation"
+          ],
+          "caseIds": [
+            "se-crown-detection-beyond-own-contribution",
+            "se-crown-prevention-life-ten-years",
+            "se-crown-life-under-ten-years",
+            "se-crown-waiver-three-years",
+            "se-crown-excluded-after-opening-proceedings",
+            "se-crown-participant-without-beyond-contribution"
+          ],
+          "premises": [
+            "Die qualifizierte Strafdrohung, die freiwillige Offenbarung nach Nr. 1 oder Nr. 2 und die Alleinandrohung sind getrennt festzustellen.",
+            "Beteiligung und ein über den eigenen Tatbeitrag hinausgehender Aufklärungsbeitrag sind festzustellen; der zweite ist nur bei Beteiligung erforderlich. Ersatzdauer und verwirkte Dauer sind in Monaten festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.46b.2.crown-decision-factors",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "(2) Bei der Entscheidung nach Absatz 1 hat das Gericht insbesondere zu berücksichtigen: 1.die Art und den Umfang der offenbarten Tatsachen und deren Bedeutung für die Aufklärung oder Verhinderung der Tat, den Zeitpunkt der Offenbarung, das Ausmaß der Unterstützung der Strafverfolgungsbehörden durch den Täter und die Schwere der Tat, auf die sich seine Angaben beziehen, sowie2.das Verhältnis der in Nummer 1 genannten Umstände zur Schwere der Straftat und Schuld des Täters.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sentencing.crownFactorsRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sentencing.crownCases"
+          ],
+          "caseIds": [
+            "se-crown-prevention-life-ten-years",
+            "se-crown-detection-beyond-own-contribution"
+          ],
+          "premises": [
+            "Die Berücksichtigung der Umstände der Nummern 1 und 2 ist festzustellen; ihre Gewichtung und die Entscheidung nach Absatz 1 bleiben gerichtliche Würdigung."
+          ]
+        },
+        {
+          "id": "stgb.46b.3.mitigation-excluded-after-opening-main-proceedings",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "(3) Eine Milderung sowie das Absehen von Strafe nach Absatz 1 sind ausgeschlossen, wenn der Täter sein Wissen erst offenbart, nachdem die Eröffnung des Hauptverfahrens (§ 207 der Strafprozessordnung) gegen ihn beschlossen worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sentencing.crownExclusionRule",
+            "GermanLegalLean.StGB.Sentencing.crownExclusionDenyGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sentencing.crownCases",
+            "GermanLegalLean.StGB.Sentencing.disclosureAfterOpening_blocksMitigation"
+          ],
+          "caseIds": [
+            "se-crown-excluded-after-opening-proceedings",
+            "se-crown-detection-beyond-own-contribution"
+          ],
+          "premises": [
+            "Ob das Wissen erst nach dem Beschluss über die Eröffnung des Hauptverfahrens offenbart wurde, ist festzustellen; bei ausdrücklichem Beleg entfallen die Milderungs- und Absehenszweige."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "47",
+      "xmlDocumentId": "BJNR001270871BJNE011602307",
+      "sha256": "9d0f01ed0bfb4be8ca71d9f3c44b67eefac22c62079444d65009951aa7d35947",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.47.1.short-prison-under-six-months-only-exceptionally",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "(1) Eine Freiheitsstrafe unter sechs Monaten verhängt das Gericht nur, wenn besondere Umstände, die in der Tat oder der Persönlichkeit des Täters liegen, die Verhängung einer Freiheitsstrafe zur Einwirkung auf den Täter oder zur Verteidigung der Rechtsordnung unerläßlich machen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sentencing.shortPrisonRule",
+            "GermanLegalLean.StGB.Sentencing.indispensableGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sentencing.shortPrisonCases",
+            "GermanLegalLean.StGB.Sentencing.numericBoundaries",
+            "GermanLegalLean.StGB.Sentencing.shortPrisonOverFive_refuted"
+          ],
+          "caseIds": [
+            "se-short-prison-five-months-exceptional",
+            "se-short-prison-six-months-not-short",
+            "se-fine-instead-of-short-prison"
+          ],
+          "premises": [
+            "Die Dauer in Monaten, besondere Umstände in Tat oder Persönlichkeit und die Unerläßlichkeit zur Einwirkung oder zur Verteidigung der Rechtsordnung sind getrennt festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.47.2.fine-instead-of-short-prison-and-minimum-conversion",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "(2) Droht das Gesetz keine Geldstrafe an und kommt eine Freiheitsstrafe von sechs Monaten oder darüber nicht in Betracht, so verhängt das Gericht eine Geldstrafe, wenn nicht die Verhängung einer Freiheitsstrafe nach Absatz 1 unerläßlich ist. Droht das Gesetz ein erhöhtes Mindestmaß der Freiheitsstrafe an, so bestimmt sich das Mindestmaß der Geldstrafe in den Fällen des Satzes 1 nach dem Mindestmaß der angedrohten Freiheitsstrafe; dabei entsprechen dreißig Tagessätze einem Monat Freiheitsstrafe.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Sentencing.fineInsteadRule",
+            "GermanLegalLean.StGB.Sentencing.fineMinimumRule",
+            "GermanLegalLean.StGB.Sentencing.fineMinimumGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Sentencing.shortPrisonCases",
+            "GermanLegalLean.StGB.Sentencing.numericBoundaries"
+          ],
+          "caseIds": [
+            "se-fine-instead-of-short-prison",
+            "se-fine-minimum-thirty-per-month",
+            "se-fine-minimum-wrong-conversion"
+          ],
+          "premises": [
+            "Fehlende Geldstrafandrohung, das Nichtbetrachten von sechs Monaten oder darüber und die fehlende oder gegebene Unerläßlichkeit nach Absatz 1 sind getrennt festzustellen.",
+            "Angedrohtes Mindestmaß in Monaten und Geldstrafenmindestmaß in Tagessätzen sind festzustellen; die Umrechnung von dreißig Tagessätzen je Monat wird daraus geprüft."
+          ]
+        }
+      ]
+    }
+  ]
+}

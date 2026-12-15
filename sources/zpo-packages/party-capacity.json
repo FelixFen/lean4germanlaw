@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "id": "party-capacity",
+  "normSet": "zpo-gii-xml-20261130215505",
+  "leanModule": "GermanLegalLean.Statutes.ZPO.PartyCapacity",
+  "limits": [
+    "Rechtsfähigkeit, vertragliche Bindungsfähigkeit nach bürgerlichem Recht (Anschluss an die BGB-Geschäftsfähigkeit), Betreuung und Vertretungsverhältnisse sind Eingaben beziehungsweise Evidence-Prämissen; das BGB wird nicht importiert und keine BGB-Geschäftsfähigkeitsregel wird nachgerechnet.",
+    "§ 51 Abs. 3 (schriftliche Bevollmächtigung durch nicht prozessfähige volljährige Person), die Rücknahme der Ausschließlichkeitserklärung in § 53 Abs. 2 Satz 3, § 58 sowie die Streitgenossenschaft der §§ 59, 60 sind nicht modelliert.",
+    "Die gerichtliche Prüfung von Amts wegen und die Bestellung eines Prozesspflegers werden nur als prämissengestützte Entscheidungen abgebildet."
+  ],
+  "sections": [
+    {
+      "paragraph": "50",
+      "xmlDocumentId": "BJNR005330950BJNE000694125",
+      "sha256": "ec419ff0b57e9e265c2d52fe123538ebb1cb38f27694aad4443f3673af2f6f35",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.50.1.party-capacity-follows-legal-capacity",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Parteifähig ist, wer rechtsfähig ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.PartyCapacity.Party.parteifaehig"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.PartyCapacity.Examples.capacityBasicsChecked"
+          ],
+          "caseIds": [
+            "zpo-party-capable"
+          ],
+          "premises": [
+            "Die Rechtsfähigkeit der Partei ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "51",
+      "xmlDocumentId": "BJNR005330950BJNE151001125",
+      "sha256": "62faf08a9fc8eeafb61756136cbe81b57bc5784dd58b6565ae1916d95d6dab2a",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.51.1.1.capacity-and-representation-under-civil-law",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Fähigkeit einer Partei, vor Gericht zu stehen, die Vertretung nicht prozessfähiger Parteien durch andere Personen (gesetzliche Vertreter) und die Notwendigkeit einer besonderen Ermächtigung zur Prozessführung bestimmt sich nach den Vorschriften des bürgerlichen Rechts",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.PartyCapacity.Party.prozessfaehig",
+            "GermanLegalLean.ZPO.PartyCapacity.Party.specialActValid"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.PartyCapacity.Examples.capacityBasicsChecked",
+            "GermanLegalLean.ZPO.PartyCapacity.Examples.representationLimitsChecked"
+          ],
+          "caseIds": [
+            "zpo-party-capable",
+            "zpo-party-special-act"
+          ],
+          "premises": [
+            "Die maßgeblichen bürgerrechtlichen Fähigkeiten sind festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.51.2.1.statutory-representative-fault-equals-party-fault",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Verschulden eines gesetzlichen Vertreters steht dem Verschulden der Partei gleich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.PartyCapacity.Party.representativeFaultEquals"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.PartyCapacity.Examples.representationLimitsChecked"
+          ],
+          "caseIds": [
+            "zpo-party-rep-fault"
+          ],
+          "premises": [
+            "Das Vertretenmüssen des gesetzlichen Vertreters ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "52",
+      "xmlDocumentId": "BJNR005330950BJNE151101125",
+      "sha256": "555ea621d8381f2a684861bc275c83cba9030b0fb6475f3d0aade9998e756059",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.52.1.process-capacity-to-the-extent-of-contractual-capacity",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Person ist insoweit prozessfähig, als sie sich durch Verträge verpflichten kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.PartyCapacity.Party.prozessfaehig"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.PartyCapacity.Examples.capacityBasicsChecked"
+          ],
+          "caseIds": [
+            "zpo-party-capable"
+          ],
+          "premises": [
+            "Die Fähigkeit, sich durch Verträge zu verpflichten, ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "53",
+      "xmlDocumentId": "BJNR005330950BJNE151201125",
+      "sha256": "1c95dad462bacfca45c53c0eef81a96e499741459b5bb53a2009e772a24ba32d",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.53.1.1.capacity-of-person-with-betreuer-under-general-rules",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei Personen, für die ein Betreuer bestellt ist, richtet sich die Prozessfähigkeit nach den allgemeinen Vorschriften.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.PartyCapacity.Party.betreuerGeneralRules",
+            "GermanLegalLean.ZPO.PartyCapacity.Party.exclusivityEffect"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.PartyCapacity.Examples.representationLimitsChecked"
+          ],
+          "caseIds": [
+            "zpo-party-betreuer"
+          ],
+          "premises": [
+            "Die Bestellung des Betreuers ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.53.2.2.exclusivity-declaration-equates-to-incapacity",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Mit Eingang der Ausschließlichkeitserklärung steht der Betreute für den weiteren Rechtsstreit einer nicht prozessfähigen Person gleich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.PartyCapacity.Party.exclusivityEffect"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.PartyCapacity.Examples.representationLimitsChecked"
+          ],
+          "caseIds": [
+            "zpo-party-betreuer"
+          ],
+          "premises": [
+            "Eingang der Ausschließlichkeitserklärung ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "54",
+      "xmlDocumentId": "BJNR005330950BJNE151400301",
+      "sha256": "d3a037cbb97abac2f7dc4a54c18720ea2b13c854d9271211f66ffb14033ea158",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.54.1.special-authorisation-not-required-if-general-permission",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Einzelne Prozesshandlungen, zu denen nach den Vorschriften des bürgerlichen Rechts eine besondere Ermächtigung erforderlich ist, sind ohne sie gültig, wenn die Ermächtigung zur Prozessführung im Allgemeinen erteilt oder die Prozessführung auch ohne eine solche Ermächtigung im Allgemeinen statthaft ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.PartyCapacity.Party.specialActValid"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.PartyCapacity.Examples.representationLimitsChecked"
+          ],
+          "caseIds": [
+            "zpo-party-special-act"
+          ],
+          "premises": [
+            "Erforderlichkeit und allgemeine Ermächtigung beziehungsweise allgemeine Statthaftigkeit sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "55",
+      "xmlDocumentId": "BJNR005330950BJNE151500301",
+      "sha256": "1906e073efa36368907611d9fab923ee00d88d6905297233a37a168d80f0d574",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.55.1.foreign-party-capacity-under-court-law",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Ausländer, dem nach dem Recht seines Landes die Prozessfähigkeit mangelt, gilt als prozessfähig, wenn ihm nach dem Recht des Prozessgerichts die Prozessfähigkeit zusteht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.PartyCapacity.Party.foreignCapacityEquals"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.PartyCapacity.Examples.capacityBasicsChecked"
+          ],
+          "caseIds": [
+            "zpo-party-foreign"
+          ],
+          "premises": [
+            "Heimatrecht und Recht des Prozessgerichts sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "56",
+      "xmlDocumentId": "BJNR005330950BJNE151600301",
+      "sha256": "d9c44cc2f5a2d4fd99f42be7ce37c853b65e8f626ae6d5bffc8518f6faf31276",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.56.1.1.court-considers-defects-ex-officio",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht hat den Mangel der Parteifähigkeit, der Prozessfähigkeit, der Legitimation eines gesetzlichen Vertreters und der erforderlichen Ermächtigung zur Prozessführung von Amts wegen zu berücksichtigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.PartyCapacity.Party.courtConsidersExOfficio"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.PartyCapacity.Examples.courtDutyAndPflegerChecked"
+          ],
+          "caseIds": [
+            "zpo-party-defect"
+          ],
+          "premises": [
+            "Ein zu berücksichtigender Mangel ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.56.2.1.provisional-admission-if-delay-dangerous",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Partei oder deren gesetzlicher Vertreter kann zur Prozessführung mit Vorbehalt der Beseitigung des Mangels zugelassen werden, wenn mit dem Verzug Gefahr für die Partei verbunden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.PartyCapacity.Party.provisionalAdmission"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.PartyCapacity.Examples.courtDutyAndPflegerChecked"
+          ],
+          "caseIds": [
+            "zpo-party-defect"
+          ],
+          "premises": [
+            "Gefahr im Verzug und das Begehren sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "57",
+      "xmlDocumentId": "BJNR005330950BJNE151700301",
+      "sha256": "dd1bd0c8c22165f66f49438ac14447a66e57ca41ba8472eba344f9ad69f69f74",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.57.1.1.prozesspfleger-for-unrepresented-incapable-defendant",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soll eine nicht prozessfähige Partei verklagt werden, die ohne gesetzlichen Vertreter ist, so hat ihr der Vorsitzende des Prozessgerichts, falls mit dem Verzug Gefahr verbunden ist, auf Antrag bis zu dem Eintritt des gesetzlichen Vertreters einen besonderen Vertreter zu bestellen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.PartyCapacity.Party.prozesspfleger"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.PartyCapacity.Examples.courtDutyAndPflegerChecked"
+          ],
+          "caseIds": [
+            "zpo-party-pfleger"
+          ],
+          "premises": [
+            "Nichtprozessfähigkeit, fehlende Vertretung, Gefahr und Antrag sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

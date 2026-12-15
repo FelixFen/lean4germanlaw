@@ -1,0 +1,2090 @@
+{
+  "schemaVersion": 1,
+  "id": "partnership-dissolution",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.PartnershipDissolution",
+  "limits": [
+    "Modelliert werden Auflösung, Fortsetzung, Liquidation und Nachhaftung der offenen Handelsgesellschaft nach §§ 138 bis 152 HGB: Auflösungsgründe (§ 138), Auflösung durch gerichtliche Entscheidung (§ 139), Auflösungsbeschluss (§ 140), Anmeldungen (§§ 141, 142 Absatz 3, 147, 150), Fortsetzung (§ 142), Notwendigkeit der Liquidation (§ 143), Liquidatoren und ihre gerichtliche Berufung samt Vergütung (§§ 144, 145), Befugnisse (§ 146), Rechtsstellung und Verteilung des Vermögens (§ 148), Fehlbetrag (§ 149), Verjährung (§ 151) und Geschäftsunterlagen (§ 152). Bewusst nicht modelliert und deshalb nicht als vollständig geführt (inventoryComplete false): § 148 Absatz 4 Satz 2 (Buchführungs- und Rechnungslegungspflichten bleiben unberührt; der Satz ordnet keine eigene Rechtsfolge an).",
+    "Beträge in Euro, Tage, Stimmen und Anteile sind Eingaben und werden gerechnet oder verglichen: Die Dreiviertelmehrheit wird als Vierfaches der Ja-Stimmen mindestens Dreifaches der abgegebenen Stimmen geprüft; die Rückerstattung der Beiträge ist die Summe der Geldbeträge und der Werte der Sacheinlagen (Dienste und Gebrauchsüberlassung ergeben im Zweifel null), das zu verteilende Vermögen ist das Vermögen abzüglich der fälligen, nicht fälligen und streitigen Verbindlichkeiten und abzüglich der Rückerstattungen, der Anteil an Schlussverteilung und Fehlbetrag folgt dem Verhältnis der Kapitalanteile und wird ganzzahlig abgerundet; der Ausfall zahlungsunfähiger Gesellschafter wird nach demselben Verhältnis unter den zahlungsfähigen Gesellschaftern verteilt (abgerundet); die Verjährungsfrist ist das Kleinere aus fünf Jahren und der Frist des Anspruchs gegen die Gesellschaft, gerechnet nach dem Kalender (Monatsende mit Kürzung) vom Fristbeginn an. Tatsachen wie wichtiger Grund, Unzumutbarkeit, Vertragsklauseln, Hindernisse für die Mitwirkung der Erben, Zustimmungen und das Bestehen einer Verbindlichkeit sind Belege.",
+    "Lesarten: Ohne Mehrheitsklausel im Gesellschaftsvertrag gilt für den Auflösungs- und Fortsetzungsbeschluss Einstimmigkeit aller Gesellschafter; das ist nicht Wortlaut der §§ 138 bis 142, sondern Annahme des Modells. Die Zeit nach § 138 Absatz 1 Nummer 1 ist abgelaufen, wenn ihr Ende vor dem Prüftag liegt; die übrigen Gründe gelten vom Tag der Eröffnung, der Rechtskraft, der Löschung, des Beschlusses oder des Eintritts des vereinbarten Grundes an. Der früheste Tag eines eingetretenen Grundes ist der Auflösungstag. Wer nach § 143 Absatz 2 Satz 2 zustimmen muss, wird als Eingabe angenommen (Privatgläubiger oder Insolvenzverwalter; bei Eigenverwaltung der Schuldner). Die Fiktion des § 146 Absatz 2 endet am Tag der früheren Kenntnis oder des Kennenmüssens; gehandelt wird nach § 146 Absatz 2, wenn der Handlungstag davor liegt. Die Verjährung nach § 151 tritt nach Ablauf des gerechneten Fristendes ein, also vom Tag danach an; die Wirkung des § 151 Absatz 3 wird nur als Gegenstand (Neubeginn oder Hemmung nach §§ 203 bis 206 BGB als Eingabe) festgestellt, nicht als neue Frist gerechnet. Im Fehlbetrag nach § 149 zählen die nicht fälligen und streitigen Verbindlichkeiten mit."
+  ],
+  "sections": [
+    {
+      "paragraph": "138",
+      "xmlDocumentId": "BJNR002190897BJNE114700360",
+      "sha256": "4e265ff03f701bfe53d14df538577973c00a8174cc08a6bc4f9ccfe0f47849cd",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.138.1.1.1.expiry-of-term",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Ablauf der Zeit, für welche sie eingegangen wurde",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Dissolution.byTime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.dissolution_grounds_follow_dates_votes_and_the_court"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-diss-all-grounds",
+            "hgb-partnership-dissolution-diss-capital-company",
+            "hgb-partnership-dissolution-diss-exempt",
+            "hgb-partnership-dissolution-diss-term-not-over",
+            "hgb-partnership-dissolution-diss-future-insolvency",
+            "hgb-partnership-dissolution-diss-short-majority",
+            "hgb-partnership-dissolution-diss-unanimous",
+            "hgb-partnership-dissolution-diss-not-unanimous",
+            "hgb-partnership-dissolution-diss-contract-ground-open",
+            "hgb-partnership-dissolution-diss-contract-ground-not-agreed"
+          ],
+          "premises": [
+            "Das Ende der Zeit wird mit dem Prüftag verglichen."
+          ]
+        },
+        {
+          "id": "hgb.138.1.1.2.insolvency-opened",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Eröffnung des Insolvenzverfahrens über das Vermögen der Gesellschaft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Dissolution.byInsolvency"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.dissolution_grounds_follow_dates_votes_and_the_court"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-diss-all-grounds",
+            "hgb-partnership-dissolution-diss-capital-company",
+            "hgb-partnership-dissolution-diss-exempt",
+            "hgb-partnership-dissolution-diss-term-not-over",
+            "hgb-partnership-dissolution-diss-future-insolvency",
+            "hgb-partnership-dissolution-diss-short-majority",
+            "hgb-partnership-dissolution-diss-unanimous",
+            "hgb-partnership-dissolution-diss-not-unanimous",
+            "hgb-partnership-dissolution-diss-contract-ground-open",
+            "hgb-partnership-dissolution-diss-contract-ground-not-agreed"
+          ],
+          "premises": [
+            "Der Eröffnungstag wird mit dem Prüftag verglichen."
+          ]
+        },
+        {
+          "id": "hgb.138.1.1.3.court-decision",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "gerichtliche Entscheidung über den Antrag auf Auflösung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Dissolution.byCourt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.dissolution_grounds_follow_dates_votes_and_the_court"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-diss-all-grounds",
+            "hgb-partnership-dissolution-diss-capital-company",
+            "hgb-partnership-dissolution-diss-exempt",
+            "hgb-partnership-dissolution-diss-term-not-over",
+            "hgb-partnership-dissolution-diss-future-insolvency",
+            "hgb-partnership-dissolution-diss-short-majority",
+            "hgb-partnership-dissolution-diss-unanimous",
+            "hgb-partnership-dissolution-diss-not-unanimous",
+            "hgb-partnership-dissolution-diss-contract-ground-open",
+            "hgb-partnership-dissolution-diss-contract-ground-not-agreed"
+          ],
+          "premises": [
+            "Der Tag der Rechtskraft wird mit dem Prüftag verglichen."
+          ]
+        },
+        {
+          "id": "hgb.138.1.1.4.resolution",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "Auflösungsbeschluss",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Dissolution.byResolution",
+            "GermanLegalLean.HGB.PartnershipDissolution.Dissolution.carried"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.dissolution_grounds_follow_dates_votes_and_the_court"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-diss-all-grounds",
+            "hgb-partnership-dissolution-diss-capital-company",
+            "hgb-partnership-dissolution-diss-exempt",
+            "hgb-partnership-dissolution-diss-term-not-over",
+            "hgb-partnership-dissolution-diss-future-insolvency",
+            "hgb-partnership-dissolution-diss-short-majority",
+            "hgb-partnership-dissolution-diss-unanimous",
+            "hgb-partnership-dissolution-diss-not-unanimous",
+            "hgb-partnership-dissolution-diss-contract-ground-open",
+            "hgb-partnership-dissolution-diss-contract-ground-not-agreed"
+          ],
+          "premises": [
+            "Der Beschlusstag wird mit dem Prüftag verglichen; die Mehrheit wird aus den Stimmen gerechnet (ohne Mehrheitsklausel Einstimmigkeit aller Gesellschafter)."
+          ]
+        },
+        {
+          "id": "hgb.138.2.1.1.refusal-for-lack-of-assets",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Rechtskraft des Beschlusses, durch den die Eröffnung des Insolvenzverfahrens mangels Masse abgelehnt worden ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Dissolution.byRefusal",
+            "GermanLegalLean.HGB.PartnershipDissolution.Dissolution.noNatural",
+            "GermanLegalLean.HGB.PartnershipDissolution.Dissolution.capitalOnly",
+            "GermanLegalLean.HGB.PartnershipDissolution.Dissolution.exempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.dissolution_grounds_follow_dates_votes_and_the_court"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-diss-all-grounds",
+            "hgb-partnership-dissolution-diss-capital-company",
+            "hgb-partnership-dissolution-diss-exempt",
+            "hgb-partnership-dissolution-diss-term-not-over",
+            "hgb-partnership-dissolution-diss-future-insolvency",
+            "hgb-partnership-dissolution-diss-short-majority",
+            "hgb-partnership-dissolution-diss-unanimous",
+            "hgb-partnership-dissolution-diss-not-unanimous",
+            "hgb-partnership-dissolution-diss-contract-ground-open",
+            "hgb-partnership-dissolution-diss-contract-ground-not-agreed"
+          ],
+          "premises": [
+            "Die Art der persönlich haftenden Gesellschafter ist Eingabe; der Tag der Rechtskraft wird mit dem Prüftag verglichen."
+          ]
+        },
+        {
+          "id": "hgb.138.2.1.2.deletion-for-lack-of-assets",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Löschung wegen Vermögenslosigkeit nach § 394 des Gesetzes über das Verfahren in Familiensachen und in den Angelegenheiten der freiwilligen Gerichtsbarkeit",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Dissolution.byDeletion",
+            "GermanLegalLean.HGB.PartnershipDissolution.Dissolution.noNatural"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.dissolution_grounds_follow_dates_votes_and_the_court"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-diss-all-grounds",
+            "hgb-partnership-dissolution-diss-capital-company",
+            "hgb-partnership-dissolution-diss-exempt",
+            "hgb-partnership-dissolution-diss-term-not-over",
+            "hgb-partnership-dissolution-diss-future-insolvency",
+            "hgb-partnership-dissolution-diss-short-majority",
+            "hgb-partnership-dissolution-diss-unanimous",
+            "hgb-partnership-dissolution-diss-not-unanimous",
+            "hgb-partnership-dissolution-diss-contract-ground-open",
+            "hgb-partnership-dissolution-diss-contract-ground-not-agreed"
+          ],
+          "premises": [
+            "Die Art der persönlich haftenden Gesellschafter ist Eingabe; der Löschungstag wird mit dem Prüftag verglichen."
+          ]
+        },
+        {
+          "id": "hgb.138.2.2.exception-partnership-with-natural-person",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht, wenn zu den persönlich haftenden Gesellschaftern eine andere rechtsfähige Personengesellschaft gehört, bei der mindestens ein persönlich haftender Gesellschafter eine natürliche Person ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Dissolution.exception",
+            "GermanLegalLean.HGB.PartnershipDissolution.Dissolution.exempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.dissolution_grounds_follow_dates_votes_and_the_court"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-diss-all-grounds",
+            "hgb-partnership-dissolution-diss-capital-company",
+            "hgb-partnership-dissolution-diss-exempt",
+            "hgb-partnership-dissolution-diss-term-not-over",
+            "hgb-partnership-dissolution-diss-future-insolvency",
+            "hgb-partnership-dissolution-diss-short-majority",
+            "hgb-partnership-dissolution-diss-unanimous",
+            "hgb-partnership-dissolution-diss-not-unanimous",
+            "hgb-partnership-dissolution-diss-contract-ground-open",
+            "hgb-partnership-dissolution-diss-contract-ground-not-agreed"
+          ],
+          "premises": [
+            "Die Art der persönlich haftenden Gesellschafter ist Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.138.3.1.further-grounds-by-contract",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Gesellschaftsvertrag können weitere Auflösungsgründe vereinbart werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Dissolution.byContract",
+            "GermanLegalLean.HGB.PartnershipDissolution.Dissolution.dissolvedOn"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.dissolution_grounds_follow_dates_votes_and_the_court"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-diss-all-grounds",
+            "hgb-partnership-dissolution-diss-capital-company",
+            "hgb-partnership-dissolution-diss-exempt",
+            "hgb-partnership-dissolution-diss-term-not-over",
+            "hgb-partnership-dissolution-diss-future-insolvency",
+            "hgb-partnership-dissolution-diss-short-majority",
+            "hgb-partnership-dissolution-diss-unanimous",
+            "hgb-partnership-dissolution-diss-not-unanimous",
+            "hgb-partnership-dissolution-diss-contract-ground-open",
+            "hgb-partnership-dissolution-diss-contract-ground-not-agreed"
+          ],
+          "premises": [
+            "Die Vereinbarung des Grundes ist ein Beleg; der Tag des Eintritts wird mit dem Prüftag verglichen und der früheste Auflösungstag gerechnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "139",
+      "xmlDocumentId": "BJNR002190897BJNE017202360",
+      "sha256": "681b2be756d296e4702571a8e02cd96edf39ba6b8ee2b2d64dbcfa24f9c40a94",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.139.1.1.important-reason-court-dissolution",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf Antrag eines Gesellschafters kann aus wichtigem Grund die Auflösung der Gesellschaft durch gerichtliche Entscheidung ausgesprochen werden, wenn ihm die Fortsetzung der Gesellschaft nicht zuzumuten ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.CourtDissolution.regular",
+            "GermanLegalLean.HGB.PartnershipDissolution.CourtDissolution.isPartner"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.dissolution_grounds_follow_dates_votes_and_the_court"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-court-regular",
+            "hgb-partnership-dissolution-court-not-partner",
+            "hgb-partnership-dissolution-court-reasonable",
+            "hgb-partnership-dissolution-court-negligent-breach",
+            "hgb-partnership-dissolution-court-self-breach",
+            "hgb-partnership-dissolution-court-impossible",
+            "hgb-partnership-dissolution-court-inessential-duty",
+            "hgb-partnership-dissolution-court-clause"
+          ],
+          "premises": [
+            "Der Antragsteller wird mit den Gesellschaftern verglichen; wichtiger Grund und Unzumutbarkeit sind Belege."
+          ]
+        },
+        {
+          "id": "hgb.139.1.2.breach-is-important-reason",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein wichtiger Grund liegt insbesondere vor, wenn ein anderer Gesellschafter eine ihm nach dem Gesellschaftsvertrag obliegende wesentliche Verpflichtung vorsätzlich oder grob fahrlässig verletzt hat oder wenn die Erfüllung einer solchen Verpflichtung unmöglich wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.CourtDissolution.breachReason"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.dissolution_grounds_follow_dates_votes_and_the_court"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-court-regular",
+            "hgb-partnership-dissolution-court-not-partner",
+            "hgb-partnership-dissolution-court-reasonable",
+            "hgb-partnership-dissolution-court-negligent-breach",
+            "hgb-partnership-dissolution-court-self-breach",
+            "hgb-partnership-dissolution-court-impossible",
+            "hgb-partnership-dissolution-court-inessential-duty",
+            "hgb-partnership-dissolution-court-clause"
+          ],
+          "premises": [
+            "Der Verpflichtete wird mit dem Antragsteller und den Gesellschaftern verglichen; Art der Verletzung ist Eingabe, die Wesentlichkeit der Pflicht ein Beleg."
+          ]
+        },
+        {
+          "id": "hgb.139.2.1.contrary-clause-void",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Vereinbarung im Gesellschaftsvertrag, welche das Recht des Gesellschafters, die Auflösung der Gesellschaft aus wichtigem Grund zu verlangen, ausschließt oder Absatz 1 zuwider beschränkt, ist unwirksam",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.CourtDissolution.clauseVoid"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.dissolution_grounds_follow_dates_votes_and_the_court"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-court-regular",
+            "hgb-partnership-dissolution-court-not-partner",
+            "hgb-partnership-dissolution-court-reasonable",
+            "hgb-partnership-dissolution-court-negligent-breach",
+            "hgb-partnership-dissolution-court-self-breach",
+            "hgb-partnership-dissolution-court-impossible",
+            "hgb-partnership-dissolution-court-inessential-duty",
+            "hgb-partnership-dissolution-court-clause"
+          ],
+          "premises": [
+            "Ob der Gesellschaftsvertrag das Recht ausschließt oder beschränkt, ist Eingabe."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "140",
+      "xmlDocumentId": "BJNR002190897BJNE017302360",
+      "sha256": "7dcf2fccf730ed0c1a3a9c15b244a761ee36427b54cb44580df392458e1a2c9f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.140.1.three-quarters-majority",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "muss ein Beschluss, der die Auflösung der Gesellschaft zum Gegenstand hat, mit einer Mehrheit von mindestens drei Viertel der abgegebenen Stimmen gefasst werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Dissolution.majority",
+            "GermanLegalLean.HGB.PartnershipDissolution.Dissolution.threeQ"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.dissolution_grounds_follow_dates_votes_and_the_court"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-diss-all-grounds",
+            "hgb-partnership-dissolution-diss-capital-company",
+            "hgb-partnership-dissolution-diss-exempt",
+            "hgb-partnership-dissolution-diss-term-not-over",
+            "hgb-partnership-dissolution-diss-future-insolvency",
+            "hgb-partnership-dissolution-diss-short-majority",
+            "hgb-partnership-dissolution-diss-unanimous",
+            "hgb-partnership-dissolution-diss-not-unanimous",
+            "hgb-partnership-dissolution-diss-contract-ground-open",
+            "hgb-partnership-dissolution-diss-contract-ground-not-agreed"
+          ],
+          "premises": [
+            "Die Stimmen sind Zahlen; verlangt wird, dass das Vierfache der Ja-Stimmen mindestens das Dreifache der abgegebenen Stimmen beträgt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "141",
+      "xmlDocumentId": "BJNR002190897BJNE017404360",
+      "sha256": "6acd619d458cbc852101acff839376f217083b523b2035837383bf18cc04aee0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.141.1.1.filing-by-all-partners",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Auflösung der Gesellschaft ist von sämtlichen Gesellschaftern zur Eintragung in das Handelsregister anzumelden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Filing.complete",
+            "GermanLegalLean.HGB.PartnershipDissolution.Filing.required"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.filing_continuation_and_extinction_follow_the_partners"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-filing-complete",
+            "hgb-partnership-dissolution-filing-missing-partner",
+            "hgb-partnership-dissolution-filing-insolvency",
+            "hgb-partnership-dissolution-filing-refusal",
+            "hgb-partnership-dissolution-filing-deletion",
+            "hgb-partnership-dissolution-filing-death-heirs-missing",
+            "hgb-partnership-dissolution-filing-death-no-obstacle",
+            "hgb-partnership-dissolution-filing-death-with-heirs",
+            "hgb-partnership-dissolution-filing-death-nobody"
+          ],
+          "premises": [
+            "Die Anmeldenden werden mit den Gesellschaftern (bei Tod mit den Erben) verglichen; der Grund der Auflösung ist Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.141.1.2.insolvency-registered-ex-officio",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht in den Fällen der Eröffnung oder Ablehnung der Eröffnung des Insolvenzverfahrens über das Vermögen der Gesellschaft (§ 138 Absatz 1 Nummer 2 und § 138 Absatz 2 Satz 1 Nummer 1); dann hat das Gericht die Auflösung und ihren Grund von Amts wegen einzutragen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Filing.exOfficio"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.filing_continuation_and_extinction_follow_the_partners"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-filing-complete",
+            "hgb-partnership-dissolution-filing-missing-partner",
+            "hgb-partnership-dissolution-filing-insolvency",
+            "hgb-partnership-dissolution-filing-refusal",
+            "hgb-partnership-dissolution-filing-deletion",
+            "hgb-partnership-dissolution-filing-death-heirs-missing",
+            "hgb-partnership-dissolution-filing-death-no-obstacle",
+            "hgb-partnership-dissolution-filing-death-with-heirs",
+            "hgb-partnership-dissolution-filing-death-nobody"
+          ],
+          "premises": [
+            "Der Grund der Auflösung ist Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.141.1.3.no-entry-on-deletion",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Im Fall der Löschung der Gesellschaft (§ 138 Absatz 2 Satz 1 Nummer 2) entfällt die Eintragung der Auflösung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Filing.noEntry"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.filing_continuation_and_extinction_follow_the_partners"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-filing-complete",
+            "hgb-partnership-dissolution-filing-missing-partner",
+            "hgb-partnership-dissolution-filing-insolvency",
+            "hgb-partnership-dissolution-filing-refusal",
+            "hgb-partnership-dissolution-filing-deletion",
+            "hgb-partnership-dissolution-filing-death-heirs-missing",
+            "hgb-partnership-dissolution-filing-death-no-obstacle",
+            "hgb-partnership-dissolution-filing-death-with-heirs",
+            "hgb-partnership-dissolution-filing-death-nobody"
+          ],
+          "premises": [
+            "Der Grund der Auflösung ist Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.141.2.1.filing-without-heirs",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist aufgrund einer Vereinbarung im Gesellschaftsvertrag die Gesellschaft durch den Tod eines Gesellschafters aufgelöst, kann die Anmeldung der Auflösung der Gesellschaft ohne Mitwirkung der Erben erfolgen, sofern einer solchen Mitwirkung besondere Hindernisse entgegenstehen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Filing.withoutHeirs"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.filing_continuation_and_extinction_follow_the_partners"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-filing-complete",
+            "hgb-partnership-dissolution-filing-missing-partner",
+            "hgb-partnership-dissolution-filing-insolvency",
+            "hgb-partnership-dissolution-filing-refusal",
+            "hgb-partnership-dissolution-filing-deletion",
+            "hgb-partnership-dissolution-filing-death-heirs-missing",
+            "hgb-partnership-dissolution-filing-death-no-obstacle",
+            "hgb-partnership-dissolution-filing-death-with-heirs",
+            "hgb-partnership-dissolution-filing-death-nobody"
+          ],
+          "premises": [
+            "Die Anmeldenden werden mit den übrigen Gesellschaftern verglichen; die besonderen Hindernisse sind ein Beleg."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "142",
+      "xmlDocumentId": "BJNR002190897BJNE114800360",
+      "sha256": "f080518b7a0fa82959d1c67a2186e502da1fa737ef21373b5e81ca818e4509e2",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.142.1.1.continuation-after-removal-of-ground",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Gesellschafter können nach Auflösung der Gesellschaft deren Fortsetzung beschließen, sobald der Auflösungsgrund beseitigt ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Continuation.resolved",
+            "GermanLegalLean.HGB.PartnershipDissolution.Continuation.carried"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.filing_continuation_and_extinction_follow_the_partners"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-cont-resolved",
+            "hgb-partnership-dissolution-cont-ground-remains",
+            "hgb-partnership-dissolution-cont-before-dissolution",
+            "hgb-partnership-dissolution-cont-short-majority",
+            "hgb-partnership-dissolution-cont-unanimous"
+          ],
+          "premises": [
+            "Auflösungs- und Beschlusstag werden verglichen; die Beseitigung des Grundes ist ein Beleg; die Mehrheit wird gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.142.2.1.three-quarters-majority",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat nach dem Gesellschaftsvertrag die Mehrheit der Stimmen zu entscheiden, muss der Beschluss über die Fortsetzung mit einer Mehrheit von mindestens drei Viertel der abgegebenen Stimmen gefasst werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Continuation.majority",
+            "GermanLegalLean.HGB.PartnershipDissolution.Continuation.threeQ"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.filing_continuation_and_extinction_follow_the_partners"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-cont-resolved",
+            "hgb-partnership-dissolution-cont-ground-remains",
+            "hgb-partnership-dissolution-cont-before-dissolution",
+            "hgb-partnership-dissolution-cont-short-majority",
+            "hgb-partnership-dissolution-cont-unanimous"
+          ],
+          "premises": [
+            "Die Stimmen sind Zahlen; das Vierfache der Ja-Stimmen wird mit dem Dreifachen der abgegebenen Stimmen verglichen."
+          ]
+        },
+        {
+          "id": "hgb.142.3.1.filing-by-all-partners",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Fortsetzung ist von sämtlichen Gesellschaftern zur Eintragung in das Handelsregister anzumelden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Continuation.filing"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.filing_continuation_and_extinction_follow_the_partners"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-cont-resolved",
+            "hgb-partnership-dissolution-cont-ground-remains",
+            "hgb-partnership-dissolution-cont-before-dissolution",
+            "hgb-partnership-dissolution-cont-short-majority",
+            "hgb-partnership-dissolution-cont-unanimous"
+          ],
+          "premises": [
+            "Die Anmeldenden werden mit den Gesellschaftern verglichen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "143",
+      "xmlDocumentId": "BJNR002190897BJNE017602360",
+      "sha256": "6a3020e4efafcbd19dba7bf1cbe9c71b3b531287266e82f18c408c37861cdf74",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.143.1.1.liquidation-after-dissolution",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach Auflösung der Gesellschaft findet die Liquidation statt, sofern nicht über das Vermögen der Gesellschaft das Insolvenzverfahren eröffnet ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Liquidation.required"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.liquidation_and_liquidators_follow_reason_and_basis"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-liq-required",
+            "hgb-partnership-dissolution-liq-insolvency",
+            "hgb-partnership-dissolution-liq-deletion-assets",
+            "hgb-partnership-dissolution-liq-deletion-no-assets",
+            "hgb-partnership-dissolution-liq-other-one-missing",
+            "hgb-partnership-dissolution-liq-creditor-consent",
+            "hgb-partnership-dissolution-liq-creditor-no-consent",
+            "hgb-partnership-dissolution-liq-self-administration",
+            "hgb-partnership-dissolution-liq-self-administration-refused",
+            "hgb-partnership-dissolution-liq-contract-differs"
+          ],
+          "premises": [
+            "Der Auflösungsgrund ist Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.143.1.2.deletion-only-with-remaining-assets",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist die Gesellschaft durch Löschung wegen Vermögenslosigkeit aufgelöst, findet eine Liquidation nur statt, wenn sich nach der Löschung herausstellt, dass noch Vermögen vorhanden ist, das der Verteilung unterliegt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Liquidation.afterDeletion"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.liquidation_and_liquidators_follow_reason_and_basis"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-liq-required",
+            "hgb-partnership-dissolution-liq-insolvency",
+            "hgb-partnership-dissolution-liq-deletion-assets",
+            "hgb-partnership-dissolution-liq-deletion-no-assets",
+            "hgb-partnership-dissolution-liq-other-one-missing",
+            "hgb-partnership-dissolution-liq-creditor-consent",
+            "hgb-partnership-dissolution-liq-creditor-no-consent",
+            "hgb-partnership-dissolution-liq-self-administration",
+            "hgb-partnership-dissolution-liq-self-administration-refused",
+            "hgb-partnership-dissolution-liq-contract-differs"
+          ],
+          "premises": [
+            "Der Auflösungsgrund ist Eingabe; das vorhandene Vermögen ist ein Beleg."
+          ]
+        },
+        {
+          "id": "hgb.143.2.1.other-settlement-by-agreement",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Gesellschafter können anstelle der Liquidation eine andere Art der Abwicklung vereinbaren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Liquidation.otherSettlement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.liquidation_and_liquidators_follow_reason_and_basis"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-liq-required",
+            "hgb-partnership-dissolution-liq-insolvency",
+            "hgb-partnership-dissolution-liq-deletion-assets",
+            "hgb-partnership-dissolution-liq-deletion-no-assets",
+            "hgb-partnership-dissolution-liq-other-one-missing",
+            "hgb-partnership-dissolution-liq-creditor-consent",
+            "hgb-partnership-dissolution-liq-creditor-no-consent",
+            "hgb-partnership-dissolution-liq-self-administration",
+            "hgb-partnership-dissolution-liq-self-administration-refused",
+            "hgb-partnership-dissolution-liq-contract-differs"
+          ],
+          "premises": [
+            "Die Vereinbarenden werden mit den Gesellschaftern verglichen."
+          ]
+        },
+        {
+          "id": "hgb.143.2.2.consent-of-private-creditor-or-administrator",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist aufgrund einer Vereinbarung im Gesellschaftsvertrag die Gesellschaft durch die Kündigung eines Privatgläubigers eines Gesellschafters oder durch die Eröffnung des Insolvenzverfahrens über das Vermögen eines Gesellschafters aufgelöst, bedarf eine Vereinbarung über eine andere Art der Abwicklung der Zustimmung des Privatgläubigers oder des Insolvenzverwalters; ist im Insolvenzverfahren Eigenverwaltung angeordnet, tritt an die Stelle der Zustimmung des Insolvenzverwalters die Zustimmung des Schuldners",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Liquidation.consentNeeded"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.liquidation_and_liquidators_follow_reason_and_basis"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-liq-required",
+            "hgb-partnership-dissolution-liq-insolvency",
+            "hgb-partnership-dissolution-liq-deletion-assets",
+            "hgb-partnership-dissolution-liq-deletion-no-assets",
+            "hgb-partnership-dissolution-liq-other-one-missing",
+            "hgb-partnership-dissolution-liq-creditor-consent",
+            "hgb-partnership-dissolution-liq-creditor-no-consent",
+            "hgb-partnership-dissolution-liq-self-administration",
+            "hgb-partnership-dissolution-liq-self-administration-refused",
+            "hgb-partnership-dissolution-liq-contract-differs"
+          ],
+          "premises": [
+            "Der Auflösungsgrund und die Eigenverwaltung sind Eingaben; die Zustimmungen sind Belege."
+          ]
+        },
+        {
+          "id": "hgb.143.3.1.statutory-rules-unless-contract-differs",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Liquidation erfolgt nach den folgenden Vorschriften dieses Titels, sofern sich nicht aus dem Gesellschaftsvertrag etwas anderes ergibt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Liquidation.statutoryRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.liquidation_and_liquidators_follow_reason_and_basis"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-liq-required",
+            "hgb-partnership-dissolution-liq-insolvency",
+            "hgb-partnership-dissolution-liq-deletion-assets",
+            "hgb-partnership-dissolution-liq-deletion-no-assets",
+            "hgb-partnership-dissolution-liq-other-one-missing",
+            "hgb-partnership-dissolution-liq-creditor-consent",
+            "hgb-partnership-dissolution-liq-creditor-no-consent",
+            "hgb-partnership-dissolution-liq-self-administration",
+            "hgb-partnership-dissolution-liq-self-administration-refused",
+            "hgb-partnership-dissolution-liq-contract-differs"
+          ],
+          "premises": [
+            "Der Auflösungsgrund ist Eingabe; abweichende Vertragsbestimmungen sind ein Beleg."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "144",
+      "xmlDocumentId": "BJNR002190897BJNE017702360",
+      "sha256": "0c049dcccfe4fc3f87241af9dab2f0d83d42051cb70d1c562c914e4e44c8820b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.144.1.1.all-partners-are-liquidators",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zur Liquidation sind alle Gesellschafter berufen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Liquidators.statutory",
+            "GermanLegalLean.HGB.PartnershipDissolution.Liquidators.administratorOf"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.liquidation_and_liquidators_follow_reason_and_basis"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-lqs-all-partners",
+            "hgb-partnership-dissolution-lqs-partner-missing",
+            "hgb-partnership-dissolution-lqs-administrator",
+            "hgb-partnership-dissolution-lqs-administrator-and-partner",
+            "hgb-partnership-dissolution-lqs-contract",
+            "hgb-partnership-dissolution-lqs-heirs",
+            "hgb-partnership-dissolution-lqs-heirs-no-representative",
+            "hgb-partnership-dissolution-lqs-single-heir",
+            "hgb-partnership-dissolution-lqs-contract-covers-appointment",
+            "hgb-partnership-dissolution-lqs-no-majority-clause"
+          ],
+          "premises": [
+            "Die Liquidatoren werden mit den Gesellschaftern verglichen."
+          ]
+        },
+        {
+          "id": "hgb.144.2.1.administrator-replaces-partner",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist über das Vermögen eines Gesellschafters das Insolvenzverfahren eröffnet und ein Insolvenzverwalter bestellt worden, tritt dieser an die Stelle des Gesellschafters",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Liquidators.administrator",
+            "GermanLegalLean.HGB.PartnershipDissolution.Liquidators.called"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.liquidation_and_liquidators_follow_reason_and_basis"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-lqs-all-partners",
+            "hgb-partnership-dissolution-lqs-partner-missing",
+            "hgb-partnership-dissolution-lqs-administrator",
+            "hgb-partnership-dissolution-lqs-administrator-and-partner",
+            "hgb-partnership-dissolution-lqs-contract",
+            "hgb-partnership-dissolution-lqs-heirs",
+            "hgb-partnership-dissolution-lqs-heirs-no-representative",
+            "hgb-partnership-dissolution-lqs-single-heir",
+            "hgb-partnership-dissolution-lqs-contract-covers-appointment",
+            "hgb-partnership-dissolution-lqs-no-majority-clause"
+          ],
+          "premises": [
+            "Gesellschafter und Verwalter sind als Paare eingegeben und werden mit den Liquidatoren verglichen."
+          ]
+        },
+        {
+          "id": "hgb.144.3.1.heirs-appoint-joint-representative",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mehrere Erben eines Gesellschafters haben einen gemeinsamen Vertreter zu bestellen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Liquidators.heirGroup"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.liquidation_and_liquidators_follow_reason_and_basis"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-lqs-all-partners",
+            "hgb-partnership-dissolution-lqs-partner-missing",
+            "hgb-partnership-dissolution-lqs-administrator",
+            "hgb-partnership-dissolution-lqs-administrator-and-partner",
+            "hgb-partnership-dissolution-lqs-contract",
+            "hgb-partnership-dissolution-lqs-heirs",
+            "hgb-partnership-dissolution-lqs-heirs-no-representative",
+            "hgb-partnership-dissolution-lqs-single-heir",
+            "hgb-partnership-dissolution-lqs-contract-covers-appointment",
+            "hgb-partnership-dissolution-lqs-no-majority-clause"
+          ],
+          "premises": [
+            "Die Zahl der Erben wird gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.144.4.1.others-by-contract-or-resolution",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Durch Vereinbarung im Gesellschaftsvertrag oder durch Beschluss der Gesellschafter können auch einzelne Gesellschafter oder andere Personen zu Liquidatoren berufen werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Liquidators.others"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.liquidation_and_liquidators_follow_reason_and_basis"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-lqs-all-partners",
+            "hgb-partnership-dissolution-lqs-partner-missing",
+            "hgb-partnership-dissolution-lqs-administrator",
+            "hgb-partnership-dissolution-lqs-administrator-and-partner",
+            "hgb-partnership-dissolution-lqs-contract",
+            "hgb-partnership-dissolution-lqs-heirs",
+            "hgb-partnership-dissolution-lqs-heirs-no-representative",
+            "hgb-partnership-dissolution-lqs-single-heir",
+            "hgb-partnership-dissolution-lqs-contract-covers-appointment",
+            "hgb-partnership-dissolution-lqs-no-majority-clause"
+          ],
+          "premises": [
+            "Der Berufungsgrund ist Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.144.5.1.majority-clause-does-not-cover-appointment",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat nach dem Gesellschaftsvertrag die Mehrheit der Stimmen zu entscheiden, gilt dies im Zweifel nicht für die Berufung und Abberufung eines Liquidators",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Liquidators.majorityNotCovered"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.liquidation_and_liquidators_follow_reason_and_basis"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-lqs-all-partners",
+            "hgb-partnership-dissolution-lqs-partner-missing",
+            "hgb-partnership-dissolution-lqs-administrator",
+            "hgb-partnership-dissolution-lqs-administrator-and-partner",
+            "hgb-partnership-dissolution-lqs-contract",
+            "hgb-partnership-dissolution-lqs-heirs",
+            "hgb-partnership-dissolution-lqs-heirs-no-representative",
+            "hgb-partnership-dissolution-lqs-single-heir",
+            "hgb-partnership-dissolution-lqs-contract-covers-appointment",
+            "hgb-partnership-dissolution-lqs-no-majority-clause"
+          ],
+          "premises": [
+            "Ob der Gesellschaftsvertrag die Berufung ausdrücklich erfasst, ist ein Beleg."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "145",
+      "xmlDocumentId": "BJNR002190897BJNE017902360",
+      "sha256": "065f064a51bd95a7353a9727ae3cabd99a9e00115835797166fddec20679531e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.145.1.1.court-appointment-for-important-reason",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf Antrag eines Beteiligten kann aus wichtigem Grund ein Liquidator durch das Gericht, in dessen Bezirk die Gesellschaft ihren Sitz hat, berufen und abberufen werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.CourtLiquidator.appointment"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.liquidation_and_liquidators_follow_reason_and_basis"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-cl-partner",
+            "hgb-partnership-dissolution-cl-administrator",
+            "hgb-partnership-dissolution-cl-representative",
+            "hgb-partnership-dissolution-cl-creditor",
+            "hgb-partnership-dissolution-cl-stranger",
+            "hgb-partnership-dissolution-cl-wrong-court",
+            "hgb-partnership-dissolution-cl-no-reason",
+            "hgb-partnership-dissolution-cl-clause"
+          ],
+          "premises": [
+            "Der Antragsteller wird mit den Beteiligten verglichen, das Gericht mit dem Sitz; der wichtige Grund ist ein Beleg."
+          ]
+        },
+        {
+          "id": "hgb.145.1.2.contrary-clause-void",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Eine Vereinbarung im Gesellschaftsvertrag, welche dieses Recht ausschließt, ist unwirksam",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.CourtLiquidator.clauseVoid"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.liquidation_and_liquidators_follow_reason_and_basis"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-cl-partner",
+            "hgb-partnership-dissolution-cl-administrator",
+            "hgb-partnership-dissolution-cl-representative",
+            "hgb-partnership-dissolution-cl-creditor",
+            "hgb-partnership-dissolution-cl-stranger",
+            "hgb-partnership-dissolution-cl-wrong-court",
+            "hgb-partnership-dissolution-cl-no-reason",
+            "hgb-partnership-dissolution-cl-clause"
+          ],
+          "premises": [
+            "Ob der Gesellschaftsvertrag das Recht ausschließt, ist Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.145.2.1.partner",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "jeder Gesellschafter (§ 144 Absatz 1)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.CourtLiquidator.partner",
+            "GermanLegalLean.HGB.PartnershipDissolution.CourtLiquidator.isPartner"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.liquidation_and_liquidators_follow_reason_and_basis"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-cl-partner",
+            "hgb-partnership-dissolution-cl-administrator",
+            "hgb-partnership-dissolution-cl-representative",
+            "hgb-partnership-dissolution-cl-creditor",
+            "hgb-partnership-dissolution-cl-stranger",
+            "hgb-partnership-dissolution-cl-wrong-court",
+            "hgb-partnership-dissolution-cl-no-reason",
+            "hgb-partnership-dissolution-cl-clause"
+          ],
+          "premises": [
+            "Der Antragsteller wird mit den Gesellschaftern verglichen."
+          ]
+        },
+        {
+          "id": "hgb.145.2.2.administrator",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der Insolvenzverwalter über das Vermögen des Gesellschafters (§ 144 Absatz 2)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.CourtLiquidator.administrator",
+            "GermanLegalLean.HGB.PartnershipDissolution.CourtLiquidator.isAdministrator"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.liquidation_and_liquidators_follow_reason_and_basis"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-cl-partner",
+            "hgb-partnership-dissolution-cl-administrator",
+            "hgb-partnership-dissolution-cl-representative",
+            "hgb-partnership-dissolution-cl-creditor",
+            "hgb-partnership-dissolution-cl-stranger",
+            "hgb-partnership-dissolution-cl-wrong-court",
+            "hgb-partnership-dissolution-cl-no-reason",
+            "hgb-partnership-dissolution-cl-clause"
+          ],
+          "premises": [
+            "Der Antragsteller wird mit den Insolvenzverwaltern verglichen."
+          ]
+        },
+        {
+          "id": "hgb.145.2.3.joint-representative",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "der gemeinsame Vertreter (§ 144 Absatz 3)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.CourtLiquidator.representative",
+            "GermanLegalLean.HGB.PartnershipDissolution.CourtLiquidator.isRepresentative"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.liquidation_and_liquidators_follow_reason_and_basis"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-cl-partner",
+            "hgb-partnership-dissolution-cl-administrator",
+            "hgb-partnership-dissolution-cl-representative",
+            "hgb-partnership-dissolution-cl-creditor",
+            "hgb-partnership-dissolution-cl-stranger",
+            "hgb-partnership-dissolution-cl-wrong-court",
+            "hgb-partnership-dissolution-cl-no-reason",
+            "hgb-partnership-dissolution-cl-clause"
+          ],
+          "premises": [
+            "Der Antragsteller wird mit dem gemeinsamen Vertreter verglichen."
+          ]
+        },
+        {
+          "id": "hgb.145.2.4.private-creditor",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "der Privatgläubiger des Gesellschafters, durch den die zur Auflösung der Gesellschaft führende Kündigung erfolgt ist (§ 143 Absatz 2 Satz 2)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.CourtLiquidator.privateCreditor",
+            "GermanLegalLean.HGB.PartnershipDissolution.CourtLiquidator.isCreditor"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.liquidation_and_liquidators_follow_reason_and_basis"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-cl-partner",
+            "hgb-partnership-dissolution-cl-administrator",
+            "hgb-partnership-dissolution-cl-representative",
+            "hgb-partnership-dissolution-cl-creditor",
+            "hgb-partnership-dissolution-cl-stranger",
+            "hgb-partnership-dissolution-cl-wrong-court",
+            "hgb-partnership-dissolution-cl-no-reason",
+            "hgb-partnership-dissolution-cl-clause"
+          ],
+          "premises": [
+            "Der Antragsteller wird mit dem kündigenden Privatgläubiger verglichen."
+          ]
+        },
+        {
+          "id": "hgb.145.3.1.outside-liquidator-entitled",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gehört der Liquidator nicht zu den Gesellschaftern, hat er Anspruch auf Ersatz der erforderlichen Aufwendungen und auf Vergütung für seine Tätigkeit",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Remuneration.entitled",
+            "GermanLegalLean.HGB.PartnershipDissolution.Remuneration.outsider"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.remuneration_authority_and_liquidator_filing_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-rem-outsider",
+            "hgb-partnership-dissolution-rem-partner",
+            "hgb-partnership-dissolution-rem-agreed",
+            "hgb-partnership-dissolution-rem-legal-complaint",
+            "hgb-partnership-dissolution-rem-not-final",
+            "hgb-partnership-dissolution-rem-not-fixed"
+          ],
+          "premises": [
+            "Der Liquidator wird mit den Gesellschaftern verglichen."
+          ]
+        },
+        {
+          "id": "hgb.145.3.2.court-fixes-remuneration",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Einigen sich der Liquidator und die Gesellschaft hierüber nicht, setzt das Gericht die Aufwendungen und die Vergütung fest",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Remuneration.courtFixes"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.remuneration_authority_and_liquidator_filing_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-rem-outsider",
+            "hgb-partnership-dissolution-rem-partner",
+            "hgb-partnership-dissolution-rem-agreed",
+            "hgb-partnership-dissolution-rem-legal-complaint",
+            "hgb-partnership-dissolution-rem-not-final",
+            "hgb-partnership-dissolution-rem-not-fixed"
+          ],
+          "premises": [
+            "Die Einigung und die Festsetzung sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.145.3.3.complaint-admissible-no-legal-complaint",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Gegen die Entscheidung ist die Beschwerde zulässig; die Rechtsbeschwerde ist ausgeschlossen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Remuneration.complaint",
+            "GermanLegalLean.HGB.PartnershipDissolution.Remuneration.legalComplaintExcluded"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.remuneration_authority_and_liquidator_filing_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-rem-outsider",
+            "hgb-partnership-dissolution-rem-partner",
+            "hgb-partnership-dissolution-rem-agreed",
+            "hgb-partnership-dissolution-rem-legal-complaint",
+            "hgb-partnership-dissolution-rem-not-final",
+            "hgb-partnership-dissolution-rem-not-fixed"
+          ],
+          "premises": [
+            "Die Art des Rechtsmittels ist Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.145.3.4.enforcement-under-code-of-civil-procedure",
+          "absatz": "3",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Aus der rechtskräftigen Entscheidung findet die Zwangsvollstreckung nach der Zivilprozessordnung statt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Remuneration.enforceable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.remuneration_authority_and_liquidator_filing_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-rem-outsider",
+            "hgb-partnership-dissolution-rem-partner",
+            "hgb-partnership-dissolution-rem-agreed",
+            "hgb-partnership-dissolution-rem-legal-complaint",
+            "hgb-partnership-dissolution-rem-not-final",
+            "hgb-partnership-dissolution-rem-not-fixed"
+          ],
+          "premises": [
+            "Der Tag der Rechtskraft wird mit dem Prüftag verglichen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "146",
+      "xmlDocumentId": "BJNR002190897BJNE018002360",
+      "sha256": "7e97bb8266f7bc2c87d3e1148b5f43439f096ea021f23fa828f0e39a7288d02f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.146.1.1.contractual-authority-expires",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit der Auflösung erlischt die einem Gesellschafter im Gesellschaftsvertrag übertragene Befugnis zur Geschäftsführung und Vertretung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Authority.expires",
+            "GermanLegalLean.HGB.PartnershipDissolution.Authority.dissolved"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.remuneration_authority_and_liquidator_filing_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-auth-fiction",
+            "hgb-partnership-dissolution-auth-joint",
+            "hgb-partnership-dissolution-auth-after-knowledge",
+            "hgb-partnership-dissolution-auth-must-know",
+            "hgb-partnership-dissolution-auth-not-dissolved",
+            "hgb-partnership-dissolution-auth-no-holder",
+            "hgb-partnership-dissolution-auth-other-actor"
+          ],
+          "premises": [
+            "Der Auflösungstag wird mit dem Prüftag verglichen."
+          ]
+        },
+        {
+          "id": "hgb.146.1.2.liquidators-act-jointly",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Diese Befugnis steht von der Auflösung an allen Liquidatoren gemeinsam zu",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Authority.joint"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.remuneration_authority_and_liquidator_filing_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-auth-fiction",
+            "hgb-partnership-dissolution-auth-joint",
+            "hgb-partnership-dissolution-auth-after-knowledge",
+            "hgb-partnership-dissolution-auth-must-know",
+            "hgb-partnership-dissolution-auth-not-dissolved",
+            "hgb-partnership-dissolution-auth-no-holder",
+            "hgb-partnership-dissolution-auth-other-actor"
+          ],
+          "premises": [
+            "Die Handelnden werden mit den Liquidatoren verglichen."
+          ]
+        },
+        {
+          "id": "hgb.146.2.1.fiction-until-knowledge",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die bisherige Befugnis eines Gesellschafters zur Geschäftsführung gilt gleichwohl zu seinen Gunsten als fortbestehend, bis er von der Auflösung der Gesellschaft Kenntnis erlangt hat oder die Auflösung kennen muss",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Authority.fiction",
+            "GermanLegalLean.HGB.PartnershipDissolution.Authority.knownFrom"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.remuneration_authority_and_liquidator_filing_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-auth-fiction",
+            "hgb-partnership-dissolution-auth-joint",
+            "hgb-partnership-dissolution-auth-after-knowledge",
+            "hgb-partnership-dissolution-auth-must-know",
+            "hgb-partnership-dissolution-auth-not-dissolved",
+            "hgb-partnership-dissolution-auth-no-holder",
+            "hgb-partnership-dissolution-auth-other-actor"
+          ],
+          "premises": [
+            "Handlungstag, Kenntnistag und Tag des Kennenmüssens werden verglichen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "147",
+      "xmlDocumentId": "BJNR002190897BJNE018101360",
+      "sha256": "6e937695929165335a5a5a7913948e3904f390f555270ff1f15e741acd8c43ac",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.147.1.1.filing-by-all-partners",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Liquidatoren und ihre Vertretungsbefugnis sind von sämtlichen Gesellschaftern zur Eintragung in das Handelsregister anzumelden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.LiquidatorFiling.initial",
+            "GermanLegalLean.HGB.PartnershipDissolution.LiquidatorFiling.required"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.remuneration_authority_and_liquidator_filing_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-lf-complete",
+            "hgb-partnership-dissolution-lf-missing-partner",
+            "hgb-partnership-dissolution-lf-no-power",
+            "hgb-partnership-dissolution-lf-no-change",
+            "hgb-partnership-dissolution-lf-death",
+            "hgb-partnership-dissolution-lf-death-no-obstacle",
+            "hgb-partnership-dissolution-lf-death-facts-differ",
+            "hgb-partnership-dissolution-lf-court"
+          ],
+          "premises": [
+            "Die Anmeldenden werden mit den Gesellschaftern (bei Tod mit den Erben) verglichen."
+          ]
+        },
+        {
+          "id": "hgb.147.1.2.changes-filed",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Gleiche gilt für jede Änderung in der Person des Liquidators oder in seiner Vertretungsbefugnis",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.LiquidatorFiling.change"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.remuneration_authority_and_liquidator_filing_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-lf-complete",
+            "hgb-partnership-dissolution-lf-missing-partner",
+            "hgb-partnership-dissolution-lf-no-power",
+            "hgb-partnership-dissolution-lf-no-change",
+            "hgb-partnership-dissolution-lf-death",
+            "hgb-partnership-dissolution-lf-death-no-obstacle",
+            "hgb-partnership-dissolution-lf-death-facts-differ",
+            "hgb-partnership-dissolution-lf-court"
+          ],
+          "premises": [
+            "Der Tag der Änderung wird mit dem Prüftag verglichen; die Anmeldenden werden mit den Gesellschaftern verglichen."
+          ]
+        },
+        {
+          "id": "hgb.147.1.3.filing-without-heirs",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Wenn im Fall des Todes eines Gesellschafters anzunehmen ist, dass die Anmeldung den Tatsachen entspricht, kann die Eintragung erfolgen, auch ohne dass die Erben bei der Anmeldung mitwirken, sofern einer solchen Mitwirkung besondere Hindernisse entgegenstehen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.LiquidatorFiling.withoutHeirs"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.remuneration_authority_and_liquidator_filing_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-lf-complete",
+            "hgb-partnership-dissolution-lf-missing-partner",
+            "hgb-partnership-dissolution-lf-no-power",
+            "hgb-partnership-dissolution-lf-no-change",
+            "hgb-partnership-dissolution-lf-death",
+            "hgb-partnership-dissolution-lf-death-no-obstacle",
+            "hgb-partnership-dissolution-lf-death-facts-differ",
+            "hgb-partnership-dissolution-lf-court"
+          ],
+          "premises": [
+            "Die Anmeldenden werden mit den übrigen Gesellschaftern verglichen; Richtigkeit der Anmeldung und Hindernisse sind Belege."
+          ]
+        },
+        {
+          "id": "hgb.147.2.1.court-appointed-registered-ex-officio",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Eintragung gerichtlich berufener Liquidatoren sowie die Eintragung der gerichtlichen Abberufung von Liquidatoren geschieht von Amts wegen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.LiquidatorFiling.exOfficio"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.remuneration_authority_and_liquidator_filing_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-lf-complete",
+            "hgb-partnership-dissolution-lf-missing-partner",
+            "hgb-partnership-dissolution-lf-no-power",
+            "hgb-partnership-dissolution-lf-no-change",
+            "hgb-partnership-dissolution-lf-death",
+            "hgb-partnership-dissolution-lf-death-no-obstacle",
+            "hgb-partnership-dissolution-lf-death-facts-differ",
+            "hgb-partnership-dissolution-lf-court"
+          ],
+          "premises": [
+            "Berufung oder Abberufung durch das Gericht sind Eingaben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "148",
+      "xmlDocumentId": "BJNR002190897BJNE018204360",
+      "sha256": "15f8e2729d585e29b3f43b0626b5ff051f271eacc7c43aafe59263b2cbbc5d97",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "hgb.148.1.1.liquidators-follow-instructions",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Liquidatoren haben, auch wenn sie vom Gericht berufen sind, den Weisungen Folge zu leisten, welche die Beteiligten in Bezug auf die Geschäftsführung beschließen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Instructions.bound"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.instructions_duties_and_balances_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-ins-bound",
+            "hgb-partnership-dissolution-ins-not-followed",
+            "hgb-partnership-dissolution-ins-no-resolution",
+            "hgb-partnership-dissolution-ins-consent-missing",
+            "hgb-partnership-dissolution-ins-no-majority-clause",
+            "hgb-partnership-dissolution-ins-nobody-to-consent"
+          ],
+          "premises": [
+            "Beschluss und Befolgung sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.148.1.2.majority-needs-consent-of-administrators-and-creditors",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Hat nach dem Gesellschaftsvertrag die Mehrheit der Stimmen zu entscheiden, bedarf der Beschluss der Zustimmung der Beteiligten nach § 145 Absatz 2 Nummer 2 und 4",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Instructions.consent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.instructions_duties_and_balances_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-ins-bound",
+            "hgb-partnership-dissolution-ins-not-followed",
+            "hgb-partnership-dissolution-ins-no-resolution",
+            "hgb-partnership-dissolution-ins-consent-missing",
+            "hgb-partnership-dissolution-ins-no-majority-clause",
+            "hgb-partnership-dissolution-ins-nobody-to-consent"
+          ],
+          "premises": [
+            "Die Zustimmenden werden mit den Insolvenzverwaltern und Privatgläubigern verglichen."
+          ]
+        },
+        {
+          "id": "hgb.148.2.1.duties-of-liquidation",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Liquidatoren haben die laufenden Geschäfte zu beendigen, die Forderungen der Gesellschaft einzuziehen und das übrige Vermögen in Geld umzusetzen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Tasks.duties"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.instructions_duties_and_balances_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-tasks-done",
+            "hgb-partnership-dissolution-tasks-claims-open",
+            "hgb-partnership-dissolution-tasks-new-business-unrelated",
+            "hgb-partnership-dissolution-tasks-no-new-business"
+          ],
+          "premises": [
+            "Erledigung der drei Aufgaben ist Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.148.2.2.new-transactions-permitted",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Zur Beendigung der laufenden Geschäfte können die Liquidatoren auch neue Geschäfte eingehen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Tasks.newBusiness"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.instructions_duties_and_balances_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-tasks-done",
+            "hgb-partnership-dissolution-tasks-claims-open",
+            "hgb-partnership-dissolution-tasks-new-business-unrelated",
+            "hgb-partnership-dissolution-tasks-no-new-business"
+          ],
+          "premises": [
+            "Ob das neue Geschäft der Beendigung dient, ist ein Beleg."
+          ]
+        },
+        {
+          "id": "hgb.148.3.1.liquidation-addition-to-signature",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Liquidatoren haben bei Abgabe ihrer Unterschrift der Firma einen Liquidationszusatz beizufügen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Addition.signature"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.instructions_duties_and_balances_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-addition-complete",
+            "hgb-partnership-dissolution-addition-signature-only",
+            "hgb-partnership-dissolution-addition-letters-only"
+          ],
+          "premises": [
+            "Der Zusatz bei der Unterschrift ist Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.148.3.2.addition-on-business-letters",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt entsprechend für die Pflicht nach § 125",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Addition.letters"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.instructions_duties_and_balances_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-addition-complete",
+            "hgb-partnership-dissolution-addition-signature-only",
+            "hgb-partnership-dissolution-addition-letters-only"
+          ],
+          "premises": [
+            "Der Zusatz auf den Geschäftsbriefen ist Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.148.4.1.balance-at-start-and-end",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Liquidatoren haben gegenüber den nach § 145 Absatz 2 Beteiligten zur Ermittlung des zu verteilenden Gesellschaftsvermögens bei Beginn und Beendigung der Liquidation eine Bilanz aufzustellen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Balance.start",
+            "GermanLegalLean.HGB.PartnershipDissolution.Balance.final"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.instructions_duties_and_balances_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-balance-complete",
+            "hgb-partnership-dissolution-balance-before-dissolution",
+            "hgb-partnership-dissolution-balance-not-delivered",
+            "hgb-partnership-dissolution-balance-after-end",
+            "hgb-partnership-dissolution-balance-no-final"
+          ],
+          "premises": [
+            "Die Tage von Auflösung, Aufstellung und Ende der Liquidation werden verglichen; die Empfänger werden mit den Beteiligten verglichen."
+          ]
+        },
+        {
+          "id": "hgb.148.5.1.creditors-first",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Aus dem Vermögen der Gesellschaft sind zunächst die Gläubiger der Gesellschaft zu befriedigen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Settlement.creditorsFirst"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.distribution_and_shortfall_follow_the_capital_shares"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-st-regular",
+            "hgb-partnership-dissolution-st-in-kind",
+            "hgb-partnership-dissolution-st-service",
+            "hgb-partnership-dissolution-st-service-agreed",
+            "hgb-partnership-dissolution-st-creditors-open",
+            "hgb-partnership-dissolution-st-retention-short",
+            "hgb-partnership-dissolution-st-no-disputed",
+            "hgb-partnership-dissolution-st-over-refund",
+            "hgb-partnership-dissolution-st-provisional-too-high",
+            "hgb-partnership-dissolution-st-over-final",
+            "hgb-partnership-dissolution-st-no-final-balance",
+            "hgb-partnership-dissolution-st-shortfall",
+            "hgb-partnership-dissolution-st-shortfall-over",
+            "hgb-partnership-dissolution-st-shortfall-insolvent-partner"
+          ],
+          "premises": [
+            "Vermögen, fällige Verbindlichkeiten und gezahlte Beträge sind Beträge in Euro und werden verglichen."
+          ]
+        },
+        {
+          "id": "hgb.148.5.2.retention-for-undue-or-disputed",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist eine Verbindlichkeit noch nicht fällig oder ist sie streitig, ist das zur Berichtigung der Verbindlichkeit Erforderliche zurückzubehalten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Settlement.retention"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.distribution_and_shortfall_follow_the_capital_shares"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-st-regular",
+            "hgb-partnership-dissolution-st-in-kind",
+            "hgb-partnership-dissolution-st-service",
+            "hgb-partnership-dissolution-st-service-agreed",
+            "hgb-partnership-dissolution-st-creditors-open",
+            "hgb-partnership-dissolution-st-retention-short",
+            "hgb-partnership-dissolution-st-no-disputed",
+            "hgb-partnership-dissolution-st-over-refund",
+            "hgb-partnership-dissolution-st-provisional-too-high",
+            "hgb-partnership-dissolution-st-over-final",
+            "hgb-partnership-dissolution-st-no-final-balance",
+            "hgb-partnership-dissolution-st-shortfall",
+            "hgb-partnership-dissolution-st-shortfall-over",
+            "hgb-partnership-dissolution-st-shortfall-insolvent-partner"
+          ],
+          "premises": [
+            "Der zurückbehaltene Betrag wird mit den nicht fälligen und streitigen Verbindlichkeiten in Euro verglichen."
+          ]
+        },
+        {
+          "id": "hgb.148.6.1.contributions-refunded",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Aus dem nach der Berichtigung der Verbindlichkeiten verbleibenden Gesellschaftsvermögen sind die geleisteten Beiträge zurückzuerstatten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Settlement.refund",
+            "GermanLegalLean.HGB.PartnershipDissolution.Settlement.refunds",
+            "GermanLegalLean.HGB.PartnershipDissolution.Settlement.afterCreditors",
+            "GermanLegalLean.HGB.PartnershipDissolution.Settlement.shortfall",
+            "GermanLegalLean.HGB.PartnershipDissolution.Settlement.refundOf"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.distribution_and_shortfall_follow_the_capital_shares"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-st-regular",
+            "hgb-partnership-dissolution-st-in-kind",
+            "hgb-partnership-dissolution-st-service",
+            "hgb-partnership-dissolution-st-service-agreed",
+            "hgb-partnership-dissolution-st-creditors-open",
+            "hgb-partnership-dissolution-st-retention-short",
+            "hgb-partnership-dissolution-st-no-disputed",
+            "hgb-partnership-dissolution-st-over-refund",
+            "hgb-partnership-dissolution-st-provisional-too-high",
+            "hgb-partnership-dissolution-st-over-final",
+            "hgb-partnership-dissolution-st-no-final-balance",
+            "hgb-partnership-dissolution-st-shortfall",
+            "hgb-partnership-dissolution-st-shortfall-over",
+            "hgb-partnership-dissolution-st-shortfall-insolvent-partner"
+          ],
+          "premises": [
+            "Rückerstattungen und Fehlbetrag werden aus den Beiträgen, Verbindlichkeiten und dem Vermögen in Euro gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.148.6.2.in-kind-at-value-on-contribution",
+          "absatz": "6",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Für Beiträge, die nicht in Geld bestanden haben, ist der Wert zu ersetzen, den sie zur Zeit der Einbringung gehabt haben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Settlement.inKind"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.distribution_and_shortfall_follow_the_capital_shares"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-st-regular",
+            "hgb-partnership-dissolution-st-in-kind",
+            "hgb-partnership-dissolution-st-service",
+            "hgb-partnership-dissolution-st-service-agreed",
+            "hgb-partnership-dissolution-st-creditors-open",
+            "hgb-partnership-dissolution-st-retention-short",
+            "hgb-partnership-dissolution-st-no-disputed",
+            "hgb-partnership-dissolution-st-over-refund",
+            "hgb-partnership-dissolution-st-provisional-too-high",
+            "hgb-partnership-dissolution-st-over-final",
+            "hgb-partnership-dissolution-st-no-final-balance",
+            "hgb-partnership-dissolution-st-shortfall",
+            "hgb-partnership-dissolution-st-shortfall-over",
+            "hgb-partnership-dissolution-st-shortfall-insolvent-partner"
+          ],
+          "premises": [
+            "Der Wert zur Zeit der Einbringung ist Betrag in Euro; die Rückerstattung wird gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.148.6.3.no-refund-for-services-or-use",
+          "absatz": "6",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Für Beiträge, die in der Leistung von Diensten oder in der Überlassung der Benutzung eines Gegenstands bestanden haben, kann im Zweifel kein Ersatz verlangt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Settlement.noService"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.distribution_and_shortfall_follow_the_capital_shares"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-st-regular",
+            "hgb-partnership-dissolution-st-in-kind",
+            "hgb-partnership-dissolution-st-service",
+            "hgb-partnership-dissolution-st-service-agreed",
+            "hgb-partnership-dissolution-st-creditors-open",
+            "hgb-partnership-dissolution-st-retention-short",
+            "hgb-partnership-dissolution-st-no-disputed",
+            "hgb-partnership-dissolution-st-over-refund",
+            "hgb-partnership-dissolution-st-provisional-too-high",
+            "hgb-partnership-dissolution-st-over-final",
+            "hgb-partnership-dissolution-st-no-final-balance",
+            "hgb-partnership-dissolution-st-shortfall",
+            "hgb-partnership-dissolution-st-shortfall-over",
+            "hgb-partnership-dissolution-st-shortfall-insolvent-partner"
+          ],
+          "premises": [
+            "Die Art des Beitrags ist Eingabe; eine abweichende Vereinbarung ist ein Beleg."
+          ]
+        },
+        {
+          "id": "hgb.148.7.1.provisional-distribution",
+          "absatz": "7",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das während der Liquidation entbehrliche Geld wird unter Berücksichtigung der den Gesellschaftern bei der Schlussverteilung zukommenden Beträge vorläufig verteilt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Settlement.provisional",
+            "GermanLegalLean.HGB.PartnershipDissolution.Settlement.entitlement",
+            "GermanLegalLean.HGB.PartnershipDissolution.Settlement.remaining"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.distribution_and_shortfall_follow_the_capital_shares"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-st-regular",
+            "hgb-partnership-dissolution-st-in-kind",
+            "hgb-partnership-dissolution-st-service",
+            "hgb-partnership-dissolution-st-service-agreed",
+            "hgb-partnership-dissolution-st-creditors-open",
+            "hgb-partnership-dissolution-st-retention-short",
+            "hgb-partnership-dissolution-st-no-disputed",
+            "hgb-partnership-dissolution-st-over-refund",
+            "hgb-partnership-dissolution-st-provisional-too-high",
+            "hgb-partnership-dissolution-st-over-final",
+            "hgb-partnership-dissolution-st-no-final-balance",
+            "hgb-partnership-dissolution-st-shortfall",
+            "hgb-partnership-dissolution-st-shortfall-over",
+            "hgb-partnership-dissolution-st-shortfall-insolvent-partner"
+          ],
+          "premises": [
+            "Der entbehrliche Betrag und der Anspruch bei der Schlussverteilung werden in Euro gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.148.8.1.final-distribution-by-capital-shares",
+          "absatz": "8",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das nach Berichtigung der Verbindlichkeiten und Rückerstattung der Beiträge verbleibende Vermögen der Gesellschaft ist unter den Gesellschaftern nach dem Verhältnis ihrer Kapitalanteile, wie sie sich aufgrund der Schlussbilanz im Sinne von Absatz 4 ergeben, schließlich zu verteilen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Settlement.finalDistribution",
+            "GermanLegalLean.HGB.PartnershipDissolution.Settlement.finalShare",
+            "GermanLegalLean.HGB.PartnershipDissolution.Settlement.capital"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.distribution_and_shortfall_follow_the_capital_shares"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-st-regular",
+            "hgb-partnership-dissolution-st-in-kind",
+            "hgb-partnership-dissolution-st-service",
+            "hgb-partnership-dissolution-st-service-agreed",
+            "hgb-partnership-dissolution-st-creditors-open",
+            "hgb-partnership-dissolution-st-retention-short",
+            "hgb-partnership-dissolution-st-no-disputed",
+            "hgb-partnership-dissolution-st-over-refund",
+            "hgb-partnership-dissolution-st-provisional-too-high",
+            "hgb-partnership-dissolution-st-over-final",
+            "hgb-partnership-dissolution-st-no-final-balance",
+            "hgb-partnership-dissolution-st-shortfall",
+            "hgb-partnership-dissolution-st-shortfall-over",
+            "hgb-partnership-dissolution-st-shortfall-insolvent-partner"
+          ],
+          "premises": [
+            "Der Anteil ist das verbleibende Vermögen mal Kapitalanteil durch Summe der Kapitalanteile, ganzzahlig abgerundet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "149",
+      "xmlDocumentId": "BJNR002190897BJNE018301360",
+      "sha256": "ac5f1cf7eff758492b6bb7e7655d957423d2fb20c9771c198aa7aaa1b0fb62a0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.149.1.contribution-to-shortfall-by-capital-shares",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Reicht das Gesellschaftsvermögen zur Berichtigung der Verbindlichkeiten und zur Rückerstattung der Beiträge nicht aus, haben die Gesellschafter der Gesellschaft für den Fehlbetrag nach dem Verhältnis ihrer Kapitalanteile aufzukommen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Settlement.contribution",
+            "GermanLegalLean.HGB.PartnershipDissolution.Settlement.shortfallShare",
+            "GermanLegalLean.HGB.PartnershipDissolution.Settlement.shortfall"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.distribution_and_shortfall_follow_the_capital_shares"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-st-regular",
+            "hgb-partnership-dissolution-st-in-kind",
+            "hgb-partnership-dissolution-st-service",
+            "hgb-partnership-dissolution-st-service-agreed",
+            "hgb-partnership-dissolution-st-creditors-open",
+            "hgb-partnership-dissolution-st-retention-short",
+            "hgb-partnership-dissolution-st-no-disputed",
+            "hgb-partnership-dissolution-st-over-refund",
+            "hgb-partnership-dissolution-st-provisional-too-high",
+            "hgb-partnership-dissolution-st-over-final",
+            "hgb-partnership-dissolution-st-no-final-balance",
+            "hgb-partnership-dissolution-st-shortfall",
+            "hgb-partnership-dissolution-st-shortfall-over",
+            "hgb-partnership-dissolution-st-shortfall-insolvent-partner"
+          ],
+          "premises": [
+            "Der Fehlbetrag und der Anteil daran werden aus Vermögen, Verbindlichkeiten, Beiträgen und Kapitalanteilen in Euro gerechnet (abgerundet)."
+          ]
+        },
+        {
+          "id": "hgb.149.2.default-borne-by-others",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Kann von einem Gesellschafter der auf ihn entfallende Betrag nicht erlangt werden, haben die anderen Gesellschafter den Ausfall nach dem gleichen Verhältnis zu tragen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Settlement.default",
+            "GermanLegalLean.HGB.PartnershipDissolution.Settlement.extra",
+            "GermanLegalLean.HGB.PartnershipDissolution.Settlement.defaulted",
+            "GermanLegalLean.HGB.PartnershipDissolution.Settlement.solventCapital"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.distribution_and_shortfall_follow_the_capital_shares"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-st-regular",
+            "hgb-partnership-dissolution-st-in-kind",
+            "hgb-partnership-dissolution-st-service",
+            "hgb-partnership-dissolution-st-service-agreed",
+            "hgb-partnership-dissolution-st-creditors-open",
+            "hgb-partnership-dissolution-st-retention-short",
+            "hgb-partnership-dissolution-st-no-disputed",
+            "hgb-partnership-dissolution-st-over-refund",
+            "hgb-partnership-dissolution-st-provisional-too-high",
+            "hgb-partnership-dissolution-st-over-final",
+            "hgb-partnership-dissolution-st-no-final-balance",
+            "hgb-partnership-dissolution-st-shortfall",
+            "hgb-partnership-dissolution-st-shortfall-over",
+            "hgb-partnership-dissolution-st-shortfall-insolvent-partner"
+          ],
+          "premises": [
+            "Der Ausfall ist die Summe der Anteile der zahlungsunfähigen Gesellschafter und wird nach den Kapitalanteilen der übrigen verteilt (abgerundet)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "150",
+      "xmlDocumentId": "BJNR002190897BJNE018402360",
+      "sha256": "619826f938ec86744d7f3fc05dc2b0e9705ae2c4873ae4b1cc7a19582756ae67",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.150.1.extinction-filed-by-all-liquidators",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach der Beendigung der Liquidation ist das Erlöschen der Firma von sämtlichen Liquidatoren zur Eintragung in das Handelsregister anzumelden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Extinction.filed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.filing_continuation_and_extinction_follow_the_partners"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-extinction-filed",
+            "hgb-partnership-dissolution-extinction-one-missing",
+            "hgb-partnership-dissolution-extinction-not-ended",
+            "hgb-partnership-dissolution-extinction-no-liquidators"
+          ],
+          "premises": [
+            "Das Ende der Liquidation wird mit dem Prüftag verglichen; die Anmeldenden werden mit den Liquidatoren verglichen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "151",
+      "xmlDocumentId": "BJNR002190897BJNE018501360",
+      "sha256": "967f730f985decd27ae76a8241cbc1fba7f7e85090bbdada8da286bd26cf3735",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.151.1.1.five-years",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "verjähren Ansprüche gegen einen Gesellschafter aus Verbindlichkeiten der Gesellschaft in fünf Jahren, sofern nicht der Anspruch gegen die Gesellschaft einer kürzeren Verjährung unterliegt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Limitation.applies",
+            "GermanLegalLean.HGB.PartnershipDissolution.Limitation.barred",
+            "GermanLegalLean.HGB.PartnershipDissolution.Limitation.years",
+            "GermanLegalLean.HGB.PartnershipDissolution.Limitation.expiresOn"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.limitation_and_records_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-lim-pending",
+            "hgb-partnership-dissolution-lim-barred",
+            "hgb-partnership-dissolution-lim-shorter-company-period",
+            "hgb-partnership-dissolution-lim-registration-first",
+            "hgb-partnership-dissolution-lim-not-extinguished",
+            "hgb-partnership-dissolution-lim-not-partner",
+            "hgb-partnership-dissolution-lim-no-company-debt",
+            "hgb-partnership-dissolution-lim-no-start",
+            "hgb-partnership-dissolution-lim-restart",
+            "hgb-partnership-dissolution-lim-suspension",
+            "hgb-partnership-dissolution-lim-other-effect",
+            "hgb-partnership-dissolution-lim-later-partner"
+          ],
+          "premises": [
+            "Die Frist ist das Kleinere aus fünf Jahren und der Frist des Anspruchs gegen die Gesellschaft; sie wird nach dem Kalender vom Fristbeginn gerechnet und mit dem Prüftag verglichen."
+          ]
+        },
+        {
+          "id": "hgb.151.2.1.start-at-knowledge-or-registration",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Verjährung beginnt abweichend von § 199 Absatz 1 des Bürgerlichen Gesetzbuchs, sobald der Gläubiger von dem Erlöschen der Firma Kenntnis erlangt hat oder das Erlöschen der Firma im Handelsregister eingetragen worden ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Limitation.begins",
+            "GermanLegalLean.HGB.PartnershipDissolution.Limitation.start"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.limitation_and_records_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-lim-pending",
+            "hgb-partnership-dissolution-lim-barred",
+            "hgb-partnership-dissolution-lim-shorter-company-period",
+            "hgb-partnership-dissolution-lim-registration-first",
+            "hgb-partnership-dissolution-lim-not-extinguished",
+            "hgb-partnership-dissolution-lim-not-partner",
+            "hgb-partnership-dissolution-lim-no-company-debt",
+            "hgb-partnership-dissolution-lim-no-start",
+            "hgb-partnership-dissolution-lim-restart",
+            "hgb-partnership-dissolution-lim-suspension",
+            "hgb-partnership-dissolution-lim-other-effect",
+            "hgb-partnership-dissolution-lim-later-partner"
+          ],
+          "premises": [
+            "Kenntnis- und Eintragungstag werden verglichen; der frühere ist der Beginn."
+          ]
+        },
+        {
+          "id": "hgb.151.3.1.effect-against-partners",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Beginnt die Verjährung des Anspruchs gegen die Gesellschaft neu oder wird die Verjährung des Anspruchs gegenüber der Gesellschaft nach den §§ 203, 204, 205 oder 206 des Bürgerlichen Gesetzbuchs gehemmt, wirkt dies auch gegenüber den Gesellschaftern, die der Gesellschaft zur Zeit des Erlöschens angehört haben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Limitation.extended"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.limitation_and_records_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-lim-pending",
+            "hgb-partnership-dissolution-lim-barred",
+            "hgb-partnership-dissolution-lim-shorter-company-period",
+            "hgb-partnership-dissolution-lim-registration-first",
+            "hgb-partnership-dissolution-lim-not-extinguished",
+            "hgb-partnership-dissolution-lim-not-partner",
+            "hgb-partnership-dissolution-lim-no-company-debt",
+            "hgb-partnership-dissolution-lim-no-start",
+            "hgb-partnership-dissolution-lim-restart",
+            "hgb-partnership-dissolution-lim-suspension",
+            "hgb-partnership-dissolution-lim-other-effect",
+            "hgb-partnership-dissolution-lim-later-partner"
+          ],
+          "premises": [
+            "Die Wirkung gegenüber der Gesellschaft ist Eingabe; der Gesellschafter wird mit den Gesellschaftern bei Erlöschen verglichen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "152",
+      "xmlDocumentId": "BJNR002190897BJNE018601360",
+      "sha256": "8b9cf4a57b6c07e2cf334cbf403447fe1b7b4fa9bf9eec93001549b4b8dd30cb",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.152.1.1.records-custody",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Geschäftsunterlagen der aufgelösten Gesellschaft werden einem der Gesellschafter oder einem Dritten in Verwahrung gegeben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Records.custody"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.limitation_and_records_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-rec-agreed",
+            "hgb-partnership-dissolution-rec-court",
+            "hgb-partnership-dissolution-rec-wrong-court",
+            "hgb-partnership-dissolution-rec-no-custodian",
+            "hgb-partnership-dissolution-rec-heir-inspection",
+            "hgb-partnership-dissolution-rec-stranger-inspection"
+          ],
+          "premises": [
+            "Verwahrer und Verständigung sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.152.1.2.court-designates-custodian",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "In Ermangelung einer Verständigung wird der Gesellschafter oder der Dritte durch das Gericht bestimmt, in dessen Bezirk die Gesellschaft ihren Sitz hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Records.byCourt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.limitation_and_records_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-rec-agreed",
+            "hgb-partnership-dissolution-rec-court",
+            "hgb-partnership-dissolution-rec-wrong-court",
+            "hgb-partnership-dissolution-rec-no-custodian",
+            "hgb-partnership-dissolution-rec-heir-inspection",
+            "hgb-partnership-dissolution-rec-stranger-inspection"
+          ],
+          "premises": [
+            "Das Gericht wird mit dem Sitz verglichen."
+          ]
+        },
+        {
+          "id": "hgb.152.2.1.partners-and-heirs-keep-inspection",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Gesellschafter und deren Erben behalten das Recht auf Einsicht und Benutzung der Geschäftsunterlagen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Records.inspection"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipDissolution.Examples.limitation_and_records_follow_their_conditions"
+          ],
+          "caseIds": [
+            "hgb-partnership-dissolution-rec-agreed",
+            "hgb-partnership-dissolution-rec-court",
+            "hgb-partnership-dissolution-rec-wrong-court",
+            "hgb-partnership-dissolution-rec-no-custodian",
+            "hgb-partnership-dissolution-rec-heir-inspection",
+            "hgb-partnership-dissolution-rec-stranger-inspection"
+          ],
+          "premises": [
+            "Der Einsichtnehmende wird mit den Gesellschaftern und Erben verglichen."
+          ]
+        }
+      ]
+    }
+  ]
+}

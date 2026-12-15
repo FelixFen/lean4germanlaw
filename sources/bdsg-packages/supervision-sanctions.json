@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "id": "supervision-sanctions",
+  "normSet": "bdsg-gii-xml-20261119215526",
+  "leanModule": "GermanLegalLean.Statutes.BDSG.SupervisionSanctions",
+  "limits": [
+    "§ 16 Abs. 1 Satz 1 (allgemeine Wahrnehmung der Befugnisse nach Artikel 58 DSGVO), § 16 Abs. 2 bis 5, § 40 Abs. 2 bis 5 und 7 – insbesondere die Auskunftsverweigerung wegen Selbstbelastungsgefahr (§ 40 Abs. 4) – sowie § 41 Abs. 1 Satz 1 und 2, § 41 Abs. 2, § 42 Abs. 4 und § 43 Abs. 1 und 4 sind nicht als eigene modeled statements abgebildet; § 41 Abs. 1 Satz 1 und 2 sind nur als Bool-Checks (OWiG sinngemäß, Ausschluss der §§ 17, 35 und 36 OWiG) in der Landgerichtsprüfung enthalten.",
+    "Verstoß oder sonstige Mängel (§ 16 Abs. 1), die Ausnahmegründe des § 16 Abs. 1 Satz 3, fehlende Fachkunde oder schwerwiegender Interessenkonflikt (§ 40 Abs. 6) und die Tatbestandsmerkmale des § 42 Abs. 1 und 2 sind Evidence-Eingaben; ihre Feststellung im Einzelfall ist nicht modelliert. Die Jahres- und Euro-Felder sind Eingaben, geprüft wird nur der gesetzliche Rahmen.",
+    "Die Geldbuße nach § 43 Abs. 2 (bis fünfzigtausend Euro; die Ordnungswidrigkeitentatbestände des § 43 Abs. 1 zu § 30 sind nicht modelliert) und die festgesetzte Geldbuße im Sinne des § 41 Abs. 1 Satz 3 sind getrennte Eingabefelder; eine Bemessung der Bußgeldhöhe ist nicht modelliert.",
+    "Die Antragsberechtigten des § 42 Abs. 3 Satz 2 sind als Bool-Eingabe antragVonBerechtigtem zusammengefasst; geprüft wird nicht, welche Stelle im Einzelnen antragsberechtigt ist, und die Verwendbarkeit von Meldungen nach Artikel 33 und 34 DSGVO (§ 42 Abs. 4, § 43 Abs. 4) ist nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "16",
+      "xmlDocumentId": "BJNR209710017BJNE001701116",
+      "sha256": "dd819dd505316aed2c45101d22583d52eb447bc8d1192eecb6b8ad0944396939",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bdsg.16.1.2.mitteilung-und-stellungnahme-an-rechts-oder-fachaufsicht",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Kommt die oder der Bundesbeauftragte zu dem Ergebnis, dass Verstöße gegen die Vorschriften über den Datenschutz oder sonstige Mängel bei der Verarbeitung personenbezogener Daten vorliegen, teilt sie oder er dies der zuständigen Rechts- oder Fachaufsichtsbehörde mit und gibt dieser vor der Ausübung der Befugnisse des Artikels 58 Absatz 2 Buchstabe b bis g, i und j der Verordnung (EU) 2016/679 gegenüber dem Verantwortlichen Gelegenheit zur Stellungnahme innerhalb einer angemessenen Frist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.noticeHearing",
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.SupervisionSanctions.Examples.hearing_or_exception_required"
+          ],
+          "caseIds": [
+            "bdsg-sanction-16-hearing",
+            "bdsg-sanction-16-exception"
+          ],
+          "premises": [
+            "Die oder der Bundesbeauftragte hat Verstöße gegen Vorschriften über den Datenschutz oder sonstige Mängel festgestellt."
+          ]
+        },
+        {
+          "id": "bdsg.16.1.3.ausnahme-gefahr-im-verzug-oder-oeffentliches-interesse",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Von der Einräumung der Gelegenheit zur Stellungnahme kann abgesehen werden, wenn eine sofortige Entscheidung wegen Gefahr im Verzug oder im öffentlichen Interesse notwendig erscheint oder ihr ein zwingendes öffentliches Interesse entgegensteht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.noticeHearing",
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.SupervisionSanctions.Examples.hearing_or_exception_required"
+          ],
+          "caseIds": [
+            "bdsg-sanction-16-exception",
+            "bdsg-sanction-16-hearing"
+          ],
+          "premises": [
+            "Gefahr im Verzug, ein öffentliches Interesse an sofortiger Entscheidung oder ein entgegenstehendes zwingendes öffentliches Interesse ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "40",
+      "xmlDocumentId": "BJNR209710017BJNE004100000",
+      "sha256": "5645c086e26f5d75263146476efa6c0fe1e212c8b5e2f93910446d7b24d2f823",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bdsg.40.1.1.laender-aufsicht-nichtoeffentliche-stellen",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die nach Landesrecht zuständigen Behörden überwachen im Anwendungsbereich der Verordnung (EU) 2016/679 bei den nichtöffentlichen Stellen die Anwendung der Vorschriften über den Datenschutz.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.stateSupervision",
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.SupervisionSanctions.Examples.state_supervision_and_dsb_recall"
+          ],
+          "caseIds": [
+            "bdsg-sanction-40-state-nonpublic"
+          ],
+          "premises": [
+            "Die Stelle ist nichtöffentlich und die Behörde ist nach Landesrecht zuständig."
+          ]
+        },
+        {
+          "id": "bdsg.40.6.2.abberufungsverlangen-dsb",
+          "absatz": "6",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sie können die Abberufung der oder des Datenschutzbeauftragten verlangen, wenn sie oder er die zur Erfüllung ihrer oder seiner Aufgaben erforderliche Fachkunde nicht besitzt oder im Fall des Artikels 38 Absatz 6 der Verordnung (EU) 2016/679 ein schwerwiegender Interessenkonflikt vorliegt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.dsbRecall",
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.SupervisionSanctions.Examples.state_supervision_and_dsb_recall"
+          ],
+          "caseIds": [
+            "bdsg-sanction-40-dsb-recall"
+          ],
+          "premises": [
+            "Fehlende erforderliche Fachkunde oder ein schwerwiegender Interessenkonflikt nach Artikel 38 Absatz 6 DSGVO ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "41",
+      "xmlDocumentId": "BJNR209710017BJNE004200000",
+      "sha256": "55eb066a479513de6921d2463120639e28d839cb3051a8b698131cd5c0ce09f6",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bdsg.41.1.3.landgericht-bei-geldbusse-ueber-100000",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "§ 68 des Gesetzes über Ordnungswidrigkeiten findet mit der Maßgabe Anwendung, dass das Landgericht entscheidet, wenn die festgesetzte Geldbuße den Betrag von einhunderttausend Euro übersteigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.SupervisionSanctions.landgerichtZustaendig",
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.landgericht",
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.SupervisionSanctions.Examples.landgericht_only_above_100000"
+          ],
+          "caseIds": [
+            "bdsg-sanction-41-landgericht-100001",
+            "bdsg-sanction-41-landgericht-100000"
+          ],
+          "premises": [
+            "Die festgesetzte Geldbuße in Euro ist festgestellt; die Vorschriften des OWiG gelten sinngemäß und die §§ 17, 35 und 36 OWiG finden keine Anwendung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "42",
+      "xmlDocumentId": "BJNR209710017BJNE004300000",
+      "sha256": "b96f4108a4e8243b4bfa02279043e66e847ceff009dec2fd1c03ab3a2c483d67",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bdsg.42.1.1.freiheitsstrafe-bis-drei-jahre-gewerbsmaessig",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe wird bestraft, wer wissentlich nicht allgemein zugängliche personenbezogene Daten einer großen Zahl von Personen, ohne hierzu berechtigt zu sein, 1.einem Dritten übermittelt oder2.auf andere Art und Weise zugänglich machtund hierbei gewerbsmäßig handelt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.SupervisionSanctions.maxYears1",
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.criminal1",
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.SupervisionSanctions.Examples.criminal_frames_three_and_two_years"
+          ],
+          "caseIds": [
+            "bdsg-sanction-42-criminal-1",
+            "bdsg-sanction-42-no-application"
+          ],
+          "premises": [
+            "Wissentlichkeit, fehlende allgemeine Zugänglichkeit, große Zahl betroffener Personen, fehlende Berechtigung, Übermittlung oder sonstiges Zugänglichmachen und gewerbsmäßiges Handeln sind festgestellt."
+          ]
+        },
+        {
+          "id": "bdsg.42.2.1.freiheitsstrafe-bis-zwei-jahre-entgelt-oder-absicht",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe wird bestraft, wer personenbezogene Daten, die nicht allgemein zugänglich sind, 1.ohne hierzu berechtigt zu sein, verarbeitet oder2.durch unrichtige Angaben erschleichtund hierbei gegen Entgelt oder in der Absicht handelt, sich oder einen anderen zu bereichern oder einen anderen zu schädigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.SupervisionSanctions.maxYears2",
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.criminal2",
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.SupervisionSanctions.Examples.criminal_frames_three_and_two_years"
+          ],
+          "caseIds": [
+            "bdsg-sanction-42-criminal-2"
+          ],
+          "premises": [
+            "Fehlende allgemeine Zugänglichkeit, unbefugte Verarbeitung oder Erschleichung durch unrichtige Angaben und Handeln gegen Entgelt oder in Bereicherungs- oder Schädigungsabsicht sind festgestellt."
+          ]
+        },
+        {
+          "id": "bdsg.42.3.2.antragsberechtigte",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Antragsberechtigt sind die betroffene Person, der Verantwortliche, die oder der Bundesbeauftragte und die Aufsichtsbehörde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.prosecutableOnApplication",
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.criminal1",
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.criminal2",
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.SupervisionSanctions.Examples.criminal_frames_three_and_two_years"
+          ],
+          "caseIds": [
+            "bdsg-sanction-42-criminal-1",
+            "bdsg-sanction-42-criminal-2",
+            "bdsg-sanction-42-no-application"
+          ],
+          "premises": [
+            "Die Tat wird nur auf Antrag verfolgt; der Antrag stammt von der betroffenen Person, dem Verantwortlichen, der oder dem Bundesbeauftragten oder einer Aufsichtsbehörde."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "43",
+      "xmlDocumentId": "BJNR209710017BJNE004401131",
+      "sha256": "b385a15baba62cd41fee4885b018f42f69dc14ca64e317b86466a47e33490acd",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bdsg.43.2.1.geldbusse-bis-50000-euro",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Ordnungswidrigkeit kann mit einer Geldbuße bis zu fünfzigtausend Euro geahndet werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.SupervisionSanctions.validFine",
+            "GermanLegalLean.BDSG.SupervisionSanctions.maxFineEuros",
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.fineImposed",
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.SupervisionSanctions.Examples.fine_up_to_50000_only",
+            "GermanLegalLean.BDSG.SupervisionSanctions.Examples.no_fine_against_public_authority"
+          ],
+          "caseIds": [
+            "bdsg-sanction-43-fine-50000",
+            "bdsg-sanction-43-fine-50001"
+          ],
+          "premises": [
+            "Die Höhe der Geldbuße in Euro ist festgestellt."
+          ]
+        },
+        {
+          "id": "bdsg.43.3.1.keine-geldbusse-gegen-behoerden",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gegen Behörden und sonstige öffentliche Stellen im Sinne des § 2 Absatz 1 werden keine Geldbußen verhängt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.noFineAgainstAuthority",
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.fineImposed",
+            "GermanLegalLean.BDSG.SupervisionSanctions.Matter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.SupervisionSanctions.Examples.no_fine_against_public_authority"
+          ],
+          "caseIds": [
+            "bdsg-sanction-43-no-fine-authority"
+          ],
+          "premises": [
+            "Die Stelle ist eine Behörde oder sonstige öffentliche Stelle im Sinne des § 2 Absatz 1."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "id": "dwelling-limits",
+  "normSet": "gewschg-gii-xml-20260904215504",
+  "leanModule": "GermanLegalLean.Statutes.GewSchG.DwellingLimits",
+  "limits": [
+    "Gerichtliches Ermessen (\"kann\", \"es sei denn\") sowie die Billigkeit, überwiegende und besonders schwerwiegende Belange sind Evidence-Eingaben; ihre gerichtliche Bewertung ist nicht modelliert.",
+    "Die Monatszahlen (erste Frist, Verlängerung, Monate bis zum schriftlichen Verlangen) sind Eingaben; Fristbeginn, Kalenderberechnung und Zustellung sind nicht modelliert.",
+    "Der Anspruch nach § 2 Abs. 1 (gemeinsamer Haushalt und Tat nach § 1) wird in diesem Paket nicht geprüft; die Ausschlussgründe in Abs. 3 werden nur als eigenständige Zweige modelliert.",
+    "Die entsprechende Anwendung auf die Fälle des Abs. 6 ist nicht Gegenstand dieses Pakets; § 2 Abs. 2 Satz 4 (Abs. 4) wird nur modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "2",
+      "xmlDocumentId": "BJNR351310001BJNE000200000",
+      "sha256": "9c1130436f18568a5569ca92c65f10f1c1d63507eb0b85d54eb5b5d6dcc4d3be",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gewschg.2.2.limit-if-joint-ownership-or-joint-tenancy",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Dauer der Überlassung der Wohnung ist zu befristen, wenn der verletzten Person mit dem Täter das Eigentum, das Erbbaurecht oder der Nießbrauch an dem Grundstück, auf dem sich die Wohnung befindet, zusteht oder die verletzte Person mit dem Täter die Wohnung gemietet hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.limitJoint",
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.DwellingLimits.Examples.limit_and_corresponding_branches_supported_and_refuted"
+          ],
+          "caseIds": [
+            "dwelling-2-limit-joint"
+          ],
+          "premises": [
+            "Gemeinsames Eigentum, Erbbaurecht, Nießbrauch oder gemeinsame Miete ist festgestellt."
+          ]
+        },
+        {
+          "id": "gewschg.2.2.perpetrator-right-max-six-months",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Steht dem Täter allein oder gemeinsam mit einem Dritten das Eigentum, das Erbbaurecht oder der Nießbrauch an dem Grundstück zu, auf dem sich die Wohnung befindet, oder hat er die Wohnung allein oder gemeinsam mit einem Dritten gemietet, so hat das Gericht die Wohnungsüberlassung an die verletzte Person auf die Dauer von höchstens sechs Monaten zu befristen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.DwellingLimits.firstWithinLimit",
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.sixMonthsLimited",
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.DwellingLimits.Examples.six_months_plus_further_six_months_is_twelve",
+            "GermanLegalLean.GewSchG.DwellingLimits.Examples.six_months_branch_within_limit_and_too_long_refuted"
+          ],
+          "caseIds": [
+            "dwelling-2-six-months",
+            "dwelling-2-six-months-too-long"
+          ],
+          "premises": [
+            "Ein Recht des Täters oder eines Dritten oder eine Miete durch den Täter ist festgestellt.",
+            "Die Dauer der ersten Befristung in Monaten ist vorgegeben."
+          ]
+        },
+        {
+          "id": "gewschg.2.2.extension-max-further-six-months",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Konnte die verletzte Person innerhalb der vom Gericht nach Satz 2 bestimmten Frist anderen angemessenen Wohnraum zu zumutbaren Bedingungen nicht beschaffen, so kann das Gericht die Frist um höchstens weitere sechs Monate verlängern, es sei denn, überwiegende Belange des Täters oder des Dritten stehen entgegen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.DwellingLimits.extensionWithinLimit",
+            "GermanLegalLean.GewSchG.DwellingLimits.totalMonths",
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.extensionLimited",
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.DwellingLimits.Examples.six_months_plus_further_six_months_is_twelve",
+            "GermanLegalLean.GewSchG.DwellingLimits.Examples.extension_branch_supported_and_refuted"
+          ],
+          "caseIds": [
+            "dwelling-2-extension",
+            "dwelling-2-extension-too-long"
+          ],
+          "premises": [
+            "Anderer angemessener Wohnraum konnte nicht beschafft werden.",
+            "Überwiegende Belange des Täters oder des Dritten liegen nicht vor.",
+            "Die Verlängerung in Monaten ist vorgegeben."
+          ]
+        },
+        {
+          "id": "gewschg.2.2.corresponding-wohnungseigentum-dauerwohnrecht-wohnrecht",
+          "absatz": "2",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Die Sätze 1 bis 3 gelten entsprechend für das Wohnungseigentum, das Dauerwohnrecht und das dingliche Wohnrecht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.correspondingRights",
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.DwellingLimits.Examples.limit_and_corresponding_branches_supported_and_refuted"
+          ],
+          "caseIds": [
+            "dwelling-2-corresponding-rights"
+          ],
+          "premises": [
+            "Wohnungseigentum, ein Dauerwohnrecht oder ein dingliches Wohnrecht liegt vor."
+          ]
+        },
+        {
+          "id": "gewschg.2.3.claim-excluded-cases",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Anspruch nach Absatz 1 ist ausgeschlossen,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.exclusionNoFurtherInjuries",
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.exclusionLateDemand",
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.exclusionSeriousInterests",
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.DwellingLimits.Examples.exclusion_branches_supported_and_refuted"
+          ],
+          "caseIds": [
+            "dwelling-2-exclusion-no-further-injuries",
+            "dwelling-2-exclusion-late-demand",
+            "dwelling-2-exclusion-serious-interests"
+          ],
+          "premises": [
+            "Einer der Ausschlussgründe des Absatzes 3 ist festgestellt."
+          ]
+        },
+        {
+          "id": "gewschg.2.3.exclusion-no-further-injuries-unless-severity",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "wenn weitere Verletzungen nicht zu besorgen sind, es sei denn, dass der verletzten Person das weitere Zusammenleben mit dem Täter wegen der Schwere der Tat nicht zuzumuten ist oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.exclusionNoFurtherInjuries",
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.DwellingLimits.Examples.exclusion_branches_supported_and_refuted"
+          ],
+          "caseIds": [
+            "dwelling-2-exclusion-no-further-injuries",
+            "dwelling-2-exclusion-severity-exception"
+          ],
+          "premises": [
+            "Weitere Verletzungen sind nicht zu besorgen.",
+            "Das weitere Zusammenleben ist der verletzten Person wegen der Schwere der Tat zumutbar."
+          ]
+        },
+        {
+          "id": "gewschg.2.3.exclusion-no-timely-written-demand-three-months",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "wenn die verletzte Person nicht innerhalb von drei Monaten nach der Tat die Überlassung der Wohnung schriftlich vom Täter verlangt oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.DwellingLimits.timelyWrittenDemand",
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.exclusionLateDemand",
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.DwellingLimits.Examples.timely_written_demand_within_three_months",
+            "GermanLegalLean.GewSchG.DwellingLimits.Examples.exclusion_branches_supported_and_refuted"
+          ],
+          "caseIds": [
+            "dwelling-2-exclusion-late-demand",
+            "dwelling-2-exclusion-no-written-demand",
+            "dwelling-2-timely-demand"
+          ],
+          "premises": [
+            "Die Monate bis zum schriftlichen Verlangen und das Vorliegen eines schriftlichen Verlangens sind vorgegeben."
+          ]
+        },
+        {
+          "id": "gewschg.2.3.exclusion-perpetrator-very-serious-interests",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "soweit der Überlassung der Wohnung an die verletzte Person besonders schwerwiegende Belange des Täters entgegenstehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.exclusionSeriousInterests",
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.DwellingLimits.Examples.exclusion_branches_supported_and_refuted"
+          ],
+          "caseIds": [
+            "dwelling-2-exclusion-serious-interests"
+          ],
+          "premises": [
+            "Besonders schwerwiegende Belange des Täters stehen der Überlassung entgegen."
+          ]
+        },
+        {
+          "id": "gewschg.2.4.dwelling-assigned-for-use",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist der verletzten Person die Wohnung zur Benutzung überlassen worden,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.mustNotObstruct",
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.DwellingLimits.Examples.no_obstruct_and_compensation_branches"
+          ],
+          "caseIds": [
+            "dwelling-2-no-obstruct"
+          ],
+          "premises": [
+            "Der verletzten Person ist die Wohnung zur Benutzung überlassen worden."
+          ]
+        },
+        {
+          "id": "gewschg.2.4.perpetrator-must-not-obstruct-use",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so hat der Täter alles zu unterlassen, was geeignet ist, die Ausübung dieses Nutzungsrechts zu erschweren oder zu vereiteln.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.mustNotObstruct",
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.DwellingLimits.Examples.no_obstruct_and_compensation_branches"
+          ],
+          "caseIds": [
+            "dwelling-2-no-obstruct"
+          ],
+          "premises": [
+            "Die Handlung des Täters ist geeignet, die Ausübung des Nutzungsrechts zu erschweren oder zu vereiteln."
+          ]
+        },
+        {
+          "id": "gewschg.2.5.compensation-if-equitable",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Täter kann von der verletzten Person eine Vergütung für die Nutzung verlangen, soweit dies der Billigkeit entspricht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.compensationDue",
+            "GermanLegalLean.GewSchG.DwellingLimits.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.DwellingLimits.Examples.no_obstruct_and_compensation_branches"
+          ],
+          "caseIds": [
+            "dwelling-2-compensation",
+            "dwelling-2-compensation-open"
+          ],
+          "premises": [
+            "Eine Vergütung für die Nutzung entspricht der Billigkeit."
+          ]
+        }
+      ]
+    }
+  ]
+}
