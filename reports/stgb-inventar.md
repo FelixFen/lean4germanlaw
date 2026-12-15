@@ -27,7 +27,7 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 | `020150` | Verletzung des persönlichen Lebens- und Geheimbereichs | 11 | 7 | 4 | 0 |
 | `020160` | Straftaten gegen das Leben | 13 | 11 | 1 | 1 |
 | `020170` | Straftaten gegen die körperliche Unversehrtheit | 10 | 9 | 1 | 0 |
-| `020180` | Straftaten gegen die persönliche Freiheit | 20 | 7 | 7 | 6 |
+| `020180` | Straftaten gegen die persönliche Freiheit | 20 | 13 | 7 | 0 |
 | `020190` | Diebstahl und Unterschlagung | 10 | 5 | 2 | 3 |
 | `020200` | Raub und Erpressung | 7 | 6 | 0 | 1 |
 | `020210` | Begünstigung und Hehlerei | 8 | 3 | 2 | 3 |

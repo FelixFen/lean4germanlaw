@@ -1,0 +1,1141 @@
+{
+  "schemaVersion": 1,
+  "id": "personal-freedom-two",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.PersonalFreedomTwo",
+  "limits": [
+    "Modelliert sind § 233b, § 234b, § 237, § 238, § 239c und § 241a StGB; jeder Absatz, Satz, jede Nummer und jeder Buchstabe dieser Paragraphen hat eine Aussage (inventoryComplete). §§ 235, 236, 239 bis 241 sind in anderen Paketen erfasst; §§ 232 bis 233a und 234, 234a, 239a, 239b sind dort beziehungsweise in eigenen Paketen modelliert, §§ 232b ebenso.",
+    "Vorsatz, Tatmerkmale, Folgen, Verwerflichkeit, Wiederholung, Befugnis, Eignung zur Beeinträchtigung der Lebensgestaltung, Regelwirkung, Fahrlässigkeit hinsichtlich der Todesfolge und die Verurteilung wegen der in §§ 233b und 239c genannten Taten sind Eingaben (`Evidence`) mit Voreinstellung unbekannt und werden nicht hergeleitet; eine unbekannte Tatsache stellt keinen Befund fest. Strafrahmen sind als `Mitigation.Range` ausgegeben.",
+    "§§ 233b und 239c sind Kannvorschriften: Modelliert ist nur die Voraussetzung (Verurteilung wegen einer der genannten Taten, hier je als eine Eingabe zusammengefasst), nicht die Ermessensentscheidung des Gerichts und nicht die Voraussetzungen des § 68 Abs. 1.",
+    "§ 234b: Der Versuch ist hier nicht ausdrücklich geregelt; er folgt aus § 23 Abs. 1 (Verbrechen, Mindeststrafe ein Jahr) und ist nicht nachgebildet. Amtsträger und Handeln im Auftrag oder mit Billigung eines Staates sind zwei Eingaben (eine genügt); die Nummern 1 und 2 sind Alternativen. Der minder schwere Fall (Absatz 2) ist als Eingabe geführt.",
+    "§ 237: Der Nötigungserfolg (Eingehung der Ehe) ist eine Eingabe; fehlt er, kann der Versuch nach Absatz 3 vorliegen, der unmittelbares Ansetzen verlangt. In Absatz 2 sind Verbringen, Veranlassen sich zu begeben und Abhalten von der Rückkehr zu einer Eingabe zusammengefasst; die Absicht der Zwangsheirat (Zweck nach Absatz 1) ist eine Eingabe. Der minder schwere Fall ist als Eingabe geführt, der Strafrahmen als Range ausgegeben.",
+    "§ 238: Die Nummern 1 bis 8 und die Buchstaben a und b der Nummer 3 sind je eine Eingabe (Nummer 3 verlangt den Datenmissbrauch und mindestens a oder b). Die Regelbeispiele des Absatzes 2 Satz 2 begründen nur bei widerlegter Regelwirkung keinen besonders schweren Fall; ein sonstiger besonders schwerer Fall ist eine Eingabe. Der besonders schwere Fall setzt eine Handlung nach Absatz 1 Nummer 1 bis 7 voraus (nicht allein Nummer 8). Die Erfolgsqualifikation des Absatzes 3 verlangt wenigstens Fahrlässigkeit hinsichtlich der Todesfolge (§ 18); der Täter ist dann nach Absatz 3 zu bestrafen. Ein Strafantrag ist nicht erforderlich.",
+    "§ 241a: Die Gefahr politischer Verfolgung, ihr Gegensatz zu rechtsstaatlichen Grundsätzen durch Gewalt- oder Willkürmaßnahmen und die möglichen Schäden (Leib oder Leben, Freiheit, berufliche oder wirtschaftliche Stellung) sind Eingaben; für die Gefahr genügt eine der drei Schadensarten. Absatz 4 ist eine Kannvorschrift: Modelliert sind die Voraussetzungen (unwahre Behauptung, Absicht oder sonst ein besonders schwerer Fall), nicht die Ermessensausübung."
+  ],
+  "sections": [
+    {
+      "paragraph": "233b",
+      "xmlDocumentId": "BJNR001270871BJNE065502123",
+      "sha256": "4dbe39fdab78e68e0d14e234f2625f0362f8b112857f7d0fd0902ec775bdd5bd",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.233b.1.supervision-may-be-ordered-for-trafficking-offences",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "kann das Gericht Führungsaufsicht anordnen (§ 68 Abs. 1)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.supervision233b"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.supervision_and_disappearance_need_a_conviction_the_state_link_and_the_removal_from_legal_protection"
+          ],
+          "caseIds": [
+            "stgb-233b-supervision",
+            "stgb-233b-other"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "234b",
+      "xmlDocumentId": "BJNR001270871BJNE069900130",
+      "sha256": "9b49b7679dff16fccca19045237fd21b0b7439ba422157c2c00e91f87ec43862",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.234b.1.1.acting-as-official-or-for-a-state",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wer als Amtsträger oder im Auftrag oder mit Billigung eines Staates",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.stateActor"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.supervision_and_disappearance_need_a_conviction_the_state_link_and_the_removal_from_legal_protection"
+          ],
+          "caseIds": [
+            "stgb-234b-nr1",
+            "stgb-234b-nr2",
+            "stgb-234b-less",
+            "stgb-234b-protection",
+            "stgb-234b-private"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.234b.1.1.1.abducting-and-refusing-information",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "eine Person entführt oder sonst ihrer körperlichen Freiheit beraubt, wobei im Weiteren die Auskunft über ihr Schicksal oder ihren Verbleib verweigert wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.nr1_234b"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.supervision_and_disappearance_need_a_conviction_the_state_link_and_the_removal_from_legal_protection"
+          ],
+          "caseIds": [
+            "stgb-234b-nr1",
+            "stgb-234b-less",
+            "stgb-234b-private",
+            "stgb-234b-protection",
+            "stgb-234b-nr2"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.234b.1.1.2.concealing-the-fate-of-a-person-taken-by-a-state",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "das Schicksal oder den Verbleib einer Person verschleiert, die von einem Amtsträger oder im Auftrag oder mit Billigung eines Staates entführt oder sonst ihrer körperlichen Freiheit beraubt worden ist, oder die Auskunft darüber verweigert",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.nr2_234b"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.supervision_and_disappearance_need_a_conviction_the_state_link_and_the_removal_from_legal_protection"
+          ],
+          "caseIds": [
+            "stgb-234b-nr2",
+            "stgb-234b-nr1",
+            "stgb-234b-less"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.234b.1.1.removing-the-person-from-the-protection-of-the-law",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "und sie dadurch dem Schutz des Gesetzes entzieht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.protection234b"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.supervision_and_disappearance_need_a_conviction_the_state_link_and_the_removal_from_legal_protection"
+          ],
+          "caseIds": [
+            "stgb-234b-nr1",
+            "stgb-234b-nr2",
+            "stgb-234b-less",
+            "stgb-234b-private",
+            "stgb-234b-protection"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.234b.1.1.punishment-not-under-one-year",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe nicht unter einem Jahr wird bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.disappearance234b",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.vors",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.disappearanceRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.supervision_and_disappearance_need_a_conviction_the_state_link_and_the_removal_from_legal_protection"
+          ],
+          "caseIds": [
+            "stgb-234b-nr1",
+            "stgb-234b-nr2",
+            "stgb-234b-less",
+            "stgb-234b-private",
+            "stgb-234b-protection"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.234b.2.1.less-serious-cases",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen ist die Strafe Freiheitsstrafe von drei Monaten bis zu fünf Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.less234b",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.range234b",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.disappearanceLessRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.supervision_and_disappearance_need_a_conviction_the_state_link_and_the_removal_from_legal_protection"
+          ],
+          "caseIds": [
+            "stgb-234b-less",
+            "stgb-234b-nr1",
+            "stgb-234b-nr2"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "237",
+      "xmlDocumentId": "BJNR001270871BJNE042004360",
+      "sha256": "451c7f53ed90988a0e6e05ff3fd590d4525cdcf0db36b640b966d74e0e5f10be",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.237.1.1.coercing-a-person-into-marriage",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einen Menschen rechtswidrig mit Gewalt oder durch Drohung mit einem empfindlichen Übel zur Eingehung der Ehe nötigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.coercion237",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.core237",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.means237"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.forced_marriage_needs_a_reprehensible_means_and_the_attempt_covers_the_missing_result"
+          ],
+          "caseIds": [
+            "stgb-237-abs1",
+            "stgb-237-less",
+            "stgb-237-abs2",
+            "stgb-237-attempt"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.237.1.1.punishment-six-months-to-five-years",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe von sechs Monaten bis zu fünf Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.coercion237",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.marriageRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.forced_marriage_needs_a_reprehensible_means_and_the_attempt_covers_the_missing_result"
+          ],
+          "caseIds": [
+            "stgb-237-abs1",
+            "stgb-237-less",
+            "stgb-237-abs2",
+            "stgb-237-attempt"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.237.1.2.unlawful-if-reprehensible",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Rechtswidrig ist die Tat, wenn die Anwendung der Gewalt oder die Androhung des Übels zu dem angestrebten Zweck als verwerflich anzusehen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.reprehensible237",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.means237"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.forced_marriage_needs_a_reprehensible_means_and_the_attempt_covers_the_missing_result"
+          ],
+          "caseIds": [
+            "stgb-237-abs1",
+            "stgb-237-attempt",
+            "stgb-237-less",
+            "stgb-237-abs2",
+            "stgb-237-not-reprehensible"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.237.2.1.taking-abroad-to-commit-forced-marriage",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer zur Begehung einer Tat nach Absatz 1 den Menschen durch Gewalt, Drohung mit einem empfindlichen Übel oder durch List in ein Gebiet außerhalb des räumlichen Geltungsbereiches dieses Gesetzes verbringt oder veranlasst, sich dorthin zu begeben, oder davon abhält, von dort zurückzukehren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.abroad237",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.core237b",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.marriageRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.forced_marriage_needs_a_reprehensible_means_and_the_attempt_covers_the_missing_result"
+          ],
+          "caseIds": [
+            "stgb-237-abs2",
+            "stgb-237-abs1",
+            "stgb-237-attempt"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.237.3.1.attempt-punishable",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.attempt237",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.core237",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.core237b"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.forced_marriage_needs_a_reprehensible_means_and_the_attempt_covers_the_missing_result"
+          ],
+          "caseIds": [
+            "stgb-237-attempt",
+            "stgb-237-abs1",
+            "stgb-237-abs2"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.237.4.1.less-serious-cases",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen ist die Strafe Freiheitsstrafe bis zu drei Jahren oder Geldstrafe.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.less237",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.marriageLessRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.forced_marriage_needs_a_reprehensible_means_and_the_attempt_covers_the_missing_result"
+          ],
+          "caseIds": [
+            "stgb-237-less",
+            "stgb-237-abs1",
+            "stgb-237-abs2"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "238",
+      "xmlDocumentId": "BJNR001270871BJNE065602360",
+      "sha256": "44343552c1356f682e78c00a53be10dda87944c13fffebc68cf23707af4d0764",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.238.1.1.unauthorised-repeated-stalking-suited-to-affect-life",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wer einer anderen Person in einer Weise unbefugt nachstellt, die geeignet ist, deren Lebensgestaltung nicht unerheblich zu beeinträchtigen, indem er wiederholt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.basis238"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.stalking_needs_repetition_lack_of_authority_suitability_and_one_listed_act"
+          ],
+          "caseIds": [
+            "stgb-238-proximity",
+            "stgb-238-contact",
+            "stgb-238-data",
+            "stgb-238-threat",
+            "stgb-238-comparable",
+            "stgb-238-once",
+            "stgb-238-authorised"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.238.1.1.punishment-up-to-three-years-or-fine",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe wird bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.stalking238",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.vors",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.stalkingRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.stalking_needs_repetition_lack_of_authority_suitability_and_one_listed_act"
+          ],
+          "caseIds": [
+            "stgb-238-proximity",
+            "stgb-238-contact",
+            "stgb-238-data",
+            "stgb-238-threat",
+            "stgb-238-comparable",
+            "stgb-238-once",
+            "stgb-238-authorised"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.238.1.1.1.seeking-physical-proximity",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die räumliche Nähe dieser Person aufsucht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.nr1"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.stalking_needs_repetition_lack_of_authority_suitability_and_one_listed_act"
+          ],
+          "caseIds": [
+            "stgb-238-proximity",
+            "stgb-238-health",
+            "stgb-238-danger",
+            "stgb-238-long",
+            "stgb-238-child",
+            "stgb-238-contact",
+            "stgb-238-data"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.238.1.1.2.attempting-contact",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "unter Verwendung von Telekommunikationsmitteln oder sonstigen Mitteln der Kommunikation oder über Dritte Kontakt zu dieser Person herzustellen versucht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.nr2"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.stalking_needs_repetition_lack_of_authority_suitability_and_one_listed_act"
+          ],
+          "caseIds": [
+            "stgb-238-contact",
+            "stgb-238-proximity",
+            "stgb-238-data"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.238.1.1.3.misusing-personal-data",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "unter missbräuchlicher Verwendung von personenbezogenen Daten dieser Person",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.nr3"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.stalking_needs_repetition_lack_of_authority_suitability_and_one_listed_act"
+          ],
+          "caseIds": [
+            "stgb-238-data",
+            "stgb-238-proximity",
+            "stgb-238-contact"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.238.1.1.3.a.ordering-goods-or-services",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "buchstabe": "a",
+          "excerpt": "Bestellungen von Waren oder Dienstleistungen für sie aufgibt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.nr3a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.stalking_needs_repetition_lack_of_authority_suitability_and_one_listed_act"
+          ],
+          "caseIds": [
+            "stgb-238-data",
+            "stgb-238-proximity",
+            "stgb-238-contact"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.238.1.1.3.b.causing-third-parties-to-make-contact",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "buchstabe": "b",
+          "excerpt": "Dritte veranlasst, Kontakt mit ihr aufzunehmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.nr3b"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.stalking_needs_repetition_lack_of_authority_suitability_and_one_listed_act"
+          ],
+          "caseIds": [
+            "stgb-238-data",
+            "stgb-238-proximity",
+            "stgb-238-contact"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.238.1.1.4.threatening-the-person-or-those-close",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "diese Person mit der Verletzung von Leben, körperlicher Unversehrtheit, Gesundheit oder Freiheit ihrer selbst, eines ihrer Angehörigen oder einer anderen ihr nahestehenden Person bedroht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.nr4"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.stalking_needs_repetition_lack_of_authority_suitability_and_one_listed_act"
+          ],
+          "caseIds": [
+            "stgb-238-threat",
+            "stgb-238-proximity",
+            "stgb-238-contact"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.238.1.1.5.data-offence-to-the-detriment-of-the-person",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 5,
+          "excerpt": "zulasten dieser Person, eines ihrer Angehörigen oder einer anderen ihr nahestehenden Person eine Tat nach § 202a, § 202b oder § 202c begeht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.nr5"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.stalking_needs_repetition_lack_of_authority_suitability_and_one_listed_act"
+          ],
+          "caseIds": [
+            "stgb-238-spyware",
+            "stgb-238-image",
+            "stgb-238-content",
+            "stgb-238-proximity",
+            "stgb-238-contact"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.238.1.1.6.spreading-an-image",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 6,
+          "excerpt": "eine Abbildung dieser Person, eines ihrer Angehörigen oder einer anderen ihr nahestehenden Person verbreitet oder der Öffentlichkeit zugänglich macht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.nr6"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.stalking_needs_repetition_lack_of_authority_suitability_and_one_listed_act"
+          ],
+          "caseIds": [
+            "stgb-238-image",
+            "stgb-238-proximity",
+            "stgb-238-contact"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.238.1.1.7.spreading-content-under-false-authorship",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 7,
+          "excerpt": "einen Inhalt (§ 11 Absatz 3), der geeignet ist, diese Person verächtlich zu machen oder in der öffentlichen Meinung herabzuwürdigen, unter Vortäuschung der Urheberschaft der Person verbreitet oder der Öffentlichkeit zugänglich macht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.nr7"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.stalking_needs_repetition_lack_of_authority_suitability_and_one_listed_act"
+          ],
+          "caseIds": [
+            "stgb-238-content",
+            "stgb-238-proximity",
+            "stgb-238-contact"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.238.1.1.8.comparable-act",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 8,
+          "excerpt": "eine mit den Nummern 1 bis 7 vergleichbare Handlung vornimmt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.nr8"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.stalking_needs_repetition_lack_of_authority_suitability_and_one_listed_act"
+          ],
+          "caseIds": [
+            "stgb-238-comparable",
+            "stgb-238-proximity",
+            "stgb-238-contact"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.238.2.1.especially-severe-cases-punishment",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen des Absatzes 1 Nummer 1 bis 7 wird die Nachstellung mit Freiheitsstrafe von drei Monaten bis zu fünf Jahren bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.severe238",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.base238",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.range238",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.stalkingSevereRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.a_regular_example_makes_the_stalking_especially_severe_unless_rebutted_and_only_for_the_numbers_one_to_seven"
+          ],
+          "caseIds": [
+            "stgb-238-spyware",
+            "stgb-238-image",
+            "stgb-238-content",
+            "stgb-238-health",
+            "stgb-238-danger",
+            "stgb-238-proximity",
+            "stgb-238-contact"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.238.2.2.rule-examples",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein besonders schwerer Fall liegt in der Regel vor, wenn der Täter",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.rule238",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.base238",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.example238"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.a_regular_example_makes_the_stalking_especially_severe_unless_rebutted_and_only_for_the_numbers_one_to_seven"
+          ],
+          "caseIds": [
+            "stgb-238-spyware",
+            "stgb-238-image",
+            "stgb-238-content",
+            "stgb-238-health",
+            "stgb-238-danger",
+            "stgb-238-proximity",
+            "stgb-238-contact"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.238.2.2.1.causing-damage-to-health",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "durch die Tat eine Gesundheitsschädigung des Opfers, eines Angehörigen des Opfers oder einer anderen dem Opfer nahestehenden Person verursacht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.e1",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.base238"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.a_regular_example_makes_the_stalking_especially_severe_unless_rebutted_and_only_for_the_numbers_one_to_seven"
+          ],
+          "caseIds": [
+            "stgb-238-health",
+            "stgb-238-rebutted",
+            "stgb-238-proximity",
+            "stgb-238-contact"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.238.2.2.2.danger-of-death-or-serious-damage-to-health",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "das Opfer, einen Angehörigen des Opfers oder eine andere dem Opfer nahestehende Person durch die Tat in die Gefahr des Todes oder einer schweren Gesundheitsschädigung bringt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.e2",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.base238"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.a_regular_example_makes_the_stalking_especially_severe_unless_rebutted_and_only_for_the_numbers_one_to_seven"
+          ],
+          "caseIds": [
+            "stgb-238-danger",
+            "stgb-238-proximity",
+            "stgb-238-contact"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.238.2.2.3.many-acts-over-six-months",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 3,
+          "excerpt": "dem Opfer durch eine Vielzahl von Tathandlungen über einen Zeitraum von mindestens sechs Monaten nachstellt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.e3",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.base238"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.a_regular_example_makes_the_stalking_especially_severe_unless_rebutted_and_only_for_the_numbers_one_to_seven"
+          ],
+          "caseIds": [
+            "stgb-238-long",
+            "stgb-238-proximity",
+            "stgb-238-contact"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.238.2.2.4.using-spying-software",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 4,
+          "excerpt": "bei einer Tathandlung nach Absatz 1 Nummer 5 ein Computerprogramm einsetzt, dessen Zweck das digitale Ausspähen anderer Personen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.e4",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.base238"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.a_regular_example_makes_the_stalking_especially_severe_unless_rebutted_and_only_for_the_numbers_one_to_seven"
+          ],
+          "caseIds": [
+            "stgb-238-spyware",
+            "stgb-238-proximity",
+            "stgb-238-contact"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.238.2.2.5.using-an-image-obtained-by-a-data-offence",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 5,
+          "excerpt": "eine durch eine Tathandlung nach Absatz 1 Nummer 5 erlangte Abbildung bei einer Tathandlung nach Absatz 1 Nummer 6 verwendet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.e5",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.base238"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.a_regular_example_makes_the_stalking_especially_severe_unless_rebutted_and_only_for_the_numbers_one_to_seven"
+          ],
+          "caseIds": [
+            "stgb-238-image",
+            "stgb-238-proximity",
+            "stgb-238-contact"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.238.2.2.6.using-content-obtained-by-a-data-offence",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 6,
+          "excerpt": "einen durch eine Tathandlung nach Absatz 1 Nummer 5 erlangten Inhalt (§ 11 Absatz 3) bei einer Tathandlung nach Absatz 1 Nummer 7 verwendet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.e6",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.base238"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.a_regular_example_makes_the_stalking_especially_severe_unless_rebutted_and_only_for_the_numbers_one_to_seven"
+          ],
+          "caseIds": [
+            "stgb-238-content",
+            "stgb-238-proximity",
+            "stgb-238-contact"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.238.2.2.7.adult-against-a-child-under-sixteen",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 7,
+          "excerpt": "über einundzwanzig Jahre ist und das Opfer unter sechzehn Jahre ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.e7",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.base238"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.a_regular_example_makes_the_stalking_especially_severe_unless_rebutted_and_only_for_the_numbers_one_to_seven"
+          ],
+          "caseIds": [
+            "stgb-238-child",
+            "stgb-238-proximity",
+            "stgb-238-contact"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.238.3.1.death-of-the-victim-or-a-person-close",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verursacht der Täter durch die Tat den Tod des Opfers, eines Angehörigen des Opfers oder einer anderen dem Opfer nahestehenden Person",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.death238",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.stalking238"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.a_regular_example_makes_the_stalking_especially_severe_unless_rebutted_and_only_for_the_numbers_one_to_seven"
+          ],
+          "caseIds": [
+            "stgb-238-death",
+            "stgb-238-proximity",
+            "stgb-238-contact"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.238.3.1.punishment-one-to-ten-years",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so ist die Strafe Freiheitsstrafe von einem Jahr bis zu zehn Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.death238",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.range238",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.stalkingDeathRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.a_regular_example_makes_the_stalking_especially_severe_unless_rebutted_and_only_for_the_numbers_one_to_seven"
+          ],
+          "caseIds": [
+            "stgb-238-death",
+            "stgb-238-proximity",
+            "stgb-238-contact"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "239c",
+      "xmlDocumentId": "BJNR001270871BJNE042503307",
+      "sha256": "870119456d97888d64549465cfcdeebea09f8d76f35204dce92a59849e084d19",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.239c.1.supervision-may-be-ordered-for-hostage-taking",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "kann das Gericht Führungsaufsicht anordnen (§ 68 Abs. 1)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.supervision239c"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.supervision_and_disappearance_need_a_conviction_the_state_link_and_the_removal_from_legal_protection"
+          ],
+          "caseIds": [
+            "stgb-239c-supervision",
+            "stgb-239c-other"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "241a",
+      "xmlDocumentId": "BJNR001270871BJNE042802307",
+      "sha256": "5fe40eb1ba225a6b762a4ddd692b05255acba3456588ecac3ef38ab0e82a9b7d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.241a.1.1.report-or-suspicion-exposing-to-political-persecution",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einen anderen durch eine Anzeige oder eine Verdächtigung der Gefahr aussetzt, aus politischen Gründen verfolgt zu werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.trigger241a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.political_denunciation_needs_the_danger_by_arbitrary_measures_and_the_severe_case_is_only_a_precondition"
+          ],
+          "caseIds": [
+            "stgb-241a-report",
+            "stgb-241a-attempt",
+            "stgb-241a-severe-untrue",
+            "stgb-241a-severe-intent",
+            "stgb-241a-no-danger",
+            "stgb-241a-communication"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.241a.1.1.contrary-to-the-rule-of-law-by-force-or-arbitrariness",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "im Widerspruch zu rechtsstaatlichen Grundsätzen durch Gewalt- oder Willkürmaßnahmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.rule241a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.political_denunciation_needs_the_danger_by_arbitrary_measures_and_the_severe_case_is_only_a_precondition"
+          ],
+          "caseIds": [
+            "stgb-241a-report",
+            "stgb-241a-communication",
+            "stgb-241a-attempt",
+            "stgb-241a-severe-untrue",
+            "stgb-241a-severe-intent",
+            "stgb-241a-rule-of-law"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.241a.1.1.harm-to-body-life-liberty-or-livelihood",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Schaden an Leib oder Leben zu erleiden, der Freiheit beraubt oder in seiner beruflichen oder wirtschaftlichen Stellung empfindlich beeinträchtigt zu werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.harm241a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.political_denunciation_needs_the_danger_by_arbitrary_measures_and_the_severe_case_is_only_a_precondition"
+          ],
+          "caseIds": [
+            "stgb-241a-report",
+            "stgb-241a-communication",
+            "stgb-241a-attempt",
+            "stgb-241a-severe-untrue",
+            "stgb-241a-severe-intent"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.241a.1.1.punishment-up-to-five-years-or-fine",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.denunciation1",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.danger241a",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.vors",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.denunciationRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.political_denunciation_needs_the_danger_by_arbitrary_measures_and_the_severe_case_is_only_a_precondition"
+          ],
+          "caseIds": [
+            "stgb-241a-report",
+            "stgb-241a-severe-untrue",
+            "stgb-241a-severe-intent",
+            "stgb-241a-communication",
+            "stgb-241a-attempt"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.241a.2.1.communication-about-another-person",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer eine Mitteilung über einen anderen macht oder übermittelt und ihn dadurch der in Absatz 1 bezeichneten Gefahr einer politischen Verfolgung aussetzt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.denunciation2",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.danger241a",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.denunciationRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.political_denunciation_needs_the_danger_by_arbitrary_measures_and_the_severe_case_is_only_a_precondition"
+          ],
+          "caseIds": [
+            "stgb-241a-communication",
+            "stgb-241a-report",
+            "stgb-241a-attempt"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.241a.3.1.attempt-punishable",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.attempt241a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.political_denunciation_needs_the_danger_by_arbitrary_measures_and_the_severe_case_is_only_a_precondition"
+          ],
+          "caseIds": [
+            "stgb-241a-attempt",
+            "stgb-241a-report",
+            "stgb-241a-communication"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.241a.4.1.especially-severe-cases-may-be-assumed",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird in der Anzeige, Verdächtigung oder Mitteilung gegen den anderen eine unwahre Behauptung aufgestellt oder ist die Tat in der Absicht begangen, eine der in Absatz 1 bezeichneten Folgen herbeizuführen, oder liegt sonst ein besonders schwerer Fall vor",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.severe241a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.political_denunciation_needs_the_danger_by_arbitrary_measures_and_the_severe_case_is_only_a_precondition"
+          ],
+          "caseIds": [
+            "stgb-241a-severe-untrue",
+            "stgb-241a-severe-intent",
+            "stgb-241a-report",
+            "stgb-241a-communication"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.241a.4.1.range-one-to-ten-years-may-be-imposed",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann auf Freiheitsstrafe von einem Jahr bis zu zehn Jahren erkannt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Act.severe241a",
+            "GermanLegalLean.StGB.PersonalFreedomTwo.denunciationSevereRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PersonalFreedomTwo.Examples.political_denunciation_needs_the_danger_by_arbitrary_measures_and_the_severe_case_is_only_a_precondition"
+          ],
+          "caseIds": [
+            "stgb-241a-severe-untrue",
+            "stgb-241a-severe-intent",
+            "stgb-241a-report",
+            "stgb-241a-communication"
+          ],
+          "premises": [
+            "Vorsatz, Zwangslage, Merkmale der Tat, Folgen, Regelwirkung und Verurteilung sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}
