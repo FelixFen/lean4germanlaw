@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 1,
+  "id": "rail-air-interference",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.RailAirInterference",
+  "limits": [
+    "Modelliert ist § 315 StGB (Gefährliche Eingriffe in den Bahn-, Schiffs- und Luftverkehr) mit allen Absätzen 1 bis 6; jeder Absatz, jede Nummer und jeder Buchstabe hat eine Aussage (inventoryComplete). Der Straßenverkehr (§ 315b) ist nicht Gegenstand dieses Pakets.",
+    "Verkehrsart (Schienenbahn, Schwebebahn, Schiff, Luftfahrzeug), Beeinträchtigung der Verkehrssicherheit, die Tathandlungen der Nummern 1 bis 4 samt Zerstören, Beschädigen oder Beseitigen, die konkrete Gefahr für Leib oder Leben oder fremde Sachen von bedeutendem Wert, Vorsatz und Fahrlässigkeit hinsichtlich Handlung und Gefahr, Absichten des Abs. 3 Nr. 1, die Folgen des Abs. 3 Nr. 2, minder schwerer Fall sowie Tatentschluss und unmittelbares Ansetzen sind Eingaben (`Evidence`) mit Voreinstellung unbekannt und werden nicht aus Sachverhaltsdetails abgeleitet; eine unbekannte oder bestrittene Tatsache stellt keinen Befund fest. Strafrahmen sind als `Mitigation.Range` ausgegeben.",
+    "Abs. 1 verlangt Vorsatz hinsichtlich Handlung und Gefahr; Abs. 5 die vorsätzliche Handlung mit fahrlässig verursachter Gefahr (kein Gefährdungsvorsatz), Abs. 6 die fahrlässige Handlung mit fahrlässig verursachter Gefahr. Die Erfolgsqualifikation des Abs. 3 Nr. 2 verlangt für die Folge wenigstens Fahrlässigkeit (§ 18) als Eingabe; Abs. 3 ist auf Abs. 1 gestützt. Der Versuch (Abs. 2) verlangt Tatentschluss, unmittelbares Ansetzen und festgestellte fehlende Vollendung. Der minder schwere Fall des Abs. 4 folgt der Eingabe; Alternative 1 gilt für Fälle des Abs. 1 ohne Qualifikation, Alternative 2 für Fälle des Abs. 3. Die Absicht des Abs. 3 Nr. 1 Buchstabe b ist als Ermöglichungs- oder Verdeckungsabsicht zusammengefasst; das Höchstmaß bei Abs. 3 ist das allgemeine Höchstmaß der zeitigen Freiheitsstrafe."
+  ],
+  "sections": [
+    {
+      "paragraph": "315",
+      "xmlDocumentId": "BJNR001270871BJNE052403307",
+      "sha256": "5005063c73960e947613913d74f4b01913fc76f584c3670328ad50afdcb66936",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.315.1.1.impairing-rail-suspension-ship-or-air-traffic-safety",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer die Sicherheit des Schienenbahn-, Schwebebahn-, Schiffs- oder Luftverkehrs dadurch beeinträchtigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.RailAirInterference.Act.kind",
+            "GermanLegalLean.StGB.RailAirInterference.Act.abs1"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.RailAirInterference.Examples.gefaehrlicher_eingriff_needs_the_traffic_kind_a_conduct_the_danger_and_intent_towards_both"
+          ],
+          "caseIds": [
+            "stgb-315-rail-destroyed",
+            "stgb-315-rail-removed",
+            "stgb-315-suspension-damaged",
+            "stgb-315-road-only",
+            "stgb-315-no-impairment"
+          ],
+          "premises": [
+            "Verkehrsart, Tathandlung, konkrete Gefahr, Absichten, Folgen sowie Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315.1.1.1.destroying-damaging-or-removing-facilities-or-vehicles",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Anlagen oder Beförderungsmittel zerstört, beschädigt oder beseitigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.RailAirInterference.Act.nr1"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.RailAirInterference.Examples.each_conduct_alternative_suffices_alone_and_the_facility_needs_an_act"
+          ],
+          "caseIds": [
+            "stgb-315-rail-destroyed",
+            "stgb-315-rail-removed",
+            "stgb-315-suspension-damaged",
+            "stgb-315-ship-obstacle",
+            "stgb-315-air-false-signal"
+          ],
+          "premises": [
+            "Verkehrsart, Tathandlung, konkrete Gefahr, Absichten, Folgen sowie Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315.1.1.2.creating-obstacles",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Hindernisse bereitet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.RailAirInterference.Act.nr2"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.RailAirInterference.Examples.each_conduct_alternative_suffices_alone_and_the_facility_needs_an_act"
+          ],
+          "caseIds": [
+            "stgb-315-ship-obstacle",
+            "stgb-315-rail-destroyed",
+            "stgb-315-rail-removed"
+          ],
+          "premises": [
+            "Verkehrsart, Tathandlung, konkrete Gefahr, Absichten, Folgen sowie Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315.1.1.3.giving-false-signs-or-signals",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "falsche Zeichen oder Signale gibt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.RailAirInterference.Act.nr3"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.RailAirInterference.Examples.each_conduct_alternative_suffices_alone_and_the_facility_needs_an_act"
+          ],
+          "caseIds": [
+            "stgb-315-air-false-signal",
+            "stgb-315-rail-destroyed",
+            "stgb-315-rail-removed"
+          ],
+          "premises": [
+            "Verkehrsart, Tathandlung, konkrete Gefahr, Absichten, Folgen sowie Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315.1.1.4.similar-equally-dangerous-intervention",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "einen ähnlichen, ebenso gefährlichen Eingriff vornimmt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.RailAirInterference.Act.nr4"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.RailAirInterference.Examples.each_conduct_alternative_suffices_alone_and_the_facility_needs_an_act"
+          ],
+          "caseIds": [
+            "stgb-315-air-laser",
+            "stgb-315-rail-destroyed",
+            "stgb-315-rail-removed"
+          ],
+          "premises": [
+            "Verkehrsart, Tathandlung, konkrete Gefahr, Absichten, Folgen sowie Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315.1.1.endangering-a-person-or-a-thing-of-significant-value",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "und dadurch Leib oder Leben eines anderen Menschen oder fremde Sachen von bedeutendem Wert gefährdet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.RailAirInterference.Act.danger"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.RailAirInterference.Examples.gefaehrlicher_eingriff_needs_the_traffic_kind_a_conduct_the_danger_and_intent_towards_both"
+          ],
+          "caseIds": [
+            "stgb-315-rail-destroyed",
+            "stgb-315-rail-removed",
+            "stgb-315-suspension-damaged",
+            "stgb-315-no-danger",
+            "stgb-315-attempt"
+          ],
+          "premises": [
+            "Verkehrsart, Tathandlung, konkrete Gefahr, Absichten, Folgen sowie Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315.1.1.punishment-six-months-to-ten-years",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe von sechs Monaten bis zu zehn Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.RailAirInterference.Act.abs1",
+            "GermanLegalLean.StGB.RailAirInterference.basicRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.RailAirInterference.Examples.gefaehrlicher_eingriff_needs_the_traffic_kind_a_conduct_the_danger_and_intent_towards_both"
+          ],
+          "caseIds": [
+            "stgb-315-rail-destroyed",
+            "stgb-315-rail-removed",
+            "stgb-315-suspension-damaged",
+            "stgb-315-road-only",
+            "stgb-315-no-impairment"
+          ],
+          "premises": [
+            "Verkehrsart, Tathandlung, konkrete Gefahr, Absichten, Folgen sowie Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315.2.1.attempt-is-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.RailAirInterference.Act.attempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.RailAirInterference.Examples.attempt_needs_the_resolve_the_beginning_and_no_completion"
+          ],
+          "caseIds": [
+            "stgb-315-attempt",
+            "stgb-315-rail-destroyed",
+            "stgb-315-rail-removed"
+          ],
+          "premises": [
+            "Verkehrsart, Tathandlung, konkrete Gefahr, Absichten, Folgen sowie Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315.3.1.not-below-one-year-for-the-qualifying-features",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf Freiheitsstrafe nicht unter einem Jahr ist zu erkennen, wenn der Täter",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.RailAirInterference.Act.abs3",
+            "GermanLegalLean.StGB.RailAirInterference.qualifiedRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.RailAirInterference.Examples.the_qualification_needs_the_basic_offence_and_an_intent_or_a_negligently_caused_harm"
+          ],
+          "caseIds": [
+            "stgb-315-accident-aim",
+            "stgb-315-enable-offence",
+            "stgb-315-cover-offence",
+            "stgb-315-rail-destroyed",
+            "stgb-315-rail-removed"
+          ],
+          "premises": [
+            "Verkehrsart, Tathandlung, konkrete Gefahr, Absichten, Folgen sowie Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315.3.1.1.intent-to-cause-an-accident-or-to-enable-or-cover-an-offence",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "in der Absicht handelt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.RailAirInterference.Act.aim"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.RailAirInterference.Examples.the_qualification_needs_the_basic_offence_and_an_intent_or_a_negligently_caused_harm"
+          ],
+          "caseIds": [
+            "stgb-315-accident-aim",
+            "stgb-315-enable-offence",
+            "stgb-315-cover-offence",
+            "stgb-315-rail-destroyed",
+            "stgb-315-rail-removed"
+          ],
+          "premises": [
+            "Verkehrsart, Tathandlung, konkrete Gefahr, Absichten, Folgen sowie Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315.3.1.1.a.intent-to-cause-an-accident",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "einen Unglücksfall herbeizuführen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.RailAirInterference.Act.aimA"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.RailAirInterference.Examples.the_qualification_needs_the_basic_offence_and_an_intent_or_a_negligently_caused_harm"
+          ],
+          "caseIds": [
+            "stgb-315-accident-aim",
+            "stgb-315-minor-qualified",
+            "stgb-315-rail-destroyed",
+            "stgb-315-rail-removed"
+          ],
+          "premises": [
+            "Verkehrsart, Tathandlung, konkrete Gefahr, Absichten, Folgen sowie Vorsatz und Fahrlässigkeit sind festgestellt."
+          ],
+          "buchstabe": "a"
+        },
+        {
+          "id": "stgb.315.3.1.1.b.intent-to-enable-or-cover-another-offence",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "eine andere Straftat zu ermöglichen oder zu verdecken",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.RailAirInterference.Act.aimB"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.RailAirInterference.Examples.the_qualification_needs_the_basic_offence_and_an_intent_or_a_negligently_caused_harm"
+          ],
+          "caseIds": [
+            "stgb-315-enable-offence",
+            "stgb-315-cover-offence",
+            "stgb-315-rail-destroyed",
+            "stgb-315-rail-removed"
+          ],
+          "premises": [
+            "Verkehrsart, Tathandlung, konkrete Gefahr, Absichten, Folgen sowie Vorsatz und Fahrlässigkeit sind festgestellt."
+          ],
+          "buchstabe": "b"
+        },
+        {
+          "id": "stgb.315.3.1.2.severe-harm-to-a-person-or-harm-to-many-people",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "durch die Tat eine schwere Gesundheitsschädigung eines anderen Menschen oder eine Gesundheitsschädigung einer großen Zahl von Menschen verursacht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.RailAirInterference.Act.harm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.RailAirInterference.Examples.the_qualification_needs_the_basic_offence_and_an_intent_or_a_negligently_caused_harm"
+          ],
+          "caseIds": [
+            "stgb-315-severe-harm",
+            "stgb-315-mass-harm",
+            "stgb-315-rail-destroyed",
+            "stgb-315-rail-removed"
+          ],
+          "premises": [
+            "Verkehrsart, Tathandlung, konkrete Gefahr, Absichten, Folgen sowie Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315.4.1.minor-case-of-paragraph-1",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen des Absatzes 1 ist auf Freiheitsstrafe von drei Monaten bis zu fünf Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.RailAirInterference.Act.minorBasic",
+            "GermanLegalLean.StGB.RailAirInterference.minorBasicRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.RailAirInterference.Examples.the_qualification_needs_the_basic_offence_and_an_intent_or_a_negligently_caused_harm"
+          ],
+          "caseIds": [
+            "stgb-315-minor-basic",
+            "stgb-315-rail-destroyed",
+            "stgb-315-rail-removed"
+          ],
+          "premises": [
+            "Verkehrsart, Tathandlung, konkrete Gefahr, Absichten, Folgen sowie Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315.4.1.minor-case-of-paragraph-3",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in minder schweren Fällen des Absatzes 3 auf Freiheitsstrafe von sechs Monaten bis zu fünf Jahren zu erkennen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.RailAirInterference.Act.minorQualified",
+            "GermanLegalLean.StGB.RailAirInterference.minorQualifiedRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.RailAirInterference.Examples.the_qualification_needs_the_basic_offence_and_an_intent_or_a_negligently_caused_harm"
+          ],
+          "caseIds": [
+            "stgb-315-minor-qualified",
+            "stgb-315-rail-destroyed",
+            "stgb-315-rail-removed"
+          ],
+          "premises": [
+            "Verkehrsart, Tathandlung, konkrete Gefahr, Absichten, Folgen sowie Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315.5.1.negligently-caused-danger",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in den Fällen des Absatzes 1 die Gefahr fahrlässig verursacht, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.RailAirInterference.Act.abs5",
+            "GermanLegalLean.StGB.RailAirInterference.negligentDangerRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.RailAirInterference.Examples.the_negligence_variants_split_by_the_fault_towards_the_act_and_need_a_negligently_caused_danger"
+          ],
+          "caseIds": [
+            "stgb-315-negligent-danger",
+            "stgb-315-rail-destroyed",
+            "stgb-315-rail-removed"
+          ],
+          "premises": [
+            "Verkehrsart, Tathandlung, konkrete Gefahr, Absichten, Folgen sowie Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.315.6.1.negligent-act-and-negligently-caused-danger",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in den Fällen des Absatzes 1 fahrlässig handelt und die Gefahr fahrlässig verursacht, wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.RailAirInterference.Act.abs6",
+            "GermanLegalLean.StGB.RailAirInterference.negligentBothRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.RailAirInterference.Examples.the_negligence_variants_split_by_the_fault_towards_the_act_and_need_a_negligently_caused_danger"
+          ],
+          "caseIds": [
+            "stgb-315-negligent-both",
+            "stgb-315-rail-destroyed",
+            "stgb-315-rail-removed"
+          ],
+          "premises": [
+            "Verkehrsart, Tathandlung, konkrete Gefahr, Absichten, Folgen sowie Vorsatz und Fahrlässigkeit sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

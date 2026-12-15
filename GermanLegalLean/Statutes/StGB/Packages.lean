@@ -72,6 +72,7 @@ import GermanLegalLean.Statutes.StGB.PublicDangerTwo
 import GermanLegalLean.Statutes.StGB.PublicOrder
 import GermanLegalLean.Statutes.StGB.PublicOrderThree
 import GermanLegalLean.Statutes.StGB.PublicOrderTwo
+import GermanLegalLean.Statutes.StGB.RailAirInterference
 import GermanLegalLean.Statutes.StGB.ResistingOfficers
 import GermanLegalLean.Statutes.StGB.Robbery
 import GermanLegalLean.Statutes.StGB.Sabotage
@@ -139,6 +140,7 @@ def packages : List BGB.Package := [TimeAndPlace.package, IntentMistakeAndCulpab
   ConsequencesThree.package,
   ConsequencesFour.package,
   SexualOffencesTwo.package,
-  ConsequencesFive.package]
+  ConsequencesFive.package,
+  RailAirInterference.package]
 
 end GermanLegalLean.StGB
