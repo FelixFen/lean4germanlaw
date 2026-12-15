@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "id": "opening-grounds-court",
+  "normSet": "inso-gii-xml-20261204215518",
+  "leanModule": "GermanLegalLean.Statutes.InsO.OpeningGroundsCourt",
+  "limits": [
+    "Zahlungsunfähigkeit (§ 17), drohende Zahlungsunfähigkeit (§ 18), Überschuldung und die überwiegend wahrscheinliche Fortführung (§ 19 Abs. 2), Redlichkeit (§ 1 Satz 2), Zahlungseinstellung, Schuldnerantrag, Gesellschaftereigenschaft, die Nachrangvereinbarung und die gerichtsstandsbezogenen Feststellungen sind ausschließlich Evidence-Prämissen; sie werden nicht aus anderen Angaben oder Beträgen abgeleitet. § 17 Abs. 2 Satz 2 wird nur als Anzeichen neben gesondert festgestellter Zahlungsunfähigkeit modelliert und begründet diese nicht allein.",
+    "Der Prognosezeitraum von 24 Monaten (§ 18 Abs. 2 Satz 2) wird nur in einem eigenen Zweig als vorgegebene Monatszahl geprüft; das abweichende „in aller Regel“ bleibt eine weiche Wertung und ist keine starre Voraussetzung des Eröffnungsgrunds nach § 18 Abs. 1. Der Zwölfmonatshorizont der Fortführungsprognose (§ 19 Abs. 2 Satz 1) wird nur als vorgegebene Monatszahl geprüft; eine Umrechnung zwischen Zeiträumen findet nicht statt.",
+    "Nicht Teil des Pakets sind insbesondere das Insolvenzplanverfahren im Einzelnen und die Restschuldbefreiung (§§ 286 ff.), die Bestimmung weiterer Insolvenzgerichte durch Rechtsverordnung (§ 2 Abs. 2), der Gruppen-Gerichtsstand (§ 3a) selbst, die örtliche Zuständigkeit nach § 3 Abs. 2, das Antrags- und Eröffnungsverfahren im Übrigen, die Eigenverwaltung, § 18 Abs. 3 und § 19 Abs. 3 Satz 2. Eine Prüfung der Werthaltigkeit des Vermögens, fälliger Zahlungspflichten oder der Glaubhaftmachung einzelner Eröffnungsgründe findet nicht statt."
+  ],
+  "sections": [
+    {
+      "paragraph": "1",
+      "xmlDocumentId": "BJNR286600994BJNE000200000",
+      "sha256": "2d9bbb9b750b0c04c4755b4e1364c143b6e0e186c01dd42c34ceba8df80181aa",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.1.1.collective-satisfaction",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Insolvenzverfahren dient dazu, die Gläubiger eines Schuldners gemeinschaftlich zu befriedigen, indem das Vermögen des Schuldners verwertet und der Erlös verteilt oder in einem Insolvenzplan eine abweichende Regelung insbesondere zum Erhalt des Unternehmens getroffen wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.collectivePurpose",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Examples.collective_purpose_by_realisation_or_plan"
+          ],
+          "caseIds": [
+            "inso-1-collective-satisfaction",
+            "inso-1-honest-debtor-insolvency-plan"
+          ],
+          "premises": [
+            "Der Verfahrensmodus (Verwertung und Verteilung oder Insolvenzplan) ist als strukturelle Angabe festgestellt."
+          ]
+        },
+        {
+          "id": "inso.1.1.honest-debtor-discharge",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dem redlichen Schuldner wird Gelegenheit gegeben, sich von seinen restlichen Verbindlichkeiten zu befreien.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.honestDischargeOpportunity",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Examples.honest_debtor_discharge_opportunity_requires_honest_evidence"
+          ],
+          "caseIds": [
+            "inso-1-honest-debtor-insolvency-plan",
+            "inso-1-collective-satisfaction"
+          ],
+          "premises": [
+            "Die Redlichkeit des Schuldners ist festgestellt (Evidence); die Restschuldbefreiung selbst (§§ 286 ff.) ist nicht Teil des Pakets."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2",
+      "xmlDocumentId": "BJNR286600994BJNE000301311",
+      "sha256": "ff1c4e68fcd356711efd01233207d100f5532e6d2603a1a45e4bd91df8698855",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.2.1.1.amtsgericht-seat-court",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für das Insolvenzverfahren ist das Amtsgericht, in dessen Bezirk ein Landgericht seinen Sitz hat, als Insolvenzgericht für den Bezirk dieses Landgerichts ausschließlich zuständig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.CourtVenue.atLandgerichtSeatCourt",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.CourtVenue.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Examples.amtsgericht_at_landgericht_seat_is_insolvency_court"
+          ],
+          "caseIds": [
+            "inso-2-amtsgericht-at-landgericht-seat",
+            "inso-2-3-no-competent-court"
+          ],
+          "premises": [
+            "Der Sitz eines Landgerichts im Bezirk des Amtsgerichts ist festgestellt."
+          ]
+        },
+        {
+          "id": "inso.2.3.1.group-venue-district",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Rechtsverordnungen nach Absatz 2 sollen je Bezirk eines Oberlandesgerichts ein Insolvenzgericht bestimmen, an dem ein Gruppen-Gerichtsstand nach § 3a begründet werden kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.CourtVenue.groupVenueDetermined",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.CourtVenue.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Examples.group_venue_court_determined_for_district"
+          ],
+          "caseIds": [
+            "inso-2-amtsgericht-at-landgericht-seat",
+            "inso-2-3-no-competent-court"
+          ],
+          "premises": [
+            "Die Bestimmung dieses Insolvenzgerichts für einen Gruppen-Gerichtsstand durch Rechtsverordnung ist festgestellt; § 3a selbst ist nicht Teil des Pakets."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "3",
+      "xmlDocumentId": "BJNR286600994BJNE000401125",
+      "sha256": "8ce66ce8c7083ed88fecc1cb0b6907352dd3e487dcc3b9568603f053171606e1",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.3.1.1.general-venue",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Örtlich zuständig ist ausschließlich das Insolvenzgericht, in dessen Bezirk der Schuldner seinen allgemeinen Gerichtsstand hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.CourtVenue.generalVenueGround",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.CourtVenue.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Examples.general_venue_at_general_jurisdiction"
+          ],
+          "caseIds": [
+            "inso-2-amtsgericht-at-landgericht-seat",
+            "inso-3-first-application-excludes-others",
+            "inso-3-business-centre-venue"
+          ],
+          "premises": [
+            "Der allgemeine Gerichtsstand des Schuldners in diesem Bezirk und das Fehlen eines abweichenden Mittelpunkts sind festgestellt."
+          ]
+        },
+        {
+          "id": "inso.3.1.2.business-centre-venue",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Liegt der Mittelpunkt einer selbständigen wirtschaftlichen Tätigkeit des Schuldners an einem anderen Ort, so ist ausschließlich das Insolvenzgericht zuständig, in dessen Bezirk dieser Ort liegt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.CourtVenue.businessCentreGround",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.CourtVenue.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Examples.business_centre_venue_when_centre_elsewhere"
+          ],
+          "caseIds": [
+            "inso-3-business-centre-venue",
+            "inso-2-amtsgericht-at-landgericht-seat"
+          ],
+          "premises": [
+            "Der Mittelpunkt der selbständigen wirtschaftlichen Tätigkeit in diesem Bezirk ist festgestellt."
+          ]
+        },
+        {
+          "id": "inso.3.3.1.first-application-excludes-others",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind mehrere Gerichte zuständig, so schließt das Gericht, bei dem zuerst die Eröffnung des Insolvenzverfahrens beantragt worden ist, die übrigen aus.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.CourtVenue.firstApplicationExcludesOthers",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.CourtVenue.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Examples.first_application_excludes_other_courts"
+          ],
+          "caseIds": [
+            "inso-3-first-application-excludes-others",
+            "inso-2-amtsgericht-at-landgericht-seat"
+          ],
+          "premises": [
+            "Die Zuständigkeit mehrerer Gerichte und der zuerst gestellte Eröffnungsantrag bei diesem Gericht sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "17",
+      "xmlDocumentId": "BJNR286600994BJNE001900000",
+      "sha256": "1e0c0d15b4c09b1bce70dd9d117aad04009d1b869c322d0dba6bb1dabce6e433",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.17.1.1.general-ground",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Allgemeiner Eröffnungsgrund ist die Zahlungsunfähigkeit.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.insolventGround",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Examples.insolvency_is_general_opening_ground"
+          ],
+          "caseIds": [
+            "inso-17-insolvency-general-ground",
+            "inso-17-no-insolvency-established"
+          ],
+          "premises": [
+            "Die Zahlungsunfähigkeit des Schuldners ist festgestellt (Evidence)."
+          ]
+        },
+        {
+          "id": "inso.17.2.1.insolvency-definition",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Schuldner ist zahlungsunfähig, wenn er nicht in der Lage ist, die fälligen Zahlungspflichten zu erfüllen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.insolventGround",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.paymentsStoppedIndication",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Examples.insolvency_is_general_opening_ground"
+          ],
+          "caseIds": [
+            "inso-17-insolvency-general-ground",
+            "inso-17-no-insolvency-established"
+          ],
+          "premises": [
+            "Die Unfähigkeit, fällige Zahlungspflichten zu erfüllen, ist als Zahlungsunfähigkeit festgestellt (Evidence)."
+          ]
+        },
+        {
+          "id": "inso.17.2.2.payments-stopped-indication",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Zahlungsunfähigkeit ist in der Regel anzunehmen, wenn der Schuldner seine Zahlungen eingestellt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.paymentsStoppedIndication",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Examples.payments_stopped_is_indicator_not_derivation"
+          ],
+          "caseIds": [
+            "inso-17-insolvency-general-ground",
+            "inso-17-no-insolvency-established"
+          ],
+          "premises": [
+            "Die Zahlungseinstellung und daneben gesondert die Zahlungsunfähigkeit sind festgestellt; aus der Zahlungseinstellung allein wird keine Zahlungsunfähigkeit abgeleitet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "18",
+      "xmlDocumentId": "BJNR286600994BJNE002002125",
+      "sha256": "7f2b170a901f1299b52024b9f946259ccf1c3379b4cfec11b333c8c9441944d6",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.18.1.1.impending-on-debtor-application",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Beantragt der Schuldner die Eröffnung des Insolvenzverfahrens, so ist auch die drohende Zahlungsunfähigkeit Eröffnungsgrund.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.impendingGround",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Examples.impending_insolvency_requires_debtor_application"
+          ],
+          "caseIds": [
+            "inso-18-impending-on-debtor-application",
+            "inso-18-impending-without-debtor-application"
+          ],
+          "premises": [
+            "Die drohende Zahlungsunfähigkeit und der Antrag des Schuldners sind festgestellt (Evidence)."
+          ]
+        },
+        {
+          "id": "inso.18.2.1.impending-definition",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Schuldner droht zahlungsunfähig zu werden, wenn er voraussichtlich nicht in der Lage sein wird, die bestehenden Zahlungspflichten im Zeitpunkt der Fälligkeit zu erfüllen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.impendingGround",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.impendingPrognosisPeriod",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Examples.impending_insolvency_requires_debtor_application",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Examples.impending_prognosis_period_is_24_months"
+          ],
+          "caseIds": [
+            "inso-18-impending-on-debtor-application",
+            "inso-18-impending-without-debtor-application"
+          ],
+          "premises": [
+            "Die voraussichtliche Unfähigkeit, bestehende Zahlungspflichten bei Fälligkeit zu erfüllen, ist als drohende Zahlungsunfähigkeit festgestellt (Evidence)."
+          ]
+        },
+        {
+          "id": "inso.18.2.2.prognosis-period-24-months",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "In aller Regel ist ein Prognosezeitraum von 24 Monaten zugrunde zu legen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.impendingPrognosisPeriod",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Examples.impending_prognosis_period_is_24_months"
+          ],
+          "caseIds": [
+            "inso-18-impending-on-debtor-application",
+            "inso-18-impending-without-debtor-application"
+          ],
+          "premises": [
+            "Der zugrunde gelegte Prognosezeitraum beträgt 24 Monate; „in aller Regel“ ist eine weiche Wertung und keine starre Voraussetzung des § 18 Abs. 1."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "19",
+      "xmlDocumentId": "BJNR286600994BJNE002109125",
+      "sha256": "cd6ffc6e82d03f26591737ba199162831b9fc051a70ebf4bd81bb95ac5d5db17",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.19.1.1.overindebtedness-legal-person",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei einer juristischen Person ist auch die Überschuldung Eröffnungsgrund.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.overindebtedGround",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Examples.overindebtedness_of_legal_person_without_probable_continuation"
+          ],
+          "caseIds": [
+            "inso-19-overindebted-legal-person",
+            "inso-19-overindebted-continuation-probable",
+            "inso-19-overindebtedness-not-for-natural-person"
+          ],
+          "premises": [
+            "Die Eigenschaft als juristische Person, die Überschuldung und das Fehlen einer überwiegend wahrscheinlichen Fortführung sind festgestellt (Evidence)."
+          ]
+        },
+        {
+          "id": "inso.19.2.1.overindebtedness-definition",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Überschuldung liegt vor, wenn das Vermögen des Schuldners die bestehenden Verbindlichkeiten nicht mehr deckt, es sei denn, die Fortführung des Unternehmens in den nächsten zwölf Monaten ist nach den Umständen überwiegend wahrscheinlich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.overindebtedGround",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.overindebtedAfterShareholderLoanExclusion",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Examples.overindebtedness_of_legal_person_without_probable_continuation",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Examples.overindebtedness_of_partnership_without_natural_partner"
+          ],
+          "caseIds": [
+            "inso-19-overindebted-legal-person",
+            "inso-19-partnership-no-natural-partner",
+            "inso-19-overindebted-continuation-probable"
+          ],
+          "premises": [
+            "Die fehlende Deckung der bestehenden Verbindlichkeiten, die Fortführungsprognose für die nächsten zwölf Monate und ihr negatives Ergebnis sind festgestellt (Evidence); der Horizont von zwölf Monaten ist vorgegeben."
+          ]
+        },
+        {
+          "id": "inso.19.2.2.shareholder-loan-claims-excluded",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Forderungen auf Rückgewähr von Gesellschafterdarlehen oder aus Rechtshandlungen, die einem solchen Darlehen wirtschaftlich entsprechen, für die gemäß § 39 Abs. 2 zwischen Gläubiger und Schuldner der Nachrang im Insolvenzverfahren hinter den in § 39 Abs. 1 Nr. 1 bis 5 bezeichneten Forderungen vereinbart worden ist, sind nicht bei den Verbindlichkeiten nach Satz 1 zu berücksichtigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.overindebtedAfterShareholderLoanExclusion",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.overindebtedGround",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Examples.shareholder_loan_exclusion_variant_requires_subordinated_agreement"
+          ],
+          "caseIds": [
+            "inso-19-overindebted-legal-person",
+            "inso-19-overindebted-continuation-probable"
+          ],
+          "premises": [
+            "Die Vereinbarung des Nachrangs für Gesellschafterdarlehen oder wirtschaftlich entsprechende Rechtshandlungen ist festgestellt (Evidence); die Überschuldung ist bereits unter Außerachtlassung dieser Forderungen festgestellt."
+          ]
+        },
+        {
+          "id": "inso.19.3.1.partnership-no-natural-partner",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist bei einer rechtsfähigen Personengesellschaft kein persönlich haftender Gesellschafter eine natürliche Person, so gelten die Absätze 1 und 2 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.overindebtedGround",
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Debtor.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.OpeningGroundsCourt.Examples.overindebtedness_of_partnership_without_natural_partner"
+          ],
+          "caseIds": [
+            "inso-19-partnership-no-natural-partner",
+            "inso-19-overindebtedness-not-for-natural-person"
+          ],
+          "premises": [
+            "Die rechtsfähige Personengesellschaft ohne natürliche Person als persönlich haftenden Gesellschafter sowie die Überschuldung nach Absatz 2 sind festgestellt (Evidence); § 19 Abs. 3 Satz 2 ist nicht Teil des Pakets."
+          ]
+        }
+      ]
+    }
+  ]
+}

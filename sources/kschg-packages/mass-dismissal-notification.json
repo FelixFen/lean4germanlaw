@@ -1,0 +1,403 @@
+{
+  "schemaVersion": 1,
+  "id": "mass-dismissal-notification",
+  "normSet": "kschg-gii-xml-20260506174759",
+  "leanModule": "GermanLegalLean.Statutes.KSchG.MassDismissalNotification",
+  "limits": [
+    "Arbeitnehmerzahlen (in der Regel beschäftigte Arbeitnehmer), Entlassungszahlen und das Entlassungsfenster in Kalendertagen sind Eingaben; gleichstehende, vom Arbeitgeber veranlasste Beendigungen sind in der Entlassungszahl als Prämisse enthalten und werden nicht gesondert gezählt.",
+    "Die 10-vom-Hundert-Schwelle ist als ganzzahliges Nat-Kriterium dismissals*10 >= employees modelliert; eine darüber hinausgehende Rundungsfrage ist nicht Gegenstand des Modells.",
+    "Tick-Werte sind abstrakte Tageszählungen: Ein Monat (§ 18 Abs. 1, 2) wird als 30 Ticks modelliert (receiptTick+30 beziehungsweise receiptTick+Monate*30); die Umrechnung in Kalendermonate, Wochenenden und Feiertage ist eine dokumentierte Prämisse und wird nicht berechnet. Die 30-Kalendertage-Frist des § 17 Abs. 1 ist dagegen die Eingabe dismissalWindowDays mit der Prüfung <= 30.",
+    "§ 17 Abs. 2 Nr. 1 bis 6 (die Nummernliste ist als Prämissenliste modelliert, informedItems muss 1,2,3,4,5,6 enthalten): Nr. 1 die Gründe für die geplanten Entlassungen; Nr. 2 die Zahl und die Berufsgruppen der zu entlassenden Arbeitnehmer; Nr. 3 die Zahl und die Berufsgruppen der in der Regel beschäftigten Arbeitnehmer; Nr. 4 den Zeitraum, in dem die Entlassungen vorgenommen werden sollen; Nr. 5 die vorgesehenen Kriterien für die Auswahl der zu entlassenden Arbeitnehmer; Nr. 6 die für die Berechnung etwaiger Abfindungen vorgesehenen Kriterien. Rechtzeitigkeit, Zweckdienlichkeit der Auskünfte und die Beratung über Vermeidung, Einschränkung und Milderung der Folgen sind Evidence-Prämissen.",
+    "§ 17 Abs. 3 ist nur in den Sätzen 2 und 3 über die schriftliche Anzeige und die fehlende Stellungnahme modelliert; die weiteren Angaben zur Anzeige (Name, Sitz, Art des Betriebs, Gründe, Zahlen, Zeitraum, Auswahlkriterien), die Abschrift an die Agentur, die Abschrift der Anzeige an den Betriebsrat und weitere Stellungnahmen des Betriebsrats sind nicht eigenständig modelliert. Die Zwei-Wochen-Glaubhaftmachung und die Darlegung des Beratungsstands sind Evidence-Prämissen.",
+    "§ 17 Abs. 3a (beherrschendes Unternehmen) ist nicht modelliert und kein eigenes Statement.",
+    "§ 17 Abs. 5 Nr. 1 bis 3 sind als Prämissenliste dokumentiert (Organmitglieder juristischer Personen; gesetzliche Vertreter von Personengesamtheiten; Geschäftsführer, Betriebsleiter und ähnliche leitende Personen mit selbständiger Einstellungs- oder Entlassungsbefugnis); modelliert ist nur das Evidence-Merkmal excludedPerson, nicht die Zählung im Einzelnen.",
+    "§ 18 Abs. 1: Die Zustimmung der Agentur (auch rückwirkend bis zum Tage der Antragstellung) und die Bestimmung nach § 18 Abs. 2 sind Evidence-Prämissen; § 18 Abs. 3 ist weggefallen und nicht modelliert.",
+    "§ 19 ist nur Absatz 1 (Zulassung von Kurzarbeit für die Zwischenzeit) modelliert; Absatz 2 (Kürzung von Lohn oder Gehalt und ihr Wirksamkeitszeitpunkt) und Absatz 3 (Tarifvertrag) sind nicht Gegenstand des Modells.",
+    "§ 20 ist nur Absatz 1 Satz 1 und 2 über den Entscheidungsträger und die 50er-Grenze modelliert; die Zusammensetzung des Ausschusses (Abs. 2), die Anhörung (Abs. 3) und die Abwägungskriterien (Abs. 4) sind Prämissen (agencyDecision) beziehungsweise nicht modelliert.",
+    "§ 21 ist nur Satz 1 modelliert (Geschäftsbereich Verkehr oder Post und Telekommunikation, mehr als 500 zu entlassende Arbeitnehmer, Ausschuss bei der Zentrale); die Entsendung beratender Vertreter der Bundesminister, die Erstattung der Anzeigen an die Zentrale als eigener Zweig und die entsprechende Geltung des § 20 Abs. 1 bis 3 sind nicht eigenständig modelliert. Die Geschäftsbereichszugehörigkeit ist eine Evidence-Prämisse.",
+    "§ 22 Abs. 1 ist modelliert; § 22 Abs. 2 (Baugewerbe mit geförderter ganzjähriger Beschäftigung) ist nur als negatives Evidence-Merkmal constructionPromoted in derselben Guard erfasst und kein eigenes Statement; die Ermächtigung zum Erlass einer Rechtsverordnung ist nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "17",
+      "xmlDocumentId": "BJNR004990951BJNE002103308",
+      "sha256": "33a1cf7e8ad1be65b5b3a546fd2ab8d393a8495d49d77a599b0886758171e71b",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.17.1.notification-thresholds",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "in Betrieben mit in der Regel mehr als 20 und weniger als 60 Arbeitnehmern mehr als 5 Arbeitnehmer,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.notificationRequired",
+            "GermanLegalLean.KSchG.MassDismissalNotification.tierOneRequired",
+            "GermanLegalLean.KSchG.MassDismissalNotification.withinThirtyDays",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.tierOneGuard",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.Examples.notification_thresholds_by_employee_bands",
+            "GermanLegalLean.KSchG.MassDismissalNotification.Examples.tier_guards_and_thirty_day_window"
+          ],
+          "caseIds": [
+            "kschg-17-tier1-59-6",
+            "kschg-17-below-threshold"
+          ],
+          "premises": [
+            "Die Arbeitnehmerzahl (in der Regel beschäftigte Arbeitnehmer) und die Zahl der Entlassungen innerhalb von 30 Kalendertagen sind festgestellt."
+          ]
+        },
+        {
+          "id": "kschg.17.1.notification-threshold-60-to-500",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "in Betrieben mit in der Regel mindestens 60 und weniger als 500 Arbeitnehmern 10 vom Hundert der im Betrieb regelmäßig beschäftigten Arbeitnehmer oder aber mehr als 25 Arbeitnehmer,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.notificationRequired",
+            "GermanLegalLean.KSchG.MassDismissalNotification.tierTwoRequired",
+            "GermanLegalLean.KSchG.MassDismissalNotification.withinThirtyDays",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.tierTwoGuard",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.Examples.notification_thresholds_by_employee_bands",
+            "GermanLegalLean.KSchG.MassDismissalNotification.Examples.tier_guards_and_thirty_day_window"
+          ],
+          "caseIds": [
+            "kschg-17-main-tier2",
+            "kschg-20-committee-50"
+          ],
+          "premises": [
+            "Die Arbeitnehmerzahl und die Entlassungszahl innerhalb von 30 Kalendertagen sind festgestellt; die 10-vom-Hundert-Schwelle ist als dismissals*10 >= employees modelliert."
+          ]
+        },
+        {
+          "id": "kschg.17.1.notification-threshold-500-plus",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "in Betrieben mit in der Regel mindestens 500 Arbeitnehmern mindestens 30 Arbeitnehmer",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.notificationRequired",
+            "GermanLegalLean.KSchG.MassDismissalNotification.tierThreeRequired",
+            "GermanLegalLean.KSchG.MassDismissalNotification.withinThirtyDays",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.tierThreeGuard",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.Examples.notification_thresholds_by_employee_bands",
+            "GermanLegalLean.KSchG.MassDismissalNotification.Examples.tier_guards_and_thirty_day_window"
+          ],
+          "caseIds": [
+            "kschg-17-tier3-500-30",
+            "kschg-21-central-501"
+          ],
+          "premises": [
+            "Die Arbeitnehmerzahl und die Entlassungszahl innerhalb von 30 Kalendertagen sind festgestellt."
+          ]
+        },
+        {
+          "id": "kschg.17.2.works-council-information",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Beabsichtigt der Arbeitgeber, nach Absatz 1 anzeigepflichtige Entlassungen vorzunehmen, hat er dem Betriebsrat rechtzeitig die zweckdienlichen Auskünfte zu erteilen und ihn schriftlich insbesondere zu unterrichten über",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.notificationRequired",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.worksCouncilGuard",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.Examples.works_council_information_requires_all_six_items"
+          ],
+          "caseIds": [
+            "kschg-17-main-tier2",
+            "kschg-17-below-threshold"
+          ],
+          "premises": [
+            "Die rechtzeitige Unterrichtung mit zweckdienlichen Auskünften und die Beratung sind festgestellt; die Nummern 1 bis 6 des § 17 Abs. 2 Satz 1 sind als Prämissenliste in den limits dokumentiert und über informedItems geprüft."
+          ]
+        },
+        {
+          "id": "kschg.17.3.written-notification-to-agency",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Anzeige nach Absatz 1 ist schriftlich unter Beifügung der Stellungnahme des Betriebsrats zu den Entlassungen zu erstatten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.notificationRequired",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.writtenNotificationGuard",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.Examples.written_notification_with_or_without_statement"
+          ],
+          "caseIds": [
+            "kschg-17-main-tier2",
+            "kschg-17-below-threshold"
+          ],
+          "premises": [
+            "Die Schriftlichkeit der Anzeige ist festgestellt; liegt eine Stellungnahme nicht vor, sind die Glaubhaftmachung der Unterrichtung mindestens zwei Wochen vorher und die Darlegung des Beratungsstands nach Satz 3 festgestellt."
+          ]
+        },
+        {
+          "id": "kschg.17.4.summary-dismissal-remains",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Recht zur fristlosen Entlassung bleibt unberührt. Fristlose Entlassungen werden bei Berechnung der Mindestzahl der Entlassungen nach Absatz 1 nicht mitgerechnet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.summaryGuard",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.Examples.summary_dismissal_and_excluded_persons"
+          ],
+          "caseIds": [
+            "kschg-17-main-tier2",
+            "kschg-17-tier1-59-6"
+          ],
+          "premises": [
+            "Das Vorliegen einer fristlosen Entlassung ist festgestellt."
+          ]
+        },
+        {
+          "id": "kschg.17.5.excluded-persons",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Als Arbeitnehmer im Sinne dieser Vorschrift gelten nicht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.excludedGuard",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.Examples.summary_dismissal_and_excluded_persons"
+          ],
+          "caseIds": [
+            "kschg-21-central-501",
+            "kschg-17-main-tier2"
+          ],
+          "premises": [
+            "Die Zugehörigkeit zu den ausgeschlossenen Personen nach den Nummern 1 bis 3 (siehe limits) ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "18",
+      "xmlDocumentId": "BJNR004990951BJNE002202308",
+      "sha256": "9ba7b768cfd4fe5b451b2cace7ffe5abb77a08b5fdb861f554feb2390f522f6a",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.18.1.one-month-bar",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Entlassungen, die nach § 17 anzuzeigen sind, werden vor Ablauf eines Monats nach Eingang der Anzeige bei der Agentur für Arbeit nur mit deren Zustimmung wirksam; die Zustimmung kann auch rückwirkend bis zum Tage der Antragstellung erteilt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.notificationRequired",
+            "GermanLegalLean.KSchG.MassDismissalNotification.afterOneMonth",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.oneMonthGuard",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.Examples.one_month_bar_by_time_or_consent"
+          ],
+          "caseIds": [
+            "kschg-17-main-tier2",
+            "kschg-18-early-consent",
+            "kschg-17-below-threshold"
+          ],
+          "premises": [
+            "Eingangs- und Wirksamkeits-Ticks sind festgestellt; ein Monat ist als 30 Ticks modelliert, die Kalenderumrechnung ist Prämisse. Die Zustimmung der Agentur ist festgestellt oder nicht festgestellt."
+          ]
+        },
+        {
+          "id": "kschg.18.2.up-to-two-months",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Agentur für Arbeit kann im Einzelfall bestimmen, daß die Entlassungen nicht vor Ablauf von längstens zwei Monaten nach Eingang der Anzeige wirksam werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.withinTwoMonths",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.twoMonthGuard",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.Examples.two_month_block_at_most"
+          ],
+          "caseIds": [
+            "kschg-17-main-tier2",
+            "kschg-18-early-consent"
+          ],
+          "premises": [
+            "Die Bestimmung der Agentur im Einzelfall und ihre Dauer in Monaten sind festgestellt; zwei Monate sind als 60 Ticks modelliert."
+          ]
+        },
+        {
+          "id": "kschg.18.4.renewed-notification-90-days",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit die Entlassungen nicht innerhalb von 90 Tagen nach dem Zeitpunkt, zu dem sie nach den Absätzen 1 und 2 zulässig sind, durchgeführt werden, bedarf es unter den Voraussetzungen des § 17 Abs. 1 einer erneuten Anzeige.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.notificationRequired",
+            "GermanLegalLean.KSchG.MassDismissalNotification.renewedNotificationRequired",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.renewedGuard",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.Examples.renewed_notification_after_ninety_days"
+          ],
+          "caseIds": [
+            "kschg-18-renewal-90",
+            "kschg-17-main-tier2"
+          ],
+          "premises": [
+            "Der Zeitpunkt, zu dem die Entlassungen nach den Absätzen 1 und 2 zulässig sind (permissibleTick), und der Durchführungs-Tick sind festgestellt; geprüft wird executionTick <= permissibleTick+90."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "19",
+      "xmlDocumentId": "BJNR004990951BJNE002301308",
+      "sha256": "2cabdce03cca8035f89703bca2a150b97e74828358df9564a4525e7b88d4503a",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.19.1.short-time-work",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist der Arbeitgeber nicht in der Lage, die Arbeitnehmer bis zu dem in § 18 Abs. 1 und 2 bezeichneten Zeitpunkt voll zu beschäftigen, so kann die Bundesagentur für Arbeit zulassen, daß der Arbeitgeber für die Zwischenzeit Kurzarbeit einführt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.shortTimeGuard",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.Examples.short_time_work_during_interim_period"
+          ],
+          "caseIds": [
+            "kschg-17-main-tier2",
+            "kschg-17-below-threshold"
+          ],
+          "premises": [
+            "Die Unmöglichkeit der Vollbeschäftigung bis zum Zeitpunkt des § 18 Abs. 1 und 2 und die Zulassung der Kurzarbeit durch die Bundesagentur sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "20",
+      "xmlDocumentId": "BJNR004990951BJNE002405308",
+      "sha256": "3159510b0f1fff184ea43c577d09f827c46d63f0734c5c94645bd647d36ddeec",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.20.1.decision-body-under-50",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Entscheidungen der Agentur für Arbeit nach § 18 Abs. 1 und 2 trifft deren Geschäftsführung oder ein Ausschuß (Entscheidungsträger). Die Geschäftsführung darf nur dann entscheiden, wenn die Zahl der Entlassungen weniger als 50 beträgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.decisionBody",
+            "GermanLegalLean.KSchG.MassDismissalNotification.managementMayDecide",
+            "GermanLegalLean.KSchG.MassDismissalNotification.committeeDecides",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.managementGuard",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.committeeGuard",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.Examples.decision_body_under_and_at_fifty"
+          ],
+          "caseIds": [
+            "kschg-17-main-tier2",
+            "kschg-20-committee-50"
+          ],
+          "premises": [
+            "Die Entlassungszahl ist festgestellt (weniger als 50: Geschäftsführung; ab 50: Ausschuss) und eine Entscheidung der Agentur nach § 18 Abs. 1 und 2 liegt vor."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "21",
+      "xmlDocumentId": "BJNR004990951BJNE002503308",
+      "sha256": "cb9d7cd7ea1d91bc179384eaf92991aa28c3d84ca5def120d13ab0cd139287a6",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.21.1.central-decisions-over-500",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für Betriebe, die zum Geschäftsbereich des Bundesministers für Verkehr oder des Bundesministers für Post und Telekommunikation gehören, trifft, wenn mehr als 500 Arbeitnehmer entlassen werden sollen, ein gemäß § 20 Abs. 1 bei der Zentrale der Bundesagentur für Arbeit zu bildender Ausschuß die Entscheidungen nach § 18 Abs. 1 und 2.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.moreThanFiveHundred",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.centralGuard",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.Examples.central_committee_over_five_hundred"
+          ],
+          "caseIds": [
+            "kschg-21-central-501",
+            "kschg-17-main-tier2"
+          ],
+          "premises": [
+            "Die Zugehörigkeit zum Geschäftsbereich des Bundesministers für Verkehr oder des Bundesministers für Post und Telekommunikation ist festgestellt; mehr als 500 Arbeitnehmer sollen entlassen werden."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "22",
+      "xmlDocumentId": "BJNR004990951BJNE002604308",
+      "sha256": "56244ee6afb63314139fa3d6e5b60ae9070d54eae9e3453166581b231712691b",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.22.1.seasonal-businesses-exempt",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf Saisonbetriebe und Kampagne-Betriebe finden die Vorschriften dieses Abschnitts bei Entlassungen, die durch diese Eigenart der Betriebe bedingt sind, keine Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.seasonalGuard",
+            "GermanLegalLean.KSchG.MassDismissalNotification.MassNotification.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.MassDismissalNotification.Examples.seasonal_businesses_exempt"
+          ],
+          "caseIds": [
+            "kschg-22-seasonal",
+            "kschg-17-main-tier2"
+          ],
+          "premises": [
+            "Die Eigenschaft als Saison- oder Kampagne-Betrieb und die Bedingtheit der Entlassung durch diese Eigenart sind festgestellt; das Fehlen der Baugewerbe-Ausnahme des Absatzes 2 ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

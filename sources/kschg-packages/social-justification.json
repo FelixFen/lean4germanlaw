@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "id": "social-justification",
+  "normSet": "kschg-gii-xml-20260506174759",
+  "leanModule": "GermanLegalLean.Statutes.KSchG.SocialJustification",
+  "limits": [
+    "Personen-, Verhaltens- und betriebliche Gründe, die vier Sozialauswahlkriterien (Dauer der Betriebszugehörigkeit, Lebensalter, Unterhaltspflichten, Schwerbehinderung), der Ausschluss wegen berechtigten betrieblichen Interesses, die Festlegung nach § 1 Abs. 4, die namentliche Bezeichnung im Interessenausgleich und die wesentliche Änderung der Sachlage sind Evidence-Prämissen; unbekannte Beleglage lässt Zweige offen (§ 1).",
+    "Die Wartezeit ist als employmentMonths > 6 modelliert; ohne Unterbrechung in demselben Betrieb oder Unternehmen ist eine Evidence-Prämisse, und die Umrechnung von Kalenderdaten in Monate ist Eingabe.",
+    "Nicht modelliert in § 1 Abs. 2: Satz 2 mit den Nummern 1 und 2 (Richtlinienverstoß, Weiterbeschäftigungsmöglichkeit und Widerspruch beziehungsweise Einwendungen), Satz 3 (Umschulung, Fortbildung, geänderte Bedingungen) und Satz 4 (Beweislast des Arbeitgebers); in Abs. 3: die Auskunft über die Auswahlgründe (zweiter Halbsatz Satz 1) und Satz 3 (Beweislast des Arbeitnehmers); in Abs. 5: Satz 4 (§ 17 Abs. 3 Satz 2 BetrVG).",
+    "§ 1a: Die Klagefrist des § 4 Satz 1 wird nicht als Tick-Check modelliert, sondern als Evidence-Prämisse (keine Klage); der Hinweis in der Kündigungserklärung ist ebenfalls Evidence. Der in Abs. 2 Satz 2 verwiesene § 10 Abs. 3 ist nicht modelliert.",
+    "Abfindung: roundedYears totalMonths := (totalMonths+5)/12 rundet einen Rest von mehr als sechs Monaten auf; bei genau sechs Monaten (oder weniger) ergibt die Formel 0, nicht 1. Monatsverdienst (Cent), Gesamtdauer (Monate) und Kalenderumrechnung sind Eingaben. Nat-Division kürzt ungerade Produkte: 400001*1/2 = 200000 Cent (ein halber Cent geht verloren). Beispiel: 400000 Cent bei 120 Monaten sind 10 Jahre * 0,5 * 400000 = 2000000 Cent; 2400000 Cent ergeben sich bei 144 Monaten (12 Jahren).",
+    "Tick ist eine abstrakte Tageszählung (Nat); die Umrechnung von Kalenderdaten, Fristen, Wochenenden, Feiertagen und Zugang in Ticks ist Eingabe. § 2: reservationTick <= accessTick+21 und reservationTick <= noticePeriodEndTick; § 3: objectionTick <= dismissalTick+7, wobei der Wortlaut 'nach der Kündigung' (nicht Zugang) die Prämisse für den Bezugstick ist.",
+    "§ 2 Satz 1: Ob die geänderten Arbeitsbedingungen selbst sozial ungerechtfertigt sind (§ 1 Abs. 2 Satz 1 bis 3, Abs. 3 Satz 1 und 2), ist nicht gesondert verzweigt; nur das Angebot der Fortsetzung zu geänderten Bedingungen ist Evidence-Prämisse. § 3 Sätze 2-3 (Verständigungsversuch und Stellungnahme des Betriebsrats) sind nicht modelliert.",
+    "inventoryComplete ist für alle Paragraphen false, weil zahlreiche Sätze (insbesondere § 1 Abs. 2 Satz 2-4, Abs. 3 Satz 3, Abs. 5 Satz 4 und § 1a Abs. 2 Satz 2) nicht als Aussagen aufgezählt sind."
+  ],
+  "sections": [
+    {
+      "paragraph": "1",
+      "xmlDocumentId": "BJNR004990951BJNE000503308",
+      "sha256": "cf0e09190163b8cc948af5f7ecf30dcbdacf25a30f37998c0c807e8b34f67d07",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.1.1.wartezeit-more-than-six-months",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Kündigung des Arbeitsverhältnisses gegenüber einem Arbeitnehmer, dessen Arbeitsverhältnis in demselben Betrieb oder Unternehmen ohne Unterbrechung länger als sechs Monate bestanden hat, ist rechtsunwirksam, wenn sie sozial ungerechtfertigt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.SocialJustification.Termination.wartezeit",
+            "GermanLegalLean.KSchG.SocialJustification.Termination.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.SocialJustification.Examples.wartezeit_and_unjustified_abs2"
+          ],
+          "caseIds": [
+            "kschg-1-no-ground",
+            "kschg-1-within-wartezeit-six-months"
+          ],
+          "premises": [
+            "employmentMonths > 6 ist als Nat-Vergleich modelliert; die Umrechnung von Kalenderdaten in Monate ist Eingabe.",
+            "Ohne Unterbrechung in demselben Betrieb oder Unternehmen ist eine Evidence-Prämisse."
+          ]
+        },
+        {
+          "id": "kschg.1.2.person-conduct-or-operational-grounds",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sozial ungerechtfertigt ist die Kündigung, wenn sie nicht durch Gründe, die in der Person oder in dem Verhalten des Arbeitnehmers liegen, oder durch dringende betriebliche Erfordernisse, die einer Weiterbeschäftigung des Arbeitnehmers in diesem Betrieb entgegenstehen, bedingt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.SocialJustification.Termination.anyGround",
+            "GermanLegalLean.KSchG.SocialJustification.Termination.unjustifiedAbs2",
+            "GermanLegalLean.KSchG.SocialJustification.Termination.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.SocialJustification.Examples.wartezeit_and_unjustified_abs2"
+          ],
+          "caseIds": [
+            "kschg-1-no-ground",
+            "kschg-1-operational-selection-considered"
+          ],
+          "premises": [
+            "Gründe in der Person, im Verhalten und dringende betriebliche Erfordernisse sind je eigene Evidence-Prämissen; unbekannte Beleglage lässt den Zweig offen.",
+            "Die Wartezeit nach § 1 Abs. 1 ist zusätzlich erforderlich (gesonderte Aussage)."
+          ]
+        },
+        {
+          "id": "kschg.1.3.social-selection-criteria",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist einem Arbeitnehmer aus dringenden betrieblichen Erfordernissen im Sinne des Absatzes 2 gekündigt worden, so ist die Kündigung trotzdem sozial ungerechtfertigt, wenn der Arbeitgeber bei der Auswahl des Arbeitnehmers die Dauer der Betriebszugehörigkeit, das Lebensalter, die Unterhaltspflichten und die Schwerbehinderung des Arbeitnehmers nicht oder nicht ausreichend berücksichtigt hat; auf Verlangen des Arbeitnehmers hat der Arbeitgeber dem Arbeitnehmer die Gründe anzugeben, die zu der getroffenen sozialen Auswahl geführt haben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.SocialJustification.Termination.selectionConsidered",
+            "GermanLegalLean.KSchG.SocialJustification.Termination.unjustifiedAbs3",
+            "GermanLegalLean.KSchG.SocialJustification.Termination.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.SocialJustification.Examples.operational_selection_deficient_abs3"
+          ],
+          "caseIds": [
+            "kschg-1-operational-selection-deficient",
+            "kschg-1-operational-selection-considered"
+          ],
+          "premises": [
+            "Der betriebliche Grund ist eine Evidence-Prämisse.",
+            "Dauer der Betriebszugehörigkeit, Lebensalter, Unterhaltspflichten und Schwerbehinderung sind je eigene Evidence-Felder; die Nichtberücksichtigung wird über die Verneinung der gemeinsamen Auswahlprüfung modelliert."
+          ]
+        },
+        {
+          "id": "kschg.1.3.employees-excluded-justified-operational-interest",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "In die soziale Auswahl nach Satz 1 sind Arbeitnehmer nicht einzubeziehen, deren Weiterbeschäftigung, insbesondere wegen ihrer Kenntnisse, Fähigkeiten und Leistungen oder zur Sicherung einer ausgewogenen Personalstruktur des Betriebes, im berechtigten betrieblichen Interesse liegt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.SocialJustification.Termination.excludedEmployee",
+            "GermanLegalLean.KSchG.SocialJustification.Termination.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.SocialJustification.Examples.excluded_interest_and_gross_error_review"
+          ],
+          "caseIds": [
+            "kschg-1-excluded-gross-error-review",
+            "kschg-1-operational-selection-deficient"
+          ],
+          "premises": [
+            "Das berechtigte betriebliche Interesse an der Weiterbeschäftigung (Kenntnisse, Fähigkeiten und Leistungen oder ausgewogene Personalstruktur) ist eine Evidence-Prämisse."
+          ]
+        },
+        {
+          "id": "kschg.1.4.grobe-fehlerhaftigkeit",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist in einem Tarifvertrag, in einer Betriebsvereinbarung nach § 95 des Betriebsverfassungsgesetzes oder in einer entsprechenden Richtlinie nach den Personalvertretungsgesetzen festgelegt, wie die sozialen Gesichtspunkte nach Absatz 3 Satz 1 im Verhältnis zueinander zu bewerten sind, so kann die Bewertung nur auf grobe Fehlerhaftigkeit überprüft werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.SocialJustification.Termination.grossErrorReview",
+            "GermanLegalLean.KSchG.SocialJustification.Termination.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.SocialJustification.Examples.excluded_interest_and_gross_error_review"
+          ],
+          "caseIds": [
+            "kschg-1-excluded-gross-error-review",
+            "kschg-1-no-ground"
+          ],
+          "premises": [
+            "Die Festlegung der Bewertung sozialer Gesichtspunkte in Tarifvertrag, Betriebsvereinbarung oder entsprechender Richtlinie ist eine Evidence-Prämisse.",
+            "Ob die Bewertung grob fehlerhaft ist, wird nicht eigenständig geprüft; modelliert ist nur der Prüfungsmaßstab."
+          ]
+        },
+        {
+          "id": "kschg.1.5.interessenausgleich-presumption",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind bei einer Kündigung auf Grund einer Betriebsänderung nach § 111 des Betriebsverfassungsgesetzes die Arbeitnehmer, denen gekündigt werden soll, in einem Interessenausgleich zwischen Arbeitgeber und Betriebsrat namentlich bezeichnet, so wird vermutet, dass die Kündigung durch dringende betriebliche Erfordernisse im Sinne des Absatzes 2 bedingt ist. Die soziale Auswahl der Arbeitnehmer kann nur auf grobe Fehlerhaftigkeit überprüft werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.SocialJustification.Termination.interessenausgleichPresumption",
+            "GermanLegalLean.KSchG.SocialJustification.Termination.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.SocialJustification.Examples.interessenausgleich_presumption_cases"
+          ],
+          "caseIds": [
+            "kschg-1-interessenausgleich-presumption",
+            "kschg-1-no-ground"
+          ],
+          "premises": [
+            "Betriebsänderung nach § 111 des Betriebsverfassungsgesetzes und namentliche Bezeichnung im Interessenausgleich sind Evidence-Prämissen.",
+            "Eine wesentliche Änderung der Sachlage nach Zustandekommen des Interessenausgleichs (§ 1 Abs. 5 Satz 3) ist eine verneinte Evidence-Prämisse im selben Zweig; Satz 4 (§ 17 Abs. 3 Satz 2 BetrVG) ist nicht modelliert."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1a",
+      "xmlDocumentId": "BJNR004990951BJNE003300308",
+      "sha256": "0d63f7e34e392aabac6cf32709504274cd6d1b2985bc6889aa57dc626fbdb8a7",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.1a.1.claim-when-no-action-and-notice",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kündigt der Arbeitgeber wegen dringender betrieblicher Erfordernisse nach § 1 Abs. 2 Satz 1 und erhebt der Arbeitnehmer bis zum Ablauf der Frist des § 4 Satz 1 keine Klage auf Feststellung, dass das Arbeitsverhältnis durch die Kündigung nicht aufgelöst ist, hat der Arbeitnehmer mit dem Ablauf der Kündigungsfrist Anspruch auf eine Abfindung. Der Anspruch setzt den Hinweis des Arbeitgebers in der Kündigungserklärung voraus, dass die Kündigung auf dringende betriebliche Erfordernisse gestützt ist und der Arbeitnehmer bei Verstreichenlassen der Klagefrist die Abfindung beanspruchen kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.SocialJustification.Termination.severanceClaim",
+            "GermanLegalLean.KSchG.SocialJustification.Termination.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.SocialJustification.Examples.severance_claim_cases"
+          ],
+          "caseIds": [
+            "kschg-1a-severance-claim",
+            "kschg-1a-no-claim-without-notice"
+          ],
+          "premises": [
+            "Dringende betriebliche Erfordernisse, keine Klage bis zum Ablauf der Frist des § 4 Satz 1 und Hinweis in der Kündigungserklärung sind Evidence-Prämissen; die § 4-Frist selbst ist kein Tick-Check."
+          ]
+        },
+        {
+          "id": "kschg.1a.2.half-monthly-per-year",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Höhe der Abfindung beträgt 0,5 Monatsverdienste für jedes Jahr des Bestehens des Arbeitsverhältnisses. § 10 Abs. 3 gilt entsprechend. Bei der Ermittlung der Dauer des Arbeitsverhältnisses ist ein Zeitraum von mehr als sechs Monaten auf ein volles Jahr aufzurunden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.SocialJustification.roundedYears",
+            "GermanLegalLean.KSchG.SocialJustification.abfindungFromYears",
+            "GermanLegalLean.KSchG.SocialJustification.abfindungCents",
+            "GermanLegalLean.KSchG.SocialJustification.Termination.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.SocialJustification.Examples.rounded_years_and_severance_amounts",
+            "GermanLegalLean.KSchG.SocialJustification.Examples.severance_claim_cases"
+          ],
+          "caseIds": [
+            "kschg-1a-severance-claim",
+            "kschg-1a-no-claim-without-notice"
+          ],
+          "premises": [
+            "Monatsverdienst in Cent und Gesamtdauer in Monaten sind Nat-Eingaben; roundedYears := (Monate+5)/12 rundet einen Rest von mehr als sechs Monaten auf (Satz 3), bei genau sechs Monaten ergibt die Formel 0.",
+            "§ 10 Abs. 3 (Satz 2) ist nicht modelliert; ungerade Produkte werden durch Nat-Division um einen halben Cent gekürzt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2",
+      "xmlDocumentId": "BJNR004990951BJNE000600311",
+      "sha256": "1bdb5b252d47e89e41c2c8fe94fc576759fa1d5b81d9a072a2bab0fd631d73f9",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.2.1.vorbehalt-within-twenty-one-days-and-notice-period",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Diesen Vorbehalt muß der Arbeitnehmer dem Arbeitgeber innerhalb der Kündigungsfrist, spätestens jedoch innerhalb von drei Wochen nach Zugang der Kündigung erklären.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.SocialJustification.Termination.reservation",
+            "GermanLegalLean.KSchG.SocialJustification.Termination.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.SocialJustification.Examples.reservation_and_objection_deadlines"
+          ],
+          "caseIds": [
+            "kschg-2-3-timely-reservation-and-objection",
+            "kschg-2-3-late-reservation-and-objection"
+          ],
+          "premises": [
+            "Das Angebot der Fortsetzung zu geänderten Arbeitsbedingungen (§ 2 Satz 1) ist eine Evidence-Prämisse.",
+            "Tick ist eine abstrakte Tageszählung: reservationTick <= accessTick+21 (drei Wochen nach Zugang) und reservationTick <= noticePeriodEndTick (innerhalb der Kündigungsfrist) sind Nat-Checks; Kalender-, Feiertags- und Zugangsumrechnung sind Eingaben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "3",
+      "xmlDocumentId": "BJNR004990951BJNE000700311",
+      "sha256": "bfd84d7cd8125c81b53f782dab4eec00054e96710b241419b12de8e4b3c87145",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.3.1.einspruch-one-week",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hält der Arbeitnehmer eine Kündigung für sozial ungerechtfertigt, so kann er binnen einer Woche nach der Kündigung Einspruch beim Betriebsrat einlegen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.SocialJustification.Termination.objection",
+            "GermanLegalLean.KSchG.SocialJustification.Termination.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.SocialJustification.Examples.reservation_and_objection_deadlines"
+          ],
+          "caseIds": [
+            "kschg-2-3-timely-reservation-and-objection",
+            "kschg-2-3-late-reservation-and-objection"
+          ],
+          "premises": [
+            "Dass der Arbeitnehmer die Kündigung für sozial ungerechtfertigt hält, ist eine Evidence-Prämisse.",
+            "Tick ist eine abstrakte Tageszählung ab der Kündigung (nicht ab Zugang, wie der Wortlaut 'nach der Kündigung' vorgibt): objectionTick <= dismissalTick+7 ist ein Nat-Check; die Bestimmung des Kündigungstags ist Eingabe."
+          ]
+        }
+      ]
+    }
+  ]
+}

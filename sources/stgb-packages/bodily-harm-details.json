@@ -1,0 +1,828 @@
+{
+  "schemaVersion": 1,
+  "id": "bodily-harm-details",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.BodilyHarmDetails",
+  "limits": [
+    "Körperlich Mißhandeln, Schädigung der Gesundheit, die Begehungsmittel des § 224, die Schutzbefohlenen- und Beziehungsalternativen des § 225, die Erfolge des § 226, die Todesfolge und die Einwilligung sind Fallfeststellungen; die Auslegung unbestimmter Merkmale (etwa hinterlistiger Überfall, gefährliches Werkzeug, Leben gefährdende Behandlung oder gute Sitten) wird nicht aus Tatsachen abgeleitet.",
+    "§ 224 Abs. 1 Nr. 1 bis 5, die Beziehungsalternativen des § 225 Abs. 1 Nr. 1 bis 4 und § 226 Abs. 1 Nr. 1 bis 3 sind je Nummer eine zusammengefasste Feststellung. Innerhalb einer Nummer werden die Alternativen nicht getrennt ausgewiesen: etwa Verlust des Sehvermögens auf einem Auge oder beiden Augen, des Gehörs, des Sprechvermögens oder der Fortpflanzungsfähigkeit (§ 226 Abs. 1 Nr. 1), Verlust oder dauernde Nichtgebrauchen eines wichtigen Glieds (§ 226 Abs. 1 Nr. 2) und erhebliche dauernde Entstellung oder Verfall in Siechtum, Lähmung oder geistige Krankheit oder Behinderung (§ 226 Abs. 1 Nr. 3). Die Opferalternativen und die beiden Tatbegehungsalternativen des § 225 Abs. 1 sind dagegen eigene Feststellungen.",
+    "Minder schwere Fälle (§ 224 Abs. 1, § 225 Abs. 4, § 226 Abs. 3, § 227 Abs. 2), die Verschärfung des § 225 Abs. 3 und § 226 Abs. 2 (absichtlich oder wissentlich verursachte Folge) sind keine eigenen Zweige: Sie werden weder festgestellt noch verneint, und die Zweige geben die Grundstrafrahmen des Absatzes 1 aus. Die zugehörigen Aussagen sind an den Zweigen gebunden und im Ergebnistext als nicht gesondert ausgewiesen kenntlich gemacht.",
+    "§ 227 verlangt die Grundtat des § 223, den Tod der verletzten Person durch die Körperverletzung und wenigstens Fahrlässigkeit hinsichtlich der Todesfolge. Die Fahrlässigkeitsfeststellung ist ein § 18-Anschluss über die Aussage stgb.18.1.heavier-penalty-only-with-at-least-negligence-re-consequence des Pakets stgb-intent-and-mistake und wird nicht aus dem Tod abgeleitet. § 226a, auf den § 227 verweist, ist nicht Gegenstand dieses Pakets; eine Qualifikation nach den §§ 224 bis 226a wird für den Todesfolge-Zweig nicht gesondert verlangt.",
+    "§ 228 ist ein Rechtfertigungszweig: Bei festgestellter Einwilligung und festgestelltem Fehlen eines Verstoßes gegen die guten Sitten ist die Tat nicht rechtswidrig. Deshalb enthalten die Strafzweige der §§ 223 bis 227 die Verneinung des Rechtfertigungs-Guards; bleibt die Einwilligung oder der Sittenverstoß offen, bleiben auch diese Zweige offen. Einwilligungsfähigkeit und Willensmängel sind keine Ableitungen aus der festgestellten Einwilligung, sondern gesonderte Fragen der Feststellung.",
+    "Die Versuchsstrafbarkeit (§ 223 Abs. 2, § 224 Abs. 2, § 225 Abs. 2) wird als Quellverweis an den Zweigen zu Körperverletzung, gefährlicher Körperverletzung und Mißhandlung von Schutzbefohlenen geführt; ein Versuchsstadium ist in den Fakten nicht modelliert, die Zweige entscheiden nur die vollendete Tat.",
+    "Rechtswidrigkeit außer der Einwilligung des § 228, Schuld außer dem § 18-Anschluss bei § 227, Strafzumessung und die minder schweren Fallgestaltungen sind nicht Gegenstand dieses Pakets."
+  ],
+  "sections": [
+    {
+      "paragraph": "223",
+      "xmlDocumentId": "BJNR001270871BJNE040204307",
+      "sha256": "b07de2cc5fbabec545e051052b9f12f147b7a01fd7755f9dff7fc5ba10ee407e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.223.1.bodily-harm-basic",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine andere Person körperlich mißhandelt oder an der Gesundheit schädigt, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.bodilyHarmRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.bodilyHarmCases"
+          ],
+          "caseIds": [
+            "bh-bodily-harm-basic",
+            "bh-bodily-harm-health-only"
+          ],
+          "premises": [
+            "Festzustellen ist die Grundtat (körperliche Mißhandlung oder Schädigung der Gesundheit) ohne Rechtfertigung nach § 228; die Strafe ist Freiheitsstrafe bis zu fünf Jahren oder Geldstrafe."
+          ]
+        },
+        {
+          "id": "stgb.223.1.1.physically-maltreated",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "eine andere Person körperlich mißhandelt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.bodilyHarmRule",
+            "GermanLegalLean.StGB.BodilyHarmDetails.bodilyHarmGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.bodilyHarmCases"
+          ],
+          "caseIds": [
+            "bh-bodily-harm-basic"
+          ],
+          "premises": [
+            "Ob eine andere Person körperlich mißhandelt wird, ist als eine Alternative der Grundtat gesondert festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.223.1.2.damages-health",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "an der Gesundheit schädigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.bodilyHarmRule",
+            "GermanLegalLean.StGB.BodilyHarmDetails.bodilyHarmGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.bodilyHarmCases"
+          ],
+          "caseIds": [
+            "bh-bodily-harm-health-only"
+          ],
+          "premises": [
+            "Ob eine andere Person an der Gesundheit geschädigt wird, ist als zweite Alternative der Grundtat gesondert festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.223.2.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.bodilyHarmRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.bodilyHarmCases"
+          ],
+          "caseIds": [
+            "bh-bodily-harm-basic"
+          ],
+          "premises": [
+            "Die Versuchsstrafbarkeit wird an der Grundtat geführt; ein Versuchsstadium ist als eigenes Fallstadium nicht modelliert."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "224",
+      "xmlDocumentId": "BJNR001270871BJNE040504307",
+      "sha256": "3a85d6fd79e43d21946c1cc6597658d2c387ea0cd5d421989633263035da0c8f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.224.1.dangerous-bodily-harm-punishment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe von sechs Monaten bis zu zehn Jahren, in minder schweren Fällen mit Freiheitsstrafe von drei Monaten bis zu fünf Jahren bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.dangerousBodilyHarmRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.dangerousCases"
+          ],
+          "caseIds": [
+            "bh-dangerous-poison"
+          ],
+          "premises": [
+            "Festzustellen sind die Grundtat, ein Begehungsmittel nach Nummer 1 bis 5 und das Fehlen einer Rechtfertigung nach § 228; ob ein minder schwerer Fall vorliegt, wird in diesem Zweig nicht festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.224.1.1.by-poison-or-harmful-substances",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "durch Beibringung von Gift oder anderen gesundheitsschädlichen Stoffen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.dangerousBodilyHarmRule",
+            "GermanLegalLean.StGB.BodilyHarmDetails.dangerousMeansGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.dangerousCases"
+          ],
+          "caseIds": [
+            "bh-dangerous-poison"
+          ],
+          "premises": [
+            "Ob die Körperverletzung durch Beibringung von Gift oder anderen gesundheitsschädlichen Stoffen begangen wird (Nummer 1), ist gesondert festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.224.1.2.by-weapon-or-dangerous-tool",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "mittels einer Waffe oder eines anderen gefährlichen Werkzeugs",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.dangerousBodilyHarmRule",
+            "GermanLegalLean.StGB.BodilyHarmDetails.dangerousMeansGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.dangerousCases"
+          ],
+          "caseIds": [
+            "bh-dangerous-weapon"
+          ],
+          "premises": [
+            "Ob die Körperverletzung mittels einer Waffe oder eines anderen gefährlichen Werkzeugs begangen wird (Nummer 2), ist gesondert festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.224.1.3.by-insidious-attack",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "mittels eines hinterlistigen Überfalls",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.dangerousBodilyHarmRule",
+            "GermanLegalLean.StGB.BodilyHarmDetails.dangerousMeansGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.dangerousCases"
+          ],
+          "caseIds": [
+            "bh-dangerous-insidious-attack"
+          ],
+          "premises": [
+            "Ob die Körperverletzung mittels eines hinterlistigen Überfalls begangen wird (Nummer 3), ist gesondert festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.224.1.4.jointly-with-another-participant",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "mit einem anderen Beteiligten gemeinschaftlich",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.dangerousBodilyHarmRule",
+            "GermanLegalLean.StGB.BodilyHarmDetails.dangerousMeansGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.dangerousCases"
+          ],
+          "caseIds": [
+            "bh-dangerous-jointly"
+          ],
+          "premises": [
+            "Ob die Körperverletzung mit einem anderen Beteiligten gemeinschaftlich begangen wird (Nummer 4), ist gesondert festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.224.1.5.by-life-endangering-treatment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 5,
+          "excerpt": "mittels einer das Leben gefährdenden Behandlung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.dangerousBodilyHarmRule",
+            "GermanLegalLean.StGB.BodilyHarmDetails.dangerousMeansGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.dangerousCases"
+          ],
+          "caseIds": [
+            "bh-dangerous-life-endangering-treatment"
+          ],
+          "premises": [
+            "Ob die Körperverletzung mittels einer das Leben gefährdenden Behandlung begangen wird (Nummer 5), ist gesondert festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.224.2.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.dangerousBodilyHarmRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.dangerousCases"
+          ],
+          "caseIds": [
+            "bh-dangerous-poison"
+          ],
+          "premises": [
+            "Die Versuchsstrafbarkeit wird an der gefährlichen Körperverletzung geführt; ein Versuchsstadium ist als eigenes Fallstadium nicht modelliert."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "225",
+      "xmlDocumentId": "BJNR001270871BJNE040604307",
+      "sha256": "e2f0afe24d4b6bcfd56375943e0b103612eb2a1a7be5752c05948928eafd504e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.225.1.mistreatment-of-protected-person-punishment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe von sechs Monaten bis zu zehn Jahren bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.mistreatmentOfProtectedPersonRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedAndSeriousCases"
+          ],
+          "caseIds": [
+            "bh-protected-tormented-under-care"
+          ],
+          "premises": [
+            "Festzustellen sind eine Opferalternative (unter achtzehn Jahren oder wegen Gebrechlichkeit oder Krankheit wehrlos), eine Beziehungsalternative nach Nummer 1 bis 4, eine Tatbegehung (Quälen oder rohe Mißhandlung oder böswillige Vernachlässigung mit Gesundheitsschädigung) und das Fehlen einer Rechtfertigung nach § 228."
+          ]
+        },
+        {
+          "id": "stgb.225.1.under-eighteen",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "eine Person unter achtzehn Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.mistreatmentOfProtectedPersonRule",
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedVictimGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedAndSeriousCases"
+          ],
+          "caseIds": [
+            "bh-protected-tormented-under-care"
+          ],
+          "premises": [
+            "Ob die verletzte Person unter achtzehn Jahren ist, ist als eine Opferalternative gesondert festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.225.1.defenceless-through-frailty-or-illness",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "eine wegen Gebrechlichkeit oder Krankheit wehrlose Person",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.mistreatmentOfProtectedPersonRule",
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedVictimGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedAndSeriousCases"
+          ],
+          "caseIds": [
+            "bh-protected-handed-over",
+            "bh-protected-neglected"
+          ],
+          "premises": [
+            "Ob die verletzte Person wegen Gebrechlichkeit oder Krankheit wehrlos ist, ist als zweite Opferalternative gesondert festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.225.1.1.under-care-or-custody",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "seiner Fürsorge oder Obhut untersteht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.mistreatmentOfProtectedPersonRule",
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectionRelationGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedAndSeriousCases"
+          ],
+          "caseIds": [
+            "bh-protected-tormented-under-care"
+          ],
+          "premises": [
+            "Ob die schutzbefohlene Person der Fürsorge oder Obhut des Täters untersteht (Nummer 1), ist gesondert festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.225.1.2.belongs-to-household",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "seinem Hausstand angehört",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.mistreatmentOfProtectedPersonRule",
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectionRelationGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedAndSeriousCases"
+          ],
+          "caseIds": [
+            "bh-protected-household"
+          ],
+          "premises": [
+            "Ob die schutzbefohlene Person dem Hausstand des Täters angehört (Nummer 2), ist gesondert festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.225.1.3.handed-over-by-care-obligor",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "von dem Fürsorgepflichtigen seiner Gewalt überlassen worden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.mistreatmentOfProtectedPersonRule",
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectionRelationGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedAndSeriousCases"
+          ],
+          "caseIds": [
+            "bh-protected-handed-over"
+          ],
+          "premises": [
+            "Ob die schutzbefohlene Person von dem Fürsorgepflichtigen der Gewalt des Täters überlassen worden ist (Nummer 3), ist gesondert festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.225.1.4.subordinate-in-service-or-work",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "ihm im Rahmen eines Dienst- oder Arbeitsverhältnisses untergeordnet ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.mistreatmentOfProtectedPersonRule",
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectionRelationGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedAndSeriousCases"
+          ],
+          "caseIds": [
+            "bh-protected-neglected"
+          ],
+          "premises": [
+            "Ob die schutzbefohlene Person dem Täter im Rahmen eines Dienst- oder Arbeitsverhältnisses untergeordnet ist (Nummer 4), ist gesondert festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.225.1.torments-or-roughly-maltreats",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "quält oder roh mißhandelt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.mistreatmentOfProtectedPersonRule",
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedMistreatmentGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedAndSeriousCases"
+          ],
+          "caseIds": [
+            "bh-protected-tormented-under-care"
+          ],
+          "premises": [
+            "Ob die schutzbefohlene Person gequält oder roh mißhandelt wird, ist als eine Tatbegehungsalternative gesondert festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.225.1.malicious-neglect-damages-health",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "durch böswillige Vernachlässigung seiner Pflicht, für sie zu sorgen, sie an der Gesundheit schädigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.mistreatmentOfProtectedPersonRule",
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedMistreatmentGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedAndSeriousCases"
+          ],
+          "caseIds": [
+            "bh-protected-neglected"
+          ],
+          "premises": [
+            "Ob die schutzbefohlene Person durch böswillige Vernachlässigung der Sorgepflicht an der Gesundheit geschädigt wird, ist als zweite Tatbegehungsalternative gesondert festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.225.2.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.mistreatmentOfProtectedPersonRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedAndSeriousCases"
+          ],
+          "caseIds": [
+            "bh-protected-tormented-under-care"
+          ],
+          "premises": [
+            "Die Versuchsstrafbarkeit wird an der Mißhandlung von Schutzbefohlenen geführt; ein Versuchsstadium ist als eigenes Fallstadium nicht modelliert."
+          ]
+        },
+        {
+          "id": "stgb.225.3.death-or-serious-health-danger-increase",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf Freiheitsstrafe nicht unter einem Jahr ist zu erkennen, wenn der Täter die schutzbefohlene Person durch die Tat in die Gefahr",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.mistreatmentOfProtectedPersonRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedAndSeriousCases"
+          ],
+          "caseIds": [
+            "bh-protected-tormented-under-care"
+          ],
+          "premises": [
+            "Ob die Tat die schutzbefohlene Person in eine Gefahr nach Absatz 3 bringt, ist gesondert festzustellen; dieser Zweig weist die Verschärfung nicht aus, sondern nennt nur die Grundstrafe des Absatzes 1."
+          ]
+        },
+        {
+          "id": "stgb.225.3.1.danger-of-death-or-serious-health-damage",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "des Todes oder einer schweren Gesundheitsschädigung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.mistreatmentOfProtectedPersonRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedAndSeriousCases"
+          ],
+          "caseIds": [
+            "bh-protected-tormented-under-care"
+          ],
+          "premises": [
+            "Ob die Gefahr des Todes oder einer schweren Gesundheitsschädigung (Absatz 3 Nummer 1) vorliegt, ist gesondert festzustellen; sie wird in diesem Zweig nicht gesondert ausgewiesen."
+          ]
+        },
+        {
+          "id": "stgb.225.3.2.danger-of-significant-developmental-damage",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "einer erheblichen Schädigung der körperlichen oder seelischen Entwicklung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.mistreatmentOfProtectedPersonRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedAndSeriousCases"
+          ],
+          "caseIds": [
+            "bh-protected-tormented-under-care"
+          ],
+          "premises": [
+            "Ob die Gefahr einer erheblichen Schädigung der körperlichen oder seelischen Entwicklung (Absatz 3 Nummer 2) vorliegt, ist gesondert festzustellen; sie wird in diesem Zweig nicht gesondert ausgewiesen."
+          ]
+        },
+        {
+          "id": "stgb.225.4.less-serious-cases",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen des Absatzes 1 ist auf Freiheitsstrafe von drei Monaten bis zu fünf Jahren, in minder schweren Fällen des Absatzes 3 auf Freiheitsstrafe von sechs Monaten bis zu fünf Jahren zu erkennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.mistreatmentOfProtectedPersonRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedAndSeriousCases"
+          ],
+          "caseIds": [
+            "bh-protected-tormented-under-care"
+          ],
+          "premises": [
+            "Ob ein minder schwerer Fall des Absatzes 1 oder des Absatzes 3 vorliegt, ist gesondert festzustellen; er wird in diesem Zweig nicht gesondert ausgewiesen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "226",
+      "xmlDocumentId": "BJNR001270871BJNE040703307",
+      "sha256": "8ce6ea79d359dce8070f7c26c83470e1ae937b62342512b8c29ac23d392586b3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.226.1.serious-bodily-harm-punishment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so ist die Strafe Freiheitsstrafe von einem Jahr bis zu zehn Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.seriousBodilyHarmRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedAndSeriousCases"
+          ],
+          "caseIds": [
+            "bh-serious-loss-of-sight"
+          ],
+          "premises": [
+            "Festzustellen sind die Grundtat, ein Erfolg nach Nummer 1 bis 3 und das Fehlen einer Rechtfertigung nach § 228; die Strafe ist Freiheitsstrafe von einem Jahr bis zu zehn Jahren."
+          ]
+        },
+        {
+          "id": "stgb.226.1.1.loss-of-sight-hearing-speech-or-fertility",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "das Sehvermögen auf einem Auge oder beiden Augen, das Gehör, das Sprechvermögen oder die Fortpflanzungsfähigkeit verliert",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.seriousBodilyHarmRule",
+            "GermanLegalLean.StGB.BodilyHarmDetails.seriousResultGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedAndSeriousCases"
+          ],
+          "caseIds": [
+            "bh-serious-loss-of-sight"
+          ],
+          "premises": [
+            "Ob die verletzte Person das Sehvermögen auf einem Auge oder beiden Augen, das Gehör, das Sprechvermögen oder die Fortpflanzungsfähigkeit verliert (Nummer 1), ist als zusammengefasste Feststellung zu treffen."
+          ]
+        },
+        {
+          "id": "stgb.226.1.2.loss-or-permanent-nonuse-of-important-limb",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "ein wichtiges Glied des Körpers verliert oder dauernd nicht mehr gebrauchen kann",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.seriousBodilyHarmRule",
+            "GermanLegalLean.StGB.BodilyHarmDetails.seriousResultGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedAndSeriousCases"
+          ],
+          "caseIds": [
+            "bh-serious-important-limb"
+          ],
+          "premises": [
+            "Ob die verletzte Person ein wichtiges Glied des Körpers verliert oder dauernd nicht mehr gebrauchen kann (Nummer 2), ist als zusammengefasste Feststellung zu treffen."
+          ]
+        },
+        {
+          "id": "stgb.226.1.3.significant-disfigurement-or-decline",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "in erheblicher Weise dauernd entstellt wird oder in Siechtum, Lähmung oder geistige Krankheit oder Behinderung verfällt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.seriousBodilyHarmRule",
+            "GermanLegalLean.StGB.BodilyHarmDetails.seriousResultGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedAndSeriousCases"
+          ],
+          "caseIds": [
+            "bh-serious-disfigurement-or-decline"
+          ],
+          "premises": [
+            "Ob die verletzte Person in erheblicher Weise dauernd entstellt wird oder in Siechtum, Lähmung oder geistige Krankheit oder Behinderung verfällt (Nummer 3), ist als zusammengefasste Feststellung zu treffen."
+          ]
+        },
+        {
+          "id": "stgb.226.2.intentional-or-knowing-consequence",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verursacht der Täter eine der in Absatz 1 bezeichneten Folgen absichtlich oder wissentlich, so ist die Strafe Freiheitsstrafe nicht unter drei Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.seriousBodilyHarmRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedAndSeriousCases"
+          ],
+          "caseIds": [
+            "bh-serious-loss-of-sight"
+          ],
+          "premises": [
+            "Ob der Täter eine Folge des Absatzes 1 absichtlich oder wissentlich verursacht, ist gesondert festzustellen; dieser Zweig weist die Verschärfung des Absatzes 2 nicht aus, sondern nennt nur die Grundstrafe des Absatzes 1."
+          ]
+        },
+        {
+          "id": "stgb.226.3.less-serious-cases",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen des Absatzes 1 ist auf Freiheitsstrafe von sechs Monaten bis zu fünf Jahren, in minder schweren Fällen des Absatzes 2 auf Freiheitsstrafe von einem Jahr bis zu zehn Jahren zu erkennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.seriousBodilyHarmRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.protectedAndSeriousCases"
+          ],
+          "caseIds": [
+            "bh-serious-loss-of-sight"
+          ],
+          "premises": [
+            "Ob ein minder schwerer Fall des Absatzes 1 oder des Absatzes 2 vorliegt, ist gesondert festzustellen; er wird in diesem Zweig nicht gesondert ausgewiesen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "227",
+      "xmlDocumentId": "BJNR001270871BJNE040904360",
+      "sha256": "ea2a03bb45a7eb1d09ba21ef6b55c83b2da372840a0a4b59645f5f748793a637",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.227.1.bodily-harm-causing-death-punishment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verursacht der Täter durch die Körperverletzung (§§ 223 bis 226a) den Tod der verletzten Person, so ist die Strafe Freiheitsstrafe nicht unter drei Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.bodilyHarmCausingDeathRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.deathAndConsentCases"
+          ],
+          "caseIds": [
+            "bh-death-result-with-negligence"
+          ],
+          "premises": [
+            "Festzustellen sind die Grundtat, der Tod der verletzten Person durch die Körperverletzung und wenigstens Fahrlässigkeit hinsichtlich der Todesfolge nach § 18 (Aussage stgb.18.1.heavier-penalty-only-with-at-least-negligence-re-consequence); die Strafe ist Freiheitsstrafe nicht unter drei Jahren."
+          ]
+        },
+        {
+          "id": "stgb.227.1.death-of-injured-person",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "den Tod der verletzten Person",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.bodilyHarmCausingDeathRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.deathAndConsentCases"
+          ],
+          "caseIds": [
+            "bh-death-result-with-negligence"
+          ],
+          "premises": [
+            "Festzustellen ist, dass der Täter durch die Körperverletzung den Tod der verletzten Person verursacht; die Fahrlässigkeit hinsichtlich dieser Folge ist gesondert nach § 18 festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.227.2.less-serious-case",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen ist auf Freiheitsstrafe von einem Jahr bis zu zehn Jahren zu erkennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.bodilyHarmCausingDeathRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.deathAndConsentCases"
+          ],
+          "caseIds": [
+            "bh-death-result-with-negligence"
+          ],
+          "premises": [
+            "Ob ein minder schwerer Fall des § 227 vorliegt, ist gesondert festzustellen; er wird in diesem Zweig nicht gesondert ausgewiesen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "228",
+      "xmlDocumentId": "BJNR001270871BJNE041004307",
+      "sha256": "cfe50abca020bb6ebdf0acb675d9a335cd289bf4cb18c7cf843c6f01f5b464dd",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.228.1.consent-not-unlawful-unless-contra-bonos-mores",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine Körperverletzung mit Einwilligung der verletzten Person vornimmt, handelt nur dann rechtswidrig, wenn die Tat trotz der Einwilligung gegen die guten Sitten verstößt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.consentNotUnlawfulRule",
+            "GermanLegalLean.StGB.BodilyHarmDetails.consentJustificationGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.deathAndConsentCases"
+          ],
+          "caseIds": [
+            "bh-consent-not-unlawful"
+          ],
+          "premises": [
+            "Dieser Zweig ist eine Rechtfertigung: Bei Grundtat mit festgestellter Einwilligung und festgestelltem Fehlen eines Verstoßes gegen die guten Sitten ist die Tat nicht rechtswidrig; die Strafzweige der §§ 223 bis 227 enthalten die Verneinung dieses Rechtfertigungs-Guards."
+          ]
+        },
+        {
+          "id": "stgb.228.1.with-consent-of-injured-person",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "mit Einwilligung der verletzten Person",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.consentNotUnlawfulRule",
+            "GermanLegalLean.StGB.BodilyHarmDetails.consentJustificationGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.deathAndConsentCases"
+          ],
+          "caseIds": [
+            "bh-consent-not-unlawful"
+          ],
+          "premises": [
+            "Ob die Körperverletzung mit Einwilligung der verletzten Person vorgenommen wird, ist gesondert festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.228.1.contra-bonos-mores",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn die Tat trotz der Einwilligung gegen die guten Sitten verstößt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.consentNotUnlawfulRule",
+            "GermanLegalLean.StGB.BodilyHarmDetails.consentJustificationGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.BodilyHarmDetails.deathAndConsentCases"
+          ],
+          "caseIds": [
+            "bh-consent-not-unlawful"
+          ],
+          "premises": [
+            "Ob die Tat trotz der Einwilligung gegen die guten Sitten verstößt, ist gesondert festzustellen; nur ein festgestellter Verstoß lässt die Rechtswidrigkeit bestehen."
+          ]
+        }
+      ]
+    }
+  ]
+}

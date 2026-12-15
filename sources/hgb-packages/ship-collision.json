@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "id": "ship-collision",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.ShipCollision",
+  "limits": [
+    "Modelliert werden aus den §§ 570 bis 573 die Regeln des HGB selbst: die Haftung des Reeders des verursachenden Seeschiffs beim Zusammenstoß (§ 570 Satz 1), das Verschuldenserfordernis (Reeder oder in § 480 genannte Person, § 570 Satz 2), der Umfang des Ersatzes nach dem Verhältnis der Schwere des Verschuldens und die gleichen Teile bei nicht feststellbarem Verhältnis (§ 571 Absatz 1), die gesamtschuldnerische Haftung bei Tod und Körperverletzung mit Ausgleich nach Absatz 1 (§ 571 Absatz 2), die entsprechende Anwendung ohne Zusammenstoß (§ 572) und bei Beteiligung eines Binnenschiffs (§ 573). Zusammenstoß, Verursachung, Schaden, Manöver- oder Regelverstoß, Verschulden und die Art der Schiffe werden als Belege oder Eingaben übernommen und nicht hergeleitet; § 480 wird nur als Beleg des Verschuldens einer dort genannten Person abgebildet. Die Verschuldensgrade sind Gewichte (z. B. 3 : 1); die Schwere des Verschuldens wird nicht bewertet. Beträge sind ganze Euro; der Anteil des Reeders A wird abgerundet, der Rest fällt dem Reeder B zu. Nur zwei Reeder werden berechnet; bei mehr als zwei Beteiligten gilt dieselbe Verhältnisregel, sie ist hier nicht ausgerechnet. Die Verteilung bei Binnenschiffen (§ 573) wird nur als Haftungsgrund geprüft; die Mitverschuldensrechnung gilt dafür entsprechend und wird nicht gesondert dargestellt. Die weiteren Rechtsfolgen, Verjährung und Haftungsbeschränkung bleiben außer Betracht."
+  ],
+  "sections": [
+    {
+      "paragraph": "570",
+      "xmlDocumentId": "BJNR002190897BJNE048001377",
+      "sha256": "809577e2fb4cf339a7a6ef2a694abf12b30c3049ad47f83aacf5f15faf9eec7e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.570.1.1.reeder-of-causing-ship-liable-for-collision-damage",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Falle eines Zusammenstoßes von Seeschiffen haftet der Reeder des Schiffes, das den Zusammenstoß verursacht hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.ShipCollision.Incident.scope",
+            "GermanLegalLean.HGB.ShipCollision.Incident.seaShips",
+            "GermanLegalLean.HGB.ShipCollision.Incident.harm",
+            "GermanLegalLean.HGB.ShipCollision.Incident.collision",
+            "GermanLegalLean.HGB.ShipCollision.Incident.liability"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.ShipCollision.Examples.collision_needs_fault_and_causation_and_a_collision_of_sea_ships"
+          ],
+          "caseIds": [
+            "hgb-ship-collision-collision",
+            "hgb-ship-collision-chance",
+            "hgb-ship-collision-no-damage",
+            "hgb-ship-collision-not-causal",
+            "hgb-ship-collision-distant",
+            "hgb-ship-collision-distant-no-breach"
+          ],
+          "premises": [
+            "Zusammenstoß, Verursachung, Schaden, Verschulden und die Art der Schiffe werden als Belege eingegeben."
+          ]
+        },
+        {
+          "id": "hgb.570.1.2.liability-requires-fault-of-reeder-or-person-under-480",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Ersatzpflicht tritt jedoch nur ein, wenn den Reeder jenes Schiffes oder eine in § 480 genannte Person ein Verschulden trifft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.ShipCollision.Incident.scope",
+            "GermanLegalLean.HGB.ShipCollision.Incident.collision",
+            "GermanLegalLean.HGB.ShipCollision.Incident.faultRequired"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.ShipCollision.Examples.collision_needs_fault_and_causation_and_a_collision_of_sea_ships"
+          ],
+          "caseIds": [
+            "hgb-ship-collision-collision",
+            "hgb-ship-collision-chance",
+            "hgb-ship-collision-no-damage",
+            "hgb-ship-collision-not-causal",
+            "hgb-ship-collision-distant"
+          ],
+          "premises": [
+            "Zusammenstoß, Verursachung, Schaden, Verschulden und die Art der Schiffe werden als Belege eingegeben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "571",
+      "xmlDocumentId": "BJNR002190897BJNE048101377",
+      "sha256": "74f550afec2ee42699a233874f124956fef481895fc11f692fbb0eea49d75603",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.571.1.1.damages-in-proportion-to-gravity-of-fault",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so bestimmt sich der Umfang des von einem Reeder zu leistenden Ersatzes nach dem Verhältnis der Schwere seines Verschuldens zu dem der anderen Reeder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.ShipCollision.Split.ratioKnown",
+            "GermanLegalLean.HGB.ShipCollision.Split.shareA",
+            "GermanLegalLean.HGB.ShipCollision.Split.scope",
+            "GermanLegalLean.HGB.ShipCollision.Split.ratio"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.ShipCollision.Examples.co_fault_splits_by_gravity_equally_if_unknown_and_jointly_for_personal_injury"
+          ],
+          "caseIds": [
+            "hgb-ship-collision-ratio",
+            "hgb-ship-collision-ratio-wrong",
+            "hgb-ship-collision-equal",
+            "hgb-ship-collision-joint",
+            "hgb-ship-collision-internal"
+          ],
+          "premises": [
+            "Verschuldensgrade werden als Gewichte eingegeben; Beträge sind ganze Euro, der Anteil des Reeders A wird abgerundet."
+          ]
+        },
+        {
+          "id": "hgb.571.1.2.equal-shares-if-no-ratio-can-be-fixed",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Kann ein solches Verhältnis nicht festgesetzt werden, so haften die Reeder zu gleichen Teilen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.ShipCollision.Split.ratioKnown",
+            "GermanLegalLean.HGB.ShipCollision.Split.shareA",
+            "GermanLegalLean.HGB.ShipCollision.Split.scope",
+            "GermanLegalLean.HGB.ShipCollision.Split.equal"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.ShipCollision.Examples.co_fault_splits_by_gravity_equally_if_unknown_and_jointly_for_personal_injury"
+          ],
+          "caseIds": [
+            "hgb-ship-collision-equal",
+            "hgb-ship-collision-ratio",
+            "hgb-ship-collision-ratio-wrong",
+            "hgb-ship-collision-joint",
+            "hgb-ship-collision-internal"
+          ],
+          "premises": [
+            "Verschuldensgrade werden als Gewichte eingegeben; Beträge sind ganze Euro, der Anteil des Reeders A wird abgerundet."
+          ]
+        },
+        {
+          "id": "hgb.571.2.1.joint-liability-for-death-and-bodily-injury",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "haften die Reeder mehrerer am Zusammenstoß beteiligter Schiffe für den Schaden, der durch den Tod oder die Körperverletzung einer an Bord befindlichen Person entsteht, als Gesamtschuldner",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.ShipCollision.Split.scope",
+            "GermanLegalLean.HGB.ShipCollision.Split.joint"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.ShipCollision.Examples.co_fault_splits_by_gravity_equally_if_unknown_and_jointly_for_personal_injury"
+          ],
+          "caseIds": [
+            "hgb-ship-collision-joint",
+            "hgb-ship-collision-ratio",
+            "hgb-ship-collision-ratio-wrong",
+            "hgb-ship-collision-equal",
+            "hgb-ship-collision-internal"
+          ],
+          "premises": [
+            "Verschuldensgrade werden als Gewichte eingegeben; Beträge sind ganze Euro, der Anteil des Reeders A wird abgerundet."
+          ]
+        },
+        {
+          "id": "hgb.571.2.2.internal-shares-under-paragraph-1",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Im Verhältnis zueinander sind die Reeder nach Maßgabe des Absatzes 1 verpflichtet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.ShipCollision.Split.ratioKnown",
+            "GermanLegalLean.HGB.ShipCollision.Split.shareA",
+            "GermanLegalLean.HGB.ShipCollision.Split.scope",
+            "GermanLegalLean.HGB.ShipCollision.Split.internal"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.ShipCollision.Examples.co_fault_splits_by_gravity_equally_if_unknown_and_jointly_for_personal_injury"
+          ],
+          "caseIds": [
+            "hgb-ship-collision-internal",
+            "hgb-ship-collision-ratio",
+            "hgb-ship-collision-ratio-wrong",
+            "hgb-ship-collision-equal",
+            "hgb-ship-collision-joint"
+          ],
+          "premises": [
+            "Verschuldensgrade werden als Gewichte eingegeben; Beträge sind ganze Euro, der Anteil des Reeders A wird abgerundet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "572",
+      "xmlDocumentId": "BJNR002190897BJNE048201377",
+      "sha256": "5ba68f006ec3ef1ceacd5b471d3dc01082798f1f13bfb65c8c6e21dd614b23e5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.572.1.1.sections-570-571-apply-without-collision",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ohne dass ein Zusammenstoß stattfindet, so sind die §§ 570 und 571 entsprechend anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.ShipCollision.Incident.scope",
+            "GermanLegalLean.HGB.ShipCollision.Incident.seaShips",
+            "GermanLegalLean.HGB.ShipCollision.Incident.harm",
+            "GermanLegalLean.HGB.ShipCollision.Incident.distant"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.ShipCollision.Examples.distant_damage_needs_a_breach_without_collision"
+          ],
+          "caseIds": [
+            "hgb-ship-collision-distant",
+            "hgb-ship-collision-collision",
+            "hgb-ship-collision-chance",
+            "hgb-ship-collision-no-damage",
+            "hgb-ship-collision-not-causal"
+          ],
+          "premises": [
+            "Zusammenstoß, Verursachung, Schaden, Verschulden und die Art der Schiffe werden als Belege eingegeben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "573",
+      "xmlDocumentId": "BJNR002190897BJNE048301377",
+      "sha256": "4988a7053658e74bc1a5a5b9cab16658f4287fa1cd8bce986b32b5a5eeb41ca4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.573.1.1.rules-apply-if-an-inland-vessel-is-involved",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschriften dieses Unterabschnitts sind entsprechend anzuwenden, wenn an dem Unfall ein Binnenschiff beteiligt ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.ShipCollision.Incident.scope",
+            "GermanLegalLean.HGB.ShipCollision.Incident.hasInland",
+            "GermanLegalLean.HGB.ShipCollision.Incident.harm",
+            "GermanLegalLean.HGB.ShipCollision.Incident.inland"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.ShipCollision.Examples.an_inland_vessel_extends_the_rules"
+          ],
+          "caseIds": [
+            "hgb-ship-collision-inland",
+            "hgb-ship-collision-collision",
+            "hgb-ship-collision-chance",
+            "hgb-ship-collision-no-damage",
+            "hgb-ship-collision-not-causal"
+          ],
+          "premises": [
+            "Zusammenstoß, Verursachung, Schaden, Verschulden und die Art der Schiffe werden als Belege eingegeben."
+          ]
+        }
+      ]
+    }
+  ]
+}
