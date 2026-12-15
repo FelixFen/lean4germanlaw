@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "id": "claim-basis",
+  "normSet": "gewschg-gii-xml-20260904215504",
+  "leanModule": "GermanLegalLean.Statutes.GewSchG.ClaimBasis",
+  "limits": [
+    "Welche konkrete Tat vorliegt, welches Rechtsgut betroffen ist und ob Vorsatz, Widerrechtlichkeit, Unzumutbarkeit sowie die Voraussetzungen der Nachstellung vorliegen, sind Evidence-Eingaben; die Beweiswürdigung ist nicht modelliert.",
+    "Die Erforderlichkeit der einzelnen Anordnung und ihre konkrete Ausgestaltung sind Eingaben (Erforderlichkeit zur Abwendung weiterer Verletzungen bei Abs. 1, Antrag der verletzten Person als Evidence-Prämisse auch bei Abs. 2). Der Maßnahmenkatalog des § 1 Abs. 1 Satz 3 Nr. 1–5 wird in einem eigenen Paket modelliert und ist hier nicht abgebildet.",
+    "Für die Drohung nach § 1 Abs. 2 Satz 1 Nr. 1 wird kein eigenes Vorsatzmerkmal modelliert, weil der Wortlaut nur die widerrechtliche Drohung nennt.",
+    "Die konkrete Fristdauer der befristeten Anordnung ist nicht modelliert; § 1 Abs. 1 Satz 2 nennt keine Dauer, nur Befristung und Verlängerbarkeit (Bool-Eingabe timeLimited).",
+    "Die Fälle des § 1 Abs. 3 werden am Beispiel der vorsätzlichen widerrechtlichen Verletzung nach Abs. 1 modelliert; eine Tat nach Abs. 2 im Zustand der Schuldunfähigkeit ist nicht als eigener Fall ausgeführt.",
+    "Das Verfahren nach dem FamFG (Zuständigkeit, Antragstellung im Einzelnen, einstweilige Anordnungen), die Vollstreckung und Rechtsbehelfe sind nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "1",
+      "xmlDocumentId": "BJNR351310001BJNE000101360",
+      "sha256": "adf7113f6d69ac1f09e7dbb790ec31cd04e28709ff12ff0d11360ca882e3d481",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gewschg.1.1.intentional-unlawful-injury",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat eine Person vorsätzlich den Körper, die Gesundheit, die Freiheit oder die sexuelle Selbstbestimmung einer anderen Person widerrechtlich verletzt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.ClaimBasis.Facts.injuryClaim",
+            "GermanLegalLean.GewSchG.ClaimBasis.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.ClaimBasis.Examples.injury_measures_supported_and_refuted_without_application",
+            "GermanLegalLean.GewSchG.ClaimBasis.Examples.findings_support_the_modeled_branches"
+          ],
+          "caseIds": [
+            "gewschg-1-injury",
+            "gewschg-1-injury-no-application"
+          ],
+          "premises": [
+            "Welche konkrete Tat und welches Rechtsgut betroffen sind, ist festgestellt.",
+            "Vorsatz und Widerrechtlichkeit der Verletzung sind festgestellt."
+          ]
+        },
+        {
+          "id": "gewschg.1.1.court-measures-on-application",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "hat das Gericht auf Antrag der verletzten Person die zur Abwendung weiterer Verletzungen erforderlichen Maßnahmen zu treffen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.ClaimBasis.Facts.injuryClaim",
+            "GermanLegalLean.GewSchG.ClaimBasis.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.ClaimBasis.Examples.injury_measures_supported_and_refuted_without_application",
+            "GermanLegalLean.GewSchG.ClaimBasis.Examples.findings_support_the_modeled_branches"
+          ],
+          "caseIds": [
+            "gewschg-1-injury",
+            "gewschg-1-injury-no-application"
+          ],
+          "premises": [
+            "Die verletzte Person hat die Maßnahmen beantragt.",
+            "Die Maßnahmen sind zur Abwendung weiterer Verletzungen erforderlich."
+          ]
+        },
+        {
+          "id": "gewschg.1.1.orders-should-be-limited-extendable",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Anordnungen sollen befristet werden; die Frist kann verlängert werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.ClaimBasis.Facts.limitedClaim",
+            "GermanLegalLean.GewSchG.ClaimBasis.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.ClaimBasis.Examples.orders_should_be_limited_and_extendable",
+            "GermanLegalLean.GewSchG.ClaimBasis.Examples.findings_support_the_modeled_branches"
+          ],
+          "caseIds": [
+            "gewschg-1-injury",
+            "gewschg-1-injury-no-application"
+          ],
+          "premises": [
+            "Die Anordnung ist befristet.",
+            "Die Fristdauer ist Eingabe; eine gesetzliche Höchstdauer nennt § 1 Abs. 1 Satz 2 nicht."
+          ]
+        },
+        {
+          "id": "gewschg.1.2.unlawful-threat",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "eine Person einer anderen mit einer Verletzung des Lebens, des Körpers, der Gesundheit, der Freiheit oder der sexuellen Selbstbestimmung widerrechtlich gedroht hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.ClaimBasis.Facts.threatClaim",
+            "GermanLegalLean.GewSchG.ClaimBasis.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.ClaimBasis.Examples.threat_measures_supported_open_and_refuted",
+            "GermanLegalLean.GewSchG.ClaimBasis.Examples.findings_support_the_modeled_branches"
+          ],
+          "caseIds": [
+            "gewschg-1-threat",
+            "gewschg-1-threat-open"
+          ],
+          "premises": [
+            "Die widerrechtliche Drohung mit einer der genannten Verletzungen ist festgestellt.",
+            "Die verletzte Person hat die Maßnahmen beantragt."
+          ]
+        },
+        {
+          "id": "gewschg.1.2.unlawful-intentional-entry",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "buchstabe": "a",
+          "excerpt": "in die Wohnung einer anderen Person oder deren befriedetes Besitztum eindringt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.ClaimBasis.Facts.entryClaim",
+            "GermanLegalLean.GewSchG.ClaimBasis.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.ClaimBasis.Examples.entry_measures_supported_and_refuted",
+            "GermanLegalLean.GewSchG.ClaimBasis.Examples.findings_support_the_modeled_branches"
+          ],
+          "caseIds": [
+            "gewschg-1-entry",
+            "gewschg-1-injury"
+          ],
+          "premises": [
+            "Widerrechtliches und vorsätzliches Eindringen in Wohnung oder befriedetes Besitztum ist festgestellt.",
+            "Die verletzte Person hat die Maßnahmen beantragt."
+          ]
+        },
+        {
+          "id": "gewschg.1.2.unreasonable-stalking",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "buchstabe": "b",
+          "excerpt": "eine andere Person dadurch unzumutbar belästigt, dass sie ihr gegen den ausdrücklich erklärten Willen wiederholt nachstellt oder sie unter Verwendung von Fernkommunikationsmitteln verfolgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.ClaimBasis.Facts.stalkingClaim",
+            "GermanLegalLean.GewSchG.ClaimBasis.Facts.stalkingConduct",
+            "GermanLegalLean.GewSchG.ClaimBasis.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.ClaimBasis.Examples.stalking_measures_supported_without_legitimate_interests",
+            "GermanLegalLean.GewSchG.ClaimBasis.Examples.findings_support_the_modeled_branches"
+          ],
+          "caseIds": [
+            "gewschg-1-stalking",
+            "gewschg-1-stalking-legitimate-interests"
+          ],
+          "premises": [
+            "Unzumutbare Belästigung durch wiederholtes Nachstellen gegen den ausdrücklich erklärten Willen oder durch Verfolgung unter Verwendung von Fernkommunikationsmitteln ist festgestellt.",
+            "Die verletzte Person hat die Maßnahmen beantragt."
+          ]
+        },
+        {
+          "id": "gewschg.1.2.legitimate-interests-no-unreasonable-harassment",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Im Falle des Satzes 1 Nr. 2 Buchstabe b liegt eine unzumutbare Belästigung nicht vor, wenn die Handlung der Wahrnehmung berechtigter Interessen dient.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.ClaimBasis.Facts.noUnreasonableHarassment",
+            "GermanLegalLean.GewSchG.ClaimBasis.Facts.stalkingClaim",
+            "GermanLegalLean.GewSchG.ClaimBasis.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.ClaimBasis.Examples.legitimate_interests_no_unreasonable_harassment",
+            "GermanLegalLean.GewSchG.ClaimBasis.Examples.findings_support_the_modeled_branches"
+          ],
+          "caseIds": [
+            "gewschg-1-stalking-legitimate-interests",
+            "gewschg-1-stalking"
+          ],
+          "premises": [
+            "Die Handlung dient der Wahrnehmung berechtigter Interessen; ob dies zutrifft, ist festgestellt."
+          ]
+        },
+        {
+          "id": "gewschg.1.3.incapacity-self-induced-by-intoxicants",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "kann das Gericht die Maßnahmen nach Absatz 1 auch dann anordnen, wenn eine Person die Tat in einem die freie Willensbestimmung ausschließenden Zustand krankhafter Störung der Geistestätigkeit begangen hat, in den sie sich durch geistige Getränke oder ähnliche Mittel vorübergehend versetzt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.ClaimBasis.Facts.incapacityClaim",
+            "GermanLegalLean.GewSchG.ClaimBasis.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.ClaimBasis.Examples.incapacity_self_induced_measures_may_be_ordered",
+            "GermanLegalLean.GewSchG.ClaimBasis.Examples.findings_support_the_modeled_branches"
+          ],
+          "caseIds": [
+            "gewschg-1-incapacity",
+            "gewschg-1-injury"
+          ],
+          "premises": [
+            "Die Tat wurde in einem die freie Willensbestimmung ausschließenden Zustand krankhafter Störung der Geistestätigkeit begangen.",
+            "Die Person hat sich durch geistige Getränke oder ähnliche Mittel vorübergehend in diesen Zustand versetzt."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "id": "embezzlement-details",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.EmbezzlementDetails",
+  "limits": [
+    "Befugnisquelle (Gesetz, behördlicher Auftrag oder Rechtsgeschäft), Befugnisinhalt (Verfügen über fremdes Vermögen oder Verpflichten eines anderen), Mißbrauch der Befugnis, Pflichtquelle (Gesetz, behördlicher Auftrag, Rechtsgeschäft oder Treueverhältnis), Pflichtinhalt (Wahrnehmung fremder Vermögensinteressen), Pflichtverletzung und der dadurch verursachte Nachteil sind getrennte Fallfeststellungen und werden nicht aus einem Vertrags- oder Geschäftsverhältnis abgeleitet.",
+    "Der gepinnte Text des § 266 Abs. 1 enthält keine Nummern 1 und 2 und kein ausdrückliches subjektives Merkmal wie eine Bereicherungs- oder Schädigungsabsicht; ein solches Merkmal wird nicht als Tatbestandsprämisse geführt. Vorsatz, Rechtswidrigkeit, Schuld und Rechtfertigungsgründe sind gesonderte Fragen.",
+    "Missbrauchs- und Treubruchalternative sind zwei Zweige mit gemeinsamem Merkmalsteil: der Täter fügt dadurch dem, dessen Vermögensinteressen er zu betreuen hat, Nachteil zu. Ist dieses Merkmal nicht festgestellt, ist kein Zweig gestützt; ist es ungeklärt, bleibt der sonst erfüllte Zweig offen.",
+    "§ 266 Abs. 2 (§ 243 Abs. 2 und die §§ 247, 248a und 263 Abs. 3 gelten entsprechend) und § 266b Abs. 2 (§ 248a gilt entsprechend) werden als Prämissen geführt. Die entsprechende Anwendung der verwiesenen Vorschriften, etwa zu Geringwertigkeit, Antragserfordernis oder besonders schwerem Fall, ist kein eigenes Tatbestandselement der Zweige und nicht modelliert.",
+    "§ 266a (Vorenthalten und Veruntreuen von Arbeitsentgelt) ist nicht enthalten. Die Arbeitgeberpflichten des § 266a Abs. 1 bis 6 mit den Regelbeispielen des Absatzes 4 und der Nichtbestrafungsregel des Absatzes 6 sind ein gesonderter, hier nicht modellierter Ausschnitt.",
+    "§ 266b betrifft nach dem gepinnten Text den Mißbrauch von Scheck- und Kreditkarten und enthält keine Nummern 1 bis 4; die Kartenart, die Möglichkeit, den Aussteller zu einer Zahlung zu veranlassen, der Mißbrauch dieser Möglichkeit und die dadurch verursachte Schädigung des Ausstellers sind getrennte Feststellungen.",
+    "Rechtswidrigkeit, Schuld, Rechtfertigungsgründe und Strafzumessung sind gesonderte Fragen; die Zweige entscheiden allein aus den festgestellten Tatbestandsprämissen."
+  ],
+  "sections": [
+    {
+      "paragraph": "266",
+      "xmlDocumentId": "BJNR001270871BJNE045903307",
+      "sha256": "182b6376d37ff4646cba67be69b92c5b11243e02eb707e741f2c8800a38098a0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.266.1.1.missbrauchsuntreue",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer die ihm durch Gesetz, behördlichen Auftrag oder Rechtsgeschäft eingeräumte Befugnis, über fremdes Vermögen zu verfügen oder einen anderen zu verpflichten, mißbraucht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EmbezzlementDetails.abuseRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EmbezzlementDetails.abuseCases"
+          ],
+          "caseIds": [
+            "un-missbrauch-dispose-basic",
+            "un-missbrauch-bind-by-law",
+            "un-missbrauch-by-official-order",
+            "un-missbrauch-no-authority-source",
+            "un-missbrauch-no-authority-content",
+            "un-missbrauch-no-abuse"
+          ],
+          "premises": [
+            "Einräumung durch Gesetz, behördlichen Auftrag oder Rechtsgeschäft, Befugnisinhalt als Verfügen über fremdes Vermögen oder Verpflichten eines anderen sowie Mißbrauch der Befugnis sind getrennt festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.266.1.1.treubruchuntreue",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder die ihm kraft Gesetzes, behördlichen Auftrags, Rechtsgeschäfts oder eines Treueverhältnisses obliegende Pflicht, fremde Vermögensinteressen wahrzunehmen, verletzt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EmbezzlementDetails.fiduciaryBreachRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EmbezzlementDetails.fiduciaryBreachCases"
+          ],
+          "caseIds": [
+            "un-treubruch-fiduciary-relationship",
+            "un-treubruch-by-official-order",
+            "un-treubruch-no-breach",
+            "un-treubruch-duty-source-open"
+          ],
+          "premises": [
+            "Pflichtquelle als Gesetz, behördlicher Auftrag, Rechtsgeschäft oder Treueverhältnis, Pflicht zur Wahrnehmung fremder Vermögensinteressen und Verletzung dieser Pflicht sind getrennt festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.266.1.1.nachteil-des-betreuten",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "und dadurch dem, dessen Vermögensinteressen er zu betreuen hat, Nachteil zufügt, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EmbezzlementDetails.abuseRule",
+            "GermanLegalLean.StGB.EmbezzlementDetails.fiduciaryBreachRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EmbezzlementDetails.abuseCases",
+            "GermanLegalLean.StGB.EmbezzlementDetails.fiduciaryBreachCases"
+          ],
+          "caseIds": [
+            "un-missbrauch-dispose-basic",
+            "un-missbrauch-no-disadvantage",
+            "un-missbrauch-disadvantage-open",
+            "un-treubruch-fiduciary-relationship"
+          ],
+          "premises": [
+            "Beide Alternativen des Absatzes 1 setzen voraus, dass der Täter dadurch dem, dessen Vermögensinteressen er zu betreuen hat, Nachteil zufügt; dieser gemeinsame Merkmalsteil wird in beiden Zweigen gesondert festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.266.2.1.corresponding-application",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 243 Abs. 2 und die §§ 247, 248a und 263 Abs. 3 gelten entsprechend.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.EmbezzlementDetails.abuseRule",
+            "GermanLegalLean.StGB.EmbezzlementDetails.fiduciaryBreachRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EmbezzlementDetails.abuseCases"
+          ],
+          "caseIds": [
+            "un-missbrauch-dispose-basic"
+          ],
+          "premises": [
+            "Die Verweisung wird als Prämisse an beiden Untreue-Zweigen geführt; die entsprechende Anwendung der verwiesenen Vorschriften ist kein eigenes Tatbestandselement der Zweige."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "266b",
+      "xmlDocumentId": "BJNR001270871BJNE056502307",
+      "sha256": "ab05dc5160b3910b482e5665175dfd9969ba3e68f5633efea50de89c8d172b94",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.266b.1.1.missbrauch-scheck-kreditkarte",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer die ihm durch die Überlassung einer Scheckkarte oder einer Kreditkarte eingeräumte Möglichkeit, den Aussteller zu einer Zahlung zu veranlassen, mißbraucht und diesen dadurch schädigt, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EmbezzlementDetails.cardMisuseRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EmbezzlementDetails.cardMisuseCases"
+          ],
+          "caseIds": [
+            "un-card-cheque-basic",
+            "un-card-credit-no-damage",
+            "un-card-no-payment-possibility",
+            "un-card-damage-open"
+          ],
+          "premises": [
+            "Überlassung einer Scheckkarte oder Kreditkarte, Möglichkeit, den Aussteller zu einer Zahlung zu veranlassen, Mißbrauch dieser Möglichkeit und dadurch verursachte Schädigung des Ausstellers sind getrennt festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.266b.2.1.corresponding-application-248a",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 248a gilt entsprechend.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.EmbezzlementDetails.cardMisuseRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EmbezzlementDetails.cardMisuseCases"
+          ],
+          "caseIds": [
+            "un-card-cheque-basic"
+          ],
+          "premises": [
+            "Die Verweisung auf § 248a wird als Prämisse am Kreditkarten-Zweig geführt; die entsprechende Anwendung des § 248a ist kein eigenes Tatbestandselement des Zweiges."
+          ]
+        }
+      ]
+    }
+  ]
+}

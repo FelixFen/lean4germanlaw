@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 1,
+  "id": "fraud-details",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.FraudDetails",
+  "limits": [
+    "Die Kausalkette des § 263 Abs. 1 wird als Folge getrennter Feststellungen modelliert: Täuschung durch Vorspiegelung falscher oder durch Entstellung oder Unterdrückung wahrer Tatsachen (als eine zusammengefasste Feststellung), Erregung oder Unterhaltung eines Irrtums, Vermögensverfügung des Getäuschten, Vermögensschaden, Absicht, sich oder einem Dritten einen Vermögensvorteil zu verschaffen, und Rechtswidrigkeit dieses Vorteils. Die Vermögensverfügung ist im Wortlaut des Absatzes 1 nicht ausdrücklich benannt, wird aber als eigenes Kettenglied geführt; die Zuordnung von Irrtum, Verfügung und Schaden (einschließlich Dreieckskonstellationen) ist Fallfeststellung und wird nicht abgeleitet.",
+    "Beim Computerbetrug (§ 263a Abs. 1) ist kein menschlicher Irrtum erforderlich. Die vier Einwirkungsalternativen (Nr. 1 unrichtige Gestaltung des Programms, Nr. 2 Verwendung unrichtiger oder unvollständiger Daten, Nr. 3 unbefugte Verwendung von Daten, Nr. 4 sonstige unbefugte Einwirkung auf den Ablauf) sind je eigene Feststellungen; die Beeinflussung des Ergebnisses eines Datenverarbeitungsvorgangs ist in jeder Nr.-Feststellung mitgeführt. Vermögensschaden, Bereicherungsabsicht und Rechtswidrigkeit des Vorteils werden mit den § 263 Abs. 1 entsprechenden Feststellungen geteilt.",
+    "Die Regelbeispiele des § 263 Abs. 3 Satz 2 Nr. 1 bis 5 werden je Nummer als eine zusammengefasste Feststellung eingegeben (Nr. 2 enthält zwei Alternativen, Nr. 5 die Brand-/Schiffsbegehung). Ein besonders schwerer Fall liegt bei Erfüllung eines Regelbeispiels nur in der Regel vor (Regelvermutung); atypische Fälle und eine abweichende Gesamtwürdigung sind gesonderte Fragen.",
+    "§ 263 Abs. 4 (entsprechende Geltung des § 243 Abs. 2 sowie der §§ 247 und 248a) und § 263 Abs. 6 (Führungsaufsicht) werden als Prämissen an der Grundtat geführt und nicht als eigene Zweige modelliert; Geringwertigkeits-, Antrags- und Führungsaufsichtsvoraussetzungen sind gesonderte Fragen. § 263 Abs. 7 ist im gepinnten XML-Text als „(weggefallen)“ ausgewiesen; dafür wird weder eine Aussage noch ein Zweig angelegt.",
+    "§ 263a Abs. 2 verweist auf § 263 Abs. 2 bis 6. Modelliert wird die entsprechende Geltung über den Versuchszweig des Computerbetrugs (§ 263 Abs. 2); ein besonders schwerer Fall des Computerbetrugs und die Bandenregel des § 263 Abs. 5 werden für § 263a nicht als eigene Zweige geführt.",
+    "Die Versuchs-Zweige (§ 263 Abs. 2; § 263a Abs. 2 i.V.m. § 263 Abs. 2) bündeln das unmittelbare Ansetzen in einer einzigen Feststellung. Die Abgrenzung von Versuch und Vollendung sowie der Rücktritt (§ 24) werden nicht modelliert.",
+    "Die Vorbereitungshandlungen des § 263a Abs. 3 werden je Nummer als eine zusammengefasste Feststellung eingegeben (Nr. 1: Computerprogramme herstellen, sich oder einem anderen verschaffen, feilhalten, verwahren oder einem anderen überlassen; Nr. 2: Passwörter oder sonstige Sicherungscodes mit denselben Handlungen). § 263a Abs. 4 (entsprechende Geltung des § 149 Abs. 2 und 3) wird als Prämisse am Vorbereitungszweig geführt.",
+    "Tatbestandsmerkmale jenseits der festgestellten Prämissen, insbesondere die Rechtswidrigkeit der Tat insgesamt, Schuld, Strafzumessung (minder schwerer Fall nur als Feststellung im § 263-Abs.-5-Zweig) und Konkurrenzen werden nicht modelliert; die Strafrahmen stehen nur im Wortlaut der Ergebnistexte."
+  ],
+  "sections": [
+    {
+      "paragraph": "263",
+      "xmlDocumentId": "BJNR001270871BJNE045406123",
+      "sha256": "c2261b574e1b1fd9a8141850bd90c9385f50210d05e42bd0fdcc7a5c5a547cd2",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.263.1.1.fraud-basic",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in der Absicht, sich oder einem Dritten einen rechtswidrigen Vermögensvorteil zu verschaffen, das Vermögen eines anderen dadurch beschädigt, daß er durch Vorspiegelung falscher oder durch Entstellung oder Unterdrückung wahrer Tatsachen einen Irrtum erregt oder unterhält, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudDetails.fraudRule",
+            "GermanLegalLean.StGB.FraudDetails.particularlySeriousFraudRule",
+            "GermanLegalLean.StGB.FraudDetails.gangCommercialFraudRule",
+            "GermanLegalLean.StGB.FraudDetails.gangCommercialLesserFraudRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudDetails.fraudChainCases"
+          ],
+          "caseIds": [
+            "fr-fraud-basic",
+            "fr-serious-commercial-or-gang",
+            "fr-gang-commercial"
+          ],
+          "premises": [
+            "Täuschung über Tatsachen, Irrtum, Vermögensverfügung des Getäuschten und Vermögensschaden sind je eigene Feststellungen; ebenso die Absicht, sich oder einem Dritten einen rechtswidrigen Vermögensvorteil zu verschaffen (Vorteilsabsicht und Rechtswidrigkeit getrennt)."
+          ]
+        },
+        {
+          "id": "stgb.263.2.1.attempt-punishable-fraud-details",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudDetails.fraudAttemptRule",
+            "GermanLegalLean.StGB.FraudDetails.computerFraudAttemptRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudDetails.attemptAndPreparationCases"
+          ],
+          "caseIds": [
+            "fr-fraud-attempt",
+            "fr-computer-attempt"
+          ],
+          "premises": [
+            "Eine Versuchshandlung (unmittelbares Ansetzen) ist als Feststellung einzugeben; die Abgrenzung zur Vollendung wird nicht modelliert."
+          ]
+        },
+        {
+          "id": "stgb.263.3.1.particularly-serious-penalty",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen ist die Strafe Freiheitsstrafe von sechs Monaten bis zu zehn Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudDetails.particularlySeriousFraudRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudDetails.seriousAndGangCases"
+          ],
+          "caseIds": [
+            "fr-serious-commercial-or-gang"
+          ],
+          "premises": [
+            "Der vollendete Grundtatbestand und ein Regelbeispiel sind festzustellen; das Regelbeispiel begründet den besonders schweren Fall nur in der Regel (Regelvermutung)."
+          ]
+        },
+        {
+          "id": "stgb.263.3.2.1.commercial-or-gang",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "gewerbsmäßig oder als Mitglied einer Bande handelt, die sich zur fortgesetzten Begehung von Urkundenfälschung oder Betrug verbunden hat,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudDetails.particularlySeriousFraudRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudDetails.seriousAndGangCases"
+          ],
+          "caseIds": [
+            "fr-serious-commercial-or-gang"
+          ],
+          "premises": [
+            "Gewerbsmäßiges Handeln oder Mitgliedschaft in einer Bande zur fortgesetzten Begehung von Urkundenfälschung oder Betrug ist festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.263.3.2.2.large-loss-or-endangering-many",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "einen Vermögensverlust großen Ausmaßes herbeiführt oder in der Absicht handelt, durch die fortgesetzte Begehung von Betrug eine große Zahl von Menschen in die Gefahr des Verlustes von Vermögenswerten zu bringen,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudDetails.particularlySeriousFraudRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudDetails.seriousAndGangCases"
+          ],
+          "caseIds": [
+            "fr-serious-large-loss"
+          ],
+          "premises": [
+            "Ein Vermögensverlust großen Ausmaßes oder die Absicht, durch fortgesetzte Begehung von Betrug eine große Zahl von Menschen in die Gefahr des Verlustes von Vermögenswerten zu bringen, ist festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.263.3.2.3.brings-into-economic-distress",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": 3,
+          "excerpt": "eine andere Person in wirtschaftliche Not bringt,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudDetails.particularlySeriousFraudRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudDetails.seriousAndGangCases"
+          ],
+          "caseIds": [
+            "fr-serious-economic-distress"
+          ],
+          "premises": [
+            "Dass eine andere Person in wirtschaftliche Not gebracht wird, ist festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.263.3.2.4.abuse-of-office",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": 4,
+          "excerpt": "seine Befugnisse oder seine Stellung als Amtsträger oder Europäischer Amtsträger mißbraucht oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudDetails.particularlySeriousFraudRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudDetails.seriousAndGangCases"
+          ],
+          "caseIds": [
+            "fr-serious-abuse-of-office"
+          ],
+          "premises": [
+            "Der Missbrauch der Befugnisse oder Stellung als Amtsträger oder Europäischer Amtsträger ist festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.263.3.2.5.feigned-insurance-case",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": 5,
+          "excerpt": "einen Versicherungsfall vortäuscht, nachdem er oder ein anderer zu diesem Zweck eine Sache von bedeutendem Wert in Brand gesetzt oder durch eine Brandlegung ganz oder teilweise zerstört oder ein Schiff zum Sinken oder Stranden gebracht hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudDetails.particularlySeriousFraudRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudDetails.seriousAndGangCases"
+          ],
+          "caseIds": [
+            "fr-serious-feigned-insurance"
+          ],
+          "premises": [
+            "Das Vortäuschen eines Versicherungsfalls nach Brandsetzung oder Zerstörung einer Sache von bedeutendem Wert oder nach Versenkung oder Strandbringung eines Schiffs zu diesem Zweck ist als zusammengefasste Feststellung einzugeben."
+          ]
+        },
+        {
+          "id": "stgb.263.4.1.section-243-2-and-247-248a-correspondingly",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 243 Abs. 2 sowie die §§ 247 und 248a gelten entsprechend.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudDetails.fraudRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudDetails.fraudChainCases"
+          ],
+          "caseIds": [
+            "fr-fraud-basic"
+          ],
+          "premises": [
+            "Die entsprechende Geltung des § 243 Abs. 2 sowie der §§ 247 und 248a wird an der Grundtat als Prämisse geführt; Geringwertigkeit, Antragsrecht und die §§ 247, 248a sind gesonderte, hier nicht modellierte Fragen."
+          ]
+        },
+        {
+          "id": "stgb.263.5.1.gang-commercial-fraud",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren, in minder schweren Fällen mit Freiheitsstrafe von sechs Monaten bis zu fünf Jahren wird bestraft, wer den Betrug als Mitglied einer Bande, die sich zur fortgesetzten Begehung von Straftaten nach den §§ 263 bis 264 oder 267 bis 269 verbunden hat, gewerbsmäßig begeht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudDetails.gangCommercialFraudRule",
+            "GermanLegalLean.StGB.FraudDetails.gangCommercialLesserFraudRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudDetails.seriousAndGangCases"
+          ],
+          "caseIds": [
+            "fr-gang-commercial",
+            "fr-gang-commercial-lesser"
+          ],
+          "premises": [
+            "Vorsätzlicher Betrug als Mitglied einer zur fortgesetzten Begehung von Straftaten nach den §§ 263 bis 264 oder 267 bis 269 verbundenen Bande, gewerbsmäßig begangen, sowie das Vorliegen oder Fehlen eines minder schweren Falls sind getrennt festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.263.6.1.supervision-of-conduct",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht kann Führungsaufsicht anordnen (§ 68 Abs. 1).",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudDetails.fraudRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudDetails.fraudChainCases"
+          ],
+          "caseIds": [
+            "fr-fraud-basic"
+          ],
+          "premises": [
+            "Die Anordnung der Führungsaufsicht ist eine eigene gerichtliche Entscheidung und wird an der Grundtat nur als Prämisse geführt; ihre Voraussetzungen (§ 68 Abs. 1) werden nicht modelliert."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "263a",
+      "xmlDocumentId": "BJNR001270871BJNE056206360",
+      "sha256": "f157dfa5dad25d55002eab540f8accb6115d9a6fec35a596710a35edefa780da",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.263a.1.1.computer-fraud-basic",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in der Absicht, sich oder einem Dritten einen rechtswidrigen Vermögensvorteil zu verschaffen, das Vermögen eines anderen dadurch beschädigt, daß er das Ergebnis eines Datenverarbeitungsvorgangs durch unrichtige Gestaltung des Programms, durch Verwendung unrichtiger oder unvollständiger Daten, durch unbefugte Verwendung von Daten oder sonst durch unbefugte Einwirkung auf den Ablauf beeinflußt, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudDetails.computerFraudRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudDetails.computerFraudCases"
+          ],
+          "caseIds": [
+            "fr-computer-program-design"
+          ],
+          "premises": [
+            "Vermögensschaden, die Absicht rechtswidriger Bereicherung (Vorteilsabsicht und Rechtswidrigkeit getrennt) und eine der vier Einwirkungsalternativen sind festzustellen; ein menschlicher Irrtum ist nicht erforderlich."
+          ]
+        },
+        {
+          "id": "stgb.263a.1.1.1.incorrect-program-design",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "unrichtige Gestaltung des Programms",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudDetails.computerFraudRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudDetails.computerFraudCases"
+          ],
+          "caseIds": [
+            "fr-computer-program-design"
+          ],
+          "premises": [
+            "Die Beeinflussung des Ergebnisses eines Datenverarbeitungsvorgangs durch unrichtige Gestaltung des Programms ist festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.263a.1.1.2.use-of-incorrect-or-incomplete-data",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verwendung unrichtiger oder unvollständiger Daten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudDetails.computerFraudRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudDetails.computerFraudCases"
+          ],
+          "caseIds": [
+            "fr-computer-incorrect-data"
+          ],
+          "premises": [
+            "Die Beeinflussung des Ergebnisses eines Datenverarbeitungsvorgangs durch Verwendung unrichtiger oder unvollständiger Daten ist festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.263a.1.1.3.unauthorized-use-of-data",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "unbefugte Verwendung von Daten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudDetails.computerFraudRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudDetails.computerFraudCases"
+          ],
+          "caseIds": [
+            "fr-computer-unauthorized-data-use"
+          ],
+          "premises": [
+            "Die Beeinflussung des Ergebnisses eines Datenverarbeitungsvorgangs durch unbefugte Verwendung von Daten ist festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.263a.1.1.4.otherwise-unauthorized-intervention",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sonst durch unbefugte Einwirkung auf den Ablauf",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudDetails.computerFraudRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudDetails.computerFraudCases"
+          ],
+          "caseIds": [
+            "fr-computer-unauthorized-intervention"
+          ],
+          "premises": [
+            "Die Beeinflussung des Ergebnisses eines Datenverarbeitungsvorgangs sonst durch unbefugte Einwirkung auf den Ablauf ist festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.263a.2.1.section-263-2-to-6-correspondingly",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 263 Abs. 2 bis 6 gilt entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudDetails.computerFraudAttemptRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudDetails.attemptAndPreparationCases"
+          ],
+          "caseIds": [
+            "fr-computer-attempt"
+          ],
+          "premises": [
+            "Die entsprechende Geltung des § 263 Abs. 2 bis 6 wird über den Versuchszweig des Computerbetrugs modelliert; besonders schwerer Fall und Bande des § 263 werden für den Computerbetrug nicht als eigene Zweige geführt."
+          ]
+        },
+        {
+          "id": "stgb.263a.3.1.preparation-punishment",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudDetails.preparationComputerFraudRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudDetails.attemptAndPreparationCases"
+          ],
+          "caseIds": [
+            "fr-preparation-programs"
+          ],
+          "premises": [
+            "Eine Vorbereitungshandlung nach Nummer 1 oder 2 ist festzustellen; die Vorbereitungshandlungen je Nummer sind als zusammengefasste Feststellung eingegeben."
+          ]
+        },
+        {
+          "id": "stgb.263a.3.1.1.preparation-by-computer-programs",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Computerprogramme, deren Zweck die Begehung einer solchen Tat ist, herstellt, sich oder einem anderen verschafft, feilhält, verwahrt oder einem anderen überlässt oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudDetails.preparationComputerFraudRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudDetails.attemptAndPreparationCases"
+          ],
+          "caseIds": [
+            "fr-preparation-programs"
+          ],
+          "premises": [
+            "Dass Computerprogramme, deren Zweck die Begehung einer Tat nach § 263a Abs. 1 ist, hergestellt, verschafft, feilgehalten, verwahrt oder einem anderen überlassen werden, ist festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.263a.3.1.2.preparation-by-passwords",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Passwörter oder sonstige Sicherungscodes, die zur Begehung einer solchen Tat geeignet sind, herstellt, sich oder einem anderen verschafft, feilhält, verwahrt oder einem anderen überlässt,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudDetails.preparationComputerFraudRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudDetails.attemptAndPreparationCases"
+          ],
+          "caseIds": [
+            "fr-preparation-passwords"
+          ],
+          "premises": [
+            "Dass Passwörter oder sonstige Sicherungscodes, die zur Begehung einer Tat nach § 263a Abs. 1 geeignet sind, hergestellt, verschafft, feilgehalten, verwahrt oder einem anderen überlassen werden, ist festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.263a.4.1.section-149-2-3-correspondingly",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In den Fällen des Absatzes 3 gilt § 149 Abs. 2 und 3 entsprechend.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudDetails.preparationComputerFraudRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudDetails.attemptAndPreparationCases"
+          ],
+          "caseIds": [
+            "fr-preparation-programs"
+          ],
+          "premises": [
+            "Die entsprechende Geltung des § 149 Abs. 2 und 3 in den Fällen des Absatzes 3 wird am Vorbereitungszweig als Prämisse geführt; ihre Voraussetzungen werden nicht modelliert."
+          ]
+        }
+      ]
+    }
+  ]
+}

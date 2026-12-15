@@ -1,0 +1,1028 @@
+{
+  "schemaVersion": 1,
+  "id": "general-average",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.GeneralAverage",
+  "limits": [
+    "Modelliert werden aus den §§ 588 bis 595 die Regeln des HGB selbst: die Voraussetzungen der Großen Haverei (gemeinsame Gefahr, Anordnung des Kapitäns, vorsätzliche Beschädigung oder Aufopferung oder Aufwendungen) und die gemeinschaftliche Tragung (§ 588 Absatz 1), der Beteiligte nach der Stellung im Zeitpunkt des Havereifalls (§ 588 Absatz 2), die Folgen des Verschuldens (Anwendbarkeit, keine Vergütung, Ersatzanspruch; § 589), die Bemessung der Vergütung bei Aufopferung, Beschädigung, Reparatur, Untergang der Frachtforderung und Kaufpreisvermutung (§ 590), die Beitragspflicht ohne Besatzung und Fahrgäste und der Beitragswert (§ 591), die Verteilung nach dem Verhältnis von Vergütung zu Beitragswerten samt Differenzanspruch, Differenzbeitrag und Haftungsgrenze (§ 592), das Schiffsgläubigerrecht (§ 593), das Pfandrecht an Treibstoff und Ladung mit Vorrang, Rang untereinander, Tag der Entstehung, Erlöschen nach einem Jahr, Erhalt durch Beschlagnahme, Ausübung durch den Reeder und Nichtauslieferung (§ 594) sowie Aufmachung der Dispache (§ 595). Beträge sind ganze Euro (Nat). Der Anteil wird als gesamte Vergütung · Beitragswert / Summe der Beitragswerte mit ganzzahliger Division berechnet; die Rundung nach unten ist eine Vereinfachung (die Summe der Anteile kann bis zu n-1 Euro unter der Vergütung liegen, ein Beispiel steht im Lauf), die Dispache rundet auf Cent. Mit Beitragswerten nach § 591 (Wert zuzüglich Vergütung) kann die Haftungsgrenze des § 592 Absatz 2 rechnerisch nur greifen, wenn der Wert des geretteten Gegenstands vom Beitragswert abweicht (etwa bei einer Frachtforderung, von der dem Verfrachter nur ein Teil verbleibt); dieser Fall ist als Eingabe modelliert. Gefahr, Anordnung, Vorsatz, Rettungszweck, Verschulden, Verkehrswerte, Vergütungsberechtigung, Eigentum des Beitragspflichtigen, Berichtigung oder Sicherstellung, Verschulden des Kapitäns, Anweisung des Reeders, Ort und Bestellung des Dispacheurs sind Eingaben oder Belege und werden nicht hergeleitet. Die Vermutungen in § 590 Absatz 2 Satz 2 und Absatz 4 werden als Gleichheit der eingegebenen Beträge geprüft, ihre Widerlegung wird nicht abgebildet. Die Frist des § 594 Absatz 3 läuft ab dem Havereifall (§ 594 Absatz 2 Satz 4, § 603 Absatz 3); die Verweisungen auf § 600 Absatz 2 (Beschlagnahme), §§ 368 und 495 Absatz 4 und § 585 Absatz 2 werden nur als Eingabe der Rechtsart beziehungsweise der Beschlagnahme abgebildet, deren Inhalt ist nicht Gegenstand dieses Pakets. Der Rang wird paarweise verglichen; die Verwertung der Pfandsache, die Höhe des Ersatzanspruchs nach § 589 Absatz 2 und die Bestellung des Dispacheurs im Einzelnen bleiben außer Betracht."
+  ],
+  "sections": [
+    {
+      "paragraph": "588",
+      "xmlDocumentId": "BJNR002190897BJNE049801377",
+      "sha256": "a37591f4c4f0b94b739535aa0d252f97a561b7c4fb1fccc0ec97d4aeb37ebff1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.588.1.1.sacrifice-for-common-danger",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "zur Errettung aus einer gemeinsamen Gefahr auf Anordnung des Kapitäns vorsätzlich beschädigt oder aufgeopfert",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Event.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Event.common",
+            "GermanLegalLean.HGB.GeneralAverage.Event.sacrifice"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.general_average_needs_common_danger_master_order_and_intent_and_fault_does_not_exclude_it"
+          ],
+          "caseIds": [
+            "hgb-general-average-sacrifice",
+            "hgb-general-average-expenses",
+            "hgb-general-average-no-common-danger",
+            "hgb-general-average-not-ordered",
+            "hgb-general-average-not-intentional"
+          ],
+          "premises": [
+            "Gefahr, Anordnung des Kapitäns, Vorsatz und Rettungszweck werden als Belege eingegeben."
+          ]
+        },
+        {
+          "id": "hgb.588.1.1.expenses-for-common-danger",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "zu diesem Zweck auf Anordnung des Kapitäns Aufwendungen gemacht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Event.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Event.common",
+            "GermanLegalLean.HGB.GeneralAverage.Event.expense"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.general_average_needs_common_danger_master_order_and_intent_and_fault_does_not_exclude_it"
+          ],
+          "caseIds": [
+            "hgb-general-average-expenses",
+            "hgb-general-average-sacrifice",
+            "hgb-general-average-no-common-danger",
+            "hgb-general-average-not-ordered",
+            "hgb-general-average-not-intentional"
+          ],
+          "premises": [
+            "Gefahr, Anordnung des Kapitäns, Vorsatz und Rettungszweck werden als Belege eingegeben."
+          ]
+        },
+        {
+          "id": "hgb.588.1.1.losses-borne-jointly-by-participants",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so werden die hierdurch entstandenen Schäden und Aufwendungen von den Beteiligten gemeinschaftlich getragen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Event.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Event.generalAverage",
+            "GermanLegalLean.HGB.GeneralAverage.Event.sharedLoss"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.general_average_needs_common_danger_master_order_and_intent_and_fault_does_not_exclude_it"
+          ],
+          "caseIds": [
+            "hgb-general-average-sacrifice",
+            "hgb-general-average-expenses",
+            "hgb-general-average-no-common-danger",
+            "hgb-general-average-not-ordered",
+            "hgb-general-average-not-intentional"
+          ],
+          "premises": [
+            "Gefahr, Anordnung des Kapitäns, Vorsatz und Rettungszweck werden als Belege eingegeben."
+          ]
+        },
+        {
+          "id": "hgb.588.2.1.participant-defined",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Beteiligter ist derjenige, der im Zeitpunkt des Havereifalls Eigentümer des Schiffes oder Eigentümer des Treibstoffs ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Stake.isParticipant",
+            "GermanLegalLean.HGB.GeneralAverage.Party.participant"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.general_average_needs_common_danger_master_order_and_intent_and_fault_does_not_exclude_it"
+          ],
+          "caseIds": [
+            "hgb-general-average-ship-owner",
+            "hgb-general-average-buyer-after-casualty",
+            "hgb-general-average-crew-member"
+          ],
+          "premises": [
+            "Die Stellung im Zeitpunkt des Havereifalls wird als Beleg eingegeben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "589",
+      "xmlDocumentId": "BJNR002190897BJNE049901377",
+      "sha256": "233f6d822c88a3efb96315700ba01f93c7b68cfd282f9a440477459113fdc999",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.589.1.1.fault-does-not-exclude-general-average",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Anwendung der Vorschriften über die Große Haverei wird nicht dadurch ausgeschlossen, dass die Gefahr durch Verschulden eines Beteiligten oder eines Dritten herbeigeführt ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Fault.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Event.generalAverage",
+            "GermanLegalLean.HGB.GeneralAverage.Fault.stillApplies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.general_average_needs_common_danger_master_order_and_intent_and_fault_does_not_exclude_it"
+          ],
+          "caseIds": [
+            "hgb-general-average-fault-participant",
+            "hgb-general-average-fault-third",
+            "hgb-general-average-fault-no-average"
+          ],
+          "premises": [
+            "Wer die Gefahr verschuldet hat und ob die Beitragspflichtigen belastet sind, wird als Eingabe übernommen."
+          ]
+        },
+        {
+          "id": "hgb.589.1.2.at-fault-participant-gets-no-remuneration",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "kann jedoch wegen eines ihm entstandenen Schadens keine Vergütung verlangen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Fault.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Event.generalAverage",
+            "GermanLegalLean.HGB.GeneralAverage.Fault.noRemuneration"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.general_average_needs_common_danger_master_order_and_intent_and_fault_does_not_exclude_it"
+          ],
+          "caseIds": [
+            "hgb-general-average-fault-participant",
+            "hgb-general-average-fault-third",
+            "hgb-general-average-fault-no-average"
+          ],
+          "premises": [
+            "Wer die Gefahr verschuldet hat und ob die Beitragspflichtigen belastet sind, wird als Eingabe übernommen."
+          ]
+        },
+        {
+          "id": "hgb.589.2.1.at-fault-participant-owes-damages",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so ist dieser den Beitragspflichtigen zum Ersatz des Schadens verpflichtet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Fault.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Event.generalAverage",
+            "GermanLegalLean.HGB.GeneralAverage.Fault.recourse"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.general_average_needs_common_danger_master_order_and_intent_and_fault_does_not_exclude_it"
+          ],
+          "caseIds": [
+            "hgb-general-average-fault-participant",
+            "hgb-general-average-fault-third",
+            "hgb-general-average-fault-no-average"
+          ],
+          "premises": [
+            "Wer die Gefahr verschuldet hat und ob die Beitragspflichtigen belastet sind, wird als Eingabe übernommen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "590",
+      "xmlDocumentId": "BJNR002190897BJNE050001377",
+      "sha256": "6f6a32db91301923e2176eb8b037a9d3864994b1be9c868de2d6d04834f1ec4f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.590.1.1.sacrifice-remunerated-at-market-value",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bemisst sich nach dem Verkehrswert, den die Sachen am Ort und zur Zeit der Beendigung der Reise gehabt hätten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Valuation.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Valuation.sacrifice"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.remuneration_follows_value_loss_repair_cost_freight_and_invoice_price"
+          ],
+          "caseIds": [
+            "hgb-general-average-sacrifice-value",
+            "hgb-general-average-sacrifice-wrong",
+            "hgb-general-average-damage",
+            "hgb-general-average-repair",
+            "hgb-general-average-freight"
+          ],
+          "premises": [
+            "Die Verkehrswerte werden als Beträge in Euro eingegeben; die Vermutungen werden als Gleichheit der eingegebenen Beträge geprüft."
+          ]
+        },
+        {
+          "id": "hgb.590.2.1.damage-remunerated-by-loss-in-value",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bemisst sich nach dem Unterschied zwischen dem Verkehrswert der beschädigten Sachen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Valuation.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Valuation.damage"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.remuneration_follows_value_loss_repair_cost_freight_and_invoice_price"
+          ],
+          "caseIds": [
+            "hgb-general-average-damage",
+            "hgb-general-average-purchase",
+            "hgb-general-average-sacrifice-value",
+            "hgb-general-average-sacrifice-wrong",
+            "hgb-general-average-repair",
+            "hgb-general-average-freight"
+          ],
+          "premises": [
+            "Die Verkehrswerte werden als Beträge in Euro eingegeben; die Vermutungen werden als Gleichheit der eingegebenen Beträge geprüft."
+          ]
+        },
+        {
+          "id": "hgb.590.2.2.repair-cost-presumed-to-equal-loss",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "so wird vermutet, dass die für eine Reparatur der Sachen aufgewendeten Kosten dem Wertverlust entsprechen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Valuation.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Valuation.repair"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.remuneration_follows_value_loss_repair_cost_freight_and_invoice_price"
+          ],
+          "caseIds": [
+            "hgb-general-average-repair",
+            "hgb-general-average-sacrifice-value",
+            "hgb-general-average-sacrifice-wrong",
+            "hgb-general-average-damage",
+            "hgb-general-average-freight"
+          ],
+          "premises": [
+            "Die Verkehrswerte werden als Beträge in Euro eingegeben; die Vermutungen werden als Gleichheit der eingegebenen Beträge geprüft."
+          ]
+        },
+        {
+          "id": "hgb.590.3.1.freight-remunerated-by-amount-not-owed",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bemisst sich nach dem Betrag, der dem Verfrachter infolge der Großen Haverei nicht geschuldet ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Valuation.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Valuation.freight"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.remuneration_follows_value_loss_repair_cost_freight_and_invoice_price"
+          ],
+          "caseIds": [
+            "hgb-general-average-freight",
+            "hgb-general-average-sacrifice-value",
+            "hgb-general-average-sacrifice-wrong",
+            "hgb-general-average-damage",
+            "hgb-general-average-repair"
+          ],
+          "premises": [
+            "Die Verkehrswerte werden als Beträge in Euro eingegeben; die Vermutungen werden als Gleichheit der eingegebenen Beträge geprüft."
+          ]
+        },
+        {
+          "id": "hgb.590.4.1.invoice-price-presumed-market-value",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so wird vermutet, dass der in der Rechnung des Verkäufers ausgewiesene Kaufpreis der Verkehrswert dieser Sache ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Valuation.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Valuation.purchase"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.remuneration_follows_value_loss_repair_cost_freight_and_invoice_price"
+          ],
+          "caseIds": [
+            "hgb-general-average-purchase",
+            "hgb-general-average-sacrifice-value",
+            "hgb-general-average-sacrifice-wrong",
+            "hgb-general-average-damage",
+            "hgb-general-average-repair"
+          ],
+          "premises": [
+            "Die Verkehrswerte werden als Beträge in Euro eingegeben; die Vermutungen werden als Gleichheit der eingegebenen Beträge geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "591",
+      "xmlDocumentId": "BJNR002190897BJNE050101377",
+      "sha256": "118b415915d3dda6bb9ceaf5282a6fc89775e91833fa129ae218df41d4da2d34",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.591.1.1.participants-contribute-except-crew-and-passengers",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "mit Ausnahme der Schiffsbesatzung und der Fahrgäste, haben zur Zahlung der Vergütung einen Beitrag zu leisten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Stake.isParticipant",
+            "GermanLegalLean.HGB.GeneralAverage.Contributor.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Contributor.liable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.contributors_pay_by_value_plus_remuneration_except_crew_and_passengers"
+          ],
+          "caseIds": [
+            "hgb-general-average-cargo-contributor",
+            "hgb-general-average-freight-contributor",
+            "hgb-general-average-crew-contributor"
+          ],
+          "premises": [
+            "Werte und Vergütung werden als Beträge in Euro eingegeben."
+          ]
+        },
+        {
+          "id": "hgb.591.2.1.contribution-measured-by-value-in-common-danger",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Beiträge zur Großen Haverei bemessen sich nach dem Wert der Gegenstände, die sich in gemeinsamer Gefahr befanden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Contributor.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Contributor.base",
+            "GermanLegalLean.HGB.GeneralAverage.Contributor.measured"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.contributors_pay_by_value_plus_remuneration_except_crew_and_passengers"
+          ],
+          "caseIds": [
+            "hgb-general-average-cargo-contributor",
+            "hgb-general-average-crew-contributor",
+            "hgb-general-average-freight-contributor"
+          ],
+          "premises": [
+            "Werte und Vergütung werden als Beträge in Euro eingegeben."
+          ]
+        },
+        {
+          "id": "hgb.591.2.2.value-of-ship-fuel-cargo-plus-remuneration",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Maßgebend für den Wert des Schiffes, des Treibstoffs und der zur Ladung gehörenden Frachtstücke ist der Verkehrswert am Ende der Reise zuzüglich einer etwaigen Vergütung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Contributor.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Contributor.thingBase"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.contributors_pay_by_value_plus_remuneration_except_crew_and_passengers"
+          ],
+          "caseIds": [
+            "hgb-general-average-cargo-contributor",
+            "hgb-general-average-crew-contributor",
+            "hgb-general-average-freight-contributor"
+          ],
+          "premises": [
+            "Werte und Vergütung werden als Beträge in Euro eingegeben."
+          ]
+        },
+        {
+          "id": "hgb.591.2.3.value-of-freight-claim-plus-remuneration",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Maßgebend für den Wert einer Frachtforderung ist der Bruttobetrag der am Ende der Reise geschuldeten Fracht zuzüglich einer etwaigen Vergütung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Contributor.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Contributor.freightBase"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.contributors_pay_by_value_plus_remuneration_except_crew_and_passengers"
+          ],
+          "caseIds": [
+            "hgb-general-average-freight-contributor",
+            "hgb-general-average-cargo-contributor",
+            "hgb-general-average-crew-contributor"
+          ],
+          "premises": [
+            "Werte und Vergütung werden als Beträge in Euro eingegeben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "592",
+      "xmlDocumentId": "BJNR002190897BJNE050201377",
+      "sha256": "d3f4077a472633865a7c577231f6ab85624560dfbe3078b8d35f865edfde1ed6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.592.1.1.shares-in-proportion-to-total-remuneration-and-contributions",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bestimmen sich nach dem Verhältnis der gesamten, allen Beteiligten zustehenden Vergütung zu der Summe der von allen Beteiligten zu leistenden Beiträge",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.totalBase",
+            "GermanLegalLean.HGB.GeneralAverage.totalLoss",
+            "GermanLegalLean.HGB.GeneralAverage.Share.part",
+            "GermanLegalLean.HGB.GeneralAverage.Distribution.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Distribution.proportional"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.the_shares_are_proportional_and_contributions_cover_the_remuneration"
+          ],
+          "caseIds": [
+            "hgb-general-average-distribution-claim",
+            "hgb-general-average-distribution-pay",
+            "hgb-general-average-distribution-cap",
+            "hgb-general-average-distribution-wrong-share"
+          ],
+          "premises": [
+            "Der Anteil wird als Vergütung · Beitragswert / Summe der Beitragswerte in ganzen Euro (abgerundet) berechnet."
+          ]
+        },
+        {
+          "id": "hgb.592.1.2.loss-above-share-gives-remuneration",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "so hat der von dem Wertverlust betroffene Beteiligte in Höhe der Differenz Anspruch auf eine Vergütung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Share.part",
+            "GermanLegalLean.HGB.GeneralAverage.Share.claim",
+            "GermanLegalLean.HGB.GeneralAverage.Distribution.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Distribution.entitled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.the_shares_are_proportional_and_contributions_cover_the_remuneration"
+          ],
+          "caseIds": [
+            "hgb-general-average-distribution-claim",
+            "hgb-general-average-distribution-wrong-share",
+            "hgb-general-average-distribution-pay",
+            "hgb-general-average-distribution-cap"
+          ],
+          "premises": [
+            "Der Anteil wird als Vergütung · Beitragswert / Summe der Beitragswerte in ganzen Euro (abgerundet) berechnet."
+          ]
+        },
+        {
+          "id": "hgb.592.1.3.loss-below-share-requires-contribution",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "muss der von dem Wertverlust betroffene Beteiligte in Höhe der Differenz einen Beitrag zahlen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Share.part",
+            "GermanLegalLean.HGB.GeneralAverage.Share.pay",
+            "GermanLegalLean.HGB.GeneralAverage.Distribution.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Distribution.mustPay"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.the_shares_are_proportional_and_contributions_cover_the_remuneration"
+          ],
+          "caseIds": [
+            "hgb-general-average-distribution-pay",
+            "hgb-general-average-distribution-claim",
+            "hgb-general-average-distribution-cap",
+            "hgb-general-average-distribution-wrong-share"
+          ],
+          "premises": [
+            "Der Anteil wird als Vergütung · Beitragswert / Summe der Beitragswerte in ganzen Euro (abgerundet) berechnet."
+          ]
+        },
+        {
+          "id": "hgb.592.2.1.liability-capped-at-value-of-saved-thing",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Jeder Beitragspflichtige haftet jedoch nur bis zur Höhe des Wertes des geretteten Gegenstands",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Share.pay",
+            "GermanLegalLean.HGB.GeneralAverage.Share.cappedPay",
+            "GermanLegalLean.HGB.GeneralAverage.Distribution.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Distribution.capped"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.the_shares_are_proportional_and_contributions_cover_the_remuneration"
+          ],
+          "caseIds": [
+            "hgb-general-average-distribution-cap",
+            "hgb-general-average-distribution-claim",
+            "hgb-general-average-distribution-pay",
+            "hgb-general-average-distribution-wrong-share"
+          ],
+          "premises": [
+            "Der Anteil wird als Vergütung · Beitragswert / Summe der Beitragswerte in ganzen Euro (abgerundet) berechnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "593",
+      "xmlDocumentId": "BJNR002190897BJNE050301377",
+      "sha256": "ea4e0b26a2d61fa13c944e977d2e9622c89469e40389951cddcf77ddc78972a2",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.593.1.1.ship-creditor-rights-for-contribution-claims",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "haben nach § 596 Absatz 1 Nummer 4 für ihre Beitragsforderungen gegen den Eigentümer des Schiffes sowie den Gläubiger der Fracht die Rechte eines Schiffsgläubigers an dem Schiff",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Pledge.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Pledge.shipLien"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.the_pledges_rank_ahead_expire_after_a_year_and_bind_the_master"
+          ],
+          "caseIds": [
+            "hgb-general-average-ship-lien",
+            "hgb-general-average-cargo-pledge",
+            "hgb-general-average-ship-against-cargo-owner",
+            "hgb-general-average-fuel-pledge-third-party"
+          ],
+          "premises": [
+            "Vergütungsberechtigung und Eigentum des Beitragspflichtigen am Gegenstand werden als Belege eingegeben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "594",
+      "xmlDocumentId": "BJNR002190897BJNE050401377",
+      "sha256": "3c5a7106ef14134f9a44cef58d32e27061bfa29ec5530a6453f6e4217eac6739",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.594.1.1.pledge-on-fuel-and-cargo",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vergütungsberechtigten haben für ihre Beitragsforderungen ein Pfandrecht an dem Treibstoff und der Ladung der Beitragspflichtigen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Pledge.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Pledge.fuelOrCargo",
+            "GermanLegalLean.HGB.GeneralAverage.Pledge.pledge"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.the_pledges_rank_ahead_expire_after_a_year_and_bind_the_master"
+          ],
+          "caseIds": [
+            "hgb-general-average-cargo-pledge",
+            "hgb-general-average-ship-lien",
+            "hgb-general-average-ship-against-cargo-owner",
+            "hgb-general-average-fuel-pledge-third-party"
+          ],
+          "premises": [
+            "Vergütungsberechtigung und Eigentum des Beitragspflichtigen am Gegenstand werden als Belege eingegeben."
+          ]
+        },
+        {
+          "id": "hgb.594.2.1.priority-over-all-other-pledges",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Pfandrecht hat Vorrang vor allen anderen an diesen Sachen begründeten Pfandrechten, auch wenn diese früher entstanden sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Ranking.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Ranking.overOthers"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.the_pledges_rank_ahead_expire_after_a_year_and_bind_the_master"
+          ],
+          "caseIds": [
+            "hgb-general-average-average-over-older-pledge",
+            "hgb-general-average-later-average-first",
+            "hgb-general-average-simultaneous-average",
+            "hgb-general-average-other-before-average"
+          ],
+          "premises": [
+            "Verglichen werden zwei Rechte an derselben Sache paarweise; für Beitragsforderungen gilt der Tag des Havereifalls."
+          ]
+        },
+        {
+          "id": "hgb.594.2.2.later-claim-ranks-first",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "so geht das Pfandrecht für die später entstandene Forderung dem für die früher entstandene Forderung vor",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Right.arisenOn",
+            "GermanLegalLean.HGB.GeneralAverage.Right.pledgeLike",
+            "GermanLegalLean.HGB.GeneralAverage.Ranking.cmp",
+            "GermanLegalLean.HGB.GeneralAverage.Ranking.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Ranking.laterFirst"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.the_pledges_rank_ahead_expire_after_a_year_and_bind_the_master"
+          ],
+          "caseIds": [
+            "hgb-general-average-later-average-first",
+            "hgb-general-average-average-over-older-pledge",
+            "hgb-general-average-simultaneous-average",
+            "hgb-general-average-other-before-average"
+          ],
+          "premises": [
+            "Verglichen werden zwei Rechte an derselben Sache paarweise; für Beitragsforderungen gilt der Tag des Havereifalls."
+          ]
+        },
+        {
+          "id": "hgb.594.2.3.simultaneous-claims-rank-equally",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Pfandrechte für gleichzeitig entstandene Forderungen sind gleichberechtigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Right.arisenOn",
+            "GermanLegalLean.HGB.GeneralAverage.Right.pledgeLike",
+            "GermanLegalLean.HGB.GeneralAverage.Ranking.cmp",
+            "GermanLegalLean.HGB.GeneralAverage.Ranking.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Ranking.simultaneous"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.the_pledges_rank_ahead_expire_after_a_year_and_bind_the_master"
+          ],
+          "caseIds": [
+            "hgb-general-average-simultaneous-average",
+            "hgb-general-average-average-over-older-pledge",
+            "hgb-general-average-later-average-first",
+            "hgb-general-average-other-before-average"
+          ],
+          "premises": [
+            "Verglichen werden zwei Rechte an derselben Sache paarweise; für Beitragsforderungen gilt der Tag des Havereifalls."
+          ]
+        },
+        {
+          "id": "hgb.594.2.4.claim-deemed-to-arise-at-the-casualty",
+          "absatz": "2",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "§ 603 Absatz 3 ist entsprechend anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Right.arisenOn",
+            "GermanLegalLean.HGB.GeneralAverage.Ranking.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Ranking.deemedDate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.the_pledges_rank_ahead_expire_after_a_year_and_bind_the_master"
+          ],
+          "caseIds": [
+            "hgb-general-average-average-over-older-pledge",
+            "hgb-general-average-later-average-first",
+            "hgb-general-average-simultaneous-average",
+            "hgb-general-average-other-before-average"
+          ],
+          "premises": [
+            "Verglichen werden zwei Rechte an derselben Sache paarweise; für Beitragsforderungen gilt der Tag des Havereifalls."
+          ]
+        },
+        {
+          "id": "hgb.594.3.1.pledge-expires-one-year-after-claim-arose",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Pfandrechte nach Absatz 1 erlöschen ein Jahr nach Entstehung der Forderung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Expiry.lastDay",
+            "GermanLegalLean.HGB.GeneralAverage.Expiry.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Expiry.expired",
+            "GermanLegalLean.HGB.GeneralAverage.Expiry.lapsed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.the_pledges_rank_ahead_expire_after_a_year_and_bind_the_master"
+          ],
+          "caseIds": [
+            "hgb-general-average-expired",
+            "hgb-general-average-seizure-too-late",
+            "hgb-general-average-within-year",
+            "hgb-general-average-seizure-preserves"
+          ],
+          "premises": [
+            "Die Frist von einem Jahr wird ab dem Havereifall berechnet; die spätere Veräußerung im Wege der Zwangsvollstreckung wird als Beleg eingegeben."
+          ]
+        },
+        {
+          "id": "hgb.594.3.2.seizure-within-the-period-preserves-the-pledge",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 600 Absatz 2 ist entsprechend anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Expiry.lastDay",
+            "GermanLegalLean.HGB.GeneralAverage.Expiry.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Expiry.preserved",
+            "GermanLegalLean.HGB.GeneralAverage.Expiry.lapsed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.the_pledges_rank_ahead_expire_after_a_year_and_bind_the_master"
+          ],
+          "caseIds": [
+            "hgb-general-average-seizure-preserves",
+            "hgb-general-average-within-year",
+            "hgb-general-average-expired",
+            "hgb-general-average-seizure-too-late"
+          ],
+          "premises": [
+            "Die Frist von einem Jahr wird ab dem Havereifall berechnet; die spätere Veräußerung im Wege der Zwangsvollstreckung wird als Beleg eingegeben."
+          ]
+        },
+        {
+          "id": "hgb.594.4.1.pledge-exercised-by-the-reeder",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Pfandrecht wird für die Vergütungsberechtigten durch den Reeder ausgeübt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Pledge.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Pledge.fuelOrCargo",
+            "GermanLegalLean.HGB.GeneralAverage.Pledge.exercise"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.the_pledges_rank_ahead_expire_after_a_year_and_bind_the_master"
+          ],
+          "caseIds": [
+            "hgb-general-average-cargo-pledge",
+            "hgb-general-average-ship-lien",
+            "hgb-general-average-ship-against-cargo-owner",
+            "hgb-general-average-fuel-pledge-third-party"
+          ],
+          "premises": [
+            "Vergütungsberechtigung und Eigentum des Beitragspflichtigen am Gegenstand werden als Belege eingegeben."
+          ]
+        },
+        {
+          "id": "hgb.594.4.2.cargo-pledge-enforced-under-sections-368-and-495",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Auf die Geltendmachung des Pfandrechts an der Ladung sind die §§ 368 und 495 Absatz 4 entsprechend anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Pledge.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Pledge.cargoExercise"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.the_pledges_rank_ahead_expire_after_a_year_and_bind_the_master"
+          ],
+          "caseIds": [
+            "hgb-general-average-cargo-pledge",
+            "hgb-general-average-ship-lien",
+            "hgb-general-average-ship-against-cargo-owner",
+            "hgb-general-average-fuel-pledge-third-party"
+          ],
+          "premises": [
+            "Vergütungsberechtigung und Eigentum des Beitragspflichtigen am Gegenstand werden als Belege eingegeben."
+          ]
+        },
+        {
+          "id": "hgb.594.5.1.no-delivery-before-contributions-settled",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Kapitän darf die Sachen, an denen Pfandrechte nach Absatz 1 bestehen, vor der Berichtigung oder Sicherstellung der Beiträge nicht ausliefern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Delivery.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Delivery.forbidden"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.the_master_must_not_deliver_unsettled_goods_and_answers_for_culpable_delivery_even_on_instruction"
+          ],
+          "caseIds": [
+            "hgb-general-average-delivered-unsettled",
+            "hgb-general-average-not-delivered",
+            "hgb-general-average-delivered-without-instruction",
+            "hgb-general-average-delivered-settled"
+          ],
+          "premises": [
+            "Berichtigung oder Sicherstellung, Verschulden des Kapitäns und Anweisung des Reeders werden als Belege eingegeben."
+          ]
+        },
+        {
+          "id": "hgb.594.5.2.master-liable-for-culpable-delivery",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "so haftet er für den Schaden, der den Vergütungsberechtigten durch sein Verschulden entsteht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Delivery.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Delivery.forbidden",
+            "GermanLegalLean.HGB.GeneralAverage.Delivery.liable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.the_master_must_not_deliver_unsettled_goods_and_answers_for_culpable_delivery_even_on_instruction"
+          ],
+          "caseIds": [
+            "hgb-general-average-delivered-unsettled",
+            "hgb-general-average-delivered-without-instruction",
+            "hgb-general-average-delivered-settled",
+            "hgb-general-average-not-delivered"
+          ],
+          "premises": [
+            "Berichtigung oder Sicherstellung, Verschulden des Kapitäns und Anweisung des Reeders werden als Belege eingegeben."
+          ]
+        },
+        {
+          "id": "hgb.594.5.3.liable-even-on-the-reeders-instruction",
+          "absatz": "5",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Dies gilt auch dann, wenn der Kapitän auf Anweisung des Reeders gehandelt hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Delivery.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Delivery.liable",
+            "GermanLegalLean.HGB.GeneralAverage.Delivery.onInstruction"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.the_master_must_not_deliver_unsettled_goods_and_answers_for_culpable_delivery_even_on_instruction"
+          ],
+          "caseIds": [
+            "hgb-general-average-delivered-unsettled",
+            "hgb-general-average-delivered-settled",
+            "hgb-general-average-not-delivered",
+            "hgb-general-average-delivered-without-instruction"
+          ],
+          "premises": [
+            "Berichtigung oder Sicherstellung, Verschulden des Kapitäns und Anweisung des Reeders werden als Belege eingegeben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "595",
+      "xmlDocumentId": "BJNR002190897BJNE050501377",
+      "sha256": "78408074ebe038634aa75092afa9b66f4088b4112947b09a6ba9d281b7025e21",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.595.1.1.participant-may-have-the-dispache-drawn-up",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Jeder Beteiligte ist berechtigt, die Aufmachung der Dispache am Bestimmungsort oder, wenn dieser nicht erreicht wird, in dem Hafen, in dem die Reise endet, zu veranlassen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Dispache.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Dispache.placeOk",
+            "GermanLegalLean.HGB.GeneralAverage.Dispache.right"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.the_dispache_is_drawn_up_at_the_destination_or_end_port_by_an_expert"
+          ],
+          "caseIds": [
+            "hgb-general-average-destination",
+            "hgb-general-average-end-port",
+            "hgb-general-average-prompt-reeder",
+            "hgb-general-average-private-expert",
+            "hgb-general-average-wrong-place"
+          ],
+          "premises": [
+            "Ort, Bestellung des Dispacheurs und Besitz der Urkunden werden als Eingaben und Belege übernommen."
+          ]
+        },
+        {
+          "id": "hgb.595.1.2.reeder-must-have-the-dispache-drawn-up-promptly",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "ist der Reeder verpflichtet, die Aufmachung der Dispache an dem in Satz 1 genannten Ort unverzüglich zu veranlassen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Dispache.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Dispache.placeOk",
+            "GermanLegalLean.HGB.GeneralAverage.Dispache.reederDuty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.the_dispache_is_drawn_up_at_the_destination_or_end_port_by_an_expert"
+          ],
+          "caseIds": [
+            "hgb-general-average-destination",
+            "hgb-general-average-end-port",
+            "hgb-general-average-prompt-reeder",
+            "hgb-general-average-private-expert",
+            "hgb-general-average-wrong-place"
+          ],
+          "premises": [
+            "Ort, Bestellung des Dispacheurs und Besitz der Urkunden werden als Eingaben und Belege übernommen."
+          ]
+        },
+        {
+          "id": "hgb.595.1.2.reeder-liable-for-omission",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "unterlässt er dies, so ist er den Beteiligten für den daraus entstehenden Schaden verantwortlich",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Dispache.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Dispache.reederDuty",
+            "GermanLegalLean.HGB.GeneralAverage.Dispache.reederLiable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.the_dispache_is_drawn_up_at_the_destination_or_end_port_by_an_expert"
+          ],
+          "caseIds": [
+            "hgb-general-average-destination",
+            "hgb-general-average-end-port",
+            "hgb-general-average-private-expert",
+            "hgb-general-average-wrong-place",
+            "hgb-general-average-prompt-reeder"
+          ],
+          "premises": [
+            "Ort, Bestellung des Dispacheurs und Besitz der Urkunden werden als Eingaben und Belege übernommen."
+          ]
+        },
+        {
+          "id": "hgb.595.2.1.dispache-drawn-up-by-expert",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Dispache wird durch einen öffentlich bestellten Sachverständigen oder eine vom Gericht besonders ernannte sachverständige Person (Dispacheur) aufgemacht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Dispache.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Dispache.expert"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.the_dispache_is_drawn_up_at_the_destination_or_end_port_by_an_expert"
+          ],
+          "caseIds": [
+            "hgb-general-average-destination",
+            "hgb-general-average-end-port",
+            "hgb-general-average-wrong-place",
+            "hgb-general-average-prompt-reeder",
+            "hgb-general-average-private-expert"
+          ],
+          "premises": [
+            "Ort, Bestellung des Dispacheurs und Besitz der Urkunden werden als Eingaben und Belege übernommen."
+          ]
+        },
+        {
+          "id": "hgb.595.3.1.participants-provide-documents",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Jeder Beteiligte hat die in seinen Händen befindlichen Urkunden, die zur Aufmachung der Dispache erforderlich sind, dem Dispacheur zur Verfügung zu stellen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GeneralAverage.Dispache.scope",
+            "GermanLegalLean.HGB.GeneralAverage.Dispache.documents"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GeneralAverage.Examples.the_dispache_is_drawn_up_at_the_destination_or_end_port_by_an_expert"
+          ],
+          "caseIds": [
+            "hgb-general-average-destination",
+            "hgb-general-average-end-port",
+            "hgb-general-average-wrong-place",
+            "hgb-general-average-prompt-reeder",
+            "hgb-general-average-private-expert"
+          ],
+          "premises": [
+            "Ort, Bestellung des Dispacheurs und Besitz der Urkunden werden als Eingaben und Belege übernommen."
+          ]
+        }
+      ]
+    }
+  ]
+}

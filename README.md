@@ -2,25 +2,30 @@
 
 GermanLegalLean verbindet jeden der 2.484 Paragraphen mit Quellentext in der gespeicherten BGB-Fassung mit mindestens einer ausführbaren Lean-Regel. Der Paketbericht zeigt, welche Aussagen im Einzelnen modelliert, fallbezogen vorausgesetzt oder offen sind. Die Geschäftsfähigkeitsdemo zu §§ 104–113 BGB einschließlich § 105a zeigt gestützte und verdrängte Rechtsfolgen, bedingte Ergebnisse, widersprüchliche Eingaben und Konfliktzeugen. [Aktueller Arbeitsstand](STATUS.md) · [Aussagen und Fälle](reports/bgb-pakete.md)
 
-**[Auffälligkeiten in Gesetzen und Verordnungen und ihre Folgen](docs/rechtsbefunde.md)** · **[Rechtskartographie Deutschland (GiI-Gesamtbestand & BGB-Abdeckung)](docs/rechtskartographie.md)**
+**[Auffälligkeiten in Gesetzen und Verordnungen und ihre Folgen](docs/rechtsbefunde.md)** · **[Rechtskartographie Deutschland (GiI-Gesamtbestand und Modellabdeckung)](docs/rechtskartographie.md)**
 
 ![Rechtskartographie Deutschland](docs/rechtskartographie.svg)
 
 ## HGB
 
-Der integrierte HGB-Stand umfasst 219 von 663 Paragraphen mit Normtext. Die Inventur weist den Prüfstand für jeden Abschnitt aus. [HGB-Inventur](reports/hgb-inventar.md) · [Geprüfte Normpakete](reports/hgb-pakete.md)
+Der integrierte HGB-Stand bindet 544 von 663 Paragraphen mit Normtext an ausführbare Regeln. Die Inventur weist den Prüfstand für jeden Abschnitt aus. [HGB-Inventur](reports/hgb-inventar.md) · [Geprüfte Normpakete](reports/hgb-pakete.md)
 
 Abschnitt **Kaufleute** umfasst §§ 1–3 und §§ 5–7 HGB. § 4 ist im gepinnten Stand als weggefallen verzeichnet. Der Pilot erfasst Kaufmannseigenschaft, Eintragung, Land- und Forstwirtschaft, Berufung auf den Registereintrag, Handelsgesellschaften und öffentlich-rechtliche Beschränkungen. [Quellen und Prüfung](docs/hgb-verifikation.md) · [Inventur und Abschnittsstand](reports/hgb-inventar.md) · [Paketbericht](reports/hgb-pakete.md)
+
+Abschnitt **Handelsregister; Unternehmensregister** umfasst 23 Paragraphen mit Normtext in §§ 8–16 HGB. §§ 13b und 13c sind im gepinnten Stand als weggefallen verzeichnet. Der Abschnitt deckt Registerführung, Zugang und Publizität, Registerverkehr in der EU, Anmeldungen und Zweigniederlassungen, Sitzverlegung, Zwangsgeld, öffentliche Zustellung und die Wirkungen gerichtlicher Entscheidungen ab. [Quellen und Prüfung](docs/hgb-verifikation.md) · [Inventur und Abschnittsstand](reports/hgb-inventar.md)
 
 ```bash
 lake exe hgb-demo --json
 python3 scripts/verify_hgb.py --section 010010
+python3 scripts/verify_hgb.py --section 010020
 python3 scripts/verify_hgb.py --inventory
 ```
 
 ## StGB-Pilot
 
-Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§§ 13–37) ist vollständig erfasst. Wertungen wie Erforderlichkeit, Vermeidbarkeit oder Freiwilligkeit bleiben festgestellte Fallprämissen; berechenbare Merkmale wie das Alter nach § 19 oder die Einteilung nach § 12 werden ausgerechnet. [Paketbericht](reports/stgb-pakete.md) · [Inventur](reports/stgb-inventar.md) · [Quellenzuordnung](sources/stgb-packages/)
+Der Paketbericht umfasst 89 Normpakete mit 2.318 ausgeführten Fällen. 361 von 519 Paragraphen mit Normtext haben eine ausführbare Regelbindung.
+
+Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§§ 13–37) ist vollständig erfasst. Weitere Pakete erfassen die Kataloge der §§ 5 und 6, die Personenbegriffe der §§ 10 und 11, die Strafzumessungsgrundlagen (§§ 46, 46b), die Bewährungsdetails (§§ 56b–59c), die Maßregeln (§§ 61–67h) und die Einziehung (§§ 73–74f) sowie Delikte des Besonderen Teils (§§ 153–161, 185–193, 211–213, 223–228, 263–274). Wertungen wie Erforderlichkeit, Vermeidbarkeit oder Freiwilligkeit bleiben festgestellte Fallprämissen; berechenbare Merkmale wie das Alter nach § 19 oder die Einteilung nach § 12 werden ausgerechnet. [Paketbericht](reports/stgb-pakete.md) · [Inventur](reports/stgb-inventar.md) · [Quellenzuordnung](sources/stgb-packages/)
 
 - **§§ 1–4, 8, 9** Gesetzlichkeit, Fassung zur Zeit der Tat, mildestes Gesetz und Zeitgesetze aus synthetischen Fassungsdaten berechnet; Inlandstat, Flaggenprinzip, Tatort und Teilnahmeort
 - **§§ 5, 6** Auslandstaten gegen inländische und international geschützte Rechtsgüter (Struktur mit ausgewählten Nummern)
@@ -109,6 +114,19 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 77, 77b, 77d** Strafantrag: Antragsfrist von drei Monaten mit Verschiebung über Wochenende und Feiertage, gesonderte Fristen, Rücknahme
 - **§§ 79–79b** Vollstreckungsverjährung: Fristen nach Strafart und -höhe, lebenslang unverjährbar, zugleich verhängte Strafen, Ruhen und Verlängerung um die Hälfte
 - **§§ 78–78c** Verfolgungsverjährung: Frist aus dem Höchstmaß, Beginn mit Beendigung oder späterem Erfolg, Unterbrechung je Beschuldigtem, absolute Grenze und Urteil vor Fristablauf, mit taggenau berechnetem Fristende
+- **§§ 3–9** Geltungsbereich im Katalogdetail: §§ 5 und 6 einzeln je Nummer gebunden, Auslandstaten nach § 7, Tatzeit und Tatort mit Handlungs- und Erfolgsort
+- **§§ 10, 11** Jugendliche und Heranwachsende im Jugendstrafrecht; Personenbegriffe (Angehörige, Amtsträger, europäische Amtsträger, Richter, besonders Verpflichtete) einzeln
+- **§§ 46, 46a, 46b, 47** Strafzumessung: Schuldgrundlage und Erwägungskatalog, Täter-Opfer-Ausgleich, Kronzeugen-Offenbarung, kurze Freiheitsstrafe unter sechs Monaten
+- **§§ 56–59c** Strafaussetzung im Detail: Auflagen und Weisungen, Widerruf und nachträgliche Entscheidungen, Reststrafe, Verwarnung mit Strafvorbehalt
+- **§§ 61–67h** Maßregeln der Besserung und Sicherung: Katalog, Verhältnismäßigkeit, Unterbringung im psychiatrischen Krankenhaus und in der Entziehungsanstalt, Sicherungsverwahrung, Dauer und Aussetzung
+- **§§ 73–74f** Einziehung: Taterträge und Wertersatz, Gegenstände und Dritte, selbständige Wert- und Nutzungszweige, Verhältnismäßigkeit
+- **§§ 153–158, 161** Falschaussage: uneidliche Aussage, Meineid, eidesgleiche Bekräftigungen, falsche Versicherung an Eides statt, Aussagenotstand, Berichtigung, Fahrlässigkeit
+- **§§ 185–188, 193** Ehrdelikte: Beleidigung mit Tätlichkeitsqualifikation, üble Nachrede, Verleumdung, politische Personen, Wahrnehmung berechtigter Interessen
+- **§§ 211–213** Mord mit den acht Mordmerkmalen, Totschlag und minder schwerer Fall
+- **§§ 223–228** Körperverletzung, gefährliche und schwere Körperverletzung je Katalognummer, Misshandlung Schutzbefohlener, Todesfolge, Einwilligung
+- **§§ 263, 263a** Betrug als Kausalkette (Täuschung, Irrtum, Verfügung, Schaden) und Computerbetrug je Beeinflussungsart
+- **§§ 266, 266b** Untreue im Missbrauchs- und Treubruchtatbestand, Missbrauch von Scheck- und Kreditkarten
+- **§§ 267, 271, 273, 274** Urkundenfälschung in ihren Begehungsformen, mittelbare Falschbeurkundung, amtliche Ausweise, Urkundenunterdrückung (§ 272 ist weggefallen)
 
 ```bash
 lake exe stgb-demo --json
@@ -116,18 +134,53 @@ python3 scripts/verify_stgb.py --clean
 python3 scripts/verify_stgb.py --inventory
 ```
 
-## HGB-Pilot
+## Weitere Rechtsgebiete (Piloten)
 
-Abschnitt **Kaufleute** umfasst §§ 1–3 und §§ 5–7 HGB. § 4 ist im gepinnten Stand als weggefallen verzeichnet. Der Pilot erfasst Kaufmannseigenschaft, Eintragung, Land- und Forstwirtschaft, Berufung auf den Registereintrag, Handelsgesellschaften und öffentlich-rechtliche Beschränkungen. [Quellen und Prüfung](docs/hgb-verifikation.md) · [Inventur und Abschnittsstand](reports/hgb-inventar.md) · [Paketbericht](reports/hgb-pakete.md)
+Zu den zwölf Arbeitsgebieten der [Rechtsgebietsübersicht](docs/rechtsgebiete.md) sind erste Normpakete zu je einem Leitgesetz angelegt. Jedes folgt demselben Muster: gepinntes GiI-XML (DSGVO: EUR-Lex-Fassung), Quellenmanifest, Pakete mit ausführbaren Regeln und Fällen, eigener Verifier mit Typ- und Axiomprüfung. Wertungen bleiben festgestellte Fallprämissen; berechenbare Schwellen werden ausgerechnet.
 
-Abschnitt **Handelsregister; Unternehmensregister** umfasst 23 Paragraphen mit Normtext in §§ 8–16 HGB. §§ 13b und 13c sind im gepinnten Stand als weggefallen verzeichnet. Der Abschnitt deckt Registerführung, Zugang und Publizität, Registerverkehr in der EU, Anmeldungen und Zweigniederlassungen, Sitzverlegung, Zwangsgeld, öffentliche Zustellung und die Wirkungen gerichtlicher Entscheidungen ab. [Quellen und Prüfung](docs/hgb-verifikation.md) · [Inventur und Abschnittsstand](reports/hgb-inventar.md)
+| Gesetz | Erfasster Kern | Pakete | Fälle |
+| --- | --- | ---: | ---: |
+| AGG | §§ 1–16, 18–23, 31 (Benachteiligungsverbote, Beweislast, Verbandsklage) | 6 | 70 |
+| GmbHG | 49 von 114 Paragraphen (Gründung, Einlagen, Geschäftsführung, Kapitaländerungen, Auflösung) | 7 | 60 |
+| ProdHaftG | §§ 1–19 vollständig (Fehler, Herstellerstatus, Schaden, Verjährung; Aufhebungscode § 19 im gepinnten Stand) | 5 | 56 |
+| WEG | 36 von 52 Paragraphen mit Normtext (Begründung, Verwaltung, Beschlussanfechtung) | 6 | 100 |
+| GewSchG | §§ 1–4 (Schutzanordnungen, Wohnung, Zuwiderhandlung; § 1a ist im gepinnten Stand noch ohne Normtext) | 6 | 54 |
+| KSchG | alle 28 Paragraphen (soziale Rechtfertigung, Klagefristen, Abfindung, Anwendungsbereich) | 6 | 58 |
+| UWG | §§ 1–10 (Generalklausel, Irreführung, Belästigung, Ansprüche) | 7 | 80 |
+| ZAG | 19 von 76 Paragraphen (Begriffe, Erlaubnis, Eigenmittel, Aufsicht) | 6 | 83 |
+| InsO | 37 von 407 Paragraphen (Eröffnungsgründe/-verfahren, Masse und Forderungen, Verwalter) | 6 | 95 |
+| ZPO | Verfahrensgrundlagen (Parteifähigkeit, Prozesskosten, Zustellung, Wiedereinsetzung, Klageerhebung) | 8 | 62 |
+| DSGVO | Art. 4–35 in sechs Gruppen (Begriffe, Rechtmäßigkeit, Einwilligung, Betroffenenrechte, Sicherheit/Meldung) | 6 | 88 |
+| BDSG | 24 von 86 Paragraphen (Anwendungsbereich, Datenschutzbeauftragte, Beschäftigtendaten, Scoring, Aufsicht) | 6 | 69 |
 
 ```bash
-lake exe hgb-demo --json
-python3 scripts/verify_hgb.py --section 010010
-python3 scripts/verify_hgb.py --section 010020
-python3 scripts/verify_hgb.py --inventory
+lake exe agg-demo --json
+lake exe gmbh-demo --json
+lake exe prodhaftg-demo --json
+lake exe weg-demo --json
+lake exe gewschg-demo --json
+lake exe kschg-demo --json
+lake exe uwg-demo --json
+lake exe zag-demo --json
+lake exe inso-demo --json
+lake exe zpo-demo --json
+lake exe dsgvo-demo --json
+lake exe bdsg-demo --json
+python3 scripts/verify_agg.py
+python3 scripts/verify_gmbh.py
+python3 scripts/verify_prodhaftg.py
+python3 scripts/verify_weg.py
+python3 scripts/verify_gewschg.py
+python3 scripts/verify_kschg.py
+python3 scripts/verify_uwg.py
+python3 scripts/verify_zag.py
+python3 scripts/verify_inso.py
+python3 scripts/verify_zpo.py
+python3 scripts/verify_dsgvo.py
+python3 scripts/verify_bdsg.py
 ```
+
+Die Inventare und Paketberichte der zwölf Gesetze liegen unter `reports/<code>-inventar.*` und `reports/<code>-pakete.*`; die Quellenmanifests unter `sources/<code>-manifest.json`, die Quellenakten unter `sources/<code>-packages/`.
 
 ## Ausführen
 

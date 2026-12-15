@@ -1,0 +1,1303 @@
+{
+  "schemaVersion": 1,
+  "id": "bookkeeping",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.Bookkeeping",
+  "limits": [
+    "Modelliert werden das Inventar nach § 240 (Beginn, Schluss jedes Geschäftsjahrs, Geschäftsjahresdauer höchstens zwölf Monate, Festwert, körperliche Bestandsaufnahme in der Regel alle drei Jahre, Gruppenbewertung), die Inventurvereinfachungen des § 241 (Stichproben, Verzicht auf körperliche Bestandsaufnahme, besonderes Inventar innerhalb der letzten drei Monate vor oder ersten zwei Monate nach dem Stichtag, Fortschreibung), die Befreiung kleiner Einzelkaufleute nach § 241a und § 242 Absatz 4 (Umsatzerlöse bis 800 000 Euro und Jahresüberschuss bis 80 000 Euro an zwei aufeinander folgenden Abschlussstichtagen, Neugründung am ersten Stichtag), Aufstellung, Bestandteile, Sprache, Währung und Unterzeichnung des Jahresabschlusses nach §§ 242 bis 245, die Zurechnung, Verrechnung und Stetigkeit des Ansatzes nach § 246 sowie der Bilanzinhalt und die Ansatzverbote und -wahlrechte nach §§ 247 und 248.",
+    "Stichtage und Beträge in Euro sind Eingaben und werden gerechnet; Tatsachen wie Kaufmannseigenschaft, Grundsätze ordnungsmäßiger Buchführung, ordnungsmäßige Zeit, Gleichartigkeit, Aussagewert und Zeitwert sind Belege. Die Monatsgrenzen werden mit addMonthsClip und subMonthsClip ab dem Tag nach dem Stichtag gerechnet; ein Rumpfgeschäftsjahr ist kürzer als zwölf Monate zulässig. Aufeinander folgende Abschlussstichtage werden als Abstand von höchstens zwölf Monaten gelesen.",
+    "§ 246 ist nicht vollständig inventarisiert: Bei der Verrechnung von Altersversorgungsvermögen nach Absatz 2 Satz 2 sind die entsprechende Behandlung der zugehörigen Aufwendungen und Erträge aus Abzinsung und Vermögen und die Bewertung zum beizulegenden Zeitwert nicht abgebildet, der Zeitwert wird als Betrag eingegeben. § 247 Absatz 3 ist weggefallen und nicht modelliert. Die Aufbewahrung nach § 257 und die Vorschriften der §§ 249 bis 256a sind nicht Gegenstand dieses Pakets."
+  ],
+  "sections": [
+    {
+      "paragraph": "240",
+      "xmlDocumentId": "BJNR002190897BJNE086500307",
+      "sha256": "89ed10ee7cbe98dcebadcc8f1a022072f682cc621c0014f860a1c994a9684aa0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.240.1.1.list-assets-and-debts-with-values-at-start",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "genau zu verzeichnen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Inventory.opening"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.inventory_rules_check_duration_cycle_and_simplifications"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-inventory-regular",
+            "hgb-bookkeeping-inventory-opening",
+            "hgb-bookkeeping-inventory-opening-without-values",
+            "hgb-bookkeeping-inventory-year-too-long",
+            "hgb-bookkeeping-inventory-count-overdue",
+            "hgb-bookkeeping-inventory-fixed-value-unstable",
+            "hgb-bookkeeping-inventory-sampling-weak",
+            "hgb-bookkeeping-inventory-separate-too-early",
+            "hgb-bookkeeping-inventory-roll-not-secured",
+            "hgb-bookkeeping-inventory-group-dissimilar",
+            "hgb-bookkeeping-inventory-relieved-trader"
+          ],
+          "premises": [
+            "Kaufmannseigenschaft, Befreiung nach § 241a, Vollständigkeit und Bewertung des Verzeichnisses, ordnungsmäßige Zeit, Voraussetzungen des Festwerts und der Gruppenbewertung sowie die Eignung der Stichproben- und Fortschreibungsverfahren werden als Belege eingegeben; Geschäftsjahresbeginn und -ende, der Tag der letzten körperlichen Bestandsaufnahme und der Tag des besonderen Inventars sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.240.2.1.inventory-for-each-year-end",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ein solches Inventar aufzustellen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Inventory.yearEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.inventory_rules_check_duration_cycle_and_simplifications"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-inventory-regular",
+            "hgb-bookkeeping-inventory-opening",
+            "hgb-bookkeeping-inventory-opening-without-values",
+            "hgb-bookkeeping-inventory-year-too-long",
+            "hgb-bookkeeping-inventory-count-overdue",
+            "hgb-bookkeeping-inventory-fixed-value-unstable",
+            "hgb-bookkeeping-inventory-sampling-weak",
+            "hgb-bookkeeping-inventory-separate-too-early",
+            "hgb-bookkeeping-inventory-roll-not-secured",
+            "hgb-bookkeeping-inventory-group-dissimilar",
+            "hgb-bookkeeping-inventory-relieved-trader"
+          ],
+          "premises": [
+            "Kaufmannseigenschaft, Befreiung nach § 241a, Vollständigkeit und Bewertung des Verzeichnisses, ordnungsmäßige Zeit, Voraussetzungen des Festwerts und der Gruppenbewertung sowie die Eignung der Stichproben- und Fortschreibungsverfahren werden als Belege eingegeben; Geschäftsjahresbeginn und -ende, der Tag der letzten körperlichen Bestandsaufnahme und der Tag des besonderen Inventars sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.240.2.2.business-year-at-most-twelve-months",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Dauer des Geschäftsjahrs darf zwölf Monate nicht überschreiten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.withinTwelveMonths",
+            "GermanLegalLean.HGB.Bookkeeping.Inventory.yearLength"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.inventory_rules_check_duration_cycle_and_simplifications"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-inventory-regular",
+            "hgb-bookkeeping-inventory-opening",
+            "hgb-bookkeeping-inventory-opening-without-values",
+            "hgb-bookkeeping-inventory-year-too-long",
+            "hgb-bookkeeping-inventory-count-overdue",
+            "hgb-bookkeeping-inventory-fixed-value-unstable",
+            "hgb-bookkeeping-inventory-sampling-weak",
+            "hgb-bookkeeping-inventory-separate-too-early",
+            "hgb-bookkeeping-inventory-roll-not-secured",
+            "hgb-bookkeeping-inventory-group-dissimilar",
+            "hgb-bookkeeping-inventory-relieved-trader"
+          ],
+          "premises": [
+            "Kaufmannseigenschaft, Befreiung nach § 241a, Vollständigkeit und Bewertung des Verzeichnisses, ordnungsmäßige Zeit, Voraussetzungen des Festwerts und der Gruppenbewertung sowie die Eignung der Stichproben- und Fortschreibungsverfahren werden als Belege eingegeben; Geschäftsjahresbeginn und -ende, der Tag der letzten körperlichen Bestandsaufnahme und der Tag des besonderen Inventars sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.240.2.3.inventory-in-proper-course-of-business",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "innerhalb der einem ordnungsmäßigen Geschäftsgang entsprechenden Zeit zu bewirken",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Inventory.timeliness"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.inventory_rules_check_duration_cycle_and_simplifications"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-inventory-regular",
+            "hgb-bookkeeping-inventory-opening",
+            "hgb-bookkeeping-inventory-opening-without-values",
+            "hgb-bookkeeping-inventory-year-too-long",
+            "hgb-bookkeeping-inventory-count-overdue",
+            "hgb-bookkeeping-inventory-fixed-value-unstable",
+            "hgb-bookkeeping-inventory-sampling-weak",
+            "hgb-bookkeeping-inventory-separate-too-early",
+            "hgb-bookkeeping-inventory-roll-not-secured",
+            "hgb-bookkeeping-inventory-group-dissimilar",
+            "hgb-bookkeeping-inventory-relieved-trader"
+          ],
+          "premises": [
+            "Kaufmannseigenschaft, Befreiung nach § 241a, Vollständigkeit und Bewertung des Verzeichnisses, ordnungsmäßige Zeit, Voraussetzungen des Festwerts und der Gruppenbewertung sowie die Eignung der Stichproben- und Fortschreibungsverfahren werden als Belege eingegeben; Geschäftsjahresbeginn und -ende, der Tag der letzten körperlichen Bestandsaufnahme und der Tag des besonderen Inventars sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.240.3.1.fixed-quantity-and-value",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "mit einer gleichbleibenden Menge und einem gleichbleibenden Wert angesetzt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Inventory.fixedValue"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.inventory_rules_check_duration_cycle_and_simplifications"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-inventory-regular",
+            "hgb-bookkeeping-inventory-opening",
+            "hgb-bookkeeping-inventory-opening-without-values",
+            "hgb-bookkeeping-inventory-year-too-long",
+            "hgb-bookkeeping-inventory-count-overdue",
+            "hgb-bookkeeping-inventory-fixed-value-unstable",
+            "hgb-bookkeeping-inventory-sampling-weak",
+            "hgb-bookkeeping-inventory-separate-too-early",
+            "hgb-bookkeeping-inventory-roll-not-secured",
+            "hgb-bookkeeping-inventory-group-dissimilar",
+            "hgb-bookkeeping-inventory-relieved-trader"
+          ],
+          "premises": [
+            "Kaufmannseigenschaft, Befreiung nach § 241a, Vollständigkeit und Bewertung des Verzeichnisses, ordnungsmäßige Zeit, Voraussetzungen des Festwerts und der Gruppenbewertung sowie die Eignung der Stichproben- und Fortschreibungsverfahren werden als Belege eingegeben; Geschäftsjahresbeginn und -ende, der Tag der letzten körperlichen Bestandsaufnahme und der Tag des besonderen Inventars sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.240.3.2.physical-count-every-three-years",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "alle drei Jahre eine körperliche Bestandsaufnahme durchzuführen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.countIsRecent",
+            "GermanLegalLean.HGB.Bookkeeping.Inventory.countCycle"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.inventory_rules_check_duration_cycle_and_simplifications"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-inventory-regular",
+            "hgb-bookkeeping-inventory-opening",
+            "hgb-bookkeeping-inventory-opening-without-values",
+            "hgb-bookkeeping-inventory-year-too-long",
+            "hgb-bookkeeping-inventory-count-overdue",
+            "hgb-bookkeeping-inventory-fixed-value-unstable",
+            "hgb-bookkeeping-inventory-sampling-weak",
+            "hgb-bookkeeping-inventory-separate-too-early",
+            "hgb-bookkeeping-inventory-roll-not-secured",
+            "hgb-bookkeeping-inventory-group-dissimilar",
+            "hgb-bookkeeping-inventory-relieved-trader"
+          ],
+          "premises": [
+            "Kaufmannseigenschaft, Befreiung nach § 241a, Vollständigkeit und Bewertung des Verzeichnisses, ordnungsmäßige Zeit, Voraussetzungen des Festwerts und der Gruppenbewertung sowie die Eignung der Stichproben- und Fortschreibungsverfahren werden als Belege eingegeben; Geschäftsjahresbeginn und -ende, der Tag der letzten körperlichen Bestandsaufnahme und der Tag des besonderen Inventars sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.240.4.1.group-similar-items-at-weighted-average",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "mit dem gewogenen Durchschnittswert angesetzt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Inventory.groupValue"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.inventory_rules_check_duration_cycle_and_simplifications"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-inventory-regular",
+            "hgb-bookkeeping-inventory-opening",
+            "hgb-bookkeeping-inventory-opening-without-values",
+            "hgb-bookkeeping-inventory-year-too-long",
+            "hgb-bookkeeping-inventory-count-overdue",
+            "hgb-bookkeeping-inventory-fixed-value-unstable",
+            "hgb-bookkeeping-inventory-sampling-weak",
+            "hgb-bookkeeping-inventory-separate-too-early",
+            "hgb-bookkeeping-inventory-roll-not-secured",
+            "hgb-bookkeeping-inventory-group-dissimilar",
+            "hgb-bookkeeping-inventory-relieved-trader"
+          ],
+          "premises": [
+            "Kaufmannseigenschaft, Befreiung nach § 241a, Vollständigkeit und Bewertung des Verzeichnisses, ordnungsmäßige Zeit, Voraussetzungen des Festwerts und der Gruppenbewertung sowie die Eignung der Stichproben- und Fortschreibungsverfahren werden als Belege eingegeben; Geschäftsjahresbeginn und -ende, der Tag der letzten körperlichen Bestandsaufnahme und der Tag des besonderen Inventars sind Eingaben und werden gerechnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "241",
+      "xmlDocumentId": "BJNR002190897BJNE003600306",
+      "sha256": "828162f753cc576026c3310fdaf2918c937d837c8cbf85f3db9d92c9cfa549c7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.241.1.1.statistical-sampling-permitted",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "mit Hilfe anerkannter mathematisch-statistischer Methoden auf Grund von Stichproben ermittelt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Inventory.samplingAllowed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.inventory_rules_check_duration_cycle_and_simplifications"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-inventory-regular",
+            "hgb-bookkeeping-inventory-opening",
+            "hgb-bookkeeping-inventory-opening-without-values",
+            "hgb-bookkeeping-inventory-year-too-long",
+            "hgb-bookkeeping-inventory-count-overdue",
+            "hgb-bookkeeping-inventory-fixed-value-unstable",
+            "hgb-bookkeeping-inventory-sampling-weak",
+            "hgb-bookkeeping-inventory-separate-too-early",
+            "hgb-bookkeeping-inventory-roll-not-secured",
+            "hgb-bookkeeping-inventory-group-dissimilar",
+            "hgb-bookkeeping-inventory-relieved-trader"
+          ],
+          "premises": [
+            "Kaufmannseigenschaft, Befreiung nach § 241a, Vollständigkeit und Bewertung des Verzeichnisses, ordnungsmäßige Zeit, Voraussetzungen des Festwerts und der Gruppenbewertung sowie die Eignung der Stichproben- und Fortschreibungsverfahren werden als Belege eingegeben; Geschäftsjahresbeginn und -ende, der Tag der letzten körperlichen Bestandsaufnahme und der Tag des besonderen Inventars sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.241.1.2.sampling-method-follows-principles",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Verfahren muß den Grundsätzen ordnungsmäßiger Buchführung entsprechen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Inventory.samplingGobCompliant"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.inventory_rules_check_duration_cycle_and_simplifications"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-inventory-regular",
+            "hgb-bookkeeping-inventory-opening",
+            "hgb-bookkeeping-inventory-opening-without-values",
+            "hgb-bookkeeping-inventory-year-too-long",
+            "hgb-bookkeeping-inventory-count-overdue",
+            "hgb-bookkeeping-inventory-fixed-value-unstable",
+            "hgb-bookkeeping-inventory-sampling-weak",
+            "hgb-bookkeeping-inventory-separate-too-early",
+            "hgb-bookkeeping-inventory-roll-not-secured",
+            "hgb-bookkeeping-inventory-group-dissimilar",
+            "hgb-bookkeeping-inventory-relieved-trader"
+          ],
+          "premises": [
+            "Kaufmannseigenschaft, Befreiung nach § 241a, Vollständigkeit und Bewertung des Verzeichnisses, ordnungsmäßige Zeit, Voraussetzungen des Festwerts und der Gruppenbewertung sowie die Eignung der Stichproben- und Fortschreibungsverfahren werden als Belege eingegeben; Geschäftsjahresbeginn und -ende, der Tag der letzten körperlichen Bestandsaufnahme und der Tag des besonderen Inventars sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.241.1.3.sampling-equals-physical-count-in-value",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "gleichkommen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Inventory.samplingEquivalence"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.inventory_rules_check_duration_cycle_and_simplifications"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-inventory-regular",
+            "hgb-bookkeeping-inventory-opening",
+            "hgb-bookkeeping-inventory-opening-without-values",
+            "hgb-bookkeeping-inventory-year-too-long",
+            "hgb-bookkeeping-inventory-count-overdue",
+            "hgb-bookkeeping-inventory-fixed-value-unstable",
+            "hgb-bookkeeping-inventory-sampling-weak",
+            "hgb-bookkeeping-inventory-separate-too-early",
+            "hgb-bookkeeping-inventory-roll-not-secured",
+            "hgb-bookkeeping-inventory-group-dissimilar",
+            "hgb-bookkeeping-inventory-relieved-trader"
+          ],
+          "premises": [
+            "Kaufmannseigenschaft, Befreiung nach § 241a, Vollständigkeit und Bewertung des Verzeichnisses, ordnungsmäßige Zeit, Voraussetzungen des Festwerts und der Gruppenbewertung sowie die Eignung der Stichproben- und Fortschreibungsverfahren werden als Belege eingegeben; Geschäftsjahresbeginn und -ende, der Tag der letzten körperlichen Bestandsaufnahme und der Tag des besonderen Inventars sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.241.2.1.no-physical-count-if-other-procedure-secures-stock",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bedarf es einer körperlichen Bestandsaufnahme der Vermögensgegenstände für diesen Zeitpunkt nicht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Inventory.countWaiver"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.inventory_rules_check_duration_cycle_and_simplifications"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-inventory-regular",
+            "hgb-bookkeeping-inventory-opening",
+            "hgb-bookkeeping-inventory-opening-without-values",
+            "hgb-bookkeeping-inventory-year-too-long",
+            "hgb-bookkeeping-inventory-count-overdue",
+            "hgb-bookkeeping-inventory-fixed-value-unstable",
+            "hgb-bookkeeping-inventory-sampling-weak",
+            "hgb-bookkeeping-inventory-separate-too-early",
+            "hgb-bookkeeping-inventory-roll-not-secured",
+            "hgb-bookkeeping-inventory-group-dissimilar",
+            "hgb-bookkeeping-inventory-relieved-trader"
+          ],
+          "premises": [
+            "Kaufmannseigenschaft, Befreiung nach § 241a, Vollständigkeit und Bewertung des Verzeichnisses, ordnungsmäßige Zeit, Voraussetzungen des Festwerts und der Gruppenbewertung sowie die Eignung der Stichproben- und Fortschreibungsverfahren werden als Belege eingegeben; Geschäftsjahresbeginn und -ende, der Tag der letzten körperlichen Bestandsaufnahme und der Tag des besonderen Inventars sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.241.3.1.1.separate-inventory-within-window",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "innerhalb der letzten drei Monate vor oder der ersten beiden Monate nach dem",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.inInventoryWindow",
+            "GermanLegalLean.HGB.Bookkeeping.Inventory.separateInventory"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.inventory_rules_check_duration_cycle_and_simplifications"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-inventory-regular",
+            "hgb-bookkeeping-inventory-opening",
+            "hgb-bookkeeping-inventory-opening-without-values",
+            "hgb-bookkeeping-inventory-year-too-long",
+            "hgb-bookkeeping-inventory-count-overdue",
+            "hgb-bookkeeping-inventory-fixed-value-unstable",
+            "hgb-bookkeeping-inventory-sampling-weak",
+            "hgb-bookkeeping-inventory-separate-too-early",
+            "hgb-bookkeeping-inventory-roll-not-secured",
+            "hgb-bookkeeping-inventory-group-dissimilar",
+            "hgb-bookkeeping-inventory-relieved-trader"
+          ],
+          "premises": [
+            "Kaufmannseigenschaft, Befreiung nach § 241a, Vollständigkeit und Bewertung des Verzeichnisses, ordnungsmäßige Zeit, Voraussetzungen des Festwerts und der Gruppenbewertung sowie die Eignung der Stichproben- und Fortschreibungsverfahren werden als Belege eingegeben; Geschäftsjahresbeginn und -ende, der Tag der letzten körperlichen Bestandsaufnahme und der Tag des besonderen Inventars sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.241.3.1.2.roll-forward-or-back-secures-valuation",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Fortschreibungs- oder Rückrechnungsverfahrens",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Inventory.rollForward"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.inventory_rules_check_duration_cycle_and_simplifications"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-inventory-regular",
+            "hgb-bookkeeping-inventory-opening",
+            "hgb-bookkeeping-inventory-opening-without-values",
+            "hgb-bookkeeping-inventory-year-too-long",
+            "hgb-bookkeeping-inventory-count-overdue",
+            "hgb-bookkeeping-inventory-fixed-value-unstable",
+            "hgb-bookkeeping-inventory-sampling-weak",
+            "hgb-bookkeeping-inventory-separate-too-early",
+            "hgb-bookkeeping-inventory-roll-not-secured",
+            "hgb-bookkeeping-inventory-group-dissimilar",
+            "hgb-bookkeeping-inventory-relieved-trader"
+          ],
+          "premises": [
+            "Kaufmannseigenschaft, Befreiung nach § 241a, Vollständigkeit und Bewertung des Verzeichnisses, ordnungsmäßige Zeit, Voraussetzungen des Festwerts und der Gruppenbewertung sowie die Eignung der Stichproben- und Fortschreibungsverfahren werden als Belege eingegeben; Geschäftsjahresbeginn und -ende, der Tag der letzten körperlichen Bestandsaufnahme und der Tag des besonderen Inventars sind Eingaben und werden gerechnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "241a",
+      "xmlDocumentId": "BJNR002190897BJNE099803125",
+      "sha256": "ea08297d5acbd0f2b4cc4e4c6c55907226b760e8290df1c96e6a9ec7dc5134b8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.241a.1.1.sole-trader-below-both-thresholds-two-years",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "nicht mehr als jeweils 800 000 Euro Umsatzerlöse und jeweils 80 000 Euro Jahresüberschuss aufweisen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Figures.withinLimits",
+            "GermanLegalLean.HGB.Bookkeeping.consecutive",
+            "GermanLegalLean.HGB.Bookkeeping.Exemption.books"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.small_sole_trader_is_relieved_only_below_both_thresholds_in_two_consecutive_years"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-exemption-two-years",
+            "hgb-bookkeeping-exemption-sales-exceeded",
+            "hgb-bookkeeping-exemption-surplus-exceeded",
+            "hgb-bookkeeping-exemption-gap-year",
+            "hgb-bookkeeping-exemption-new-business",
+            "hgb-bookkeeping-exemption-new-business-exceeded",
+            "hgb-bookkeeping-exemption-no-trader"
+          ],
+          "premises": [
+            "Die Eigenschaft als Einzelkaufmann und die Neugründung werden als Belege eingegeben; Abschlussstichtage, Umsatzerlöse und Jahresüberschuss in Euro sind Eingaben und werden gegen die Grenzen von 800 000 und 80 000 Euro gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.241a.2.1.new-business-first-balance-date",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Im Fall der Neugründung treten die Rechtsfolgen schon ein",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Exemption.booksNew"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.small_sole_trader_is_relieved_only_below_both_thresholds_in_two_consecutive_years"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-exemption-two-years",
+            "hgb-bookkeeping-exemption-sales-exceeded",
+            "hgb-bookkeeping-exemption-surplus-exceeded",
+            "hgb-bookkeeping-exemption-gap-year",
+            "hgb-bookkeeping-exemption-new-business",
+            "hgb-bookkeeping-exemption-new-business-exceeded",
+            "hgb-bookkeeping-exemption-no-trader"
+          ],
+          "premises": [
+            "Die Eigenschaft als Einzelkaufmann und die Neugründung werden als Belege eingegeben; Abschlussstichtage, Umsatzerlöse und Jahresüberschuss in Euro sind Eingaben und werden gegen die Grenzen von 800 000 und 80 000 Euro gerechnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "242",
+      "xmlDocumentId": "BJNR002190897BJNE003701140",
+      "sha256": "aa4b8a41eec5f398df69a7884e3cc5d5ce1ab002215732e62e96f021408de431",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.242.1.1.opening-balance-and-year-end-balance",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "(Eröffnungsbilanz, Bilanz) aufzustellen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Accounts.balanceDuty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.annual_accounts_need_balance_income_german_euro_and_all_signatures"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-accounts-regular",
+            "hgb-bookkeeping-accounts-no-income-statement",
+            "hgb-bookkeeping-accounts-opening-balance",
+            "hgb-bookkeeping-accounts-english-dollar",
+            "hgb-bookkeeping-accounts-partner-missing",
+            "hgb-bookkeeping-accounts-undated",
+            "hgb-bookkeeping-accounts-relieved-trader"
+          ],
+          "premises": [
+            "Aufstellung der Bilanz, Eröffnungsbilanz, Gewinn- und Verlustrechnung, Grundsätze ordnungsmäßiger Buchführung, Klarheit, Übersichtlichkeit, ordnungsmäßige Zeit, Unterschrift und Datum werden als Belege eingegeben; Sprache, Währung und die Zahl der Unterschriften gegenüber der Zahl der persönlich haftenden Gesellschafter sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.242.1.2.opening-balance-follows-annual-accounts-rules",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Auf die Eröffnungsbilanz sind die für den Jahresabschluß geltenden Vorschriften entsprechend anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Accounts.openingRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.annual_accounts_need_balance_income_german_euro_and_all_signatures"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-accounts-regular",
+            "hgb-bookkeeping-accounts-no-income-statement",
+            "hgb-bookkeeping-accounts-opening-balance",
+            "hgb-bookkeeping-accounts-english-dollar",
+            "hgb-bookkeeping-accounts-partner-missing",
+            "hgb-bookkeeping-accounts-undated",
+            "hgb-bookkeeping-accounts-relieved-trader"
+          ],
+          "premises": [
+            "Aufstellung der Bilanz, Eröffnungsbilanz, Gewinn- und Verlustrechnung, Grundsätze ordnungsmäßiger Buchführung, Klarheit, Übersichtlichkeit, ordnungsmäßige Zeit, Unterschrift und Datum werden als Belege eingegeben; Sprache, Währung und die Zahl der Unterschriften gegenüber der Zahl der persönlich haftenden Gesellschafter sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.242.2.1.income-statement-for-each-year-end",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "(Gewinn- und Verlustrechnung) aufzustellen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Accounts.incomeDuty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.annual_accounts_need_balance_income_german_euro_and_all_signatures"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-accounts-regular",
+            "hgb-bookkeeping-accounts-no-income-statement",
+            "hgb-bookkeeping-accounts-opening-balance",
+            "hgb-bookkeeping-accounts-english-dollar",
+            "hgb-bookkeeping-accounts-partner-missing",
+            "hgb-bookkeeping-accounts-undated",
+            "hgb-bookkeeping-accounts-relieved-trader"
+          ],
+          "premises": [
+            "Aufstellung der Bilanz, Eröffnungsbilanz, Gewinn- und Verlustrechnung, Grundsätze ordnungsmäßiger Buchführung, Klarheit, Übersichtlichkeit, ordnungsmäßige Zeit, Unterschrift und Datum werden als Belege eingegeben; Sprache, Währung und die Zahl der Unterschriften gegenüber der Zahl der persönlich haftenden Gesellschafter sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.242.3.1.balance-and-income-statement-form-annual-accounts",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Bilanz und die Gewinn- und Verlustrechnung bilden den Jahresabschluß",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Accounts.composition"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.annual_accounts_need_balance_income_german_euro_and_all_signatures"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-accounts-regular",
+            "hgb-bookkeeping-accounts-no-income-statement",
+            "hgb-bookkeeping-accounts-opening-balance",
+            "hgb-bookkeeping-accounts-english-dollar",
+            "hgb-bookkeeping-accounts-partner-missing",
+            "hgb-bookkeeping-accounts-undated",
+            "hgb-bookkeeping-accounts-relieved-trader"
+          ],
+          "premises": [
+            "Aufstellung der Bilanz, Eröffnungsbilanz, Gewinn- und Verlustrechnung, Grundsätze ordnungsmäßiger Buchführung, Klarheit, Übersichtlichkeit, ordnungsmäßige Zeit, Unterschrift und Datum werden als Belege eingegeben; Sprache, Währung und die Zahl der Unterschriften gegenüber der Zahl der persönlich haftenden Gesellschafter sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.242.4.1.paragraphs-1-to-3-not-for-sole-traders-of-241a",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Absätze 1 bis 3 sind auf Einzelkaufleute im Sinn des § 241a nicht anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Exemption.statements",
+            "GermanLegalLean.HGB.Bookkeeping.Accounts.relief"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.small_sole_trader_is_relieved_only_below_both_thresholds_in_two_consecutive_years"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-exemption-two-years",
+            "hgb-bookkeeping-exemption-sales-exceeded",
+            "hgb-bookkeeping-exemption-surplus-exceeded",
+            "hgb-bookkeeping-exemption-gap-year",
+            "hgb-bookkeeping-exemption-new-business",
+            "hgb-bookkeeping-exemption-new-business-exceeded",
+            "hgb-bookkeeping-exemption-no-trader"
+          ],
+          "premises": [
+            "Die Eigenschaft als Einzelkaufmann und die Neugründung werden als Belege eingegeben; Abschlussstichtage, Umsatzerlöse und Jahresüberschuss in Euro sind Eingaben und werden gegen die Grenzen von 800 000 und 80 000 Euro gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.242.4.2.new-business-first-balance-date",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Im Fall der Neugründung treten die Rechtsfolgen nach Satz 1 schon ein",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Exemption.statementsNew"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.small_sole_trader_is_relieved_only_below_both_thresholds_in_two_consecutive_years"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-exemption-two-years",
+            "hgb-bookkeeping-exemption-sales-exceeded",
+            "hgb-bookkeeping-exemption-surplus-exceeded",
+            "hgb-bookkeeping-exemption-gap-year",
+            "hgb-bookkeeping-exemption-new-business",
+            "hgb-bookkeeping-exemption-new-business-exceeded",
+            "hgb-bookkeeping-exemption-no-trader"
+          ],
+          "premises": [
+            "Die Eigenschaft als Einzelkaufmann und die Neugründung werden als Belege eingegeben; Abschlussstichtage, Umsatzerlöse und Jahresüberschuss in Euro sind Eingaben und werden gegen die Grenzen von 800 000 und 80 000 Euro gerechnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "243",
+      "xmlDocumentId": "BJNR002190897BJNE003800306",
+      "sha256": "925657548c8a98b2baa0c609445240c6fb22348bea0a47392548248957bb16ca",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.243.1.1.annual-accounts-follow-principles",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Jahresabschluß ist nach den Grundsätzen ordnungsmäßiger Buchführung aufzustellen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Accounts.principles"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.annual_accounts_need_balance_income_german_euro_and_all_signatures"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-accounts-regular",
+            "hgb-bookkeeping-accounts-no-income-statement",
+            "hgb-bookkeeping-accounts-opening-balance",
+            "hgb-bookkeeping-accounts-english-dollar",
+            "hgb-bookkeeping-accounts-partner-missing",
+            "hgb-bookkeeping-accounts-undated",
+            "hgb-bookkeeping-accounts-relieved-trader"
+          ],
+          "premises": [
+            "Aufstellung der Bilanz, Eröffnungsbilanz, Gewinn- und Verlustrechnung, Grundsätze ordnungsmäßiger Buchführung, Klarheit, Übersichtlichkeit, ordnungsmäßige Zeit, Unterschrift und Datum werden als Belege eingegeben; Sprache, Währung und die Zahl der Unterschriften gegenüber der Zahl der persönlich haftenden Gesellschafter sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.243.2.1.clear-and-orderly",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Er muß klar und übersichtlich sein",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Accounts.clarity"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.annual_accounts_need_balance_income_german_euro_and_all_signatures"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-accounts-regular",
+            "hgb-bookkeeping-accounts-no-income-statement",
+            "hgb-bookkeeping-accounts-opening-balance",
+            "hgb-bookkeeping-accounts-english-dollar",
+            "hgb-bookkeeping-accounts-partner-missing",
+            "hgb-bookkeeping-accounts-undated",
+            "hgb-bookkeeping-accounts-relieved-trader"
+          ],
+          "premises": [
+            "Aufstellung der Bilanz, Eröffnungsbilanz, Gewinn- und Verlustrechnung, Grundsätze ordnungsmäßiger Buchführung, Klarheit, Übersichtlichkeit, ordnungsmäßige Zeit, Unterschrift und Datum werden als Belege eingegeben; Sprache, Währung und die Zahl der Unterschriften gegenüber der Zahl der persönlich haftenden Gesellschafter sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.243.3.1.annual-accounts-in-proper-time",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "innerhalb der einem ordnungsmäßigen Geschäftsgang entsprechenden Zeit aufzustellen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Accounts.timeliness"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.annual_accounts_need_balance_income_german_euro_and_all_signatures"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-accounts-regular",
+            "hgb-bookkeeping-accounts-no-income-statement",
+            "hgb-bookkeeping-accounts-opening-balance",
+            "hgb-bookkeeping-accounts-english-dollar",
+            "hgb-bookkeeping-accounts-partner-missing",
+            "hgb-bookkeeping-accounts-undated",
+            "hgb-bookkeeping-accounts-relieved-trader"
+          ],
+          "premises": [
+            "Aufstellung der Bilanz, Eröffnungsbilanz, Gewinn- und Verlustrechnung, Grundsätze ordnungsmäßiger Buchführung, Klarheit, Übersichtlichkeit, ordnungsmäßige Zeit, Unterschrift und Datum werden als Belege eingegeben; Sprache, Währung und die Zahl der Unterschriften gegenüber der Zahl der persönlich haftenden Gesellschafter sind Eingaben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "244",
+      "xmlDocumentId": "BJNR002190897BJNE088200307",
+      "sha256": "5b70950fe1f3ea7a2e04a28a50365653d77e482d8d6f6e74182c926302aa57ca",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.244.1.1.german-language-and-euro",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in deutscher Sprache und in Euro aufzustellen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Accounts.languageAndCurrency"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.annual_accounts_need_balance_income_german_euro_and_all_signatures"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-accounts-regular",
+            "hgb-bookkeeping-accounts-no-income-statement",
+            "hgb-bookkeeping-accounts-opening-balance",
+            "hgb-bookkeeping-accounts-english-dollar",
+            "hgb-bookkeeping-accounts-partner-missing",
+            "hgb-bookkeeping-accounts-undated",
+            "hgb-bookkeeping-accounts-relieved-trader"
+          ],
+          "premises": [
+            "Aufstellung der Bilanz, Eröffnungsbilanz, Gewinn- und Verlustrechnung, Grundsätze ordnungsmäßiger Buchführung, Klarheit, Übersichtlichkeit, ordnungsmäßige Zeit, Unterschrift und Datum werden als Belege eingegeben; Sprache, Währung und die Zahl der Unterschriften gegenüber der Zahl der persönlich haftenden Gesellschafter sind Eingaben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "245",
+      "xmlDocumentId": "BJNR002190897BJNE004000306",
+      "sha256": "2e73ad7467830b9fe824842d2e8a7a802d00fd55c3baf9fd632d5c7ad74d3694",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.245.1.1.merchant-signs-with-date",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "vom Kaufmann unter Angabe des Datums zu unterzeichnen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Accounts.signature"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.annual_accounts_need_balance_income_german_euro_and_all_signatures"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-accounts-regular",
+            "hgb-bookkeeping-accounts-no-income-statement",
+            "hgb-bookkeeping-accounts-opening-balance",
+            "hgb-bookkeeping-accounts-english-dollar",
+            "hgb-bookkeeping-accounts-partner-missing",
+            "hgb-bookkeeping-accounts-undated",
+            "hgb-bookkeeping-accounts-relieved-trader"
+          ],
+          "premises": [
+            "Aufstellung der Bilanz, Eröffnungsbilanz, Gewinn- und Verlustrechnung, Grundsätze ordnungsmäßiger Buchführung, Klarheit, Übersichtlichkeit, ordnungsmäßige Zeit, Unterschrift und Datum werden als Belege eingegeben; Sprache, Währung und die Zahl der Unterschriften gegenüber der Zahl der persönlich haftenden Gesellschafter sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.245.1.2.all-personally-liable-partners-sign",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "so haben sie alle zu unterzeichnen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Accounts.allPartners"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.annual_accounts_need_balance_income_german_euro_and_all_signatures"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-accounts-regular",
+            "hgb-bookkeeping-accounts-no-income-statement",
+            "hgb-bookkeeping-accounts-opening-balance",
+            "hgb-bookkeeping-accounts-english-dollar",
+            "hgb-bookkeeping-accounts-partner-missing",
+            "hgb-bookkeeping-accounts-undated",
+            "hgb-bookkeeping-accounts-relieved-trader"
+          ],
+          "premises": [
+            "Aufstellung der Bilanz, Eröffnungsbilanz, Gewinn- und Verlustrechnung, Grundsätze ordnungsmäßiger Buchführung, Klarheit, Übersichtlichkeit, ordnungsmäßige Zeit, Unterschrift und Datum werden als Belege eingegeben; Sprache, Währung und die Zahl der Unterschriften gegenüber der Zahl der persönlich haftenden Gesellschafter sind Eingaben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "246",
+      "xmlDocumentId": "BJNR002190897BJNE004105140",
+      "sha256": "7886465155eedba7e6285198f5c57f82aa953f16dcde21fb4c9f5cb3d553c647",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "hgb.246.1.1.all-assets-debts-deferrals-expenses-income",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sämtliche Vermögensgegenstände, Schulden, Rechnungsabgrenzungsposten sowie Aufwendungen und Erträge zu enthalten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Recognition.complete"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.recognition_follows_economic_ownership_goodwill_and_offsetting_rules"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-recognition-regular",
+            "hgb-bookkeeping-recognition-wrong-holder",
+            "hgb-bookkeeping-recognition-debt-wrong-party",
+            "hgb-bookkeeping-recognition-goodwill-missing",
+            "hgb-bookkeeping-recognition-offset",
+            "hgb-bookkeeping-recognition-pension-not-offset",
+            "hgb-bookkeeping-recognition-pension-excess",
+            "hgb-bookkeeping-recognition-methods-changed",
+            "hgb-bookkeeping-recognition-methods-changed-justified",
+            "hgb-bookkeeping-recognition-incomplete"
+          ],
+          "premises": [
+            "Vollständigkeit, Eigentum und wirtschaftliche Zurechnung, Schuldner, Verrechnungen und der Fortbestand der Ansatzmethoden werden als Eingaben oder Belege übernommen; die Beträge für Geschäftswert und Altersversorgungsvermögen in Euro sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.246.1.2.assets-in-balance-of-economic-owner",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Vermögensgegenstände sind in der Bilanz des Eigentümers aufzunehmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Recognition.assetHolder",
+            "GermanLegalLean.HGB.Bookkeeping.Recognition.ownership"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.recognition_follows_economic_ownership_goodwill_and_offsetting_rules"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-recognition-regular",
+            "hgb-bookkeeping-recognition-wrong-holder",
+            "hgb-bookkeeping-recognition-debt-wrong-party",
+            "hgb-bookkeeping-recognition-goodwill-missing",
+            "hgb-bookkeeping-recognition-offset",
+            "hgb-bookkeeping-recognition-pension-not-offset",
+            "hgb-bookkeeping-recognition-pension-excess",
+            "hgb-bookkeeping-recognition-methods-changed",
+            "hgb-bookkeeping-recognition-methods-changed-justified",
+            "hgb-bookkeeping-recognition-incomplete"
+          ],
+          "premises": [
+            "Vollständigkeit, Eigentum und wirtschaftliche Zurechnung, Schuldner, Verrechnungen und der Fortbestand der Ansatzmethoden werden als Eingaben oder Belege übernommen; die Beträge für Geschäftswert und Altersversorgungsvermögen in Euro sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.246.1.3.debts-in-balance-of-debtor",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Schulden sind in die Bilanz des Schuldners aufzunehmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Recognition.debtsOfDebtor"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.recognition_follows_economic_ownership_goodwill_and_offsetting_rules"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-recognition-regular",
+            "hgb-bookkeeping-recognition-wrong-holder",
+            "hgb-bookkeeping-recognition-debt-wrong-party",
+            "hgb-bookkeeping-recognition-goodwill-missing",
+            "hgb-bookkeeping-recognition-offset",
+            "hgb-bookkeeping-recognition-pension-not-offset",
+            "hgb-bookkeeping-recognition-pension-excess",
+            "hgb-bookkeeping-recognition-methods-changed",
+            "hgb-bookkeeping-recognition-methods-changed-justified",
+            "hgb-bookkeeping-recognition-incomplete"
+          ],
+          "premises": [
+            "Vollständigkeit, Eigentum und wirtschaftliche Zurechnung, Schuldner, Verrechnungen und der Fortbestand der Ansatzmethoden werden als Eingaben oder Belege übernommen; die Beträge für Geschäftswert und Altersversorgungsvermögen in Euro sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.246.1.4.acquired-goodwill-is-limited-use-asset",
+          "absatz": "1",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "gilt als zeitlich begrenzt nutzbarer Vermögensgegenstand",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Recognition.goodwill"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.recognition_follows_economic_ownership_goodwill_and_offsetting_rules"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-recognition-regular",
+            "hgb-bookkeeping-recognition-wrong-holder",
+            "hgb-bookkeeping-recognition-debt-wrong-party",
+            "hgb-bookkeeping-recognition-goodwill-missing",
+            "hgb-bookkeeping-recognition-offset",
+            "hgb-bookkeeping-recognition-pension-not-offset",
+            "hgb-bookkeeping-recognition-pension-excess",
+            "hgb-bookkeeping-recognition-methods-changed",
+            "hgb-bookkeeping-recognition-methods-changed-justified",
+            "hgb-bookkeeping-recognition-incomplete"
+          ],
+          "premises": [
+            "Vollständigkeit, Eigentum und wirtschaftliche Zurechnung, Schuldner, Verrechnungen und der Fortbestand der Ansatzmethoden werden als Eingaben oder Belege übernommen; die Beträge für Geschäftswert und Altersversorgungsvermögen in Euro sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.246.2.1.no-offsetting",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Posten der Aktivseite dürfen nicht mit Posten der Passivseite, Aufwendungen nicht mit Erträgen, Grundstücksrechte nicht mit Grundstückslasten verrechnet werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Recognition.noOffset"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.recognition_follows_economic_ownership_goodwill_and_offsetting_rules"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-recognition-regular",
+            "hgb-bookkeeping-recognition-wrong-holder",
+            "hgb-bookkeeping-recognition-debt-wrong-party",
+            "hgb-bookkeeping-recognition-goodwill-missing",
+            "hgb-bookkeeping-recognition-offset",
+            "hgb-bookkeeping-recognition-pension-not-offset",
+            "hgb-bookkeeping-recognition-pension-excess",
+            "hgb-bookkeeping-recognition-methods-changed",
+            "hgb-bookkeeping-recognition-methods-changed-justified",
+            "hgb-bookkeeping-recognition-incomplete"
+          ],
+          "premises": [
+            "Vollständigkeit, Eigentum und wirtschaftliche Zurechnung, Schuldner, Verrechnungen und der Fortbestand der Ansatzmethoden werden als Eingaben oder Belege übernommen; die Beträge für Geschäftswert und Altersversorgungsvermögen in Euro sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.246.2.2.pension-cover-assets-offset-against-debts",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "sind mit diesen Schulden zu verrechnen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Recognition.pensionCover",
+            "GermanLegalLean.HGB.Bookkeeping.Recognition.pensionOffset"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.pension_cover_is_offset_and_excess_is_activated_and_methods_are_kept"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-recognition-regular",
+            "hgb-bookkeeping-recognition-wrong-holder",
+            "hgb-bookkeeping-recognition-debt-wrong-party",
+            "hgb-bookkeeping-recognition-goodwill-missing",
+            "hgb-bookkeeping-recognition-offset",
+            "hgb-bookkeeping-recognition-pension-not-offset",
+            "hgb-bookkeeping-recognition-pension-excess",
+            "hgb-bookkeeping-recognition-methods-changed",
+            "hgb-bookkeeping-recognition-methods-changed-justified",
+            "hgb-bookkeeping-recognition-incomplete"
+          ],
+          "premises": [
+            "Vollständigkeit, Eigentum und wirtschaftliche Zurechnung, Schuldner, Verrechnungen und der Fortbestand der Ansatzmethoden werden als Eingaben oder Belege übernommen; die Beträge für Geschäftswert und Altersversorgungsvermögen in Euro sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.246.2.3.excess-shown-as-separate-asset-item",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "ist der übersteigende Betrag unter einem gesonderten Posten zu aktivieren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Recognition.pensionCover",
+            "GermanLegalLean.HGB.Bookkeeping.Recognition.pensionExcess"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.pension_cover_is_offset_and_excess_is_activated_and_methods_are_kept"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-recognition-regular",
+            "hgb-bookkeeping-recognition-wrong-holder",
+            "hgb-bookkeeping-recognition-debt-wrong-party",
+            "hgb-bookkeeping-recognition-goodwill-missing",
+            "hgb-bookkeeping-recognition-offset",
+            "hgb-bookkeeping-recognition-pension-not-offset",
+            "hgb-bookkeeping-recognition-pension-excess",
+            "hgb-bookkeeping-recognition-methods-changed",
+            "hgb-bookkeeping-recognition-methods-changed-justified",
+            "hgb-bookkeeping-recognition-incomplete"
+          ],
+          "premises": [
+            "Vollständigkeit, Eigentum und wirtschaftliche Zurechnung, Schuldner, Verrechnungen und der Fortbestand der Ansatzmethoden werden als Eingaben oder Belege übernommen; die Beträge für Geschäftswert und Altersversorgungsvermögen in Euro sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.246.3.1.recognition-methods-kept",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die auf den vorhergehenden Jahresabschluss angewandten Ansatzmethoden sind beizubehalten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Recognition.continuity"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.pension_cover_is_offset_and_excess_is_activated_and_methods_are_kept"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-recognition-regular",
+            "hgb-bookkeeping-recognition-wrong-holder",
+            "hgb-bookkeeping-recognition-debt-wrong-party",
+            "hgb-bookkeeping-recognition-goodwill-missing",
+            "hgb-bookkeeping-recognition-offset",
+            "hgb-bookkeeping-recognition-pension-not-offset",
+            "hgb-bookkeeping-recognition-pension-excess",
+            "hgb-bookkeeping-recognition-methods-changed",
+            "hgb-bookkeeping-recognition-methods-changed-justified",
+            "hgb-bookkeeping-recognition-incomplete"
+          ],
+          "premises": [
+            "Vollständigkeit, Eigentum und wirtschaftliche Zurechnung, Schuldner, Verrechnungen und der Fortbestand der Ansatzmethoden werden als Eingaben oder Belege übernommen; die Beträge für Geschäftswert und Altersversorgungsvermögen in Euro sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.246.3.2.exceptions-as-in-252-2",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 252 Abs. 2 ist entsprechend anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.Recognition.continuityException"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.pension_cover_is_offset_and_excess_is_activated_and_methods_are_kept"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-recognition-regular",
+            "hgb-bookkeeping-recognition-wrong-holder",
+            "hgb-bookkeeping-recognition-debt-wrong-party",
+            "hgb-bookkeeping-recognition-goodwill-missing",
+            "hgb-bookkeeping-recognition-offset",
+            "hgb-bookkeeping-recognition-pension-not-offset",
+            "hgb-bookkeeping-recognition-pension-excess",
+            "hgb-bookkeeping-recognition-methods-changed",
+            "hgb-bookkeeping-recognition-methods-changed-justified",
+            "hgb-bookkeeping-recognition-incomplete"
+          ],
+          "premises": [
+            "Vollständigkeit, Eigentum und wirtschaftliche Zurechnung, Schuldner, Verrechnungen und der Fortbestand der Ansatzmethoden werden als Eingaben oder Belege übernommen; die Beträge für Geschäftswert und Altersversorgungsvermögen in Euro sind Eingaben und werden gerechnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "247",
+      "xmlDocumentId": "BJNR002190897BJNE004202140",
+      "sha256": "2bd1869164761e6ea9eaa600b23c62da31e026344b038552c792f873f9a87475",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.247.1.1.balance-categories-shown-separately",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "gesondert auszuweisen und hinreichend aufzugliedern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.BalanceSheet.categories"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.balance_sheet_shows_categories_and_bans_listed_expenses_and_self_created_marks"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-balance-regular",
+            "hgb-bookkeeping-balance-no-deferrals",
+            "hgb-bookkeeping-balance-temporary-in-fixed",
+            "hgb-bookkeeping-balance-founding-costs",
+            "hgb-bookkeeping-balance-insurance-costs",
+            "hgb-bookkeeping-balance-brand-capitalised",
+            "hgb-bookkeeping-balance-own-intangible-not-capitalised"
+          ],
+          "premises": [
+            "Gesonderter Ausweis, Dauerhaftigkeit der Zweckbestimmung, Art der Aufwendungen und die Aktivierung werden als Belege oder Eingaben übernommen; die Art des selbst geschaffenen immateriellen Gegenstands bestimmt, ob § 248 Absatz 2 Satz 2 greift."
+          ]
+        },
+        {
+          "id": "hgb.247.2.1.fixed-assets-only-if-permanent",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "nur die Gegenstände auszuweisen, die bestimmt sind, dauernd dem Geschäftsbetrieb zu dienen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.BalanceSheet.fixedAssets"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.balance_sheet_shows_categories_and_bans_listed_expenses_and_self_created_marks"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-balance-regular",
+            "hgb-bookkeeping-balance-no-deferrals",
+            "hgb-bookkeeping-balance-temporary-in-fixed",
+            "hgb-bookkeeping-balance-founding-costs",
+            "hgb-bookkeeping-balance-insurance-costs",
+            "hgb-bookkeeping-balance-brand-capitalised",
+            "hgb-bookkeeping-balance-own-intangible-not-capitalised"
+          ],
+          "premises": [
+            "Gesonderter Ausweis, Dauerhaftigkeit der Zweckbestimmung, Art der Aufwendungen und die Aktivierung werden als Belege oder Eingaben übernommen; die Art des selbst geschaffenen immateriellen Gegenstands bestimmt, ob § 248 Absatz 2 Satz 2 greift."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "248",
+      "xmlDocumentId": "BJNR002190897BJNE004302140",
+      "sha256": "a7c3d46a3392b94de1115d38b89e50403b718e9c646c64b02631a7805bf4edae",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.248.1.1.no-asset-for-founding-costs",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Aufwendungen für die Gründung eines Unternehmens",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.BalanceSheet.noExpenseAsset",
+            "GermanLegalLean.HGB.Bookkeeping.BalanceSheet.foundation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.balance_sheet_shows_categories_and_bans_listed_expenses_and_self_created_marks"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-balance-regular",
+            "hgb-bookkeeping-balance-no-deferrals",
+            "hgb-bookkeeping-balance-temporary-in-fixed",
+            "hgb-bookkeeping-balance-founding-costs",
+            "hgb-bookkeeping-balance-insurance-costs",
+            "hgb-bookkeeping-balance-brand-capitalised",
+            "hgb-bookkeeping-balance-own-intangible-not-capitalised"
+          ],
+          "premises": [
+            "Gesonderter Ausweis, Dauerhaftigkeit der Zweckbestimmung, Art der Aufwendungen und die Aktivierung werden als Belege oder Eingaben übernommen; die Art des selbst geschaffenen immateriellen Gegenstands bestimmt, ob § 248 Absatz 2 Satz 2 greift."
+          ]
+        },
+        {
+          "id": "hgb.248.1.2.no-asset-for-raising-equity",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Aufwendungen für die Beschaffung des Eigenkapitals",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.BalanceSheet.noExpenseAsset",
+            "GermanLegalLean.HGB.Bookkeeping.BalanceSheet.equityCost"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.balance_sheet_shows_categories_and_bans_listed_expenses_and_self_created_marks"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-balance-regular",
+            "hgb-bookkeeping-balance-no-deferrals",
+            "hgb-bookkeeping-balance-temporary-in-fixed",
+            "hgb-bookkeeping-balance-founding-costs",
+            "hgb-bookkeeping-balance-insurance-costs",
+            "hgb-bookkeeping-balance-brand-capitalised",
+            "hgb-bookkeeping-balance-own-intangible-not-capitalised"
+          ],
+          "premises": [
+            "Gesonderter Ausweis, Dauerhaftigkeit der Zweckbestimmung, Art der Aufwendungen und die Aktivierung werden als Belege oder Eingaben übernommen; die Art des selbst geschaffenen immateriellen Gegenstands bestimmt, ob § 248 Absatz 2 Satz 2 greift."
+          ]
+        },
+        {
+          "id": "hgb.248.1.3.no-asset-for-insurance-contract-costs",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "Aufwendungen für den Abschluss von Versicherungsverträgen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.BalanceSheet.noExpenseAsset",
+            "GermanLegalLean.HGB.Bookkeeping.BalanceSheet.insurance"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.balance_sheet_shows_categories_and_bans_listed_expenses_and_self_created_marks"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-balance-regular",
+            "hgb-bookkeeping-balance-no-deferrals",
+            "hgb-bookkeeping-balance-temporary-in-fixed",
+            "hgb-bookkeeping-balance-founding-costs",
+            "hgb-bookkeeping-balance-insurance-costs",
+            "hgb-bookkeeping-balance-brand-capitalised",
+            "hgb-bookkeeping-balance-own-intangible-not-capitalised"
+          ],
+          "premises": [
+            "Gesonderter Ausweis, Dauerhaftigkeit der Zweckbestimmung, Art der Aufwendungen und die Aktivierung werden als Belege oder Eingaben übernommen; die Art des selbst geschaffenen immateriellen Gegenstands bestimmt, ob § 248 Absatz 2 Satz 2 greift."
+          ]
+        },
+        {
+          "id": "hgb.248.2.1.self-created-intangibles-may-be-capitalised",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "können als Aktivposten in die Bilanz aufgenommen werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.BalanceSheet.ownIntangible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.balance_sheet_shows_categories_and_bans_listed_expenses_and_self_created_marks"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-balance-regular",
+            "hgb-bookkeeping-balance-no-deferrals",
+            "hgb-bookkeeping-balance-temporary-in-fixed",
+            "hgb-bookkeeping-balance-founding-costs",
+            "hgb-bookkeeping-balance-insurance-costs",
+            "hgb-bookkeeping-balance-brand-capitalised",
+            "hgb-bookkeeping-balance-own-intangible-not-capitalised"
+          ],
+          "premises": [
+            "Gesonderter Ausweis, Dauerhaftigkeit der Zweckbestimmung, Art der Aufwendungen und die Aktivierung werden als Belege oder Eingaben übernommen; die Art des selbst geschaffenen immateriellen Gegenstands bestimmt, ob § 248 Absatz 2 Satz 2 greift."
+          ]
+        },
+        {
+          "id": "hgb.248.2.2.self-created-brands-lists-and-similar-may-not",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Nicht aufgenommen werden dürfen selbst geschaffene Marken, Drucktitel, Verlagsrechte, Kundenlisten oder vergleichbare immaterielle Vermögensgegenstände des Anlagevermögens",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Bookkeeping.IntangibleKind.banned",
+            "GermanLegalLean.HGB.Bookkeeping.BalanceSheet.bannedIntangible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Bookkeeping.Examples.balance_sheet_shows_categories_and_bans_listed_expenses_and_self_created_marks"
+          ],
+          "caseIds": [
+            "hgb-bookkeeping-balance-regular",
+            "hgb-bookkeeping-balance-no-deferrals",
+            "hgb-bookkeeping-balance-temporary-in-fixed",
+            "hgb-bookkeeping-balance-founding-costs",
+            "hgb-bookkeeping-balance-insurance-costs",
+            "hgb-bookkeeping-balance-brand-capitalised",
+            "hgb-bookkeeping-balance-own-intangible-not-capitalised"
+          ],
+          "premises": [
+            "Gesonderter Ausweis, Dauerhaftigkeit der Zweckbestimmung, Art der Aufwendungen und die Aktivierung werden als Belege oder Eingaben übernommen; die Art des selbst geschaffenen immateriellen Gegenstands bestimmt, ob § 248 Absatz 2 Satz 2 greift."
+          ]
+        }
+      ]
+    }
+  ]
+}

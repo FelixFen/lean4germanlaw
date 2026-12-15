@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "id": "credit-scoring-automated",
+  "normSet": "bdsg-gii-xml-20261119215526",
+  "leanModule": "GermanLegalLean.Statutes.BDSG.CreditScoringAutomated",
+  "limits": [
+    "§ 30 Abs. 1, Abs. 4, Abs. 5 und Abs. 7 bis 9 sowie § 30 Abs. 3 Satz 1 (Dateninhalt der Datenbank) sind nicht modelliert.",
+    "§ 37 Abs. 2 (Verarbeitung von Gesundheitsdaten und Maßnahmen nach § 22 Abs. 2 Satz 2) ist nicht modelliert; die Ausnahmen des Art. 22 Abs. 2 DSGVO selbst sind nur über § 37 Abs. 1 abgebildet.",
+    "§ 37a Abs. 3 Nr. 1 bis 3 und Nr. 5 (Urteil oder Schuldtitel, Insolvenzfeststellung, ausdrückliche Anerkennung, fristlose Kündigung) sowie § 37a Abs. 4 (Mitteilungspflichten und Speicherfrist) sind nicht modelliert; vier Wochen werden als 28 Tage modelliert.",
+    "Aufsicht und DSGVO-Gewähr (§ 30 Abs. 2) sowie die nachweisbare erhebliche Bedeutung der Daten (§ 37a Abs. 2 Nr. 3 Buchstabe a) sind Evidence-Eingaben; die übrigen Felder (Tage, Mahnungen, Datenkategorien, Rechte-Flags) sind Eingaben und keine eigenständige Prüfung."
+  ],
+  "sections": [
+    {
+      "paragraph": "30",
+      "xmlDocumentId": "BJNR209710017BJNE003101131",
+      "sha256": "35dbcbea3dc60e0e84369b36e8bf7bb11a0b6b23dcd67fb8c3b1351189c40af6",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bdsg.30.2.1.lender-supervision-gdpr-guarantee",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Stelle im Sinne des Absatzes 1 darf nur Auskunftsverlangen solcher Darlehensgeber von Allgemein-Verbraucherdarlehen entsprechen, die unter der Aufsicht der national jeweils finanzrechtlich zuständigen Behörde stehen und die die Gewähr dafür bieten, dass sie die Verordnung (EU) 2016/679 in vollem Umfang einhalten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.CreditScoringAutomated.CreditScoring.lenderDisclosureOk",
+            "GermanLegalLean.BDSG.CreditScoringAutomated.CreditScoring.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.CreditScoringAutomated.Examples.lender_disclosure_requires_supervision_and_gdpr_guarantee"
+          ],
+          "caseIds": [
+            "bdsg-scoring-30-lender-disclosure",
+            "bdsg-scoring-30-automated-intervention"
+          ],
+          "premises": [
+            "Aufsicht durch die national zuständige Behörde und DSGVO-Gewähr des Darlehensgebers sind festgestellt."
+          ]
+        },
+        {
+          "id": "bdsg.30.3.2.consumer-notice-within-thirty-days",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die betreibende Stelle hat den Verbraucher über Folgendes zu unterrichten: 1.innerhalb von 30 Tagen nach der Eintragung von etwaigen Rückständen bei der Darlehensrückzahlung in einer Datenbank über diese Eintragung sowie2.über seine Rechte gemäß der Verordnung (EU) 2016/679.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.CreditScoringAutomated.CreditScoring.noticeGuard",
+            "GermanLegalLean.BDSG.CreditScoringAutomated.CreditScoring.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.CreditScoringAutomated.Examples.consumer_notice_within_thirty_days_boundary"
+          ],
+          "caseIds": [
+            "bdsg-scoring-30-consumer-notice-29-days",
+            "bdsg-scoring-30-consumer-notice-31-days"
+          ],
+          "premises": [
+            "Eintragung von Rückständen und die Zahl der Tage seit der Eintragung sind festgestellt."
+          ]
+        },
+        {
+          "id": "bdsg.30.6.1.automated-credit-check-human-intervention",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Beinhaltet im Fall von Allgemein-Verbraucherdarlehensverträgen die Kreditwürdigkeitsprüfung eine automatisierte Verarbeitung personenbezogener Daten, kann der Darlehensnehmer vom Darlehensgeber das Eingreifen einer Person verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.CreditScoringAutomated.CreditScoring.automatedGuard",
+            "GermanLegalLean.BDSG.CreditScoringAutomated.CreditScoring.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.CreditScoringAutomated.Examples.automated_credit_intervention_and_lender_notice"
+          ],
+          "caseIds": [
+            "bdsg-scoring-30-automated-intervention",
+            "bdsg-scoring-37a-scoring-permissible"
+          ],
+          "premises": [
+            "Die automatisierte Kreditwürdigkeitsprüfung und die Rechte aus Satz 2 Nr. 1 bis 3 sind festgestellt."
+          ]
+        },
+        {
+          "id": "bdsg.30.6.3.lender-must-inform-about-rights",
+          "absatz": "6",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Der Darlehensgeber muss den Darlehensnehmer nach Abschluss der automatisierten Verarbeitung personenbezogener Daten über seine Rechte nach den Sätzen 1 und 2 unterrichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.CreditScoringAutomated.CreditScoring.lenderInformGuard",
+            "GermanLegalLean.BDSG.CreditScoringAutomated.CreditScoring.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.CreditScoringAutomated.Examples.automated_credit_intervention_and_lender_notice"
+          ],
+          "caseIds": [
+            "bdsg-scoring-30-automated-intervention",
+            "bdsg-scoring-37a-scoring-permissible"
+          ],
+          "premises": [
+            "Der Abschluss der automatisierten Verarbeitung und die Unterrichtung über die Rechte sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "37",
+      "xmlDocumentId": "BJNR209710017BJNE003800000",
+      "sha256": "c4f61fd1cd9a55e6b13a2c62a3a6f8956c3aca158a8decb81852d3b2f1c92f69",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bdsg.37.1.1.insurance-request-granted",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn die Entscheidung im Rahmen der Leistungserbringung nach einem Versicherungsvertrag ergeht und 1.dem Begehren der betroffenen Person stattgegeben wurde oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.CreditScoringAutomated.CreditScoring.insuranceGrantedGuard",
+            "GermanLegalLean.BDSG.CreditScoringAutomated.CreditScoring.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.CreditScoringAutomated.Examples.insurance_automated_decision_exceptions"
+          ],
+          "caseIds": [
+            "bdsg-scoring-37-insurance-granted",
+            "bdsg-scoring-37-insurance-fee-rules"
+          ],
+          "premises": [
+            "Die Entscheidung nach einem Versicherungsvertrag und die Stattgabe des Begehrens sind festgestellt."
+          ]
+        },
+        {
+          "id": "bdsg.37.1.1.insurance-binding-fee-rules-safeguards",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Entscheidung auf der Anwendung verbindlicher Entgeltregelungen für Heilbehandlungen beruht und der Verantwortliche für den Fall, dass dem Antrag nicht vollumfänglich stattgegeben wird, angemessene Maßnahmen zur Wahrung der berechtigten Interessen der betroffenen Person trifft, wozu mindestens das Recht auf Erwirkung des Eingreifens einer Person seitens des Verantwortlichen, auf Darlegung des eigenen Standpunktes und auf Anfechtung der Entscheidung zählt; der Verantwortliche informiert die betroffene Person über diese Rechte spätestens zum Zeitpunkt der Mitteilung, aus der sich ergibt, dass dem Antrag der betroffenen Person nicht vollumfänglich stattgegeben wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.CreditScoringAutomated.CreditScoring.insuranceFeeRulesGuard",
+            "GermanLegalLean.BDSG.CreditScoringAutomated.CreditScoring.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.CreditScoringAutomated.Examples.insurance_automated_decision_exceptions"
+          ],
+          "caseIds": [
+            "bdsg-scoring-37-insurance-fee-rules",
+            "bdsg-scoring-37-insurance-granted"
+          ],
+          "premises": [
+            "Verbindliche Entgeltregelungen, Mindestmaßnahmen und der Zeitpunkt der Information sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "37a",
+      "xmlDocumentId": "BJNR209710017BJNE008800131",
+      "sha256": "de6db6c87188f68f33838129cd03755857ce3723f5a9dfa854eef8fd22263926",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bdsg.37a.1.1.scoring-probability-values-scope",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn zu einer natürlichen Person Wahrscheinlichkeitswerte erstellt oder verwendet werden über 1.ein bestimmtes zukünftiges Verhalten der Person zum Zweck der Entscheidung über die Begründung, Durchführung oder Beendigung eines Vertragsverhältnisses mit dieser Person oder2.ihre Zahlungsfähig- und -willigkeit durch Auskunfteien und unter Einbeziehung von Informationen über Forderungen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.CreditScoringAutomated.CreditScoring.scoringScopeGuard",
+            "GermanLegalLean.BDSG.CreditScoringAutomated.CreditScoring.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.CreditScoringAutomated.Examples.scoring_scope_and_contest_rights"
+          ],
+          "caseIds": [
+            "bdsg-scoring-37a-scoring-permissible",
+            "bdsg-scoring-37a-claim-early"
+          ],
+          "premises": [
+            "Der Zweck der Wahrscheinlichkeitswerte (Vertragsverhalten oder Zahlungsfähig- und -willigkeit) ist festgestellt."
+          ]
+        },
+        {
+          "id": "bdsg.37a.2.1.scoring-data-categories-and-minors",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wahrscheinlichkeitswerte im Sinne des Absatzes 1 dürfen nur erstellt oder verwendet werden, wenn 1.für die Erstellung folgende Daten nicht genutzt werden: a)besondere Kategorien personenbezogener Daten im Sinne von Artikel 9 Absatz 1 der Verordnung (EU) 2016/679,b)das Alter, das Geschlecht, der Name der betroffenen Person oder personenbezogene Daten aus der Nutzung sozialer Netzwerke,c)Informationen über Zahlungseingänge und -ausgänge auf und von Bankkonten undd)Anschriftendaten,2.sie keine minderjährige Person betreffen und3.die genutzten personenbezogenen Daten a)unter Zugrundelegung eines wissenschaftlich anerkannten mathematisch-statistischen Verfahrens nachweisbar für die Berechnung der Wahrscheinlichkeit des bestimmten Verhaltens erheblich sind undb)die aus diesen ermittelten Wahrscheinlichkeitswerte für keine anderen Zwecke verarbeitet werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.CreditScoringAutomated.CreditScoring.scoringDataGuard",
+            "GermanLegalLean.BDSG.CreditScoringAutomated.CreditScoring.noForbiddenScoringData",
+            "GermanLegalLean.BDSG.CreditScoringAutomated.CreditScoring.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.CreditScoringAutomated.Examples.forbidden_category_blocks_scoring",
+            "GermanLegalLean.BDSG.CreditScoringAutomated.Examples.minor_blocks_scoring"
+          ],
+          "caseIds": [
+            "bdsg-scoring-37a-scoring-permissible",
+            "bdsg-scoring-37a-scoring-forbidden-category",
+            "bdsg-scoring-37a-scoring-minor"
+          ],
+          "premises": [
+            "Die genutzten Datenkategorien, das Alter der betroffenen Person und die erhebliche Bedeutung der Daten sind festgestellt."
+          ]
+        },
+        {
+          "id": "bdsg.37a.3.1.scoring-claim-reminders-and-not-undisputed",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bei denen a)der Schuldner nach Eintritt der Fälligkeit der Forderung mindestens zweimal schriftlich gemahnt worden ist,b)die erste Mahnung mindestens vier Wochen zurückliegt,c)der Schuldner zuvor, jedoch frühestens bei der ersten Mahnung, über eine mögliche Berücksichtigung durch eine Auskunftei unterrichtet worden ist undd)der Schuldner die Forderung nicht bestritten hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.CreditScoringAutomated.scoringClaimOk",
+            "GermanLegalLean.BDSG.CreditScoringAutomated.CreditScoring.claimOk",
+            "GermanLegalLean.BDSG.CreditScoringAutomated.CreditScoring.claimGuard",
+            "GermanLegalLean.BDSG.CreditScoringAutomated.CreditScoring.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.CreditScoringAutomated.Examples.scoring_claim_two_reminders_twenty_eight_days_boundary"
+          ],
+          "caseIds": [
+            "bdsg-scoring-37a-scoring-permissible",
+            "bdsg-scoring-37a-claim-early"
+          ],
+          "premises": [
+            "Anzahl und Zeitpunkt der Mahnungen, die vorherige Unterrichtung und ein fehlendes Bestreiten der Forderung sind festgestellt."
+          ]
+        },
+        {
+          "id": "bdsg.37a.5.1.scoring-contest-position-human-decision",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gegenüber einem Verantwortlichen hat die betroffene Person hinsichtlich der jeweiligen auf Wahrscheinlichkeitswerten nach Absatz 1 beruhenden Entscheidung das Recht auf Anfechtung, Darlegung des eigenen Standpunkts und Entscheidung einer natürlichen Person.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.CreditScoringAutomated.CreditScoring.contestGuard",
+            "GermanLegalLean.BDSG.CreditScoringAutomated.CreditScoring.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.CreditScoringAutomated.Examples.scoring_scope_and_contest_rights"
+          ],
+          "caseIds": [
+            "bdsg-scoring-37a-scoring-permissible",
+            "bdsg-scoring-30-automated-intervention"
+          ],
+          "premises": [
+            "Die scoringbasierte Entscheidung und die Rechte auf Anfechtung, Standpunkt und menschliche Entscheidung sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

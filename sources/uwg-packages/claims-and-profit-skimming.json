@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "id": "claims-and-profit-skimming",
+  "normSet": "uwg-gii-xml-20261119215525",
+  "leanModule": "GermanLegalLean.Statutes.UWG.ClaimsAndProfitSkimming",
+  "limits": [
+    "§ 8 Abs. 4 (Ruhen der Eintragung), Abs. 5 (Verweisung auf das Unterlassungsklagengesetz), § 9 zur Schadenshöhe und Kausalität im Einzelnen sowie § 10 Abs. 1 Satz 2 (freie Überzeugung), Abs. 3 bis 6 (Gesamtschuld, Auskunft, Aufwendungsersatz und Prozessfinanzierung) sind nicht modelliert.",
+    "Die Unzulässigkeit nach § 3 oder § 7 bzw. nach § 3 (§ 9 Abs. 2), das Verschulden (Vorsatz, Fahrlässigkeit, grobe Fahrlässigkeit), die Wiederholungsgefahr, die drohende Zuwiderhandlung, der Ausschlusskatalog des § 9 Abs. 2 Satz 2 und die Gewinnfeststellung sind Evidence-Prämissen und werden nicht berechnet.",
+    "Geldbeträge sind Eingaben in Cent; die Anrechnung nach § 10 Abs. 2 wird als natürliche Subtraktion abgebildet (Geldbetrag = erzielter Gewinn abzüglich anzurechnender Leistungen, mindestens 0)."
+  ],
+  "sections": [
+    {
+      "paragraph": "8",
+      "xmlDocumentId": "BJNR141400004BJNE002801360",
+      "sha256": "57ed379eeea68db604c22981c3c4eb44986ea37b6e2c29c501d41a230aa05b97",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "uwg.8.1.removal-and-injunction",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine nach § 3 oder § 7 unzulässige geschäftliche Handlung vornimmt, kann auf Beseitigung und bei Wiederholungsgefahr auf Unterlassung in Anspruch genommen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.removalInjunction",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.removalRule",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Examples.removalAndImminentCases"
+          ],
+          "caseIds": [
+            "uwg-8-removal-and-injunction"
+          ],
+          "premises": [
+            "Die geschäftliche Handlung ist nach § 3 oder § 7 unzulässig, und Wiederholungsgefahr ist festgestellt."
+          ]
+        },
+        {
+          "id": "uwg.8.1.2.injunction-if-breach-imminent",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Anspruch auf Unterlassung besteht bereits dann, wenn eine derartige Zuwiderhandlung gegen § 3 oder § 7 droht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.injunctionImminent",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.injunctionImminentRule",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Examples.removalAndImminentCases"
+          ],
+          "caseIds": [
+            "uwg-8-injunction-if-breach-imminent"
+          ],
+          "premises": [
+            "Eine Zuwiderhandlung gegen § 3 oder § 7 droht."
+          ]
+        },
+        {
+          "id": "uwg.8.2.owner-liable-for-employee-or-agent",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Werden die Zuwiderhandlungen in einem Unternehmen von einem Mitarbeiter oder Beauftragten begangen, so sind der Unterlassungsanspruch und der Beseitigungsanspruch auch gegen den Inhaber des Unternehmens begründet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.ownerLiable",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.ownerLiableRule",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Examples.ownerLiableCases"
+          ],
+          "caseIds": [
+            "uwg-8-owner-liable"
+          ],
+          "premises": [
+            "Die Zuwiderhandlung wurde in einem Unternehmen von einem Mitarbeiter oder Beauftragten begangen."
+          ]
+        },
+        {
+          "id": "uwg.8.3.1.competitor-standing",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "jedem Mitbewerber, der Waren oder Dienstleistungen in nicht unerheblichem Maße und nicht nur gelegentlich vertreibt oder nachfragt,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.standing",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.standingRule",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Examples.standingCases"
+          ],
+          "caseIds": [
+            "uwg-8-standing-competitor"
+          ],
+          "premises": [
+            "Der Anspruchsteller ist Mitbewerber und vertreibt oder nachfragt Waren oder Dienstleistungen in nicht unerheblichem Maße und nicht nur gelegentlich."
+          ]
+        },
+        {
+          "id": "uwg.8.3.2.business-association-standing",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "denjenigen rechtsfähigen Verbänden zur Förderung gewerblicher oder selbstständiger beruflicher Interessen, die in der Liste der qualifizierten Wirtschaftsverbände nach § 8b eingetragen sind, soweit ihnen eine erhebliche Zahl von Unternehmern angehört, die Waren oder Dienstleistungen gleicher oder verwandter Art auf demselben Markt vertreiben, und die Zuwiderhandlung die Interessen ihrer Mitglieder berührt,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.standing",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.standingRule",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Examples.standingCases"
+          ],
+          "caseIds": [
+            "uwg-8-standing-business-association"
+          ],
+          "premises": [
+            "Der Verband ist in der Liste der qualifizierten Wirtschaftsverbände nach § 8b eingetragen, es gehört ihm eine erhebliche Zahl entsprechender Unternehmer an, und die Zuwiderhandlung berührt die Interessen seiner Mitglieder."
+          ]
+        },
+        {
+          "id": "uwg.8.3.3.consumer-association-standing",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "den qualifizierten Verbraucherverbänden, die in der Liste nach § 4 des Unterlassungsklagengesetzes eingetragen sind,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.standing",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.standingRule",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Examples.standingCases"
+          ],
+          "caseIds": [
+            "uwg-8-standing-consumer-association"
+          ],
+          "premises": [
+            "Der qualifizierte Verbraucherverband ist in der Liste nach § 4 des Unterlassungsklagengesetzes eingetragen."
+          ]
+        },
+        {
+          "id": "uwg.8.3.4.chamber-and-union-standing",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "den Industrie- und Handelskammern, den nach der Handwerksordnung errichteten Organisationen und anderen berufsständischen Körperschaften des öffentlichen Rechts im Rahmen der Erfüllung ihrer Aufgaben sowie den Gewerkschaften im Rahmen der Erfüllung ihrer Aufgaben bei der Vertretung selbstständiger beruflicher Interessen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.standing",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.standingRule",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Examples.standingCases"
+          ],
+          "caseIds": [
+            "uwg-8-standing-chamber-or-union"
+          ],
+          "premises": [
+            "Die Kammer, Organisation, berufsständische Körperschaft oder Gewerkschaft handelt im Rahmen der Erfüllung ihrer Aufgaben (bei Gewerkschaften: bei der Vertretung selbstständiger beruflicher Interessen)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "9",
+      "xmlDocumentId": "BJNR141400004BJNE000905130",
+      "sha256": "61ed78aed3ada799271618c2bdb9f69ebc6e90fb0f4b173765d8702744b33261",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "uwg.9.1.damages-to-competitors",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer vorsätzlich oder fahrlässig eine nach § 3 oder § 7 unzulässige geschäftliche Handlung vornimmt, ist den Mitbewerbern zum Ersatz des daraus entstehenden Schadens verpflichtet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.competitorDamages",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.competitorDamagesRule",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Examples.competitorDamagesCases"
+          ],
+          "caseIds": [
+            "uwg-9-competitor-damages",
+            "uwg-9-competitor-damages-no-fault"
+          ],
+          "premises": [
+            "Die nach § 3 oder § 7 unzulässige geschäftliche Handlung wurde vorsätzlich oder fahrlässig vorgenommen."
+          ]
+        },
+        {
+          "id": "uwg.9.2.consumer-damages",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer vorsätzlich oder fahrlässig eine nach § 3 unzulässige geschäftliche Handlung vornimmt und hierdurch Verbraucher zu einer geschäftlichen Entscheidung veranlasst, die sie andernfalls nicht getroffen hätten, ist ihnen zum Ersatz des daraus entstehenden Schadens verpflichtet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.consumerDamages",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.consumerDamagesRule",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Examples.consumerDamagesCases"
+          ],
+          "caseIds": [
+            "uwg-9-consumer-damages",
+            "uwg-9-consumer-damages-excluded"
+          ],
+          "premises": [
+            "Die nach § 3 unzulässige Handlung wurde vorsätzlich oder fahrlässig vorgenommen und hat Verbraucher zu einer andernfalls nicht getroffenen geschäftlichen Entscheidung veranlasst."
+          ]
+        },
+        {
+          "id": "uwg.9.2.2.excluded-acts-no-consumer-damages",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht für unlautere geschäftliche Handlungen nach den §§ 3a, 4 und 6 sowie nach den Nummern 23e und 32 des Anhangs.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.consumerDamages",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.consumerDamagesRule",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Examples.consumerDamagesCases"
+          ],
+          "caseIds": [
+            "uwg-9-consumer-damages",
+            "uwg-9-consumer-damages-excluded"
+          ],
+          "premises": [
+            "Es liegt keine unlautere geschäftliche Handlung nach den §§ 3a, 4 und 6 sowie nach den Nummern 23e und 32 des Anhangs vor."
+          ]
+        },
+        {
+          "id": "uwg.9.3.press-liability-only-if-intentional",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gegen verantwortliche Personen von periodischen Druckschriften kann der Anspruch auf Schadensersatz nach den Absätzen 1 und 2 nur bei einer vorsätzlichen Zuwiderhandlung geltend gemacht werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.pressOnlyIntentional",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.pressLiabilityRule",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Examples.pressLiabilityCases"
+          ],
+          "caseIds": [
+            "uwg-9-press-intentional",
+            "uwg-9-press-negligent"
+          ],
+          "premises": [
+            "Die Zuwiderhandlung durch eine verantwortliche Person einer periodischen Druckschrift war vorsätzlich."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "10",
+      "xmlDocumentId": "BJNR141400004BJNE001004360",
+      "sha256": "287784aa93b941d4d1a8761862cfe45a4f1647d0029a69f6cb823ac9b8b3e2da",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "uwg.10.1.profit-skimming-to-federal-budget",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer vorsätzlich oder grob fahrlässig eine nach § 3 oder § 7 unzulässige geschäftliche Handlung vornimmt und hierdurch zu Lasten einer Vielzahl von Abnehmern einen Gewinn erzielt, kann von den gemäß § 8 Absatz 3 Nummer 2 bis 4 zur Geltendmachung eines Unterlassungsanspruchs Berechtigten auf Herausgabe dieses Gewinns an den Bundeshaushalt in Anspruch genommen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.profitSkimming",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.profitSkimmingRule",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.skimmedCents",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Examples.profitSkimmingCases",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Examples.skimmedCentsArithmetic"
+          ],
+          "caseIds": [
+            "uwg-10-profit-skimming",
+            "uwg-10-profit-open"
+          ],
+          "premises": [
+            "Die nach § 3 oder § 7 unzulässige Handlung wurde vorsätzlich oder grob fahrlässig vorgenommen, und zu Lasten einer Vielzahl von Abnehmern wurde ein Gewinn erzielt."
+          ]
+        },
+        {
+          "id": "uwg.10.2.crediting-payments-to-third-parties",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf den Gewinn sind die Leistungen anzurechnen, die der Schuldner auf Grund der Zuwiderhandlung an Dritte oder an den Staat erbracht hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.skimmedCents",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.profitSkimming",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.profitSkimmingRule",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Examples.profitSkimmingCases",
+            "GermanLegalLean.UWG.ClaimsAndProfitSkimming.Examples.skimmedCentsArithmetic"
+          ],
+          "caseIds": [
+            "uwg-10-profit-skimming",
+            "uwg-10-profit-open"
+          ],
+          "premises": [
+            "Die auf Grund der Zuwiderhandlung an Dritte oder an den Staat erbrachten Leistungen sind als anzurechnender Betrag (in Cent) festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}
