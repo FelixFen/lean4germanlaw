@@ -1,0 +1,759 @@
+{
+  "schemaVersion": 1,
+  "id": "defamation-two",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.DefamationTwo",
+  "limits": [
+    "Modelliert sind § 188 Abs. 1 und 2, § 189, § 190 Satz 1 und 2, § 192, § 192a, § 193, § 199 und § 200 Abs. 1 und 2 StGB. §§ 185 bis 187 und 194 sind im Paket insult erfasst, §§ 191 und 195 bis 198 sind weggefallen. Jeder Absatz, Satz und jede Nummer dieser Paragraphen hat eine Aussage (inventoryComplete).",
+    "Vorsatz, Kundgabe von Missachtung, Tatsachenbehauptung (im Unterschied zum Werturteil), Unwahrheit, Wahrheitsbeweis, rechtskräftige Verurteilung oder Freisprechung, Öffentlichkeit, Versammlung, Verbreiten eines Inhalts, Stellung der Person im politischen Leben, Beweggründe, Eignung zur Erschwerung des Wirkens, Gruppenzugehörigkeit, Aufforderung durch den Empfänger, berechtigte Interessen, Form und Umstände der Äußerung, sofortige Erwiderung, Strafurteil und Antrag sind Eingaben (`Evidence`) mit Voreinstellung unbekannt und werden nicht hergeleitet; eine unbekannte oder bestrittene Tatsache stellt keinen Befund fest. Strafrahmen sind als `Mitigation.Range` ausgegeben.",
+    "§ 188: Die zugrunde liegenden Taten der §§ 185 bis 187 sind als eigene Wächter der Tatbestandsmerkmale nachgebildet (§ 185: Kundgabe von Missachtung; § 186: Tatsachenbehauptung, Beziehung auf einen anderen, Eignung zur Herabwürdigung und nicht erwiesene Wahrheit; § 187: zusätzlich Unwahrheit und Handeln wider besseres Wissen), nicht das Paket insult vorausgesetzt. Die Strafantragsregel des § 194 und die Rechtfertigung nach § 193 sind hier nicht geprüft. Satz 2 (politisches Leben bis zur kommunalen Ebene) ist als Alternative der Eigenschaft der Person (Bundes-, Landes- oder Europaebene oder kommunale Ebene) abgebildet.",
+    "§§ 190 und 192: Der Wahrheitsbeweis gilt als erbracht bei rechtskräftiger Verurteilung des Beleidigten wegen der behaupteten Straftat oder wenn er anderweitig erbracht und nicht nach Satz 2 durch einen vorherigen rechtskräftigen Freispruch ausgeschlossen ist; ob die Wahrheit im Einzelfall bewiesen ist, bleibt Eingabe. Die nicht erweisliche Wahrheit nach § 186 setzt das festgestellte Fehlen des Wahrheitsbeweises voraus. § 192 verlangt, dass Form oder Umstände der Äußerung eine Beleidigung ergeben; der Strafrahmen nach § 185 ist nur mit Höchstmaß ein Jahr oder Geldstrafe ausgegeben (die Tätlichkeit mit zwei Jahren ist nicht nachgebildet).",
+    "§ 192a: Die Gruppenmerkmale (nationale, rassische, religiöse oder ethnische Herkunft, Weltanschauung, Behinderung, sexuelle Orientierung) sind als eine Eingabe zusammengefasst; Beschimpfen, böswilliges Verächtlichmachen und Verleumden sind je eine Eingabe, von denen eine genügt. Der Inhalt im Sinne von § 11 Abs. 3 und seine Eignung zum Angriff auf die Menschenwürde sind Eingaben.",
+    "§ 193: Die Aufzählung ist als fünf Alternativen der Privilegierung abgebildet; die Wahrnehmung berechtigter Interessen ist nur bei den Äußerungen nach § 192a vorausgesetzt (so der Wortlaut), nicht bei den übrigen Alternativen. Die Form- und Umständeklausel ist als festgestellte Eingabe geführt; eine privilegierte Äußerung ist straflos nur, wenn beide Eingaben festgestellt `nein` sind.",
+    "§ 199: Kannvorschrift; modelliert sind nur die Voraussetzungen (Beleidigung, Erwiderung auf der Stelle, Erwiderung ist selbst Beleidigung), nicht die Ermessensausübung des Richters. § 200: Absatz 2 Satz 2 ist eine Sollvorschrift; modelliert sind die Voraussetzungen (Verbreiten eines Inhalts, Anordnung, Möglichkeit der gleichen Art), nicht Ausnahmen im Einzelfall. Die Anordnung nach Absatz 1 verlangt Strafurteil und Antrag; die Antragsberechtigung nach § 194 wird nicht geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "188",
+      "xmlDocumentId": "BJNR001270871BJNE062704360",
+      "sha256": "fb51d25624a5f8c68ee7b11611a38726825e46cb2e939651985a8ee2ab08954d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.188.1.1.insult-against-a-person-in-political-life-in-public",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird gegen eine im politischen Leben des Volkes stehende Person öffentlich, in einer Versammlung oder durch Verbreiten eines Inhalts (§ 11 Absatz 3) eine Beleidigung (§ 185)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.insult185",
+            "GermanLegalLean.StGB.DefamationTwo.Act.person188",
+            "GermanLegalLean.StGB.DefamationTwo.Act.politicalPerson",
+            "GermanLegalLean.StGB.DefamationTwo.Act.form188"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.political_insult_needs_a_person_the_form_the_motive_and_the_suitability_and_fact_or_value_decides_the_range"
+          ],
+          "caseIds": [
+            "stgb-188-insult",
+            "stgb-188-defamation",
+            "stgb-188-slander",
+            "stgb-188-communal",
+            "stgb-188-no-motive",
+            "stgb-188-private"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.188.1.1.motive-linked-to-the-public-position",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "aus Beweggründen begangen, die mit der Stellung des Beleidigten im öffentlichen Leben zusammenhängen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.motive188"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.political_insult_needs_a_person_the_form_the_motive_and_the_suitability_and_fact_or_value_decides_the_range"
+          ],
+          "caseIds": [
+            "stgb-188-insult",
+            "stgb-188-defamation",
+            "stgb-188-slander",
+            "stgb-188-communal",
+            "stgb-188-no-effect",
+            "stgb-188-no-motive"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.188.1.1.suited-to-make-public-work-considerably-harder",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ist die Tat geeignet, sein öffentliches Wirken erheblich zu erschweren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.hinders188"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.political_insult_needs_a_person_the_form_the_motive_and_the_suitability_and_fact_or_value_decides_the_range"
+          ],
+          "caseIds": [
+            "stgb-188-insult",
+            "stgb-188-defamation",
+            "stgb-188-slander",
+            "stgb-188-communal",
+            "stgb-188-no-motive",
+            "stgb-188-no-effect"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.188.1.1.punishment-for-political-insult",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so ist die Strafe Freiheitsstrafe bis zu drei Jahren oder Geldstrafe",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.abs1_188",
+            "GermanLegalLean.StGB.DefamationTwo.Act.qual188",
+            "GermanLegalLean.StGB.DefamationTwo.threeYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.political_insult_needs_a_person_the_form_the_motive_and_the_suitability_and_fact_or_value_decides_the_range"
+          ],
+          "caseIds": [
+            "stgb-188-insult",
+            "stgb-188-defamation",
+            "stgb-188-slander",
+            "stgb-188-communal",
+            "stgb-188-proven",
+            "stgb-188-no-motive",
+            "stgb-188-no-effect"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.188.1.2.political-life-reaches-down-to-the-communal-level",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das politische Leben des Volkes reicht bis hin zur kommunalen Ebene.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.politicalPerson"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.political_insult_needs_a_person_the_form_the_motive_and_the_suitability_and_fact_or_value_decides_the_range"
+          ],
+          "caseIds": [
+            "stgb-188-communal",
+            "stgb-188-insult",
+            "stgb-188-defamation"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.188.2.1.punishment-for-political-defamation",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "eine üble Nachrede (§ 186) mit Freiheitsstrafe von drei Monaten bis zu fünf Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.defamation188",
+            "GermanLegalLean.StGB.DefamationTwo.Act.defamation186",
+            "GermanLegalLean.StGB.DefamationTwo.Act.qual188",
+            "GermanLegalLean.StGB.DefamationTwo.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.political_insult_needs_a_person_the_form_the_motive_and_the_suitability_and_fact_or_value_decides_the_range"
+          ],
+          "caseIds": [
+            "stgb-188-defamation",
+            "stgb-188-slander",
+            "stgb-188-insult",
+            "stgb-188-communal"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.188.2.1.punishment-for-political-slander",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "eine Verleumdung (§ 187) mit Freiheitsstrafe von sechs Monaten bis zu fünf Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.slander188",
+            "GermanLegalLean.StGB.DefamationTwo.Act.slander187",
+            "GermanLegalLean.StGB.DefamationTwo.Act.qual188",
+            "GermanLegalLean.StGB.DefamationTwo.sixMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.political_insult_needs_a_person_the_form_the_motive_and_the_suitability_and_fact_or_value_decides_the_range"
+          ],
+          "caseIds": [
+            "stgb-188-slander",
+            "stgb-188-insult",
+            "stgb-188-defamation"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "189",
+      "xmlDocumentId": "BJNR001270871BJNE036102307",
+      "sha256": "8ec32994b0a14f8a2a55e77ec8b76b7e838ba93446f50b938901abeec1e4d613",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.189.1.disparaging-the-memory-of-a-deceased-person",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer das Andenken eines Verstorbenen verunglimpft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.memory189"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.the_memory_of_a_deceased_and_group_insult_need_every_element_and_a_request_by_the_recipient_removes_the_offence"
+          ],
+          "caseIds": [
+            "stgb-189-memory",
+            "stgb-189-living",
+            "stgb-189-value"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.189.1.punishment-for-disparaging-the-memory",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.memory189",
+            "GermanLegalLean.StGB.DefamationTwo.twoYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.the_memory_of_a_deceased_and_group_insult_need_every_element_and_a_request_by_the_recipient_removes_the_offence"
+          ],
+          "caseIds": [
+            "stgb-189-memory",
+            "stgb-189-living",
+            "stgb-189-value"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "190",
+      "xmlDocumentId": "BJNR001270871BJNE036202307",
+      "sha256": "614f7531cf6cfca232caf4f1a1a899935dbc29f0537047b75b878b0654495396",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.190.1.truth-proven-by-final-conviction",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die behauptete oder verbreitete Tatsache eine Straftat, so ist der Beweis der Wahrheit als erbracht anzusehen, wenn der Beleidigte wegen dieser Tat rechtskräftig verurteilt worden ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.convicted190",
+            "GermanLegalLean.StGB.DefamationTwo.Act.truth"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.a_final_conviction_proves_the_truth_a_prior_acquittal_excludes_it_and_proven_truth_does_not_shield_an_insulting_form"
+          ],
+          "caseIds": [
+            "stgb-190-conviction",
+            "stgb-190-acquittal",
+            "stgb-190-no-conviction"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.190.2.proof-of-truth-excluded-after-final-acquittal",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Beweis der Wahrheit ist dagegen ausgeschlossen, wenn der Beleidigte vor der Behauptung oder Verbreitung rechtskräftig freigesprochen worden ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.excluded190",
+            "GermanLegalLean.StGB.DefamationTwo.Act.truth"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.a_final_conviction_proves_the_truth_a_prior_acquittal_excludes_it_and_proven_truth_does_not_shield_an_insulting_form"
+          ],
+          "caseIds": [
+            "stgb-190-acquittal",
+            "stgb-190-conviction",
+            "stgb-190-no-conviction"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "192",
+      "xmlDocumentId": "BJNR001270871BJNE036402307",
+      "sha256": "ded2f350965cdcc758aff34c4b6e5181ec2892a22e90758376e83248b919a19e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.192.1.insult-despite-proof-of-truth",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Beweis der Wahrheit der behaupteten oder verbreiteten Tatsache schließt die Bestrafung nach § 185 nicht aus, wenn das Vorhandensein einer Beleidigung aus der Form der Behauptung oder Verbreitung oder aus den Umständen, unter welchen sie geschah, hervorgeht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.insult192",
+            "GermanLegalLean.StGB.DefamationTwo.Act.truth",
+            "GermanLegalLean.StGB.DefamationTwo.Act.formInsult",
+            "GermanLegalLean.StGB.DefamationTwo.oneYearOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.a_final_conviction_proves_the_truth_a_prior_acquittal_excludes_it_and_proven_truth_does_not_shield_an_insulting_form"
+          ],
+          "caseIds": [
+            "stgb-192-form",
+            "stgb-192-circumstances",
+            "stgb-192-plain",
+            "stgb-192-untrue"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "192a",
+      "xmlDocumentId": "BJNR001270871BJNE069701360",
+      "sha256": "efe353039009aa4dcf7976ec9703aa48e1203e98d133e979a5919321c94d5cfc",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.192a.1.content-suited-to-attack-human-dignity",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einen Inhalt (§ 11 Absatz 3), der geeignet ist, die Menschenwürde anderer dadurch anzugreifen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.content192a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.the_memory_of_a_deceased_and_group_insult_need_every_element_and_a_request_by_the_recipient_removes_the_offence"
+          ],
+          "caseIds": [
+            "stgb-192a-content",
+            "stgb-192a-member",
+            "stgb-192a-requested",
+            "stgb-192a-not-reached",
+            "stgb-192a-no-dignity"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.192a.1.abusing-a-group-or-a-member-of-it",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "dass er eine durch ihre nationale, rassische, religiöse oder ethnische Herkunft, ihre Weltanschauung, ihre Behinderung oder ihre sexuelle Orientierung bestimmte Gruppe oder einen Einzelnen wegen dessen Zugehörigkeit zu einer dieser Gruppen beschimpft, böswillig verächtlich macht oder verleumdet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.abuse192a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.the_memory_of_a_deceased_and_group_insult_need_every_element_and_a_request_by_the_recipient_removes_the_offence"
+          ],
+          "caseIds": [
+            "stgb-192a-content",
+            "stgb-192a-member",
+            "stgb-192a-requested",
+            "stgb-192a-not-reached",
+            "stgb-192a-no-dignity"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.192a.1.reaching-a-member-without-request",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "an eine andere Person, die zu einer der vorbezeichneten Gruppen gehört, gelangen lässt, ohne von dieser Person hierzu aufgefordert zu sein",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.reach192a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.the_memory_of_a_deceased_and_group_insult_need_every_element_and_a_request_by_the_recipient_removes_the_offence"
+          ],
+          "caseIds": [
+            "stgb-192a-content",
+            "stgb-192a-member",
+            "stgb-192a-no-dignity",
+            "stgb-192a-requested",
+            "stgb-192a-not-reached"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.192a.1.punishment-for-inciting-insult",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.offence192a",
+            "GermanLegalLean.StGB.DefamationTwo.Act.vors",
+            "GermanLegalLean.StGB.DefamationTwo.twoYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.the_memory_of_a_deceased_and_group_insult_need_every_element_and_a_request_by_the_recipient_removes_the_offence"
+          ],
+          "caseIds": [
+            "stgb-192a-content",
+            "stgb-192a-member",
+            "stgb-192a-requested",
+            "stgb-192a-not-reached"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "193",
+      "xmlDocumentId": "BJNR001270871BJNE036503360",
+      "sha256": "f96153b2989040ddf74d490487b29394ec551c31e6d852aad47ccd3d01a58e66",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.193.1.critical-judgements-on-scientific-artistic-or-commercial-work",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Tadelnde Urteile über wissenschaftliche, künstlerische oder gewerbliche Leistungen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.work193",
+            "GermanLegalLean.StGB.DefamationTwo.Act.privileged193"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.privileged_statements_are_only_punishable_if_the_form_or_the_circumstances_show_an_insult"
+          ],
+          "caseIds": [
+            "stgb-193-criticism",
+            "stgb-193-form",
+            "stgb-193-192a",
+            "stgb-193-no-interest"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.193.1.statements-under-section-192a-for-legitimate-interests",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "desgleichen Äußerungen oder Tathandlungen nach § 192a, welche zur Ausführung oder Verteidigung von Rechten oder zur Wahrnehmung berechtigter Interessen vorgenommen werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.s192a193",
+            "GermanLegalLean.StGB.DefamationTwo.Act.privileged193"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.privileged_statements_are_only_punishable_if_the_form_or_the_circumstances_show_an_insult"
+          ],
+          "caseIds": [
+            "stgb-193-192a",
+            "stgb-193-criticism",
+            "stgb-193-form"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.193.1.reprimands-of-superiors-to-subordinates",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Vorhaltungen und Rügen der Vorgesetzten gegen ihre Untergebenen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.superior193",
+            "GermanLegalLean.StGB.DefamationTwo.Act.privileged193"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.privileged_statements_are_only_punishable_if_the_form_or_the_circumstances_show_an_insult"
+          ],
+          "caseIds": [
+            "stgb-193-superior",
+            "stgb-193-criticism",
+            "stgb-193-form"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.193.1.official-reports-and-judgements-of-an-official",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "dienstliche Anzeigen oder Urteile von seiten eines Beamten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.official193",
+            "GermanLegalLean.StGB.DefamationTwo.Act.privileged193"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.privileged_statements_are_only_punishable_if_the_form_or_the_circumstances_show_an_insult"
+          ],
+          "caseIds": [
+            "stgb-193-official",
+            "stgb-193-criticism",
+            "stgb-193-form"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.193.1.similar-cases",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ähnliche Fälle",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.similar193",
+            "GermanLegalLean.StGB.DefamationTwo.Act.privileged193"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.privileged_statements_are_only_punishable_if_the_form_or_the_circumstances_show_an_insult"
+          ],
+          "caseIds": [
+            "stgb-193-similar",
+            "stgb-193-criticism",
+            "stgb-193-form"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.193.1.punishable-only-if-form-or-circumstances-show-an-insult",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sind nur insofern strafbar, als das Vorhandensein einer Beleidigung aus der Form der Äußerung oder aus den Umständen, unter welchen sie geschah, hervorgeht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.punishable193",
+            "GermanLegalLean.StGB.DefamationTwo.Act.exempt193",
+            "GermanLegalLean.StGB.DefamationTwo.Act.formInsult",
+            "GermanLegalLean.StGB.DefamationTwo.Act.privileged193"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.privileged_statements_are_only_punishable_if_the_form_or_the_circumstances_show_an_insult"
+          ],
+          "caseIds": [
+            "stgb-193-criticism",
+            "stgb-193-form",
+            "stgb-193-192a",
+            "stgb-193-superior",
+            "stgb-193-official",
+            "stgb-193-no-interest"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "199",
+      "xmlDocumentId": "BJNR001270871BJNE037102307",
+      "sha256": "ea00af1b4c0236be2a4d0e50aba2e38fbf25ba9348bb5a31d4fe0b0838af97e4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.199.1.insult-retorted-on-the-spot",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wenn eine Beleidigung auf der Stelle erwidert wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.retort199"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.a_retort_on_the_spot_and_a_publicised_conviction_need_their_conditions"
+          ],
+          "caseIds": [
+            "stgb-199-retort",
+            "stgb-199-later",
+            "stgb-199-no-insult"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.199.1.judge-may-declare-both-or-one-exempt",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann der Richter beide Beleidiger oder einen derselben für straffrei erklären",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.retort199"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.a_retort_on_the_spot_and_a_publicised_conviction_need_their_conditions"
+          ],
+          "caseIds": [
+            "stgb-199-retort",
+            "stgb-199-later",
+            "stgb-199-no-insult"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "200",
+      "xmlDocumentId": "BJNR001270871BJNE037203360",
+      "sha256": "2a93dc2814acb9faea88ab5c37a5ad35a081536de99b37cd239e1ed4dc3c935a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.200.1.1.public-or-spread-insult-with-a-conviction",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Beleidigung öffentlich oder durch Verbreiten eines Inhalts (§ 11 Absatz 3) begangen und wird ihretwegen auf Strafe erkannt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.publicInsult200"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.a_retort_on_the_spot_and_a_publicised_conviction_need_their_conditions"
+          ],
+          "caseIds": [
+            "stgb-200-public",
+            "stgb-200-spread",
+            "stgb-200-no-application",
+            "stgb-200-assembly-only",
+            "stgb-200-acquitted"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.200.1.1.publication-ordered-on-application",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so ist auf Antrag des Verletzten oder eines sonst zum Strafantrag Berechtigten anzuordnen, daß die Verurteilung wegen der Beleidigung auf Verlangen öffentlich bekanntgemacht wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.publication200",
+            "GermanLegalLean.StGB.DefamationTwo.Act.publicInsult200"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.a_retort_on_the_spot_and_a_publicised_conviction_need_their_conditions"
+          ],
+          "caseIds": [
+            "stgb-200-public",
+            "stgb-200-spread",
+            "stgb-200-no-application",
+            "stgb-200-assembly-only"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.200.2.1.manner-fixed-in-the-judgment",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Art der Bekanntmachung ist im Urteil zu bestimmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.publication200"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.a_retort_on_the_spot_and_a_publicised_conviction_need_their_conditions"
+          ],
+          "caseIds": [
+            "stgb-200-public",
+            "stgb-200-spread",
+            "stgb-200-no-application",
+            "stgb-200-assembly-only"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.200.2.2.same-manner-where-possible-after-spreading-content",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist die Beleidigung durch Verbreiten eines Inhalts (§ 11 Absatz 3) begangen, so soll die Bekanntmachung, wenn möglich, auf dieselbe Art erfolgen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DefamationTwo.Act.sameWay200",
+            "GermanLegalLean.StGB.DefamationTwo.Act.publication200"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DefamationTwo.Examples.a_retort_on_the_spot_and_a_publicised_conviction_need_their_conditions"
+          ],
+          "caseIds": [
+            "stgb-200-spread",
+            "stgb-200-public",
+            "stgb-200-no-application"
+          ],
+          "premises": [
+            "Vorsatz, Tatsachenbehauptung oder Werturteil, Wahrheit, Form und Umstände der Äußerung, Stellung der Person und Antrag sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

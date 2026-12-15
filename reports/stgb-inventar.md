@@ -23,7 +23,7 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 | `020110` | Straftaten, welche sich auf Religion und Weltanschauung beziehen | 4 | 4 | 0 | 0 |
 | `020120` | Straftaten gegen den Personenstand, die Ehe und die Familie | 5 | 5 | 0 | 0 |
 | `020130` | Straftaten gegen die sexuelle Selbstbestimmung | 31 | 0 | 0 | 31 |
-| `020140` | Beleidigung | 12 | 3 | 1 | 8 |
+| `020140` | Beleidigung | 12 | 11 | 1 | 0 |
 | `020150` | Verletzung des persönlichen Lebens- und Geheimbereichs | 11 | 7 | 4 | 0 |
 | `020160` | Straftaten gegen das Leben | 13 | 11 | 1 | 1 |
 | `020170` | Straftaten gegen die körperliche Unversehrtheit | 10 | 9 | 1 | 0 |

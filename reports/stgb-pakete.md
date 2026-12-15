@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-366 der 519 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 1770 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 294 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 294 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+374 der 519 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 1798 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 302 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 302 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 486 Beweisterme und 2324 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 2189 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 491 Beweisterme und 2364 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 2228 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 1606 der 1770 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 1633 der 1798 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 138 | 77 | 61 |
-| 2 · Besonderer Teil | 381 | 289 | 92 |
+| 2 · Besonderer Teil | 381 | 297 | 84 |
 
 ## Menschenraub, Verschleppung, Entziehung Minderjähriger und Kinderhandel nach §§ 234, 234a, 235, 236 StGB
 
@@ -627,6 +627,73 @@ Für 1606 der 1770 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `stgb-303a-own-data` | Jan Voss löscht seine eigenen Daten auf dem eigenen Rechner. | Daten im Sinne des § 202a Abs. 2 | 11 | 0 |
 | `stgb-303a-attempt` | Die Löschung scheitert an einer Sperre. | Daten im Sinne des § 202a Abs. 2 · Der Versuch der Datenveränderung ist strafbar | 10 | 0 |
 | `stgb-303a-3-preparation` | Jan Voss beschafft ein Programm zur Datenveränderung. | Daten im Sinne des § 202a Abs. 2 · Vorbereitung nach § 202c (Strafrahmen dort geregelt) | 10 | 0 |
+
+## Beleidigung gegen Personen des politischen Lebens, Verunglimpfung Verstorbener, Wahrheitsbeweis, verhetzende Beleidigung, berechtigte Interessen, wechselseitige Beleidigung und Bekanntgabe der Verurteilung nach §§ 188, 189, 190, 192, 192a, 193, 199 und 200 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/defamation-two.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/DefamationTwo.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 188 | 7 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| § 189 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 190 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 192 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 192a | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 193 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 199 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 200 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert sind § 188 Abs. 1 und 2, § 189, § 190 Satz 1 und 2, § 192, § 192a, § 193, § 199 und § 200 Abs. 1 und 2 StGB. §§ 185 bis 187 und 194 sind im Paket insult erfasst, §§ 191 und 195 bis 198 sind weggefallen. Jeder Absatz, Satz und jede Nummer dieser Paragraphen hat eine Aussage (inventoryComplete).
+- Vorsatz, Kundgabe von Missachtung, Tatsachenbehauptung (im Unterschied zum Werturteil), Unwahrheit, Wahrheitsbeweis, rechtskräftige Verurteilung oder Freisprechung, Öffentlichkeit, Versammlung, Verbreiten eines Inhalts, Stellung der Person im politischen Leben, Beweggründe, Eignung zur Erschwerung des Wirkens, Gruppenzugehörigkeit, Aufforderung durch den Empfänger, berechtigte Interessen, Form und Umstände der Äußerung, sofortige Erwiderung, Strafurteil und Antrag sind Eingaben (`Evidence`) mit Voreinstellung unbekannt und werden nicht hergeleitet; eine unbekannte oder bestrittene Tatsache stellt keinen Befund fest. Strafrahmen sind als `Mitigation.Range` ausgegeben.
+- § 188: Die zugrunde liegenden Taten der §§ 185 bis 187 sind als eigene Wächter der Tatbestandsmerkmale nachgebildet (§ 185: Kundgabe von Missachtung; § 186: Tatsachenbehauptung, Beziehung auf einen anderen, Eignung zur Herabwürdigung und nicht erwiesene Wahrheit; § 187: zusätzlich Unwahrheit und Handeln wider besseres Wissen), nicht das Paket insult vorausgesetzt. Die Strafantragsregel des § 194 und die Rechtfertigung nach § 193 sind hier nicht geprüft. Satz 2 (politisches Leben bis zur kommunalen Ebene) ist als Alternative der Eigenschaft der Person (Bundes-, Landes- oder Europaebene oder kommunale Ebene) abgebildet.
+- §§ 190 und 192: Der Wahrheitsbeweis gilt als erbracht bei rechtskräftiger Verurteilung des Beleidigten wegen der behaupteten Straftat oder wenn er anderweitig erbracht und nicht nach Satz 2 durch einen vorherigen rechtskräftigen Freispruch ausgeschlossen ist; ob die Wahrheit im Einzelfall bewiesen ist, bleibt Eingabe. Die nicht erweisliche Wahrheit nach § 186 setzt das festgestellte Fehlen des Wahrheitsbeweises voraus. § 192 verlangt, dass Form oder Umstände der Äußerung eine Beleidigung ergeben; der Strafrahmen nach § 185 ist nur mit Höchstmaß ein Jahr oder Geldstrafe ausgegeben (die Tätlichkeit mit zwei Jahren ist nicht nachgebildet).
+- § 192a: Die Gruppenmerkmale (nationale, rassische, religiöse oder ethnische Herkunft, Weltanschauung, Behinderung, sexuelle Orientierung) sind als eine Eingabe zusammengefasst; Beschimpfen, böswilliges Verächtlichmachen und Verleumden sind je eine Eingabe, von denen eine genügt. Der Inhalt im Sinne von § 11 Abs. 3 und seine Eignung zum Angriff auf die Menschenwürde sind Eingaben.
+- § 193: Die Aufzählung ist als fünf Alternativen der Privilegierung abgebildet; die Wahrnehmung berechtigter Interessen ist nur bei den Äußerungen nach § 192a vorausgesetzt (so der Wortlaut), nicht bei den übrigen Alternativen. Die Form- und Umständeklausel ist als festgestellte Eingabe geführt; eine privilegierte Äußerung ist straflos nur, wenn beide Eingaben festgestellt `nein` sind.
+- § 199: Kannvorschrift; modelliert sind nur die Voraussetzungen (Beleidigung, Erwiderung auf der Stelle, Erwiderung ist selbst Beleidigung), nicht die Ermessensausübung des Richters. § 200: Absatz 2 Satz 2 ist eine Sollvorschrift; modelliert sind die Voraussetzungen (Verbreiten eines Inhalts, Anordnung, Möglichkeit der gleichen Art), nicht Ausnahmen im Einzelfall. Die Anordnung nach Absatz 1 verlangt Strafurteil und Antrag; die Antragsberechtigung nach § 194 wird nicht geprüft.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-188-insult` | Ein Täter beleidigt öffentlich einen Bundestagsabgeordneten wegen seines Amtes; die Tat erschwert dessen Wirken erheblich. | Beleidigung gegen eine Person des politischen Lebens in öffentlicher Form · Beweggründe hängen mit der Stellung im öffentlichen Leben zusammen · Tat ist geeignet, das öffentliche Wirken erheblich zu erschweren · Politische Beleidigung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 18 |
+| `stgb-188-defamation` | Der Täter behauptet öffentlich eine nicht erweislich wahre Tatsache über einen Abgeordneten aus politischen Beweggründen. | Beleidigung gegen eine Person des politischen Lebens in öffentlicher Form · Beweggründe hängen mit der Stellung im öffentlichen Leben zusammen · Tat ist geeignet, das öffentliche Wirken erheblich zu erschweren · Politische Beleidigung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Politische üble Nachrede: Freiheitsstrafe von 3 Monaten bis 5 Jahren | 6 | 18 |
+| `stgb-188-slander` | Der Täter behauptet öffentlich wider besseres Wissen eine unwahre Tatsache über einen Abgeordneten. | Beleidigung gegen eine Person des politischen Lebens in öffentlicher Form · Beweggründe hängen mit der Stellung im öffentlichen Leben zusammen · Tat ist geeignet, das öffentliche Wirken erheblich zu erschweren · Politische Beleidigung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Politische üble Nachrede: Freiheitsstrafe von 3 Monaten bis 5 Jahren · Politische Verleumdung: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 5 | 18 |
+| `stgb-188-communal` | Ein Gemeinderatsmitglied wird in einer Versammlung beleidigt. | Beleidigung gegen eine Person des politischen Lebens in öffentlicher Form · Beweggründe hängen mit der Stellung im öffentlichen Leben zusammen · Tat ist geeignet, das öffentliche Wirken erheblich zu erschweren · Politische Beleidigung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Das politische Leben des Volkes reicht bis zur kommunalen Ebene | 9 | 15 |
+| `stgb-188-no-motive` | Die Beleidigung hat private Beweggründe ohne Bezug zum Amt. | Beleidigung gegen eine Person des politischen Lebens in öffentlicher Form · Tat ist geeignet, das öffentliche Wirken erheblich zu erschweren | 9 | 18 |
+| `stgb-188-no-effect` | Die Tat ist nicht geeignet, das öffentliche Wirken zu erschweren. | Beleidigung gegen eine Person des politischen Lebens in öffentlicher Form · Beweggründe hängen mit der Stellung im öffentlichen Leben zusammen | 9 | 18 |
+| `stgb-188-private` | Die Beleidigung fällt unter vier Augen. | Beweggründe hängen mit der Stellung im öffentlichen Leben zusammen · Tat ist geeignet, das öffentliche Wirken erheblich zu erschweren | 12 | 15 |
+| `stgb-188-proven` | Die behauptete Tatsache ist erweislich wahr; eine üble Nachrede liegt nicht vor. | Beleidigung gegen eine Person des politischen Lebens in öffentlicher Form · Beweggründe hängen mit der Stellung im öffentlichen Leben zusammen · Tat ist geeignet, das öffentliche Wirken erheblich zu erschweren · Politische Beleidigung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 6 | 19 |
+| `stgb-189-memory` | Der Täter verunglimpft das Andenken einer Verstorbenen. | Verunglimpfung des Andenkens eines Verstorbenen · Verunglimpfung des Andenkens Verstorbener: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 0 | 27 |
+| `stgb-189-living` | Die verunglimpfte Person lebt. | — | 2 | 27 |
+| `stgb-189-value` | Die Äußerung verunglimpft das Andenken nicht. | — | 2 | 27 |
+| `stgb-190-conviction` | Der Täter behauptet eine Straftat des Beleidigten, der deshalb rechtskräftig verurteilt ist. | Der Beweis der Wahrheit gilt als erbracht | 5 | 23 |
+| `stgb-190-acquittal` | Der Beleidigte wurde vor der Behauptung wegen der Tat rechtskräftig freigesprochen. | Der Beweis der Wahrheit ist ausgeschlossen | 4 | 24 |
+| `stgb-190-no-conviction` | Der Beleidigte ist wegen der Tat nicht verurteilt. | — | 5 | 24 |
+| `stgb-190-no-offence` | Die behauptete Tatsache ist keine Straftat. | — | 5 | 24 |
+| `stgb-192-form` | Die behauptete Tatsache ist wahr; die Beleidigung ergibt sich aus der Form der Behauptung. | Der Beweis der Wahrheit gilt als erbracht · Beleidigung trotz Wahrheitsbeweises, Bestrafung nach § 185: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 4 | 23 |
+| `stgb-192-circumstances` | Die behauptete Tatsache ist wahr; die Beleidigung ergibt sich aus den Umständen der Äußerung. | Der Beweis der Wahrheit gilt als erbracht · Beleidigung trotz Wahrheitsbeweises, Bestrafung nach § 185: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 4 | 23 |
+| `stgb-192-plain` | Die Wahrheit ist erwiesen, Form und Umstände sind sachlich. | Der Beweis der Wahrheit gilt als erbracht | 5 | 23 |
+| `stgb-192-untrue` | Die Wahrheit der Tatsache ist nicht erwiesen. | — | 5 | 24 |
+| `stgb-192a-content` | Der Täter lässt einem Gruppenmitglied einen Inhalt zukommen, der die Gruppe beschimpft. | Inhalt, der geeignet ist, die Menschenwürde anderer anzugreifen · Beschimpfen, böswillig Verächtlichmachen oder Verleumden einer Gruppe oder eines Mitglieds · Gelangenlassen an ein Mitglied der Gruppe ohne dessen Aufforderung · Verhetzende Beleidigung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 0 | 25 |
+| `stgb-192a-member` | Der Täter beschimpft einen Einzelnen wegen seiner Zugehörigkeit zu einer Gruppe. | Inhalt, der geeignet ist, die Menschenwürde anderer anzugreifen · Beschimpfen, böswillig Verächtlichmachen oder Verleumden einer Gruppe oder eines Mitglieds · Gelangenlassen an ein Mitglied der Gruppe ohne dessen Aufforderung · Verhetzende Beleidigung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 0 | 25 |
+| `stgb-192a-requested` | Das Mitglied der Gruppe hat den Inhalt angefordert. | Inhalt, der geeignet ist, die Menschenwürde anderer anzugreifen · Beschimpfen, böswillig Verächtlichmachen oder Verleumden einer Gruppe oder eines Mitglieds | 2 | 25 |
+| `stgb-192a-not-reached` | Der Inhalt gelangt an kein Mitglied der Gruppe. | Inhalt, der geeignet ist, die Menschenwürde anderer anzugreifen · Beschimpfen, böswillig Verächtlichmachen oder Verleumden einer Gruppe oder eines Mitglieds | 2 | 25 |
+| `stgb-192a-no-dignity` | Der Inhalt ist nicht geeignet, die Menschenwürde anzugreifen. | Beschimpfen, böswillig Verächtlichmachen oder Verleumden einer Gruppe oder eines Mitglieds · Gelangenlassen an ein Mitglied der Gruppe ohne dessen Aufforderung | 2 | 25 |
+| `stgb-193-criticism` | Ein Kritiker verfasst ein scharfes, aber sachliches Urteil über eine wissenschaftliche Leistung. | Tadelndes Urteil über wissenschaftliche, künstlerische oder gewerbliche Leistungen · Straflos, weil sich keine Beleidigung aus Form oder Umständen ergibt | 6 | 21 |
+| `stgb-193-form` | Das tadelnde Urteil enthält eine beleidigende Form. | Tadelndes Urteil über wissenschaftliche, künstlerische oder gewerbliche Leistungen · Strafbar, weil die Beleidigung aus Form oder Umständen hervorgeht | 5 | 22 |
+| `stgb-193-192a` | Eine Äußerung nach § 192a dient der Verteidigung von Rechten. | Äußerung nach § 192a zur Wahrnehmung berechtigter Interessen · Straflos, weil sich keine Beleidigung aus Form oder Umständen ergibt | 6 | 21 |
+| `stgb-193-no-interest` | Eine Äußerung nach § 192a erfolgt ohne berechtigtes Interesse. | — | 8 | 21 |
+| `stgb-193-superior` | Ein Vorgesetzter rügt einen Untergebenen. | Vorhaltung oder Rüge eines Vorgesetzten gegen Untergebene · Straflos, weil sich keine Beleidigung aus Form oder Umständen ergibt | 6 | 21 |
+| `stgb-193-official` | Ein Beamter erstattet eine dienstliche Anzeige. | Dienstliche Anzeige oder Urteil eines Beamten · Straflos, weil sich keine Beleidigung aus Form oder Umständen ergibt | 6 | 21 |
+| `stgb-193-similar` | Ein dem Gesetz ähnlicher Fall berechtigter Interessenwahrnehmung. | Ähnlicher Fall · Straflos, weil sich keine Beleidigung aus Form oder Umständen ergibt | 6 | 21 |
+| `stgb-199-retort` | Eine Beleidigung wird auf der Stelle mit einer Beleidigung erwidert. | Eine Beleidigung wird auf der Stelle mit einer Beleidigung erwidert · Der Richter kann beide Beleidiger oder einen von ihnen für straffrei erklären (Ermessen) | 0 | 27 |
+| `stgb-199-later` | Die Beleidigung wird erst nach Tagen erwidert. | — | 2 | 27 |
+| `stgb-199-no-insult` | Die Erwiderung ist sachlich. | — | 2 | 27 |
+| `stgb-200-public` | Eine öffentliche Beleidigung wird bestraft; der Verletzte beantragt die Bekanntmachung. | Öffentliche oder durch Verbreiten begangene Beleidigung, auf Strafe erkannt · Öffentliche Bekanntmachung der Verurteilung ist anzuordnen · Die Art der Bekanntmachung ist im Urteil zu bestimmen | 1 | 25 |
+| `stgb-200-spread` | Die Beleidigung wurde durch Verbreiten eines Inhalts begangen; die gleiche Art der Bekanntmachung ist möglich. | Öffentliche oder durch Verbreiten begangene Beleidigung, auf Strafe erkannt · Öffentliche Bekanntmachung der Verurteilung ist anzuordnen · Die Art der Bekanntmachung ist im Urteil zu bestimmen · Die Bekanntmachung soll auf dieselbe Art wie die Verbreitung erfolgen | 0 | 25 |
+| `stgb-200-no-application` | Niemand beantragt die Bekanntmachung. | Öffentliche oder durch Verbreiten begangene Beleidigung, auf Strafe erkannt | 3 | 25 |
+| `stgb-200-assembly-only` | Die Beleidigung fiel nur in einer Versammlung. | — | 4 | 25 |
+| `stgb-200-acquitted` | Es wird nicht auf Strafe erkannt. | — | 4 | 25 |
 
 ## Sondervorschriften für Jugendliche und Personen- und Sachbegriffe nach §§ 10, 11 StGB
 
