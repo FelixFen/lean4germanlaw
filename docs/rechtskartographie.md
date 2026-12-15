@@ -1,6 +1,6 @@
-# Rechtskartographie Deutschland: Bundesrecht & BGB-Abdeckung
+# Rechtskartographie Deutschland: Bundesrecht & Formalisierungsstand
 
-Übersicht über das gepinnte Inhaltsverzeichnis von **gesetze-im-internet.de** (`gii-toc.xml`, **6 153** Bundesgesetze und Rechtsverordnungen, Abruf `2026-12-10`, `SHA-256: 6c8d8077436ed8c3…`) sowie den aus [reports/bgb-pakete.json](../reports/bgb-pakete.json) gelesenen Formalisierungsstand des BGB.
+Übersicht über das gepinnte Inhaltsverzeichnis von **gesetze-im-internet.de** (`gii-toc.xml`, **6 153** Bundesgesetze und Rechtsverordnungen, Abruf `2026-12-10`, `SHA-256: 6c8d8077436ed8c3…`) sowie den aus den maschinenlesbaren Berichten unter `reports/` gelesenen Formalisierungsstand in `GermanLegalLean` (**BGB, HGB, StGB, Steuerrecht: EStG, AO, UStG**).
 
 ![Rechtskartographie Deutschland](rechtskartographie.svg)
 
@@ -20,9 +20,19 @@ Die Zuordnung erfolgt über exakte Flaggschiff-Kürzel (`slug` ohne Hostnamen) s
 | Verfahrens- & Gerichtsverfassungsrecht | 176 | 2,9 % | `zpo`, `vwgo`, `gvg`, `stpo`, `fgo`, `sgg`, `famfg`, `inso` |
 | Straf- & Ordnungswidrigkeitenrecht | 96 | 1,6 % | `stgb`, `owig_1968`, `jgg`, `vstgb`, `waffg_2002` |
 
-## 2. BGB-Formalisierungsstand in `GermanLegalLean`
+## 2. Formalisierungsstand in `GermanLegalLean`
 
-Stand `bgb-gii-xml-20261202-215508`: **2 484 von 2 484** BGB-Paragraphen mit Normtext (**100,0 %**) sind über **846 Normpakete** mit **10 375** modellierten Aussagen und **20 203** ausgeführten Fällen verknüpft.
+Neben dem vollständig verknüpften **BGB** verfügt `lean4germanlaw` bereits über formale Lean-Modelle und geprüfte Berichte zu **HGB** und **StGB** sowie im **Steuerrecht** zu **EStG**, **AO** und **UStG**. Da die **Normpaket-Gesetze** Paragraphen über Normpakete, modellierte Aussagen und ausgeführte Paketfälle ausweisen, während das **Steuerrecht** Paragraphen und aktive Absatzeinheiten über ausführbare Entscheidungszweige und Wortlautbelege inventarisiert, werden beide Methodiken getrennt dargestellt.
+
+### 2.1 Normpaket-Gesetze (BGB, HGB, StGB)
+
+| Gesetz | Stand (`normSet`) | Verknüpfte §§ | Gesamt §§ | Offen | Abdeckung | Normpakete | Modellierte Aussagen | Ausgeführte Fälle | Bericht |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| **BGB** | `bgb-gii-xml-20261202-215508` | 2 484 | 2 484 | 0 | 100,0 % | 846 | 10 375 | 20 203 | [bgb-pakete.json](../reports/bgb-pakete.json) |
+| **HGB** | `hgb-gii-xml-20261204-215503` | 219 | 663 | 444 | 33,0 % | 219 | 1 065 | 4 257 | [hgb-pakete.json](../reports/hgb-pakete.json) |
+| **StGB** | `stgb-gii-xml-20260928220002` | 70 | 546 | 476 | 12,8 % | 18 | 187 | 196 | [stgb-pakete.json](../reports/stgb-pakete.json) |
+
+#### BGB nach Büchern
 
 | Buch | Titel | Verknüpfte §§ | Gesamt §§ | Offen | Abdeckung |
 |---:|---|---:|---:|---:|---:|
@@ -32,13 +42,44 @@ Stand `bgb-gii-xml-20261202-215508`: **2 484 von 2 484** BGB-Paragraphen mit Nor
 | 4 | Familienrecht | 477 | 477 | 0 | 100,0 % |
 | 5 | Erbrecht | 436 | 436 | 0 | 100,0 % |
 
+#### HGB nach Büchern
+
+| Buch | Titel | Verknüpfte §§ | Gesamt §§ | Offen | Abdeckung |
+|---:|---|---:|---:|---:|---:|
+| 1 | Handelsstand | 113 | 113 | 0 | 100,0 % |
+| 2 | Handelsgesellschaften und stille Gesellschaft | 25 | 74 | 49 | 33,8 % |
+| 3 | Handelsbücher | 2 | 182 | 180 | 1,1 % |
+| 4 | Handelsgeschäfte | 79 | 150 | 71 | 52,7 % |
+| 5 | Seehandel | 0 | 144 | 144 | 0,0 % |
+
+#### StGB nach Teilen
+
+| Teil | Titel | Verknüpfte §§ | Gesamt §§ | Offen | Abdeckung |
+|---:|---|---:|---:|---:|---:|
+| 1 | Allgemeiner Teil | 66 | 140 | 74 | 47,1 % |
+| 2 | Besonderer Teil | 4 | 406 | 402 | 1,0 % |
+
+### 2.2 Steuerrecht (EStG, AO, UStG — Entscheidungszweige & Absatzeinheiten)
+
+Aus [reports/steuerrecht-inventar.json](../reports/steuerrecht-inventar.json): Über **EStG, AO, UStG** hinweg sind **798 von 798** Paragraphen mit Regeltext (**100,0 %**; zusätzlich **42** Statusvermerke, insgesamt **840** Paragraphennummern aus **994** XML-Datensätzen) sowie **2 862 von 2 862** aktiven Absätzen und unnummerierten Normtexten (**100,0 %**; zusätzlich **52** weggefallene Absatzpositionen) mit **11 072** ausführbaren Entscheidungszweigen verknüpft.
+
+| Gesetz | XML-Stand (`builddate`) | XML-Datensätze | §§ mit Regeltext (verknüpft / gesamt) | Statusvermerke | Aktive Absätze (verknüpft / gesamt) | Ausführbare Zweige | Listenelemente belegt |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **EStG** | `20261209215506` | 293 | 221 / 221 (100,0 %) | 27 | 991 / 991 (100,0 %) | 5 796 | 1 503 / 1 503 |
+| **AO** | `20261123220005` | 599 | 494 / 494 (100,0 %) | 10 | 1 425 / 1 425 (100,0 %) | 3 298 | 1 179 / 1 179 |
+| **UStG** | `20261123220014` | 102 | 83 / 83 (100,0 %) | 5 | 446 / 446 (100,0 %) | 1 978 | 735 / 735 |
+| **Gesamt** | — | **994** | **798 / 798 (100,0 %)** | **42** | **2 862 / 2 862 (100,0 %)** | **11 072** | **3 417 / 3 417** |
+
 ## 3. Aktualisierung und Prüfung
 
-Diese Kartografie ist eine reine Orientierungs- und Planungshilfe außerhalb des BGB-Beweissystems. Weitere Rechtsgebiete außerhalb des BGB werden im Repository erst erschlossen, wenn der Maintainer dafür eine Richtung vorgibt.
+Diese Kartografie fasst den gepinnten Bundesrechtsbestand (`sources/cartography/gii-toc-snapshot.json`) und die maschinenlesbaren Berichte zu **BGB, HGB, StGB, Steuerrecht: EStG, AO, UStG** rein lesend zusammen, ohne Normpakete oder Berichtsdateien zu verändern.
 
 ```bash
-python3 scripts/cartography.py --fetch   # aktualisiert sources/cartography/gii-toc-snapshot.json
-python3 scripts/cartography.py --render  # erzeugt docs/rechtskartographie.{json,md,svg}
-python3 scripts/cartography.py --check   # prüft Synchronität & SVG-Geometrie
+python3 scripts/cartography.py --fetch          # aktualisiert sources/cartography/gii-toc-snapshot.json
+python3 scripts/cartography.py --render         # erzeugt docs/rechtskartographie.{json,md,svg}
+python3 scripts/cartography.py --check          # prüft Kern-Synchronität (GiI/BGB), Templates & SVG-Geometrie
+python3 scripts/cartography.py --check --strict # erzwingt zusätzlich volle Synchronität der Nicht-BGB-Berichte
 python3 -m unittest scripts/test_cartography.py -v
 ```
+
+**Hinweis zu `--check` vs. `--check --strict`:** `--check` (Standard in PR-CI und wöchentlichem Cron) schlägt bei fehlenden/ungültigen Dateien, SVG-Überlappungen oder -Überläufen, Template-/Manipulationsabweichungen sowie bei Änderungen am GiI-Snapshot oder an `reports/bgb-pakete.json` mit Exit-Code `1` fehl. Haben sich außerhalb dieser Kernquellen ausschließlich optionale Nicht-BGB-Berichte (`HGB`, `StGB`, `Steuerrecht`) geändert, gibt `--check` einen `HINWEIS` zur Aktualisierung per `--render` aus und beendet sich mit Exit-Code `0`, sodass Fach-PRs und der wöchentliche Cron grün bleiben; `--check --strict` erzwingt dagegen auch für alle Nicht-BGB-Berichte volle Synchronität (Exit-Code `1` bei jeder Abweichung).
