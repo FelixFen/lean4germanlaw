@@ -10,6 +10,7 @@ import GermanLegalLean.Statutes.StGB.CommitmentOrders
 import GermanLegalLean.Statutes.StGB.ComplaintAndSelfInterest
 import GermanLegalLean.Statutes.StGB.Concurrence
 import GermanLegalLean.Statutes.StGB.Confiscation
+import GermanLegalLean.Statutes.StGB.ConsequencesThree
 import GermanLegalLean.Statutes.StGB.ConsequencesTwo
 import GermanLegalLean.Statutes.StGB.Counterfeiting
 import GermanLegalLean.Statutes.StGB.Definitions
@@ -131,6 +132,7 @@ def packages : List BGB.Package := [TimeAndPlace.package, IntentMistakeAndCulpab
   EnvironmentTwo.package,
   PropertyOffencesTwo.package,
   ConsequencesTwo.package,
-  ComplaintAndSelfInterest.package]
+  ComplaintAndSelfInterest.package,
+  ConsequencesThree.package]
 
 end GermanLegalLean.StGB
