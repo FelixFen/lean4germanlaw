@@ -1,0 +1,962 @@
+{
+  "schemaVersion": 1,
+  "id": "territorial-scope",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.TerritorialScope",
+  "limits": [
+    "Tatort, Handlungs- und Erfolgsort, die Berechtigung zur Führung der Bundesflagge oder des Staatszugehörigkeitszeichens (§ 4) sowie das Tatortrecht (Strafdrohung am Tatort oder fehlende Strafgewalt am Tatort, § 7) sind benannte Evidence-Feststellungen. Das Paket nimmt keine eigene tatörtliche, registerrechtliche oder auslandsrechtliche Prüfung vor.",
+    "Die Katalogzugehörigkeit in den §§ 5 und 6 wird je Nummer als eine Gesamtfeststellung eingegeben. Die in den Nummern enthaltenen Untervoraussetzungen — etwa die Buchstaben-Unterfälle in § 5 Nr. 3, 5, 5a, 6, 9, 9a, 15 und 16, Täter- oder Opfereigenschaften wie Deutscher oder Lebensgrundlage im Inland, die ausschließliche Wirtschaftszone und die Übereinkommen in § 5 Nr. 11 sowie das zwischenstaatliche Abkommen in § 6 Nr. 9 — sind Teil dieser Feststellung und werden nicht gesondert zerlegt oder berechnet. Nummer 1 ist in § 5 und § 6 weggefallen und nicht modelliert.",
+    "Die Auslieferungsblockade des § 7 Abs. 2 Nr. 2 ist eine zusammengesetzte Feststellung (Ausländer zur Tatzeit, im Inland betroffen, Auslieferung nach der Art der Tat zulässig, aber kein oder abgelehntes Ersuchen innerhalb angemessener Frist oder nicht ausführbare Auslieferung).",
+    "§ 9 Abs. 2 Satz 2 setzt keine Feststellung zur Strafbarkeit am Tatort voraus: Inlandshandlung des Teilnehmers an einer Auslandstat genügt für die Geltung gegenüber der Teilnahme.",
+    "Das Paket gibt nur Geltungs- und Zuordnungsfolgen (§§ 8, 9) aus den Feststellungen aus; ob die konkrete Tat rechtswidrig und schuldhaft ist und ob eine Strafbarkeit im Übrigen eingreift, bleibt gesondert zu prüfen."
+  ],
+  "sections": [
+    {
+      "paragraph": "3",
+      "xmlDocumentId": "BJNR001270871BJNE007002307",
+      "sha256": "89c98b6f3d58ad18a0621fff6fd220c8c7300c9b00d557566aa799a133207312",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.3.1.applies-to-domestic-acts",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das deutsche Strafrecht gilt für Taten, die im Inland begangen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.inlandByActionRule",
+            "GermanLegalLean.StGB.TerritorialScope.inlandByResultRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.inlandAndShipCases"
+          ],
+          "caseIds": [
+            "ts-inland-action",
+            "ts-inland-result",
+            "ts-inland-open"
+          ],
+          "premises": [
+            "Ob der Täter im Inland gehandelt oder im Falle des Unterlassens im Inland handeln musste oder ob der zum Tatbestand gehörende Erfolg im Inland eingetreten ist oder nach der Vorstellung des Täters eintreten sollte, ist als Handlungs- beziehungsweise Erfolgsort (§ 9) festzustellen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "4",
+      "xmlDocumentId": "BJNR001270871BJNE007104307",
+      "sha256": "13bb9cd8db59cc83218ef6f463cc0285ecfb7dbd7a8f858678f95e2e46252ba4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.4.1.applies-to-german-ships-and-aircraft",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das deutsche Strafrecht gilt, unabhängig vom Recht des Tatorts, für Taten, die auf einem Schiff oder in einem Luftfahrzeug begangen werden, das berechtigt ist, die Bundesflagge oder das Staatszugehörigkeitszeichen der Bundesrepublik Deutschland zu führen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.shipRule",
+            "GermanLegalLean.StGB.TerritorialScope.aircraftRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.inlandAndShipCases"
+          ],
+          "caseIds": [
+            "ts-ship-german-flag",
+            "ts-aircraft-german-mark",
+            "ts-ship-no-flag-refuted",
+            "ts-aircraft-mark-open"
+          ],
+          "premises": [
+            "Die Begehung auf einem Schiff oder in einem Luftfahrzeug und die Berechtigung zur Führung der Bundesflagge beziehungsweise des Staatszugehörigkeitszeichens sind festzustellen; das Recht des Tatorts ist ohne Bedeutung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "5",
+      "xmlDocumentId": "BJNR001270871BJNE007223129",
+      "sha256": "85e18f86f24a3c63ffb335e473589050dcee3c2b5202ce5895e6ad5b271c3ba0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.5.nr2.high-treason",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Hochverrat (§§ 81 bis 83)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section5Nr2Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s5-state-protection",
+            "ts-s5-defence-resistance-freedom"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 5 Nr. 2 einschließlich der dort genannten Untervoraussetzungen; das deutsche Strafrecht gilt unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit zu dieser Nummer einschließlich aller in der Nummer genannten Untervoraussetzungen (insbesondere Buchstaben, Täter- und Opfermerkmale sowie Inlandsbezug) ist für die konkrete Tat festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.5.nr3.endangering-democratic-rule-of-law",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "Gefährdung des demokratischen Rechtsstaatesa)in den Fällen des § 86 Absatz 1 und 2, wenn Propagandamittel im Inland wahrnehmbar verbreitet oder der inländischen Öffentlichkeit zugänglich gemacht werden und der Täter Deutscher ist oder seine Lebensgrundlage im Inland hat,b)in den Fällen des § 86a Absatz 1 Nummer 1, wenn ein Kennzeichen im Inland wahrnehmbar verbreitet oder in einer der inländischen Öffentlichkeit zugänglichen Weise oder in einem im Inland wahrnehmbar verbreiteten Inhalt (§ 11 Absatz 3) verwendet wird und der Täter Deutscher ist oder seine Lebensgrundlage im Inland hat,c)in den Fällen der §§ 89, 90a Abs. 1 und des § 90b, wenn der Täter Deutscher ist und seine Lebensgrundlage im räumlichen Geltungsbereich dieses Gesetzes hat,d)in Fällen des § 89a Absatz 1 Satz 2, wenn die Tat in einem der Mitgliedstaaten der Europäischen Union begangen wird oder diese außerhalb der Mitgliedstaaten der Europäischen Union durch oder gegen einen Deutschen oder durch einen Ausländer mit Lebensgrundlage im Inland begangen wird oder der Täter im Inland betroffen und, obwohl das Auslieferungsgesetz seine Auslieferung nach der Art der Tat zuließe, nicht ausgeliefert wird, weil ein Auslieferungsersuchen innerhalb angemessener Frist nicht gestellt oder abgelehnt wird oder die Auslieferung nicht ausführbar ist, unde)in den Fällen der §§ 90 und 90a Abs. 2",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section5Nr3Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s5-state-protection",
+            "ts-s5-secrets-sexual-life-body"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 5 Nr. 3 einschließlich der dort genannten Untervoraussetzungen; das deutsche Strafrecht gilt unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit zu dieser Nummer einschließlich aller in der Nummer genannten Untervoraussetzungen (insbesondere Buchstaben, Täter- und Opfermerkmale sowie Inlandsbezug) ist für die konkrete Tat festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.5.nr4.treason-and-endangering-external-security",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "Landesverrat und Gefährdung der äußeren Sicherheit (§§ 94 bis 100a)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section5Nr4Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s5-state-protection",
+            "ts-s5-catalog-open"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 5 Nr. 4 einschließlich der dort genannten Untervoraussetzungen; das deutsche Strafrecht gilt unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit zu dieser Nummer einschließlich aller in der Nummer genannten Untervoraussetzungen (insbesondere Buchstaben, Täter- und Opfermerkmale sowie Inlandsbezug) ist für die konkrete Tat festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.5.nr5.offences-against-national-defence",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 5,
+          "excerpt": "Straftaten gegen die Landesverteidigunga)in den Fällen der §§ 109 und 109e bis 109g undb)in den Fällen der §§ 109a, 109d und 109h, wenn der Täter Deutscher ist und seine Lebensgrundlage im räumlichen Geltungsbereich dieses Gesetzes hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section5Nr5Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s5-defence-resistance-freedom",
+            "ts-s5-state-protection"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 5 Nr. 5 einschließlich der dort genannten Untervoraussetzungen; das deutsche Strafrecht gilt unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit zu dieser Nummer einschließlich aller in der Nummer genannten Untervoraussetzungen (insbesondere Buchstaben, Täter- und Opfermerkmale sowie Inlandsbezug) ist für die konkrete Tat festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.5.nr5a.resistance-to-state-authority-and-public-order",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "5a",
+          "excerpt": "Widerstand gegen die Staatsgewalt und Straftaten gegen die öffentliche Ordnung a)in den Fällen des § 111, wenn die Aufforderung im Inland wahrnehmbar ist und der Täter Deutscher ist oder seine Lebensgrundlage im Inland hat,b)in den Fällen des § 127, wenn der Zweck der Handelsplattform darauf ausgerichtet ist, die Begehung von rechtswidrigen Taten im Inland zu ermöglichen oder zu fördern und der Täter Deutscher ist oder seine Lebensgrundlage im Inland hat, undc)in den Fällen des § 130 Absatz 2 Nummer 1, auch in Verbindung mit Absatz 6, wenn ein in Absatz 2 Nummer 1 oder Absatz 3 bezeichneter Inhalt (§ 11 Absatz 3) in einer Weise, die geeignet ist, den öffentlichen Frieden zu stören, im Inland wahrnehmbar verbreitet oder der inländischen Öffentlichkeit zugänglich gemacht wird und der Täter Deutscher ist oder seine Lebensgrundlage im Inland hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section5Nr5aRule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s5-defence-resistance-freedom",
+            "ts-s5-state-protection"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 5 Nr. 5a einschließlich der dort genannten Untervoraussetzungen; das deutsche Strafrecht gilt unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit zu dieser Nummer einschließlich aller in der Nummer genannten Untervoraussetzungen (insbesondere Buchstaben, Täter- und Opfermerkmale sowie Inlandsbezug) ist für die konkrete Tat festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.5.nr6.offences-against-personal-freedom",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 6,
+          "excerpt": "Straftaten gegen die persönliche Freiheit a)in den Fällen der §§ 234a und 241a, wenn die Tat sich gegen eine Person richtet, die zur Zeit der Tat Deutsche ist und ihren Wohnsitz oder gewöhnlichen Aufenthalt im Inland hat,b)in den Fällen des § 235 Absatz 2 Nummer 2, wenn die Tat sich gegen eine Person richtet, die zur Zeit der Tat ihren Wohnsitz oder gewöhnlichen Aufenthalt im Inland hat, undc)in den Fällen des § 237, wenn der Täter zur Zeit der Tat Deutscher ist oder seine Lebensgrundlage im Inland hat oder wenn die Tat sich gegen eine Person richtet, die zur Zeit der Tat ihren Wohnsitz oder gewöhnlichen Aufenthalt im Inland hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section5Nr6Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s5-defence-resistance-freedom",
+            "ts-s5-catalog-open"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 5 Nr. 6 einschließlich der dort genannten Untervoraussetzungen; das deutsche Strafrecht gilt unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit zu dieser Nummer einschließlich aller in der Nummer genannten Untervoraussetzungen (insbesondere Buchstaben, Täter- und Opfermerkmale sowie Inlandsbezug) ist für die konkrete Tat festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.5.nr7.breach-of-business-secrets",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 7,
+          "excerpt": "Verletzung von Betriebs- oder Geschäftsgeheimnissen eines im räumlichen Geltungsbereich dieses Gesetzes liegenden Betriebs, eines Unternehmens, das dort seinen Sitz hat, oder eines Unternehmens mit Sitz im Ausland, das von einem Unternehmen mit Sitz im räumlichen Geltungsbereich dieses Gesetzes abhängig ist und mit diesem einen Konzern bildet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section5Nr7Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s5-secrets-sexual-life-body",
+            "ts-s5-state-protection"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 5 Nr. 7 einschließlich der dort genannten Untervoraussetzungen; das deutsche Strafrecht gilt unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit zu dieser Nummer einschließlich aller in der Nummer genannten Untervoraussetzungen (insbesondere Buchstaben, Täter- und Opfermerkmale sowie Inlandsbezug) ist für die konkrete Tat festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.5.nr8.sexual-self-determination",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 8,
+          "excerpt": "Straftaten gegen die sexuelle Selbstbestimmung in den Fällen des § 174 Absatz 1, 2 und 4, der §§ 176 bis 178 und des § 182, wenn der Täter zur Zeit der Tat Deutscher ist oder seine Lebensgrundlage im Inland hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section5Nr8Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s5-secrets-sexual-life-body",
+            "ts-s5-defence-resistance-freedom"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 5 Nr. 8 einschließlich der dort genannten Untervoraussetzungen; das deutsche Strafrecht gilt unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit zu dieser Nummer einschließlich aller in der Nummer genannten Untervoraussetzungen (insbesondere Buchstaben, Täter- und Opfermerkmale sowie Inlandsbezug) ist für die konkrete Tat festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.5.nr9.offences-against-life",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 9,
+          "excerpt": "Straftaten gegen das Leben a)in den Fällen des § 218 Absatz 2 Satz 2 Nummer 1 und Absatz 4 Satz 1, wenn der Täter zur Zeit der Tat Deutscher ist oder seine Lebensgrundlage im Inland hat, undb)in den übrigen Fällen des § 218, wenn der Täter zur Zeit der Tat Deutscher ist und seine Lebensgrundlage im Inland hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section5Nr9Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s5-secrets-sexual-life-body",
+            "ts-s5-testimony-sport-environment"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 5 Nr. 9 einschließlich der dort genannten Untervoraussetzungen; das deutsche Strafrecht gilt unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit zu dieser Nummer einschließlich aller in der Nummer genannten Untervoraussetzungen (insbesondere Buchstaben, Täter- und Opfermerkmale sowie Inlandsbezug) ist für die konkrete Tat festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.5.nr9a.bodily-integrity",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "9a",
+          "excerpt": "Straftaten gegen die körperliche Unversehrtheit a)in den Fällen des § 226 Absatz 1 Nummer 1 in Verbindung mit Absatz 2 bei Verlust der Fortpflanzungsfähigkeit, wenn der Täter zur Zeit der Tat Deutscher ist oder seine Lebensgrundlage im Inland hat, undb)in den Fällen des § 226a, wenn der Täter zur Zeit der Tat Deutscher ist oder seine Lebensgrundlage im Inland hat oder wenn die Tat sich gegen eine Person richtet, die zur Zeit der Tat ihren Wohnsitz oder gewöhnlichen Aufenthalt im Inland hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section5Nr9aRule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s5-secrets-sexual-life-body",
+            "ts-s5-testimony-sport-environment"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 5 Nr. 9a einschließlich der dort genannten Untervoraussetzungen; das deutsche Strafrecht gilt unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit zu dieser Nummer einschließlich aller in der Nummer genannten Untervoraussetzungen (insbesondere Buchstaben, Täter- und Opfermerkmale sowie Inlandsbezug) ist für die konkrete Tat festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.5.nr10.false-testimony-perjury",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 10,
+          "excerpt": "falsche uneidliche Aussage, Meineid und falsche Versicherung an Eides Statt (§§ 153 bis 156) in einem Verfahren, das im räumlichen Geltungsbereich dieses Gesetzes bei einem Gericht oder einer anderen deutschen Stelle anhängig ist, die zur Abnahme von Eiden oder eidesstattlichen Versicherungen zuständig ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section5Nr10Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s5-testimony-sport-environment",
+            "ts-s5-secrets-sexual-life-body"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 5 Nr. 10 einschließlich der dort genannten Untervoraussetzungen; das deutsche Strafrecht gilt unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit zu dieser Nummer einschließlich aller in der Nummer genannten Untervoraussetzungen (insbesondere Buchstaben, Täter- und Opfermerkmale sowie Inlandsbezug) ist für die konkrete Tat festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.5.nr10a.sports-betting-fraud-manipulation",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "10a",
+          "excerpt": "Sportwettbetrug und Manipulation von berufssportlichen Wettbewerben (§§ 265c und 265d), wenn sich die Tat auf einen Wettbewerb bezieht, der im Inland stattfindet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section5Nr10aRule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s5-testimony-sport-environment",
+            "ts-s5-officials-mandates-organs"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 5 Nr. 10a einschließlich der dort genannten Untervoraussetzungen; das deutsche Strafrecht gilt unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit zu dieser Nummer einschließlich aller in der Nummer genannten Untervoraussetzungen (insbesondere Buchstaben, Täter- und Opfermerkmale sowie Inlandsbezug) ist für die konkrete Tat festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.5.nr11.environmental-offences-exclusive-economic-zone",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 11,
+          "excerpt": "Straftaten gegen die Umwelt in den Fällen der §§ 324, 326, 330 und 330a, die im Bereich der deutschen ausschließlichen Wirtschaftszone begangen werden, soweit völkerrechtliche Übereinkommen zum Schutze des Meeres ihre Verfolgung als Straftaten gestatten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section5Nr11Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s5-testimony-sport-environment",
+            "ts-s5-officials-mandates-organs"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 5 Nr. 11 einschließlich der dort genannten Untervoraussetzungen; das deutsche Strafrecht gilt unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit zu dieser Nummer einschließlich aller in der Nummer genannten Untervoraussetzungen (insbesondere Buchstaben, Täter- und Opfermerkmale sowie Inlandsbezug) ist für die konkrete Tat festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.5.nr11a.section328-offences",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "11a",
+          "excerpt": "Straftaten nach § 328 Abs. 2 Nr. 3 und 4, Abs. 4 und 5, auch in Verbindung mit § 330, wenn der Täter zur Zeit der Tat Deutscher ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section5Nr11aRule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s5-testimony-sport-environment",
+            "ts-s5-state-protection"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 5 Nr. 11a einschließlich der dort genannten Untervoraussetzungen; das deutsche Strafrecht gilt unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit zu dieser Nummer einschließlich aller in der Nummer genannten Untervoraussetzungen (insbesondere Buchstaben, Täter- und Opfermerkmale sowie Inlandsbezug) ist für die konkrete Tat festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.5.nr12.german-official-abroad",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 12,
+          "excerpt": "Taten, die ein deutscher Amtsträger oder für den öffentlichen Dienst besonders Verpflichteter während eines dienstlichen Aufenthalts oder in Beziehung auf den Dienst begeht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section5Nr12Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s5-officials-mandates-organs",
+            "ts-s5-testimony-sport-environment"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 5 Nr. 12 einschließlich der dort genannten Untervoraussetzungen; das deutsche Strafrecht gilt unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit zu dieser Nummer einschließlich aller in der Nummer genannten Untervoraussetzungen (insbesondere Buchstaben, Täter- und Opfermerkmale sowie Inlandsbezug) ist für die konkrete Tat festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.5.nr13.foreign-official",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 13,
+          "excerpt": "Taten, die ein Ausländer als Amtsträger oder für den öffentlichen Dienst besonders Verpflichteter begeht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section5Nr13Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s5-officials-mandates-organs",
+            "ts-s5-state-protection"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 5 Nr. 13 einschließlich der dort genannten Untervoraussetzungen; das deutsche Strafrecht gilt unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit zu dieser Nummer einschließlich aller in der Nummer genannten Untervoraussetzungen (insbesondere Buchstaben, Täter- und Opfermerkmale sowie Inlandsbezug) ist für die konkrete Tat festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.5.nr14.offences-against-officials-and-soldiers",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 14,
+          "excerpt": "Taten, die jemand gegen einen Amtsträger, einen für den öffentlichen Dienst besonders Verpflichteten oder einen Soldaten der Bundeswehr während der Ausübung ihres Dienstes oder in Beziehung auf ihren Dienst begeht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section5Nr14Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s5-officials-mandates-organs",
+            "ts-s5-testimony-sport-environment"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 5 Nr. 14 einschließlich der dort genannten Untervoraussetzungen; das deutsche Strafrecht gilt unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit zu dieser Nummer einschließlich aller in der Nummer genannten Untervoraussetzungen (insbesondere Buchstaben, Täter- und Opfermerkmale sowie Inlandsbezug) ist für die konkrete Tat festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.5.nr15.offences-in-office",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 15,
+          "excerpt": "Straftaten im Amt nach den §§ 331 bis 337, wenn a)der Täter zur Zeit der Tat Deutscher ist,b)der Täter zur Zeit der Tat Europäischer Amtsträger ist und seine Dienststelle ihren Sitz im Inland hat,c)die Tat gegenüber einem Amtsträger, einem für den öffentlichen Dienst besonders Verpflichteten oder einem Soldaten der Bundeswehr begangen wird oderd)die Tat gegenüber einem Europäischen Amtsträger oder Schiedsrichter, der zur Zeit der Tat Deutscher ist, oder einer nach § 335a gleichgestellten Person begangen wird, die zur Zeit der Tat Deutsche ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section5Nr15Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s5-officials-mandates-organs",
+            "ts-s5-secrets-sexual-life-body"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 5 Nr. 15 einschließlich der dort genannten Untervoraussetzungen; das deutsche Strafrecht gilt unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit zu dieser Nummer einschließlich aller in der Nummer genannten Untervoraussetzungen (insbesondere Buchstaben, Täter- und Opfermerkmale sowie Inlandsbezug) ist für die konkrete Tat festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.5.nr16.bribery-of-mandate-holders",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 16,
+          "excerpt": "Bestechlichkeit und Bestechung von Mandatsträgern (§ 108e) und unzulässige Interessenwahrnehmung (§ 108f), wenn a)der Täter zur Zeit der Tat Mitglied einer deutschen Volksvertretung oder Deutscher ist oderb)die Tat gegenüber einem Mitglied einer deutschen Volksvertretung oder einer Person, die zur Zeit der Tat Deutsche ist, begangen wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section5Nr16Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s5-officials-mandates-organs",
+            "ts-s5-testimony-sport-environment"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 5 Nr. 16 einschließlich der dort genannten Untervoraussetzungen; das deutsche Strafrecht gilt unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit zu dieser Nummer einschließlich aller in der Nummer genannten Untervoraussetzungen (insbesondere Buchstaben, Täter- und Opfermerkmale sowie Inlandsbezug) ist für die konkrete Tat festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.5.nr17.organ-and-tissue-trafficking",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 17,
+          "excerpt": "Organ- und Gewebehandel (§ 18 des Transplantationsgesetzes), wenn der Täter zur Zeit der Tat Deutscher ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section5Nr17Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s5-officials-mandates-organs",
+            "ts-s5-secrets-sexual-life-body"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 5 Nr. 17 einschließlich der dort genannten Untervoraussetzungen; das deutsche Strafrecht gilt unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit zu dieser Nummer einschließlich aller in der Nummer genannten Untervoraussetzungen (insbesondere Buchstaben, Täter- und Opfermerkmale sowie Inlandsbezug) ist für die konkrete Tat festzustellen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "6",
+      "xmlDocumentId": "BJNR001270871BJNE007317129",
+      "sha256": "7cc8f010dcbd834c6a8a897278ea44be0aab71187791c49e24987c027b382452",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.6.nr2.nuclear-explosives-radiation-offences",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Kernenergie-, Sprengstoff- und Strahlungsverbrechen in den Fällen der §§ 307 und 308 Absatz 1 bis 5, des § 309 Abs. 2 und des § 310",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section6Nr2Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s6-nuclear-traffic",
+            "ts-s6-trafficking-falsification-subsidy"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 6 Nr. 2; das deutsche Strafrecht gilt weiter, unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit ist festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.6.nr3.attacks-on-air-and-sea-transport",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "Angriffe auf den Luft- und Seeverkehr (§ 316c)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section6Nr3Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s6-nuclear-traffic",
+            "ts-s6-trafficking-falsification-subsidy"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 6 Nr. 3; das deutsche Strafrecht gilt weiter, unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit ist festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.6.nr4.human-trafficking",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "Menschenhandel (§ 232)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section6Nr4Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s6-trafficking-falsification-subsidy",
+            "ts-s6-nuclear-traffic"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 6 Nr. 4; das deutsche Strafrecht gilt weiter, unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit ist festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.6.nr5.unauthorised-distribution-of-narcotics",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 5,
+          "excerpt": "unbefugter Vertrieb von Betäubungsmitteln",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section6Nr5Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s6-trafficking-falsification-subsidy",
+            "ts-s6-nuclear-traffic"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 6 Nr. 5; das deutsche Strafrecht gilt weiter, unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit ist festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.6.nr6.dissemination-of-pornographic-content",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 6,
+          "excerpt": "Verbreitung pornographischer Inhalte in den Fällen der §§ 184a, 184b Absatz 1 und 2 und § 184c Absatz 1 und 2",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section6Nr6Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s6-trafficking-falsification-subsidy",
+            "ts-s6-nuclear-traffic"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 6 Nr. 6; das deutsche Strafrecht gilt weiter, unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit ist festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.6.nr7.counterfeiting-money-securities-payment-cards",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 7,
+          "excerpt": "Geld- und Wertpapierfälschung (§§ 146, 151 und 152), Fälschung von Zahlungskarten mit Garantiefunktion (§ 152b Abs. 1 bis 4) sowie deren Vorbereitung (§§ 149, 151, 152 und 152b Abs. 5)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section6Nr7Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s6-trafficking-falsification-subsidy",
+            "ts-s6-nuclear-traffic"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 6 Nr. 7; das deutsche Strafrecht gilt weiter, unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit ist festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.6.nr8.subsidy-fraud",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 8,
+          "excerpt": "Subventionsbetrug (§ 264)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section6Nr8Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s6-trafficking-falsification-subsidy",
+            "ts-s6-nuclear-traffic"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 6 Nr. 8; das deutsche Strafrecht gilt weiter, unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit ist festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.6.nr9.offences-under-binding-interstate-agreements",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 9,
+          "excerpt": "Taten, die auf Grund eines für die Bundesrepublik Deutschland verbindlichen zwischenstaatlichen Abkommens auch dann zu verfolgen sind, wenn sie im Ausland begangen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.section6Nr9Rule",
+            "GermanLegalLean.StGB.TerritorialScope.catalogRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-s6-trafficking-falsification-subsidy",
+            "ts-s6-nuclear-traffic"
+          ],
+          "premises": [
+            "Die Tat wurde im Ausland begangen.",
+            "Die Tat fällt unter § 6 Nr. 9; das deutsche Strafrecht gilt weiter, unabhängig vom Recht des Tatorts. Die Katalogzugehörigkeit ist festzustellen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "7",
+      "xmlDocumentId": "BJNR001270871BJNE007403377",
+      "sha256": "53a1220c3a0156f53ab35cf87b4ef9e2cfdaa83e567be017d7fe467a29579529",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.7.1.applies-to-acts-abroad-against-germans",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das deutsche Strafrecht gilt für Taten, die im Ausland gegen einen Deutschen begangen werden, wenn die Tat am Tatort mit Strafe bedroht ist oder der Tatort keiner Strafgewalt unterliegt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.abroadAgainstGermanRule",
+            "GermanLegalLean.StGB.TerritorialScope.locusPunishableGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases",
+            "GermanLegalLean.StGB.TerritorialScope.victimNotGerman_blocksSection7Abs1"
+          ],
+          "caseIds": [
+            "ts-foreign-against-german-punishable-at-locus",
+            "ts-foreign-against-german-no-jurisdiction",
+            "ts-foreign-against-german-not-punishable-refuted",
+            "ts-foreign-against-german-locus-open",
+            "ts-abroad-german-offender"
+          ],
+          "premises": [
+            "Auslandstat gegen einen Deutschen, Strafdrohung am Tatort oder fehlende Strafgewalt am Tatort sind getrennt festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.7.2.other-acts-abroad-introduction",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für andere Taten, die im Ausland begangen werden, gilt das deutsche Strafrecht, wenn die Tat am Tatort mit Strafe bedroht ist oder der Tatort keiner Strafgewalt unterliegt und wenn der Täter",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.abroadByGermanOffenderRule",
+            "GermanLegalLean.StGB.TerritorialScope.abroadExtraditionBlockedRule",
+            "GermanLegalLean.StGB.TerritorialScope.locusPunishableGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-abroad-german-offender",
+            "ts-abroad-foreigner-extradition-blocked",
+            "ts-foreign-against-german-not-punishable-refuted"
+          ],
+          "premises": [
+            "Für andere Auslandstaten ist die Strafdrohung am Tatort oder das Fehlen einer Strafgewalt am Tatort festzustellen; die Tätervoraussetzungen folgen den Nummern 1 und 2."
+          ]
+        },
+        {
+          "id": "stgb.7.2.nr1.offender-german-at-or-after-act",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "zur Zeit der Tat Deutscher war oder es nach der Tat geworden ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.abroadByGermanOffenderRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-abroad-german-offender",
+            "ts-abroad-foreigner-extradition-blocked"
+          ],
+          "premises": [
+            "Der Täter war zur Zeit der Tat Deutscher oder ist es nach der Tat geworden."
+          ]
+        },
+        {
+          "id": "stgb.7.2.nr2.foreigner-in-inland-extradition-blocked",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "zur Zeit der Tat Ausländer war, im Inland betroffen und, obwohl das Auslieferungsgesetz seine Auslieferung nach der Art der Tat zuließe, nicht ausgeliefert wird, weil ein Auslieferungsersuchen innerhalb angemessener Frist nicht gestellt oder abgelehnt wird oder die Auslieferung nicht ausführbar ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.abroadExtraditionBlockedRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.catalogAndAbroadCases"
+          ],
+          "caseIds": [
+            "ts-abroad-foreigner-extradition-blocked",
+            "ts-abroad-german-offender"
+          ],
+          "premises": [
+            "Der Täter war zur Zeit der Tat Ausländer, ist im Inland betroffen und wird trotz einer nach der Art der Tat zulässigen Auslieferung nicht ausgeliefert, weil kein Ersuchen innerhalb angemessener Frist gestellt oder es abgelehnt wurde oder die Auslieferung nicht ausführbar ist; diese zusammengesetzte Feststellung wird nicht weiter zerlegt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "8",
+      "xmlDocumentId": "BJNR001270871BJNE007502307",
+      "sha256": "e0618ff56938f4f31f4f243b1aaacc524f35c5b72fc2992424c4a4fe6b34ad4d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.8.1.time-of-offence-by-action-or-omission",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Tat ist zu der Zeit begangen, zu welcher der Täter oder der Teilnehmer gehandelt hat oder im Falle des Unterlassens hätte handeln müssen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.timeByActionRule",
+            "GermanLegalLean.StGB.TerritorialScope.timeByOmissionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.timeAndPlaceCases"
+          ],
+          "caseIds": [
+            "ts-time-by-action",
+            "ts-time-by-omission-result-later"
+          ],
+          "premises": [
+            "Handlungszeit des Täters oder Teilnehmers beziehungsweise die Zeit, zu der im Falle des Unterlassens hätte gehandelt werden müssen, sind festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.8.2.result-time-not-determinative",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wann der Erfolg eintritt, ist nicht maßgebend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.resultTimeRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.timeAndPlaceCases"
+          ],
+          "caseIds": [
+            "ts-time-by-omission-result-later",
+            "ts-time-by-action"
+          ],
+          "premises": [
+            "Der Zeitpunkt des Erfolgseintritts ist nur festzustellen, um ihn von der maßgeblichen Zeit der Tat abzugrenzen; er ist für die Zeit der Tat nicht maßgebend."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "9",
+      "xmlDocumentId": "BJNR001270871BJNE007602307",
+      "sha256": "60bf1dc73fd37c0cea7f0d917a58eefc7f3a06d960de73085f4b9e70257937d6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.9.1.locus-of-offence-action-and-result",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Tat ist an jedem Ort begangen, an dem der Täter gehandelt hat oder im Falle des Unterlassens hätte handeln müssen oder an dem der zum Tatbestand gehörende Erfolg eingetreten ist oder nach der Vorstellung des Täters eintreten sollte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.locusByActionRule",
+            "GermanLegalLean.StGB.TerritorialScope.locusByResultRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.timeAndPlaceCases"
+          ],
+          "caseIds": [
+            "ts-inland-action",
+            "ts-inland-result",
+            "ts-locus-intended-result"
+          ],
+          "premises": [
+            "Ein Handlungsort (einschließlich der Unterlassensalternative) und ein Ort des eingetretenen oder nach der Vorstellung des Täters eintretenden Erfolgs sind als alternative Begehungsorte festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.9.2.participation-locus",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Teilnahme ist sowohl an dem Ort begangen, an dem die Tat begangen ist, als auch an jedem Ort, an dem der Teilnehmer gehandelt hat oder im Falle des Unterlassens hätte handeln müssen oder an dem nach seiner Vorstellung die Tat begangen werden sollte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.participationLocusRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.timeAndPlaceCases"
+          ],
+          "caseIds": [
+            "ts-participation-locus-and-inland-action",
+            "ts-inland-action"
+          ],
+          "premises": [
+            "Der Ort der Haupttat, ein eigener Handlungsort des Teilnehmers oder der nach seiner Vorstellung für die Tat vorgesehene Ort sind als alternative Teilnahmsorte festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.9.2s2.participation-by-inland-action-applies",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Hat der Teilnehmer an einer Auslandstat im Inland gehandelt, so gilt für die Teilnahme das deutsche Strafrecht, auch wenn die Tat nach dem Recht des Tatorts nicht mit Strafe bedroht ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TerritorialScope.participationInlandRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TerritorialScope.timeAndPlaceCases"
+          ],
+          "caseIds": [
+            "ts-participation-locus-and-inland-action",
+            "ts-inland-action"
+          ],
+          "premises": [
+            "Die Auslandshaupttat und die Handlung des Teilnehmers im Inland sind festzustellen; eine Strafbarkeit am Tatort ist für diese Geltungsregel nicht erforderlich."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "id": "rechtsverhaeltnis-kosten",
+  "normSet": "weg-gii-xml-20260506174720",
+  "leanModule": "GermanLegalLean.Statutes.WEG.RechtsverhaeltnisKosten",
+  "limits": [
+    "Das Paket ist ein Teilinventar zu §§ 10–17; Absätze und Sätze ohne modellierte Aussage, insbesondere § 10 Abs. 2, § 11 Abs. 1 Satz 3 sowie Abs. 3, § 12 Abs. 2 Satz 2 und Abs. 4, § 13 Abs. 2, § 14 Abs. 2 und 3, § 16 Abs. 1 und 3 sowie § 17 Abs. 3 und 4, sind nicht Gegenstand der Aussagen.",
+    "Qualitative Merkmale, soweit modelliert, gehen als Evidence-Prämisse ein: ein wichtiger Grund (§§ 11, 12), eine schwere Verletzung und Unzumutbarkeit der Fortsetzung (§ 17), ein wiederholtes gröbliches Verhalten trotz Abmahnung (§ 17), das unvermeidliche Maß bei einem geordneten Zusammenleben (§ 14) und eine ausdrücklich entgegenstehende Bestimmung (§ 10). Ihre Wertung im Einzelfall wird nicht aus dem Gesetzestext abgeleitet.",
+    "Zu § 15 ist monateVorlauf als Nat-Anzahl der Monate des Vorlaufs modelliert; die Prüfung verlangt monateVorlauf >= 3 und zusätzlich eine in Textform angekündigte Maßnahme als Evidence. Die in § 15 in Bezug genommenen Vorschriften des Bürgerlichen Gesetzbuchs (§§ 555a, 555c, 555d) sind nicht modelliert.",
+    "Zu § 16 werden anteilNum, anteilGesamt und kostenGesamt als Nat-Werte geführt; der Kostenanteil wird als kostenGesamt * anteilNum / anteilGesamt nur bei positivem Gesamtanteil und exakter Teilbarkeit ohne Rest als festgestellt behandelt. Rundung und Cent-Beträge sind nicht modelliert; eine abweichende Verteilung wird nur als festgestellte Evidence-Prämisse abgebildet, nicht rechnerisch ausgeschlüsselt.",
+    "Vereinbarungen, Beschlüsse, Eintragung im Grundbuch, Zustimmungen, Versagungen und Ankündigungen sind als festgestellte Tatsachen beziehungsweise Evidence-Prämissen erfasst; Form-, Grundbuch- und Beschlussverfahrensfragen außerhalb der §§ 10–17 sind nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "10",
+      "xmlDocumentId": "BJNR001750951BJNE002203360",
+      "sha256": "550fd6f776c49634f2ac5cba0c596d36bc74da4628f24e80fd5899ed941a9538",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.10.1.abweichende-vereinbarungen",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Wohnungseigentümer können von den Vorschriften dieses Gesetzes abweichende Vereinbarungen treffen, soweit nicht etwas anderes ausdrücklich bestimmt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Vereinbarung",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Vereinbarung.abweichendZulaessig",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Vereinbarung.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Examples.abweichende_vereinbarung_und_wirkung_gegen_sondernachfolger"
+          ],
+          "caseIds": [
+            "weg-10-1-abweichende-vereinbarung"
+          ],
+          "premises": [
+            "Es liegt eine abweichende Vereinbarung vor.",
+            "Etwas anderes ist nicht ausdrücklich bestimmt."
+          ]
+        },
+        {
+          "id": "weg.10.3.wirkung-gegen-sondernachfolger",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Vereinbarungen, durch die die Wohnungseigentümer ihr Verhältnis untereinander in Ergänzung oder Abweichung von Vorschriften dieses Gesetzes regeln, die Abänderung oder Aufhebung solcher Vereinbarungen sowie Beschlüsse, die aufgrund einer Vereinbarung gefasst werden, wirken gegen den Sondernachfolger eines Wohnungseigentümers nur, wenn sie als Inhalt des Sondereigentums im Grundbuch eingetragen sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Vereinbarung",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Vereinbarung.wirktGegenSondernachfolger",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Vereinbarung.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Examples.abweichende_vereinbarung_und_wirkung_gegen_sondernachfolger"
+          ],
+          "caseIds": [
+            "weg-10-3-wirkung-gegen-sondernachfolger",
+            "weg-10-1-abweichende-vereinbarung"
+          ],
+          "premises": [
+            "Es liegt eine Vereinbarung, ihre Abänderung oder Aufhebung oder ein Beschluss aus einer Vereinbarung vor.",
+            "Die Regelung ist als Inhalt des Sondereigentums im Grundbuch eingetragen.",
+            "Ein Sondernachfolger ist betroffen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "11",
+      "xmlDocumentId": "BJNR001750951BJNE002304360",
+      "sha256": "4918718bbe512ddd6f5560d2d4659c60c046b9db73a44d7eb4a2a885bfbf36f0",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.11.1.keine-aufhebung-der-gemeinschaft",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kein Wohnungseigentümer kann die Aufhebung der Gemeinschaft verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Aufhebung",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Aufhebung.keinAnspruch",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Aufhebung.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Examples.keine_aufhebung_und_pfaendung_ausgeschlossen"
+          ],
+          "caseIds": [
+            "weg-11-1-aufhebung-wichtiger-grund"
+          ],
+          "premises": [
+            "Die Aufhebung der Gemeinschaft wird verlangt.",
+            "Ein wichtiger Grund ist festgestellt oder sein Fehlen ist festgestellt.",
+            "Eine abweichende Vereinbarung für den Fall der ganz oder teilweisen Zerstörung ohne bestehende Wiederaufbauverpflichtung liegt nicht vor."
+          ]
+        },
+        {
+          "id": "weg.11.2.pfaendungsrecht-ausgeschlossen",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Recht eines Pfändungsgläubigers (§ 751 des Bürgerlichen Gesetzbuchs) sowie das im Insolvenzverfahren bestehende Recht (§ 84 Absatz 2 der Insolvenzordnung), die Aufhebung der Gemeinschaft zu verlangen, ist ausgeschlossen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Aufhebung",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Aufhebung.pfaendungAusgeschlossen",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Aufhebung.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Examples.keine_aufhebung_und_pfaendung_ausgeschlossen"
+          ],
+          "caseIds": [
+            "weg-11-2-pfaendung-insolvenz",
+            "weg-11-1-aufhebung-wichtiger-grund"
+          ],
+          "premises": [
+            "Ein Pfändungsgläubiger oder das Insolvenzrecht macht ein Recht auf Aufhebung der Gemeinschaft geltend."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "12",
+      "xmlDocumentId": "BJNR001750951BJNE002404360",
+      "sha256": "6b086d3e2bdac4dddaf208807362c760b1fb588c31bf77288287b1b961ae4856",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.12.1.veraeusserungsbeschraenkung-als-inhalt",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Als Inhalt des Sondereigentums kann vereinbart werden, dass ein Wohnungseigentümer zur Veräußerung seines Wohnungseigentums der Zustimmung anderer Wohnungseigentümer oder eines Dritten bedarf.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Veraeusserung",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Veraeusserung.beschraenkungVereinbart",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Veraeusserung.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Examples.zustimmung_und_unwirksamkeit"
+          ],
+          "caseIds": [
+            "weg-12-2-zustimmung-ohne-grund-versagt",
+            "weg-12-3-verkauf-ohne-zustimmung"
+          ],
+          "premises": [
+            "Als Inhalt des Sondereigentums ist vereinbart, dass die Veräußerung der Zustimmung anderer Wohnungseigentümer oder eines Dritten bedarf."
+          ]
+        },
+        {
+          "id": "weg.12.2.zustimmung-nur-aus-wichtigem-grund-versagen",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Zustimmung darf nur aus einem wichtigen Grund versagt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Veraeusserung",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Veraeusserung.versagungOhneWichtigenGrund",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Veraeusserung.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Examples.zustimmung_und_unwirksamkeit"
+          ],
+          "caseIds": [
+            "weg-12-2-zustimmung-ohne-grund-versagt"
+          ],
+          "premises": [
+            "Die Zustimmung wurde versagt.",
+            "Ein wichtiger Grund für die Versagung ist nicht festgestellt."
+          ]
+        },
+        {
+          "id": "weg.12.3.unwirksamkeit-ohne-zustimmung",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist eine Vereinbarung gemäß Absatz 1 getroffen, so ist eine Veräußerung des Wohnungseigentums und ein Vertrag, durch den sich der Wohnungseigentümer zu einer solchen Veräußerung verpflichtet, unwirksam, solange nicht die erforderliche Zustimmung erteilt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Veraeusserung",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Veraeusserung.unwirksamOhneZustimmung",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Veraeusserung.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Examples.zustimmung_und_unwirksamkeit"
+          ],
+          "caseIds": [
+            "weg-12-3-verkauf-ohne-zustimmung",
+            "weg-12-2-zustimmung-ohne-grund-versagt"
+          ],
+          "premises": [
+            "Eine Vereinbarung gemäß Absatz 1 ist getroffen.",
+            "Eine Veräußerung oder ein Vertrag über eine solche Veräußerung liegt vor.",
+            "Die erforderliche Zustimmung ist nicht erteilt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "13",
+      "xmlDocumentId": "BJNR001750951BJNE002502360",
+      "sha256": "a95a7330234320f050a205e8689e2cd31c71095edf01293bf3cba4e436288663",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.13.1.rechte-aus-dem-sondereigentum",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Jeder Wohnungseigentümer kann, soweit nicht das Gesetz entgegensteht, mit seinem Sondereigentum nach Belieben verfahren, insbesondere dieses bewohnen, vermieten, verpachten oder in sonstiger Weise nutzen, und andere von Einwirkungen ausschließen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Sondereigentum",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Sondereigentum.rechteAusSondereigentum",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Sondereigentum.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Examples.rechte_und_pflichten_aus_sondereigentum"
+          ],
+          "caseIds": [
+            "weg-13-1-freies-sondereigentum",
+            "weg-13-1-gesetz-steht-entgegen"
+          ],
+          "premises": [
+            "Das Gesetz steht dem Verfahren mit dem Sondereigentum nicht entgegen.",
+            "Der Wohnungseigentümer verfährt mit seinem Sondereigentum nach Belieben oder schließt andere von Einwirkungen aus."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "14",
+      "xmlDocumentId": "BJNR001750951BJNE002602360",
+      "sha256": "62fc1657ac84cc4fa0e886b547a0d6516c1eb062547087c9730002946d8b0c04",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.14.1.pflichten-gegenueber-der-gemeinschaft",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Jeder Wohnungseigentümer ist gegenüber der Gemeinschaft der Wohnungseigentümer verpflichtet, 1.die gesetzlichen Regelungen, Vereinbarungen und Beschlüsse einzuhalten und2.das Betreten seines Sondereigentums und andere Einwirkungen auf dieses und das gemeinschaftliche Eigentum zu dulden, die den Vereinbarungen oder Beschlüssen entsprechen oder, wenn keine entsprechenden Vereinbarungen oder Beschlüsse bestehen, aus denen ihm über das bei einem geordneten Zusammenleben unvermeidliche Maß hinaus kein Nachteil erwächst.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Gemeinschaftspflicht",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Gemeinschaftspflicht.pflichtenGegenueberGemeinschaft",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Gemeinschaftspflicht.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Examples.rechte_und_pflichten_aus_sondereigentum"
+          ],
+          "caseIds": [
+            "weg-14-1-duldung-und-einhaltung",
+            "weg-14-1-nachteil-ueber-unvermeidliches-mass"
+          ],
+          "premises": [
+            "Die gesetzlichen Regelungen, Vereinbarungen und Beschlüsse bestehen.",
+            "Das Betreten des Sondereigentums oder eine andere Einwirkung liegt vor.",
+            "Die Einwirkung entspricht Vereinbarungen oder Beschlüssen oder es erwächst kein Nachteil über das bei einem geordneten Zusammenleben unvermeidliche Maß hinaus."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "15",
+      "xmlDocumentId": "BJNR001750951BJNE002702360",
+      "sha256": "aa9117af2c2f3ea6d25f8709b194472b28b815847a6dbe38566ed2cc7e8bac61",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.15.1.duldung-dritter-erhaltung",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer Wohnungseigentum gebraucht, ohne Wohnungseigentümer zu sein, hat gegenüber der Gemeinschaft der Wohnungseigentümer und anderen Wohnungseigentümern zu dulden: 1.die Erhaltung des gemeinschaftlichen Eigentums und des Sondereigentums, die ihm rechtzeitig angekündigt wurde; § 555a Absatz 2 des Bürgerlichen Gesetzbuchs gilt entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Dritter",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Dritter.duldungErhaltung",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Dritter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Examples.dulden_durch_dritte"
+          ],
+          "caseIds": [
+            "weg-15-erhaltung-durch-dritten",
+            "weg-15-massnahme-drei-monate-textform"
+          ],
+          "premises": [
+            "Der Nutzer gebraucht Wohnungseigentum, ohne Wohnungseigentümer zu sein.",
+            "Die Erhaltung des gemeinschaftlichen Eigentums oder des Sondereigentums steht an.",
+            "Die Erhaltung wurde rechtzeitig angekündigt."
+          ]
+        },
+        {
+          "id": "weg.15.1.massnahmen-drei-monate-textform",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Maßnahmen, die über die Erhaltung hinausgehen, die spätestens drei Monate vor ihrem Beginn in Textform angekündigt wurden; § 555c Absatz 1 Satz 2 Nummer 1 und 2, Absatz 2 bis 4 und § 555d Absatz 2 bis 5 des Bürgerlichen Gesetzbuchs gelten entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Dritter",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Dritter.duldungMassnahme",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Dritter.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Examples.dulden_durch_dritte"
+          ],
+          "caseIds": [
+            "weg-15-massnahme-drei-monate-textform",
+            "weg-15-massnahme-zwei-monate"
+          ],
+          "premises": [
+            "Der Nutzer gebraucht Wohnungseigentum, ohne Wohnungseigentümer zu sein.",
+            "Es geht um eine Maßnahme, die über die Erhaltung hinausgeht.",
+            "Der Vorlauf beträgt mindestens drei Monate (monateVorlauf >= 3).",
+            "Die Ankündigung erfolgte in Textform."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "16",
+      "xmlDocumentId": "BJNR001750951BJNE002803360",
+      "sha256": "d55ae0d2bec7f2ecaf39bc0251ad2f3285a496f39017d58b9712894befbc1f57",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.16.2.kosten-nach-anteil",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Kosten der Gemeinschaft der Wohnungseigentümer, insbesondere der Verwaltung und des gemeinschaftlichen Gebrauchs des gemeinschaftlichen Eigentums, hat jeder Wohnungseigentümer nach dem Verhältnis seines Anteils (Absatz 1 Satz 2) zu tragen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Kosten",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Kosten.anteil",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Kosten.kostenNachAnteil",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Kosten.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Examples.kosten_nach_anteil_und_abweichende_verteilung"
+          ],
+          "caseIds": [
+            "weg-16-2-kosten-exakt",
+            "weg-16-2-kosten-nicht-teilbar",
+            "weg-16-2-abweichende-kostenverteilung"
+          ],
+          "premises": [
+            "Der Anteil bestimmt sich nach dem im Grundbuch eingetragenen Verhältnis der Miteigentumsanteile.",
+            "anteilNum, anteilGesamt und kostenGesamt sind Nat-Werte und anteilGesamt ist positiv.",
+            "kostenGesamt * anteilNum ist durch anteilGesamt ohne Rest teilbar.",
+            "Für diese Kosten ist keine abweichende Verteilung beschlossen."
+          ]
+        },
+        {
+          "id": "weg.16.2.abweichende-kostenverteilung",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Wohnungseigentümer können für einzelne Kosten oder bestimmte Arten von Kosten eine von Satz 1 oder von einer Vereinbarung abweichende Verteilung beschließen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Kosten",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Kosten.abweichendeVerteilung",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Kosten.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Examples.kosten_nach_anteil_und_abweichende_verteilung"
+          ],
+          "caseIds": [
+            "weg-16-2-abweichende-kostenverteilung",
+            "weg-16-2-kosten-exakt"
+          ],
+          "premises": [
+            "Für einzelne Kosten oder eine bestimmte Kostenart wurde eine abweichende Verteilung beschlossen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "17",
+      "xmlDocumentId": "BJNR001750951BJNE003004360",
+      "sha256": "9797ffd87dc4407ce60340a6a30f6f4013b9054f8c028767ba777f000748ff46",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.17.1.veraeusserung-bei-schwerer-pflichtverletzung",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat ein Wohnungseigentümer sich einer so schweren Verletzung der ihm gegenüber anderen Wohnungseigentümern oder der Gemeinschaft der Wohnungseigentümer obliegenden Verpflichtungen schuldig gemacht, dass diesen die Fortsetzung der Gemeinschaft mit ihm nicht mehr zugemutet werden kann, so kann die Gemeinschaft der Wohnungseigentümer von ihm die Veräußerung seines Wohnungseigentums verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Entziehung",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Entziehung.veraeusserungVerlangbar",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Entziehung.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Examples.entziehung_voraussetzungen"
+          ],
+          "caseIds": [
+            "weg-17-entziehung-voraussetzungen-erfuellt",
+            "weg-17-entziehung-voraussetzungen-fehlen"
+          ],
+          "premises": [
+            "Eine so schwere Verletzung der Pflichten gegenüber anderen Wohnungseigentümern oder der Gemeinschaft ist festgestellt.",
+            "Die Fortsetzung der Gemeinschaft mit ihm kann nicht mehr zugemutet werden."
+          ]
+        },
+        {
+          "id": "weg.17.2.wiederholt-groeblich-trotz-abmahnung",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Voraussetzungen des Absatzes 1 liegen insbesondere vor, wenn der Wohnungseigentümer trotz Abmahnung wiederholt gröblich gegen die ihm nach § 14 Absatz 1 und 2 obliegenden Pflichten verstößt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Entziehung",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Entziehung.absatz2Voraussetzungen",
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Entziehung.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.RechtsverhaeltnisKosten.Examples.entziehung_voraussetzungen"
+          ],
+          "caseIds": [
+            "weg-17-entziehung-voraussetzungen-erfuellt",
+            "weg-17-entziehung-voraussetzungen-fehlen"
+          ],
+          "premises": [
+            "Der Wohnungseigentümer verstößt trotz Abmahnung wiederholt gröblich gegen die Pflichten nach § 14 Absatz 1 und 2.",
+            "Eine so schwere Verletzung der Pflichten und die Unzumutbarkeit der Fortsetzung nach Absatz 1 sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 1,
+  "id": "liability-and-defences",
+  "normSet": "prodhaftg-gii-xml-20261027220026",
+  "leanModule": "GermanLegalLean.Statutes.ProdHaftG.LiabilityAndDefences",
+  "limits": [
+    "Fehler (§ 3), Kausalität, Schaden und die Ausschlussgründe des § 1 Abs. 2 Nr. 2 bis 5 sowie Abs. 3 sind festgestellte Evidence-Prämissen; ihre Beweiswürdigung wird nicht abgebildet.",
+    "Die Produktart (§ 2) ist eine berechenbare Aufzählung (bewegliche Sache, Teil einer Sache, Elektrizität); Umdeutungen und Software-/Produktbegriffe außerhalb des Wortlauts sind nicht modelliert.",
+    "Die Vermutungen der §§ 3, 4 (Darbietung, erwartbarer Gebrauch, Inverkehrbringenszeitpunkt) sind als berücksichtigte Umstände bereits in die Fehler-Prämisse eingearbeitet; eine eigenständige Abwägung findet nicht statt."
+  ],
+  "sections": [
+    {
+      "paragraph": "1",
+      "xmlDocumentId": "BJNR021980989BJNE000100328",
+      "sha256": "0349ade0704c1f6b091eaeb389303f2d3fc9a9e1c60d7cef5cbc3912ff8b897e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "prodhaftg.1.1.manufacturer-must-compensate-death-injury-property",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird durch den Fehler eines Produkts jemand getötet, sein Körper oder seine Gesundheit verletzt oder eine Sache beschädigt, so ist der Hersteller des Produkts verpflichtet, dem Geschädigten den daraus entstehenden Schaden zu ersetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.liableRule",
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.defectRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.Examples.person_liability_and_defect"
+          ],
+          "caseIds": [
+            "prodhaftg-1-person-liable",
+            "prodhaftg-1-property-liable"
+          ],
+          "premises": [
+            "Fehler, Schaden, Kausalität und Herstellereigenschaft sind festgestellt; die Schadensart ist Tötung, Körper- oder Gesundheitsverletzung oder Sachschaden."
+          ]
+        },
+        {
+          "id": "prodhaftg.1.1.property-damage-other-private-use-object",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Im Falle der Sachbeschädigung gilt dies nur, wenn eine andere Sache als das fehlerhafte Produkt beschädigt wird und diese andere Sache ihrer Art nach gewöhnlich für den privaten Ge- oder Verbrauch bestimmt und hierzu von dem Geschädigten hauptsächlich verwendet worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.liableRule",
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.propertyNotCoveredRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.Examples.property_liability_requires_other_private_main_use"
+          ],
+          "caseIds": [
+            "prodhaftg-1-property-liable",
+            "prodhaftg-1-property-not-private"
+          ],
+          "premises": [
+            "Ob eine andere Sache beschädigt wurde, ob sie gewöhnlich privat bestimmt ist und ob sie der Geschädigte hauptsächlich verwendet hat, ist festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.1.2.nr1-not-marketed",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "er das Produkt nicht in den Verkehr gebracht hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.exclusionNr1Rule",
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.liableRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.Examples.exclusions_block_liability"
+          ],
+          "caseIds": [
+            "prodhaftg-1-2-nr1"
+          ],
+          "premises": [
+            "Das Nicht-Inverkehrbringen durch den Hersteller ist festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.1.2.nr2-defect-arose-after-marketing",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "nach den Umständen davon auszugehen ist, daß das Produkt den Fehler, der den Schaden verursacht hat, noch nicht hatte, als der Hersteller es in den Verkehr brachte",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.exclusionNr2Rule",
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.liableRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.Examples.exclusions_block_liability"
+          ],
+          "caseIds": [
+            "prodhaftg-1-2-nr2"
+          ],
+          "premises": [
+            "Der Fehler bestand bei Inverkehrbringen noch nicht; das ist festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.1.2.nr3-not-commercially-produced",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "er das Produkt weder für den Verkauf oder eine andere Form des Vertriebs mit wirtschaftlichem Zweck hergestellt noch im Rahmen seiner beruflichen Tätigkeit hergestellt oder vertrieben hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.exclusionNr3Rule",
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.liableRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.Examples.exclusions_block_liability"
+          ],
+          "caseIds": [
+            "prodhaftg-1-2-nr3"
+          ],
+          "premises": [
+            "Herstellung und Vertrieb ohne wirtschaftlichen Zweck und außerhalb beruflicher Tätigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.1.2.nr4-mandatory-law-compliance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "der Fehler darauf beruht, daß das Produkt in dem Zeitpunkt, in dem der Hersteller es in den Verkehr brachte, dazu zwingenden Rechtsvorschriften entsprochen hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.exclusionNr4Rule",
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.liableRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.Examples.exclusions_block_liability"
+          ],
+          "caseIds": [
+            "prodhaftg-1-2-nr4"
+          ],
+          "premises": [
+            "Der Fehler beruht auf zwingenden Vorschriften; das ist festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.1.2.nr5-state-of-art-undiscoverable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 5,
+          "excerpt": "der Fehler nach dem Stand der Wissenschaft und Technik in dem Zeitpunkt, in dem der Hersteller das Produkt in den Verkehr brachte, nicht erkannt werden konnte",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.exclusionNr5Rule",
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.liableRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.Examples.exclusions_block_liability"
+          ],
+          "caseIds": [
+            "prodhaftg-1-2-nr5"
+          ],
+          "premises": [
+            "Der Stand von Wissenschaft und Technik zum Zeitpunkt des Inverkehrbringens ist festgestellt; die Erkennbarkeit wird nicht aus Rechtsquellen abgeleitet."
+          ]
+        },
+        {
+          "id": "prodhaftg.1.3.component-manufacturer-excluded-by-integration",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Ersatzpflicht des Herstellers eines Teilprodukts ist ferner ausgeschlossen, wenn der Fehler durch die Konstruktion des Produkts, in welches das Teilprodukt eingearbeitet wurde, oder durch die Anleitungen des Herstellers des Produkts verursacht worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.componentExclusionRule",
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.liableRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.Examples.component_and_raw_material_exclusions"
+          ],
+          "caseIds": [
+            "prodhaftg-1-3-component",
+            "prodhaftg-1-3-raw-material"
+          ],
+          "premises": [
+            "Die Verursachung durch Konstruktion oder Anleitung des Endprodukts ist festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.1.3.raw-material-manufacturer-correspondingly",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Satz 1 ist auf den Hersteller eines Grundstoffs entsprechend anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.rawMaterialRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.Examples.component_and_raw_material_exclusions"
+          ],
+          "caseIds": [
+            "prodhaftg-1-3-raw-material"
+          ],
+          "premises": [
+            "Die verpflichtete Person ist Hersteller eines Grundstoffs."
+          ]
+        },
+        {
+          "id": "prodhaftg.1.4.victim-burden-defect-damage-causation",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für den Fehler, den Schaden und den ursächlichen Zusammenhang zwischen Fehler und Schaden trägt der Geschädigte die Beweislast.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.burdenVictimRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.Examples.person_liability_and_defect",
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.Examples.burdens"
+          ],
+          "caseIds": [
+            "prodhaftg-1-person-liable"
+          ],
+          "premises": [
+            "Fehler, Schaden und ursächlicher Zusammenhang sind festgestellt oder offen; die Lastenverteilung folgt § 1 Abs. 4 Satz 1."
+          ]
+        },
+        {
+          "id": "prodhaftg.1.4.manufacturer-burden-exclusion-dispute",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist streitig, ob die Ersatzpflicht gemäß Absatz 2 oder 3 ausgeschlossen ist, so trägt der Hersteller die Beweislast.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.burdenManufacturerRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.Examples.burdens"
+          ],
+          "caseIds": [
+            "prodhaftg-1-4-manufacturer-burden"
+          ],
+          "premises": [
+            "Die Streitigkeit über einen Ausschluss nach Abs. 2 oder 3 ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2",
+      "xmlDocumentId": "BJNR021980989BJNE000201311",
+      "sha256": "3eae30e3535401bba590db0bef746e96d18f8bd9d90a008514783c6f5695954a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "prodhaftg.2.1.product-movable-thing-or-electricity",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Produkt im Sinne dieses Gesetzes ist jede bewegliche Sache, auch wenn sie einen Teil einer anderen beweglichen Sache oder einer unbeweglichen Sache bildet, sowie Elektrizität.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.productRule",
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.defectRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.Examples.person_liability_and_defect",
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.Examples.burdens"
+          ],
+          "caseIds": [
+            "prodhaftg-1-person-liable",
+            "prodhaftg-1-property-liable"
+          ],
+          "premises": [
+            "Die Produktart ist als bewegliche Sache, Teil einer Sache oder Elektrizität eingestuft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "3",
+      "xmlDocumentId": "BJNR021980989BJNE000300328",
+      "sha256": "6856c52597fd98e14e9e6765bbcc7386521efed2a6c49264e4039e70277f5a79",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "prodhaftg.3.1.defect-safety-expectation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Produkt hat einen Fehler, wenn es nicht die Sicherheit bietet, die unter Berücksichtigung aller Umstände, insbesondere",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.defectRule",
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.liableRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.Examples.person_liability_and_defect"
+          ],
+          "caseIds": [
+            "prodhaftg-1-person-liable"
+          ],
+          "premises": [
+            "Die berechtigterweise erwartbare Sicherheit ist festgestellt; Darbietung, erwartbarer Gebrauch und Inverkehrbringenszeitpunkt sind berücksichtigt."
+          ]
+        },
+        {
+          "id": "prodhaftg.3.1.a-presentation-considered",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "seiner Darbietung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.defectRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.Examples.person_liability_and_defect"
+          ],
+          "caseIds": [
+            "prodhaftg-1-person-liable"
+          ],
+          "premises": [
+            "Die Darbietung des Produkts ist als Umstand berücksichtigt."
+          ]
+        },
+        {
+          "id": "prodhaftg.3.1.b-expected-use-considered",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "des Gebrauchs, mit dem billigerweise gerechnet werden kann",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.defectRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.Examples.person_liability_and_defect"
+          ],
+          "caseIds": [
+            "prodhaftg-1-person-liable"
+          ],
+          "premises": [
+            "Der billigerweise zu erwartende Gebrauch ist als Umstand berücksichtigt."
+          ]
+        },
+        {
+          "id": "prodhaftg.3.1.c-marketing-time-considered",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "des Zeitpunkts, in dem es in den Verkehr gebracht wurde",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.defectRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.Examples.person_liability_and_defect"
+          ],
+          "caseIds": [
+            "prodhaftg-1-person-liable"
+          ],
+          "premises": [
+            "Der Zeitpunkt des Inverkehrbringens ist als Umstand berücksichtigt."
+          ]
+        },
+        {
+          "id": "prodhaftg.3.2.later-improved-product-not-alone-defect",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Produkt hat nicht allein deshalb einen Fehler, weil später ein verbessertes Produkt in den Verkehr gebracht wurde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.laterImprovedRule",
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.defectRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.LiabilityAndDefences.Examples.later_improved_alone_is_no_defect"
+          ],
+          "caseIds": [
+            "prodhaftg-3-later-improved-only",
+            "prodhaftg-1-person-liable"
+          ],
+          "premises": [
+            "Ein später verbessertes Produkt wurde in Verkehr gebracht; ob daneben ein Fehler vorliegt, ist gesondert festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

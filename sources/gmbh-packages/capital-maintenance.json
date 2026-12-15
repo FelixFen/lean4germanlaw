@@ -1,0 +1,480 @@
+{
+  "schemaVersion": 1,
+  "id": "capital-maintenance",
+  "normSet": "gmbh-gii-xml-20261202215516",
+  "leanModule": "GermanLegalLean.Statutes.GmbHG.CapitalMaintenance",
+  "limits": [
+    "Modelliert werden die operativen Regeln der §§ 29 bis 34 GmbHG zu Ergebnisverwendung, Kapitalerhaltung, Nachschüssen, Erstattung verbotener Rückzahlungen, gutgläubig bezogenen Gewinnanteilen, eigenen Geschäftsanteilen und Einziehung. Nicht modelliert sind § 29 Abs. 2 und Abs. 4, § 30 Abs. 2 Satz 3 und Satz 4, § 31 Abs. 3 Satz 2, Abs. 4, Abs. 5 Satz 2 und 3 sowie Abs. 6, § 33 Abs. 3 zur Umwandlungsabfindung und § 34 Abs. 3.",
+    "Unbestimmte Rechtsbegriffe gehen als Evidence-Prämissen ein, insbesondere der Ausschluss von der Verteilung nach § 29 Abs. 1, die Vollwertigkeit eines Gegenleistungs- oder Rückgewähranspruchs, die Eigenschaft als Gesellschafterdarlehen, die Erforderlichkeit von Nachschüssen zur Verlustdeckung, der gute Glaube des Empfängers, der Bedarf der Gesellschaftsgläubiger, die Erlangbarkeit der Erstattung, die Bildbarkeit der Rücklage und die Zustimmung des Anteilsberechtigten.",
+    "Geldbeträge und Zeiträume werden als Nat-Werte ab einem festgestellten Ereignis erfasst; Kalenderdaten werden nicht geprüft. Die Verteilung nach Geschäftsanteilen wird an einem Zweigesellschaftermodell mit den Feldern shareA, shareB, totalShares und distributionPool geprüft, ohne Rundungsausgleich."
+  ],
+  "sections": [
+    {
+      "paragraph": "29",
+      "xmlDocumentId": "BJNR004770892BJNE010002360",
+      "sha256": "67d2447c2f145d8a211f409339d0c1463bc0932f0466e175f8447f63d6f27f7f",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.29.1.1.claim-to-annual-surplus",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Gesellschafter haben Anspruch auf den Jahresüberschuß zuzüglich eines Gewinnvortrags und abzüglich eines Verlustvortrags, soweit der sich ergebende Betrag nicht nach Gesetz oder Gesellschaftsvertrag, durch Beschluß nach Absatz 2 oder als zusätzlicher Aufwand auf Grund des Beschlusses über die Verwendung des Ergebnisses von der Verteilung unter die Gesellschafter ausgeschlossen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Facts.distributionClaim"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Examples.lawful_distribution_nachschuss_and_good_faith_profit"
+          ],
+          "caseIds": [
+            "gmbh-capital-lawful-distribution"
+          ],
+          "premises": [
+            "Der Jahresüberschuss zuzüglich Gewinnvortrag abzüglich Verlustvortrag ist festgestellt.",
+            "Es ist festgestellt, dass der Betrag nicht von der Verteilung ausgeschlossen ist."
+          ]
+        },
+        {
+          "id": "gmbh.29.1.2.claim-to-balance-sheet-profit",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wird die Bilanz unter Berücksichtigung der teilweisen Ergebnisverwendung aufgestellt oder werden Rücklagen aufgelöst, so haben die Gesellschafter abweichend von Satz 1 Anspruch auf den Bilanzgewinn.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Facts.balanceSheetProfitClaim"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Examples.lawful_distribution_nachschuss_and_good_faith_profit"
+          ],
+          "caseIds": [
+            "gmbh-capital-balance-sheet-profit-and-other-measure"
+          ],
+          "premises": [
+            "Die Aufstellung der Bilanz unter Berücksichtigung teilweiser Ergebnisverwendung oder die Auflösung von Rücklagen ist festgestellt.",
+            "Ein Bilanzgewinn ist festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.29.3.1.distribution-pro-rata-to-shares",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Verteilung erfolgt nach Verhältnis der Geschäftsanteile.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.proRataCheck",
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Facts.distributionProRata"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Examples.lawful_distribution_nachschuss_and_good_faith_profit"
+          ],
+          "caseIds": [
+            "gmbh-capital-lawful-distribution"
+          ],
+          "premises": [
+            "Geschäftsanteile, Gesamtzahl der Geschäftsanteile und der zu verteilende Betrag sind festgestellt.",
+            "Die Auszahlung an jeden Gesellschafter genügt der Gleichung Auszahlung mal Gesamtzahl gleich Geschäftsanteil mal Verteilungsbetrag."
+          ]
+        },
+        {
+          "id": "gmbh.29.3.2.other-distribution-measure-in-contract",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Im Gesellschaftsvertrag kann ein anderer Maßstab der Verteilung festgesetzt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Facts.otherDistributionMeasure"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Examples.lawful_distribution_nachschuss_and_good_faith_profit"
+          ],
+          "caseIds": [
+            "gmbh-capital-balance-sheet-profit-and-other-measure"
+          ],
+          "premises": [
+            "Es ist festgestellt, dass im Gesellschaftsvertrag ein anderer Maßstab der Verteilung festgesetzt ist."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "30",
+      "xmlDocumentId": "BJNR004770892BJNE003302140",
+      "sha256": "5c33353619ac247acb9a99803ee9449aa72afe4ae2954b6bfaaf1fe7785fe2f3",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.30.1.1.required-capital-must-not-be-paid-out",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das zur Erhaltung des Stammkapitals erforderliche Vermögen der Gesellschaft darf an die Gesellschafter nicht ausgezahlt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.touchesRequiredCapital",
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Facts.capitalMustNotBePaidOut"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Examples.capital_prohibition_and_exceptions"
+          ],
+          "caseIds": [
+            "gmbh-capital-payout-into-required-capital"
+          ],
+          "premises": [
+            "Vermögen vor der Auszahlung, erforderliches Vermögen und Auszahlungsbetrag sind festgestellt.",
+            "Es ist festgestellt, dass keine Ausnahme nach § 30 Abs. 1 Satz 2 oder Satz 3 eingreift."
+          ]
+        },
+        {
+          "id": "gmbh.30.1.2.exception-domination-or-full-value-claim",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Satz 1 gilt nicht bei Leistungen, die bei Bestehen eines Beherrschungs- oder Gewinnabführungsvertrags (§ 291 des Aktiengesetzes) erfolgen oder durch einen vollwertigen Gegenleistungs- oder Rückgewähranspruch gegen den Gesellschafter gedeckt sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.touchesRequiredCapital",
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Facts.capitalExceptionAgreementOrFullValue"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Examples.capital_prohibition_and_exceptions"
+          ],
+          "caseIds": [
+            "gmbh-capital-full-value-exception"
+          ],
+          "premises": [
+            "Es ist festgestellt, dass ein Beherrschungs- oder Gewinnabführungsvertrag besteht oder ein vollwertiger Gegenleistungs- oder Rückgewähranspruch die Leistung deckt."
+          ]
+        },
+        {
+          "id": "gmbh.30.1.3.exception-shareholder-loan-repayment",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Satz 1 ist zudem nicht anzuwenden auf die Rückgewähr eines Gesellschafterdarlehens und Leistungen auf Forderungen aus Rechtshandlungen, die einem Gesellschafterdarlehen wirtschaftlich entsprechen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.touchesRequiredCapital",
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Facts.capitalExceptionShareholderLoan"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Examples.capital_prohibition_and_exceptions"
+          ],
+          "caseIds": [
+            "gmbh-capital-shareholder-loan-exception"
+          ],
+          "premises": [
+            "Es ist festgestellt, dass die Rückgewähr eines Gesellschafterdarlehens oder die Leistung auf eine einem Gesellschafterdarlehen wirtschaftlich entsprechende Forderung erfolgt."
+          ]
+        },
+        {
+          "id": "gmbh.30.2.1.nachschuss-repayment-unless-needed-for-loss-coverage",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eingezahlte Nachschüsse können, soweit sie nicht zur Deckung eines Verlustes am Stammkapital erforderlich sind, an die Gesellschafter zurückgezahlt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Facts.nachschussRepaymentAllowed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Examples.lawful_distribution_nachschuss_and_good_faith_profit"
+          ],
+          "caseIds": [
+            "gmbh-capital-lawful-distribution",
+            "gmbh-capital-nachschuss-two-months"
+          ],
+          "premises": [
+            "Es ist festgestellt, dass die Nachschüsse zur Deckung eines Verlustes am Stammkapital nicht erforderlich sind."
+          ]
+        },
+        {
+          "id": "gmbh.30.2.2.nachschuss-repayment-after-three-months",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Zurückzahlung darf nicht vor Ablauf von drei Monaten erfolgen, nachdem der Rückzahlungsbeschluß nach § 12 bekanntgemacht ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Facts.nachschussRepaymentTimingSatisfied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Examples.lawful_distribution_nachschuss_and_good_faith_profit"
+          ],
+          "caseIds": [
+            "gmbh-capital-lawful-distribution",
+            "gmbh-capital-open-payout"
+          ],
+          "premises": [
+            "Die Zahl der Monate seit der Bekanntmachung des Rückzahlungsbeschlusses ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "31",
+      "xmlDocumentId": "BJNR004770892BJNE003402140",
+      "sha256": "21ce67bfafc0f1c554a1610c98dd1c411471a35b726890ba6c88f616c860d832",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.31.1.1.refund-payments-violating-section-30",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zahlungen, welche den Vorschriften des § 30 zuwider geleistet sind, müssen der Gesellschaft erstattet werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Facts.refundOwedForViolatingPayment"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Examples.refund_limitation_and_other_shareholders"
+          ],
+          "caseIds": [
+            "gmbh-capital-payout-into-required-capital",
+            "gmbh-capital-refund-good-faith"
+          ],
+          "premises": [
+            "Es ist festgestellt, dass die Zahlung dem § 30 zuwider geleistet wurde."
+          ]
+        },
+        {
+          "id": "gmbh.31.2.1.good-faith-refund-limited-to-creditor-satisfaction",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "War der Empfänger in gutem Glauben, so kann die Erstattung nur insoweit verlangt werden, als sie zur Befriedigung der Gesellschaftsgläubiger erforderlich ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Facts.goodFaithRefundLimited"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Examples.refund_limitation_and_other_shareholders"
+          ],
+          "caseIds": [
+            "gmbh-capital-refund-good-faith"
+          ],
+          "premises": [
+            "Der gute Glaube des Empfängers ist festgestellt.",
+            "Der zur Befriedigung der Gesellschaftsgläubiger erforderliche Betrag und der verlangte Erstattungsbetrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.31.3.1.other-shareholders-liable-if-not-obtainable-from-recipient",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Erstattung von dem Empfänger nicht zu erlangen, so haften für den zu erstattenden Betrag, soweit er zur Befriedigung der Gesellschaftsgläubiger erforderlich ist, die übrigen Gesellschafter nach Verhältnis ihrer Geschäftsanteile.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Facts.otherShareholdersLiable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Examples.refund_limitation_and_other_shareholders"
+          ],
+          "caseIds": [
+            "gmbh-capital-refund-good-faith"
+          ],
+          "premises": [
+            "Es ist festgestellt, dass die Erstattung vom Empfänger nicht zu erlangen ist."
+          ]
+        },
+        {
+          "id": "gmbh.31.5.1.limitation-ten-years-and-five-years",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Ansprüche der Gesellschaft verjähren in den Fällen des Absatzes 1 in zehn Jahren sowie in den Fällen des Absatzes 3 in fünf Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Facts.limitationNotExpired"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Examples.refund_limitation_and_other_shareholders"
+          ],
+          "caseIds": [
+            "gmbh-capital-refund-good-faith"
+          ],
+          "premises": [
+            "Die Anspruchsgrundlage nach Absatz 1 oder Absatz 3 und die Zahl der abgelaufenen Jahre seit der Zahlung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "32",
+      "xmlDocumentId": "BJNR004770892BJNE003501140",
+      "sha256": "d6a8f0bf79e0aef2fb561110109c5c3f7abbd8c32ca6964b62b02ccf40f64413",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "gmbh.32.1.no-repayment-of-good-faith-profit-shares",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Liegt die in § 31 Abs. 1 bezeichnete Voraussetzung nicht vor, so sind die Gesellschafter in keinem Fall verpflichtet, Beträge, welche sie in gutem Glauben als Gewinnanteile bezogen haben, zurückzuzahlen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Facts.noRepaymentGoodFaithProfit"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Examples.lawful_distribution_nachschuss_and_good_faith_profit"
+          ],
+          "caseIds": [
+            "gmbh-capital-lawful-distribution"
+          ],
+          "premises": [
+            "Es ist festgestellt, dass die Voraussetzung des § 31 Abs. 1 nicht vorliegt.",
+            "Der gutgläubige Bezug der Beträge als Gewinnanteile ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "33",
+      "xmlDocumentId": "BJNR004770892BJNE010305360",
+      "sha256": "a31973f1b0d7e7a7f27d706bea9db0c6b7577491e82bf5bdb0edf6584a364fd6",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.33.1.1.no-acquisition-or-pledge-of-not-fully-paid-own-shares",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Gesellschaft kann eigene Geschäftsanteile, auf welche die Einlagen noch nicht vollständig geleistet sind, nicht erwerben oder als Pfand nehmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Facts.unpaidOwnSharesProhibited"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Examples.own_shares_and_redemption"
+          ],
+          "caseIds": [
+            "gmbh-capital-own-shares-unpaid-and-breach"
+          ],
+          "premises": [
+            "Nennbetrag und tatsächlich geleistete Einlage des eigenen Geschäftsanteils sind festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.33.2.1.fully-paid-own-shares-acquisition-reserve-test",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eigene Geschäftsanteile, auf welche die Einlage vollständig geleistet ist, darf sie nur erwerben, sofern sie im Zeitpunkt des Erwerbs eine Rücklage in Höhe der Aufwendungen für den Erwerb bilden könnte, ohne das Stammkapital oder eine nach dem Gesellschaftsvertrag zu bildende Rücklage zu mindern, die nicht zur Zahlung an die Gesellschafter verwandt werden darf.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.fullyPaidOwnShare",
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Facts.ownShareAcquisitionWithReserve"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Examples.own_shares_and_redemption"
+          ],
+          "caseIds": [
+            "gmbh-capital-lawful-distribution"
+          ],
+          "premises": [
+            "Es ist festgestellt, dass eine Rücklage in Höhe der Aufwendungen für den Erwerb ohne Minderung des Stammkapitals oder einer gebundenen Rücklage gebildet werden könnte.",
+            "Aufwendungen für den Erwerb und verfügbare freie Mittel sind festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.33.2.2.pledge-of-own-shares-capped-at-assets-above-capital",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Als Pfand nehmen darf sie solche Geschäftsanteile nur, soweit der Gesamtbetrag der durch Inpfandnahme eigener Geschäftsanteile gesicherten Forderungen oder, wenn der Wert der als Pfand genommenen Geschäftsanteile niedriger ist, dieser Betrag nicht höher ist als das über das Stammkapital hinaus vorhandene Vermögen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.fullyPaidOwnShare",
+            "GermanLegalLean.GmbHG.CapitalMaintenance.pledgeCapAmount",
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Facts.ownSharePledgeWithinCap"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Examples.own_shares_and_redemption"
+          ],
+          "caseIds": [
+            "gmbh-capital-lawful-distribution"
+          ],
+          "premises": [
+            "Gesicherte Forderungen, Wert der als Pfand genommenen Geschäftsanteile und das über das Stammkapital hinaus vorhandene Vermögen sind festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.33.2.3.breach-leaves-acquisition-effective-obligatory-transaction-void",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Ein Verstoß gegen die Sätze 1 und 2 macht den Erwerb oder die Inpfandnahme der Geschäftsanteile nicht unwirksam; jedoch ist das schuldrechtliche Geschäft über einen verbotswidrigen Erwerb oder eine verbotswidrige Inpfandnahme nichtig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Facts.breachOfOwnShareRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Examples.own_shares_and_redemption"
+          ],
+          "caseIds": [
+            "gmbh-capital-own-shares-unpaid-and-breach"
+          ],
+          "premises": [
+            "Es ist festgestellt, dass die Gesellschaft einen eigenen Geschäftsanteil erwirbt oder als Pfand nimmt.",
+            "Die Aufwendungen für den Erwerb übersteigen die freien Mittel, sodass die Rücklagenvoraussetzung verletzt ist."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "34",
+      "xmlDocumentId": "BJNR004770892BJNE003701140",
+      "sha256": "2f3e8eb041b35548829adfd388aefb0520ce53d6bcba4112622e7d6731132639",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.34.1.1.redemption-only-if-permitted-by-contract",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Einziehung (Amortisation) von Geschäftsanteilen darf nur erfolgen, soweit sie im Gesellschaftsvertrag zugelassen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Facts.redemptionOnlyWithContractClause"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Examples.own_shares_and_redemption"
+          ],
+          "caseIds": [
+            "gmbh-capital-lawful-distribution"
+          ],
+          "premises": [
+            "Es ist festgestellt, dass die Einziehung im Gesellschaftsvertrag zugelassen ist."
+          ]
+        },
+        {
+          "id": "gmbh.34.2.1.nonconsensual-redemption-prerequisites-must-preexist",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ohne die Zustimmung des Anteilsberechtigten findet die Einziehung nur statt, wenn die Voraussetzungen derselben vor dem Zeitpunkt, in welchem der Berechtigte den Geschäftsanteil erworben hat, im Gesellschaftsvertrag festgesetzt waren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Facts.redemptionWithoutConsent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.CapitalMaintenance.Examples.own_shares_and_redemption"
+          ],
+          "caseIds": [
+            "gmbh-capital-lawful-distribution"
+          ],
+          "premises": [
+            "Es ist festgestellt, dass die Voraussetzungen der Einziehung vor dem Erwerb des Geschäftsanteils im Gesellschaftsvertrag festgesetzt waren.",
+            "Es ist festgestellt, dass der Anteilsberechtigte der Einziehung nicht zugestimmt hat."
+          ]
+        }
+      ]
+    }
+  ]
+}

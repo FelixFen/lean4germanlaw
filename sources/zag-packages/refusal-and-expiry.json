@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "id": "refusal-and-expiry",
+  "normSet": "zag-gii-xml-20260702-215526",
+  "leanModule": "GermanLegalLean.Statutes.ZAG.RefusalAndExpiry",
+  "limits": [
+    "Die übrigen Versagungsgründe des § 12 Nr. 2 und Nr. 4 bis 12 sind nicht modelliert; modelliert sind nur die Rechtsform nach § 12 Nr. 1 und das Anfangskapital nach § 12 Nr. 3 Buchstabe a bis d.",
+    "Der höhere Betrag nach § 12 Nr. 3 Satz 2 für Institute im Sinne des Kreditwesengesetzes oder des Wertpapierinstitutsgesetzes ist nicht modelliert.",
+    "Die Einstufung der Institutsart (nur Finanztransfergeschäft, nur Zahlungsauslösedienste, Zahlungsdienste nach § 1 Abs. 1 Satz 2 Nr. 1 bis 5 oder E-Geld-Geschäft) und das vorhandene Anfangskapital in Euro sind Eingaben; Mischformen sind nicht modelliert.",
+    "Die Feststellung der Rechtsform, des Nichtgebrauchs innerhalb eines Jahres und der Aufhebung durch die Bundesanstalt ist Evidence-Eingabe; das Ermessen der Bundesanstalt nach § 13 Abs. 2 („kann“) wird nicht selbst geprüft.",
+    "Verzicht und Umwandlung mit Sitzverlegung (§ 13 Abs. 1 Satz 2 und 3), die übrigen Aufhebungsgründe (§ 13 Abs. 2 Nr. 2 bis 5), § 13 Abs. 3 und die Bekanntmachung nach § 13 Abs. 4 sind nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "12",
+      "xmlDocumentId": "BJNR244610017BJNE001301128",
+      "sha256": "0e184436cae60767013f4be5409e925a19af93fc48bddc7e46720ee6a95e513e",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zag.12.0.1.licence-refused-without-legal-form",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "der Antragsteller keine juristische Person oder Personenhandelsgesellschaft ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Facts.refuseForLegalForm",
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Examples.refusal_if_applicant_is_no_legal_form_or_partnership"
+          ],
+          "caseIds": [
+            "zag-12-legal-form-refusal",
+            "zag-12-legal-form-established"
+          ],
+          "premises": [
+            "Der Antragsteller ist bezeichnet.",
+            "Ob der Antragsteller eine juristische Person oder Personenhandelsgesellschaft ist, ist festgestellt."
+          ]
+        },
+        {
+          "id": "zag.12.0.3.initial-capital-money-transfer-20000",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 3,
+          "buchstabe": "a",
+          "excerpt": "bei Zahlungsinstituten, die nur das Finanztransfergeschäft betreiben, ein Betrag im Gegenwert von mindestens 20 000 Euro",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.RefusalAndExpiry.requiredInitialCapital",
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Facts.capitalSufficient",
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Facts.initialCapitalSufficient",
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Examples.required_initial_capital_is_20000_50000_125000_350000_euros",
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Examples.capital_sufficient_at_threshold_for_money_transfer_and_emoney"
+          ],
+          "caseIds": [
+            "zag-12-initial-capital-money-transfer-sufficient",
+            "zag-12-initial-capital-money-transfer-too-low"
+          ],
+          "premises": [
+            "Die Institutsart (nur Finanztransfergeschäft) und das Anfangskapital in Euro sind festgestellt."
+          ]
+        },
+        {
+          "id": "zag.12.0.3.initial-capital-payment-initiation-50000",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 3,
+          "buchstabe": "b",
+          "excerpt": "bei Zahlungsinstituten, die nur Zahlungsauslösedienste anbieten, ein Betrag im Gegenwert von mindestens 50 000 Euro",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.RefusalAndExpiry.requiredInitialCapital",
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Facts.capitalSufficient",
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Facts.initialCapitalSufficient",
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Examples.required_initial_capital_is_20000_50000_125000_350000_euros",
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Examples.capital_sufficient_at_threshold_for_initiation_and_payment_services"
+          ],
+          "caseIds": [
+            "zag-12-initial-capital-payment-initiation-sufficient",
+            "zag-12-initial-capital-payment-initiation-too-low"
+          ],
+          "premises": [
+            "Die Institutsart (nur Zahlungsauslösedienste) und das Anfangskapital in Euro sind festgestellt."
+          ]
+        },
+        {
+          "id": "zag.12.0.3.initial-capital-payment-services-125000",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 3,
+          "buchstabe": "c",
+          "excerpt": "bei Zahlungsinstituten, die die Zahlungsdienste im Sinne des § 1 Absatz 1 Satz 2 Nummer 1 bis 5 anbieten, ein Betrag im Gegenwert von mindestens 125 000 Euro",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.RefusalAndExpiry.requiredInitialCapital",
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Facts.capitalSufficient",
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Facts.initialCapitalSufficient",
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Examples.required_initial_capital_is_20000_50000_125000_350000_euros",
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Examples.capital_sufficient_at_threshold_for_initiation_and_payment_services"
+          ],
+          "caseIds": [
+            "zag-12-initial-capital-payment-services-sufficient",
+            "zag-12-initial-capital-payment-services-too-low"
+          ],
+          "premises": [
+            "Die Institutsart (Zahlungsdienste im Sinne des § 1 Absatz 1 Satz 2 Nummer 1 bis 5) und das Anfangskapital in Euro sind festgestellt."
+          ]
+        },
+        {
+          "id": "zag.12.0.3.initial-capital-emoney-350000",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 3,
+          "buchstabe": "d",
+          "excerpt": "bei E-Geld-Instituten ein Betrag im Gegenwert von mindestens 350 000 Euro",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.RefusalAndExpiry.requiredInitialCapital",
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Facts.capitalSufficient",
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Facts.initialCapitalSufficient",
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Examples.required_initial_capital_is_20000_50000_125000_350000_euros",
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Examples.capital_sufficient_at_threshold_for_money_transfer_and_emoney"
+          ],
+          "caseIds": [
+            "zag-12-initial-capital-emoney-sufficient",
+            "zag-12-initial-capital-emoney-too-low"
+          ],
+          "premises": [
+            "Die Institutsart (E-Geld-Institut) und das Anfangskapital in Euro sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "13",
+      "xmlDocumentId": "BJNR244610017BJNE001402128",
+      "sha256": "8692ecad9ad5712e9a405480b2b592c4d575cb0f35549e23f021fd3bbe760a7a",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zag.13.1.1.licence-lapses-if-unused-within-one-year",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Erlaubnis eines Instituts erlischt, wenn das Institut von ihr nicht innerhalb eines Jahres seit ihrer Erteilung Gebrauch macht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Facts.licenceLapses",
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Examples.licence_lapses_if_unused_within_one_year_after_more_than_twelve_months"
+          ],
+          "caseIds": [
+            "zag-13-licence-lapses",
+            "zag-13-licence-lapses-twelve-months",
+            "zag-13-licence-lapses-not-established"
+          ],
+          "premises": [
+            "Der Antragsteller ist bezeichnet.",
+            "Der Nichtgebrauch der Erlaubnis innerhalb eines Jahres seit Erteilung und die Monate seit Erteilung sind festgestellt."
+          ]
+        },
+        {
+          "id": "zag.13.2.1.revocation-if-inactive-over-six-months",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "der Geschäftsbetrieb, auf den sich die Erlaubnis bezieht, seit mehr als sechs Monaten nicht mehr ausgeübt worden ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Facts.revocationPossible",
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.RefusalAndExpiry.Examples.revocation_possible_only_if_inactive_over_six_months"
+          ],
+          "caseIds": [
+            "zag-13-revocation-inactive-over-six-months",
+            "zag-13-revocation-inactive-six-months",
+            "zag-13-revocation-inactive-not-established"
+          ],
+          "premises": [
+            "Der Antragsteller ist bezeichnet.",
+            "Die Dauer der Nichtausübung des Geschäftsbetriebs in Monaten und die Aufhebung durch die Bundesanstalt sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

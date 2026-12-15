@@ -1,0 +1,549 @@
+{
+  "schemaVersion": 1,
+  "id": "dissolution-and-liquidation",
+  "normSet": "gmbh-gii-xml-20261202215516",
+  "leanModule": "GermanLegalLean.Statutes.GmbHG.DissolutionAndLiquidation",
+  "limits": [
+    "Nicht modelliert sind § 60 Abs. 1 Nr. 3, 5 und 6 sowie Abs. 2, § 65 Abs. 1 Satz 2 bis 4 und Abs. 2 Satz 2 als eigene Aussage, § 66 Abs. 4 und 5, § 70 Satz 2, § 72 Satz 2, § 73 Abs. 2 Satz 1 und Abs. 3, § 74 Abs. 2 Satz 2 und Abs. 3, § 75 Abs. 2 sowie § 77 Abs. 1 und 2; nur § 76 ist vollständig erfasst.",
+    "Unbestimmte Begriffe gehen als Evidence-Prämissen ein und werden nicht aus dem Gesetzestext abgeleitet, etwa die Unmöglichkeit der Zweckerreichung und andere wichtige Gründe nach § 61 Abs. 1, wichtige Gründe nach § 66 Abs. 2, der den Fortbestand vorsehende Insolvenzplan nach § 60 Abs. 1 Nr. 4, die Tilgung oder Sicherstellung der Schulden, die Streitigkeit oder fehlende Ausführbarkeit einer Verbindlichkeit und die geleistete Sicherheit nach § 73 sowie die Einstimmigkeit nach § 76.",
+    "Rechenbare Voraussetzungen sind Nat-Fallprämissen: Stimmenzahlen für die Dreiviertelmehrheit, Geschäftsanteile und Stammkapital für die Zehntel nach §§ 61 Abs. 2 und 66 Abs. 2, Monate seit der Gläubigeraufforderung für das Sperrjahr, Jahre für die Bücherverwahrung und Beträge für die anteilige Verteilung sowie für die Einzahlungen nach § 77 Abs. 3. Die genaue kalendermäßige Fristberechnung wird nicht nachgebildet.",
+    "Die abweichende Bestimmung im Gesellschaftsvertrag nach § 60 Abs. 1 Nr. 2 und die Übertragung der Liquidation auf andere Personen nach § 66 Abs. 1 sind als festgestellte Evidence-Prämissen erfasst; ihr Inhalt wird nicht aus dem Vertrag abgeleitet."
+  ],
+  "sections": [
+    {
+      "paragraph": "60",
+      "xmlDocumentId": "BJNR004770892BJNE006804140",
+      "sha256": "496a3547e544a2529b4aea04311fe2c6efb7f3b8568fa782693ac7de5fadfc2a",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.60.1.1.no1.expiry-of-contractual-time",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "durch Ablauf der im Gesellschaftsvertrag bestimmten Zeit",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.expiryOfTimeRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.Examples.dissolutionGroundsCases"
+          ],
+          "caseIds": [
+            "gmbh-dissolution-resolution-three-quarters"
+          ],
+          "premises": [
+            "Die Gesellschaft ist bezeichnet.",
+            "Die im Gesellschaftsvertrag bestimmte Zeit ist abgelaufen."
+          ]
+        },
+        {
+          "id": "gmbh.60.1.1.no2.dissolution-resolution-three-quarters",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "durch Beschluß der Gesellschafter; derselbe bedarf, sofern im Gesellschaftsvertrag nicht ein anderes bestimmt ist, einer Mehrheit von drei Vierteilen der abgegebenen Stimmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.resolutionThreeQuartersRule",
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.resolutionContractOtherwiseRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.Examples.dissolutionGroundsCases"
+          ],
+          "caseIds": [
+            "gmbh-dissolution-resolution-three-quarters",
+            "gmbh-dissolution-resolution-contract-otherwise"
+          ],
+          "premises": [
+            "Der Beschluß der Gesellschafter über die Auflösung ist gefaßt.",
+            "Stimmen für den Beschluß und abgegebene Stimmen sind als Nat-Werte festgestellt.",
+            "Ob der Gesellschaftsvertrag ein anderes bestimmt, ist festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.60.1.1.no4.insolvency-opening-and-continuation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "durch die Eröffnung des Insolvenzverfahrens; wird das Verfahren auf Antrag des Schuldners eingestellt oder nach der Bestätigung eines Insolvenzplans, der den Fortbestand der Gesellschaft vorsieht, aufgehoben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.insolvencyOpeningRule",
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.insolvencyContinuationRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.Examples.dissolutionGroundsCases"
+          ],
+          "caseIds": [
+            "gmbh-dissolution-resolution-three-quarters"
+          ],
+          "premises": [
+            "Das Insolvenzverfahren über das Vermögen der Gesellschaft ist eröffnet.",
+            "Ob das Verfahren auf Antrag des Schuldners eingestellt oder nach Bestätigung eines den Fortbestand vorsehenden Insolvenzplans aufgehoben wurde und ob die Gesellschafter die Fortsetzung beschlossen haben, ist festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.60.1.1.no7.deletion-for-lack-of-assets",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 7,
+          "excerpt": "durch die Löschung der Gesellschaft wegen Vermögenslosigkeit nach § 394 des Gesetzes über das Verfahren in Familiensachen und in den Angelegenheiten der freiwilligen Gerichtsbarkeit.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.deletionForLackAssetsRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.Examples.dissolutionGroundsCases"
+          ],
+          "caseIds": [
+            "gmbh-dissolution-resolution-three-quarters"
+          ],
+          "premises": [
+            "Die Gesellschaft ist wegen Vermögenslosigkeit nach § 394 FamFG gelöscht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "61",
+      "xmlDocumentId": "BJNR004770892BJNE006901140",
+      "sha256": "26142a8bcd70f5cd265d2fc339a1349bd6ef75eb244cbf391d2a22c60817171f",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.61.1.1.court-dissolution-important-reasons",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Gesellschaft kann durch gerichtliches Urteil aufgelöst werden, wenn die Erreichung des Gesellschaftszweckes unmöglich wird, oder wenn andere, in den Verhältnissen der Gesellschaft liegende, wichtige Gründe für die Auflösung vorhanden sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.courtDissolutionGroundRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.Examples.courtAndRegistrationCases"
+          ],
+          "caseIds": [
+            "gmbh-dissolution-resolution-three-quarters"
+          ],
+          "premises": [
+            "Die Unmöglichkeit der Zweckerreichung oder andere wichtige Gründe in den Verhältnissen der Gesellschaft sind festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.61.2.2.tenth-share-for-dissolution-action",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sie kann nur von Gesellschaftern erhoben werden, deren Geschäftsanteile zusammen mindestens dem zehnten Teil des Stammkapitals entsprechen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.courtDissolutionStandingRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.Examples.courtAndRegistrationCases"
+          ],
+          "caseIds": [
+            "gmbh-dissolution-resolution-three-quarters",
+            "gmbh-dissolution-court-action-nine-percent"
+          ],
+          "premises": [
+            "Die Klage ist gegen die Gesellschaft gerichtet.",
+            "Die Anteile der klagenden Gesellschafter und das Stammkapital sind als Nat-Werte festgestellt und erreichen mindestens ein Zehntel."
+          ]
+        },
+        {
+          "id": "gmbh.61.3.1.landgericht-at-seat-exclusively-competent",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Klage ist das Landgericht ausschließlich zuständig, in dessen Bezirk die Gesellschaft ihren Sitz hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.seatCourtRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.Examples.courtAndRegistrationCases"
+          ],
+          "caseIds": [
+            "gmbh-dissolution-resolution-three-quarters"
+          ],
+          "premises": [
+            "Das angerufene Landgericht ist das Gericht am Sitz der Gesellschaft und ausschließlich zuständig."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "65",
+      "xmlDocumentId": "BJNR004770892BJNE007305140",
+      "sha256": "2d5815941970dcdb9f7ddce668192836327c7c5197ed351a520d157c1a1fb6d1",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.65.1.1.register-dissolution",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Auflösung der Gesellschaft ist zur Eintragung in das Handelsregister anzumelden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.registerDissolutionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.Examples.courtAndRegistrationCases"
+          ],
+          "caseIds": [
+            "gmbh-dissolution-resolution-three-quarters"
+          ],
+          "premises": [
+            "Die Auflösung der Gesellschaft liegt vor.",
+            "Ein Fall der Eröffnung oder Ablehnung der Eröffnung des Insolvenzverfahrens oder der gerichtlichen Feststellung eines Mangels des Gesellschaftsvertrags liegt nicht vor."
+          ]
+        },
+        {
+          "id": "gmbh.65.2.1.announcement-in-gesellschaftsblaetter",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Auflösung ist von den Liquidatoren in den Gesellschaftsblättern bekanntzumachen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.announcementRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.Examples.courtAndRegistrationCases"
+          ],
+          "caseIds": [
+            "gmbh-dissolution-resolution-three-quarters"
+          ],
+          "premises": [
+            "Die Auflösung wird von den Liquidatoren in den Gesellschaftsblättern bekanntgemacht.",
+            "Die Gläubiger werden durch die Bekanntmachung aufgefordert, sich bei der Gesellschaft zu melden."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "66",
+      "xmlDocumentId": "BJNR004770892BJNE007405360",
+      "sha256": "a413230fc5074f30d78e5ee7c32b092eb8035a5f8c5d9f9339e69c1f54879d99",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.66.1.1.liquidation-by-directors",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In den Fällen der Auflösung außer dem Fall des Insolvenzverfahrens erfolgt die Liquidation durch die Geschäftsführer, wenn nicht dieselbe durch den Gesellschaftsvertrag oder durch Beschluß der Gesellschafter anderen Personen übertragen wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.directorsLiquidationRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.Examples.liquidatorsAndDistributionCases"
+          ],
+          "caseIds": [
+            "gmbh-dissolution-resolution-three-quarters"
+          ],
+          "premises": [
+            "Die Auflösung liegt vor und kein Fall des Insolvenzverfahrens ist gegeben.",
+            "Die Liquidation ist weder durch den Gesellschaftsvertrag noch durch Gesellschafterbeschluß anderen Personen übertragen."
+          ]
+        },
+        {
+          "id": "gmbh.66.2.1.court-appointment-of-liquidators-on-tenth",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf Antrag von Gesellschaftern, deren Geschäftsanteile zusammen mindestens dem zehnten Teil des Stammkapitals entsprechen, kann aus wichtigen Gründen die Bestellung von Liquidatoren durch das Gericht erfolgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.courtAppointmentRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.Examples.liquidatorsAndDistributionCases"
+          ],
+          "caseIds": [
+            "gmbh-dissolution-resolution-three-quarters",
+            "gmbh-dissolution-court-action-nine-percent"
+          ],
+          "premises": [
+            "Die Anteile der antragstellenden Gesellschafter und das Stammkapital sind als Nat-Werte festgestellt und erreichen mindestens ein Zehntel.",
+            "Wichtige Gründe für die Bestellung durch das Gericht sind festgestellt."
+          ]
+        },
+        {
+          "id": "gmbh.66.3.2.removal-of-non-court-liquidators-by-resolution",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Liquidatoren, welche nicht vom Gericht ernannt sind, können auch durch Beschluß der Gesellschafter vor Ablauf des Zeitraums, für welchen sie bestellt sind, abberufen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.removalByResolutionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.Examples.liquidatorsAndDistributionCases"
+          ],
+          "caseIds": [
+            "gmbh-dissolution-resolution-three-quarters"
+          ],
+          "premises": [
+            "Der Liquidator ist nicht vom Gericht ernannt.",
+            "Die Gesellschafter haben seine Abberufung vor Ablauf des Bestellungszeitraums beschlossen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "70",
+      "xmlDocumentId": "BJNR004770892BJNE007801140",
+      "sha256": "0f398bc3af7ff4792e82c18c250ecb6c438241ecd2c15cba769e33512585b796",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.70.1.liquidator-tasks",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Liquidatoren haben die laufenden Geschäfte zu beendigen, die Verpflichtungen der aufgelösten Gesellschaft zu erfüllen, die Forderungen derselben einzuziehen und das Vermögen der Gesellschaft in Geld umzusetzen; sie haben die Gesellschaft gerichtlich und außergerichtlich zu vertreten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.liquidatorTasksRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.Examples.liquidatorsAndDistributionCases"
+          ],
+          "caseIds": [
+            "gmbh-dissolution-resolution-three-quarters"
+          ],
+          "premises": [
+            "Die Liquidatoren beendigen die laufenden Geschäfte, erfüllen die Verpflichtungen, ziehen die Forderungen ein, setzen das Vermögen in Geld um und vertreten die Gesellschaft gerichtlich und außergerichtlich."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "72",
+      "xmlDocumentId": "BJNR004770892BJNE008001140",
+      "sha256": "82c98d2b253a5369c779141cade6c8cd59ca7c72783239db4b4732be96cc719e",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.72.1.pro-rata-asset-distribution",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Vermögen der Gesellschaft wird unter die Gesellschafter nach Verhältnis ihrer Geschäftsanteile verteilt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.proRataDistributionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.Examples.liquidatorsAndDistributionCases"
+          ],
+          "caseIds": [
+            "gmbh-dissolution-distribution-after-sperrjahr",
+            "gmbh-dissolution-resolution-three-quarters"
+          ],
+          "premises": [
+            "Vermögen der Gesellschaft wird an die Gesellschafter verteilt.",
+            "Geschäftsanteil, Summe der Anteile, verteilbarer Betrag und Auszahlung sind als Nat-Werte festgestellt und die Auszahlung entspricht dem Anteil."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "73",
+      "xmlDocumentId": "BJNR004770892BJNE008103140",
+      "sha256": "d9f01094e00cd00b36acca3e3a992959f903908fdb876ca95f99b47a09f14687",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.73.1.1.sperrjahr-before-distribution",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Verteilung darf nicht vor Tilgung oder Sicherstellung der Schulden der Gesellschaft und nicht vor Ablauf eines Jahres seit dem Tage vorgenommen werden, an welchem die Aufforderung an die Gläubiger (§ 65 Abs. 2) in den Gesellschaftsblättern erfolgt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.sperrjahrDistributionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.Examples.liquidatorsAndDistributionCases"
+          ],
+          "caseIds": [
+            "gmbh-dissolution-distribution-after-sperrjahr",
+            "gmbh-dissolution-sperrjahr-month-11"
+          ],
+          "premises": [
+            "Die Zahl der Monate seit der Gläubigeraufforderung in den Gesellschaftsblättern ist als Nat-Wert festgestellt und beträgt mindestens zwölf.",
+            "Die Schulden der Gesellschaft sind getilgt oder sichergestellt."
+          ]
+        },
+        {
+          "id": "gmbh.73.2.2.disputed-creditor-security",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist die Berichtigung einer Verbindlichkeit zur Zeit nicht ausführbar oder ist eine Verbindlichkeit streitig, so darf die Verteilung des Vermögens nur erfolgen, wenn dem Gläubiger Sicherheit geleistet ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.disputedCreditorSecurityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.Examples.liquidatorsAndDistributionCases"
+          ],
+          "caseIds": [
+            "gmbh-dissolution-distribution-after-sperrjahr"
+          ],
+          "premises": [
+            "Die Berichtigung einer Verbindlichkeit ist zur Zeit nicht ausführbar oder eine Verbindlichkeit ist streitig.",
+            "Dem Gläubiger ist Sicherheit geleistet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "74",
+      "xmlDocumentId": "BJNR004770892BJNE008203140",
+      "sha256": "55c00c3f3ae99aa47fb39bffe27dd23030864dbff39ea6ef0d025a76341adef8",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.74.1.1.register-closing-of-liquidation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Liquidation beendet und die Schlußrechnung gelegt, so haben die Liquidatoren den Schluß der Liquidation zur Eintragung in das Handelsregister anzumelden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.registerClosingRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.Examples.closingNullityAndContributionsCases"
+          ],
+          "caseIds": [
+            "gmbh-dissolution-resolution-three-quarters"
+          ],
+          "premises": [
+            "Die Liquidation ist beendet und die Schlußrechnung ist gelegt."
+          ]
+        },
+        {
+          "id": "gmbh.74.2.1.books-retained-ten-years",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach Beendigung der Liquidation sind die Bücher und Schriften der Gesellschaft für die Dauer von zehn Jahren einem der Gesellschafter oder einem Dritten in Verwahrung zu geben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.booksRetentionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.Examples.closingNullityAndContributionsCases"
+          ],
+          "caseIds": [
+            "gmbh-dissolution-resolution-three-quarters",
+            "gmbh-dissolution-books-retention-9-years"
+          ],
+          "premises": [
+            "Die Dauer der Verwahrung der Bücher und Schriften ist als Nat-Wert in Jahren festgestellt und beträgt mindestens zehn.",
+            "Die Bücher und Schriften sind einem Gesellschafter oder einem Dritten in Verwahrung gegeben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "75",
+      "xmlDocumentId": "BJNR004770892BJNE008302140",
+      "sha256": "8a6a5b34df29cbb21d6dc54d7e184be055280f6fdcc67137d1c0d697fa784d98",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.75.1.1.nullity-action-for-contract-defects",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Enthält der Gesellschaftsvertrag keine Bestimmungen über die Höhe des Stammkapitals oder über den Gegenstand des Unternehmens oder sind die Bestimmungen des Gesellschaftsvertrags über den Gegenstand des Unternehmens nichtig, so kann jeder Gesellschafter, jeder Geschäftsführer und, wenn ein Aufsichtsrat bestellt ist, jedes Mitglied des Aufsichtsrats im Wege der Klage beantragen, daß die Gesellschaft für nichtig erklärt werde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.nullityActionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.Examples.closingNullityAndContributionsCases"
+          ],
+          "caseIds": [
+            "gmbh-dissolution-nullity-healed-unanimous"
+          ],
+          "premises": [
+            "Der Gesellschaftsvertrag enthält keine Bestimmung über die Höhe des Stammkapitals oder über den Gegenstand des Unternehmens oder die Bestimmungen über den Gegenstand des Unternehmens sind nichtig.",
+            "Der Kläger ist Gesellschafter, Geschäftsführer oder Mitglied eines bestellten Aufsichtsrats."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "76",
+      "xmlDocumentId": "BJNR004770892BJNE008401140",
+      "sha256": "dc98b99181a9b47c9c58d4be76bf74eb5092dd9cb0f14464e999a0973aea7126",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "gmbh.76.1.cure-object-defect-by-unanimous-resolution",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Mangel, der die Bestimmungen über den Gegenstand des Unternehmens betrifft, kann durch einstimmigen Beschluß der Gesellschafter geheilt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.cureObjectDefectRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.Examples.closingNullityAndContributionsCases"
+          ],
+          "caseIds": [
+            "gmbh-dissolution-nullity-healed-unanimous"
+          ],
+          "premises": [
+            "Mindestens ein Gesellschafter ist vorhanden.",
+            "Es liegt ein Mangel vor, der die Bestimmungen über den Gegenstand des Unternehmens betrifft.",
+            "Der Beschluß der Gesellschafter ist einstimmig."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "77",
+      "xmlDocumentId": "BJNR004770892BJNE008501140",
+      "sha256": "fa3c840dc9f815ffc2454b86711469b367b9ce4c5a5b6d1c1a0475ce61bc2e95",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gmbh.77.3.1.shareholder-contributions-for-obligations",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Gesellschafter haben die versprochenen Einzahlungen zu leisten, soweit es zur Erfüllung der eingegangenen Verbindlichkeiten erforderlich ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.contributionsForObligationsRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GmbHG.DissolutionAndLiquidation.Examples.closingNullityAndContributionsCases"
+          ],
+          "caseIds": [
+            "gmbh-dissolution-resolution-three-quarters"
+          ],
+          "premises": [
+            "Die Nichtigkeit der Gesellschaft ist in das Handelsregister eingetragen.",
+            "Die Einzahlungen sind zur Erfüllung der eingegangenen Verbindlichkeiten erforderlich.",
+            "Erforderlicher Betrag und Summe der versprochenen Einzahlungen sind als Nat-Werte festgestellt und der erforderliche Betrag ist positiv und gedeckt."
+          ]
+        }
+      ]
+    }
+  ]
+}
