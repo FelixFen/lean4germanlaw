@@ -105,6 +105,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 264, 264a, 265c–265e, 266b** Subventionsbetrug, Kapitalanlagebetrug, Sportwettbetrug, Manipulation von berufssportlichen Wettbewerben, besonders schwere Fälle, Missbrauch von Scheck- und Kreditkarten
 - **§§ 325a, 330b–330d** Verursachen von Lärm, Erschütterungen und nichtionisierenden Strahlen, tätige Reue, Einziehung, Begriffsbestimmungen der Umweltstraftaten
 - **§§ 244a, 245, 248c, 256, 260, 260a, 262** schwerer Bandendiebstahl, Entziehung elektrischer Energie, gewerbsmäßige Hehlerei und Bandenhehlerei, Führungsaufsicht bei Vermögensdelikten
+- **§§ 39, 41, 45–45b, 46b, 50, 56b–56f** Bemessung der Freiheitsstrafe, Geldstrafe neben Freiheitsstrafe, Verlust und Wiedererlangung von Amtsfähigkeit und Wahlrecht, Kronzeugenregelung, Zusammentreffen von Milderungsgründen, Auflagen, Weisungen, Bewährungshilfe, nachträgliche Entscheidungen, Widerruf der Strafaussetzung
 - **§ 323c** Unterlassene Hilfeleistung mit eigener Gefahr und anderen wichtigen Pflichten als Grenzen, Behinderung von Helfern
 - **§§ 77, 77b, 77d** Strafantrag: Antragsfrist von drei Monaten mit Verschiebung über Wochenende und Feiertage, gesonderte Fristen, Rücknahme
 - **§§ 79–79b** Vollstreckungsverjährung: Fristen nach Strafart und -höhe, lebenslang unverjährbar, zugleich verhängte Strafen, Ruhen und Verlängerung um die Hälfte
