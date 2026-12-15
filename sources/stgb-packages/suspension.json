@@ -1,0 +1,1118 @@
+{
+  "schemaVersion": 1,
+  "id": "suspension",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Suspension",
+  "limits": [
+    "§§ 56d, 56e, 56g, 57a, 57b, 58, 59a, 59b und 59c werden als Prämissenaussagen geführt (status premise): Ihre Voraussetzungen sind gebündelte Evidence-Feststellungen an eigenen Regeln, keine Ableitung aus Einzelumständen, Kalendermonaten oder Gesamtstrafenbildung. Voll modelliert (status modeled) sind §§ 56, 56a Abs. 1, 56b, 56c, 56f Abs. 1 und 2, 57 Abs. 1, 2 und 4 sowie 59.",
+    "Sozialprognose, Erwägungsgrundlagen (§ 56 Abs. 1 Satz 2, § 57 Abs. 1 Satz 2), besondere Umstände, Gesamtwürdigungen, Sicherheitsinteresse, Zumutbarkeit, Angemessenheit und Einwilligungen sind Evidence-Prämissen. Sie werden nicht aus Persönlichkeit, Vorleben, Tatumständen, Nachtatverhalten oder Vollzugsverhalten berechnet.",
+    "Alle Zeit- und Strafmaße sind ganze Monate (Tagessätze bei § 59). § 57 Abs. 1 wird exakt als served*3 ≥ total*2 ∧ served ≥ 2 und § 57 Abs. 2 als served*2 ≥ total ∧ served ≥ 6 geprüft; Kalenderdaten, angefangene Monate und Tagesbruchteile werden nicht modelliert. Angerechnete Untersuchungshaft (§ 56 Abs. 4 Satz 2, § 57 Abs. 4, § 57a Abs. 2) ist in den festgestellten Monaten eingeschlossen und wird nicht gesondert angerechnet.",
+    "§ 56 Abs. 3 ist doppelt geführt: als eigene Sperrregel und als in beide Aussetzungsregeln eingearbeitete Any-Guard, die unter sechs Monaten nicht eingreift und sonst ein ausdrückliches negatives Rechtsordnungsfeststellungs verlangt.",
+    "Die Kataloge des § 56b Abs. 2 Nr. 1 bis 4, des § 56c Abs. 2 Nr. 1 bis 6 und des § 59a Abs. 2 Nr. 1 bis 7 sind jeweils eine gebündelte Auswahlfeststellung. Die konkrete Auflage oder Weisung, ihre Höhe, Dauer oder ihr Inhalt wird nicht modelliert; Zumutbarkeit, Wiedergutmachungskonflikt, Einwilligung und Verhältnismäßigkeit sind, soweit im Absatz genannt, eigene oder gebündelte Prämissen.",
+    "§ 57a Abs. 1 Nr. 1 (fünfzehn Jahre einer lebenslangen Strafe) hat kein Gesamtmaß in Monaten und wird daher als gebündelte Feststellung geführt; § 57a Abs. 3 (fünfjährige Bewährungszeit) und Abs. 4 (Zweijahresfrist) sind Prämissen an derselben Regel. § 58 Abs. 2 rechnet abgelaufene Bewährungszeit und die Einjahresuntergrenze nicht aus § 55 heraus.",
+    "§ 56f Abs. 2 Nr. 2 wird mit extension*2 ≤ probationMonths in ganzen Monaten begrenzt; eine Verlängerung der Unterstellungszeit statt der Bewährungszeit ist in der gebündelten Milderungsprämisse eingeschlossen. § 56g Abs. 2 bündelt Strafmaß (mindestens sechs Monate) und beide Widerrufsfristen.",
+    "§ 59 betrifft nur verwirkte Geldstrafen bis zu 180 Tagessätzen (nicht Freiheitsstrafen); die Tagessatzbestimmung nach § 40 bleibt der Paket Penalties vorbehalten. Die Bildung von Gesamtstrafen nach den §§ 53 bis 55 wird nur als Prämisse in den §§ 58, 59c berührt."
+  ],
+  "sections": [
+    {
+      "paragraph": "56",
+      "xmlDocumentId": "BJNR001270871BJNE012504307",
+      "sha256": "b0c79c722043c4a5c3a4cd9ca8574008700b6c53ff7a327b66f705f1e769380c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.56.1.suspension-up-to-one-year",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei der Verurteilung zu Freiheitsstrafe von nicht mehr als einem Jahr setzt das Gericht die Vollstreckung der Strafe zur Bewährung aus, wenn zu erwarten ist, daß der Verurteilte sich schon die Verurteilung zur Warnung dienen lassen und künftig auch ohne die Einwirkung des Strafvollzugs keine Straftaten mehr begehen wird. Dabei sind namentlich die Persönlichkeit des Verurteilten, sein Vorleben, die Umstände seiner Tat, sein Verhalten nach der Tat, seine Lebensverhältnisse und die Wirkungen zu berücksichtigen, die von der Aussetzung für ihn zu erwarten sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.suspensionUpToOneYearRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.suspensionBoundaries",
+            "GermanLegalLean.StGB.Suspension.suspensionCases",
+            "GermanLegalLean.StGB.Suspension.legalOrderDefence_blocksSuspensionUpToOneYear"
+          ],
+          "caseIds": [
+            "su-suspension-twelve-months-prognosis",
+            "su-suspension-prognosis-open",
+            "su-suspension-defence-bar"
+          ],
+          "premises": [
+            "Die Freiheitsstrafe in Monaten, die günstige Sozialprognose und die Erwägungsgrundlage des Satzes 2 sind getrennt festzustellen; die Rechtsordnungsgrenze des Absatzes 3 ist in die Regel eingearbeitet."
+          ]
+        },
+        {
+          "id": "stgb.56.2.suspension-up-to-two-years-special",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht kann unter den Voraussetzungen des Absatzes 1 auch die Vollstreckung einer höheren Freiheitsstrafe, die zwei Jahre nicht übersteigt, zur Bewährung aussetzen, wenn nach der Gesamtwürdigung von Tat und Persönlichkeit des Verurteilten besondere Umstände vorliegen. Bei der Entscheidung ist namentlich auch das Bemühen des Verurteilten, den durch die Tat verursachten Schaden wiedergutzumachen, zu berücksichtigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.suspensionUpToTwoYearsRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.suspensionBoundaries",
+            "GermanLegalLean.StGB.Suspension.suspensionCases"
+          ],
+          "caseIds": [
+            "su-suspension-twentyfour-special-circumstances",
+            "su-suspension-twentyfive-over-two-years",
+            "su-suspension-thirteen-months-special-required"
+          ],
+          "premises": [
+            "Die Voraussetzungen des Absatzes 1, besondere Umstände nach Gesamtwürdigung von Tat und Persönlichkeit und das Bemühen um Schadenswiedergutmachung sind als gebündelte Feststellungen einzugeben."
+          ]
+        },
+        {
+          "id": "stgb.56.3.legal-order-bar-at-least-six-months",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei der Verurteilung zu Freiheitsstrafe von mindestens sechs Monaten wird die Vollstreckung nicht ausgesetzt, wenn die Verteidigung der Rechtsordnung sie gebietet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.legalOrderBarRule",
+            "GermanLegalLean.StGB.Suspension.suspensionUpToOneYearRule",
+            "GermanLegalLean.StGB.Suspension.suspensionUpToTwoYearsRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.suspensionBoundaries",
+            "GermanLegalLean.StGB.Suspension.suspensionCases",
+            "GermanLegalLean.StGB.Suspension.legalOrderDefence_blocksSuspensionUpToOneYear"
+          ],
+          "caseIds": [
+            "su-suspension-defence-bar",
+            "su-suspension-defence-below-six-months"
+          ],
+          "premises": [
+            "Bei mindestens sechs Monaten ist das Gebot der Verteidigung der Rechtsordnung eine eigene Feststellung; unter sechs Monaten steht Absatz 3 der Aussetzung nicht entgegen."
+          ]
+        },
+        {
+          "id": "stgb.56.4.no-partial-suspension-and-credit-not-excluding",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Strafaussetzung kann nicht auf einen Teil der Strafe beschränkt werden. Sie wird durch eine Anrechnung von Untersuchungshaft oder einer anderen Freiheitsentziehung nicht ausgeschlossen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.partialOrCreditRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.suspensionCases"
+          ],
+          "caseIds": [
+            "su-partial-or-credit"
+          ],
+          "premises": [
+            "Dass eine Teilbeschränkung vorgeschlagen wird oder eine Anrechnung von Freiheitsentziehung vorliegt, ist festzustellen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "56a",
+      "xmlDocumentId": "BJNR001270871BJNE012602307",
+      "sha256": "367c64b6fc2c13ac594cda85b079428a9d5f0916cb92a482bd159b9f836ca5f3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.56a.1.probation-period-two-to-five-years",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht bestimmt die Dauer der Bewährungszeit. Sie darf fünf Jahre nicht überschreiten und zwei Jahre nicht unterschreiten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.probationFrameRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.probationBoundaries",
+            "GermanLegalLean.StGB.Suspension.probationCases"
+          ],
+          "caseIds": [
+            "su-probation-sixty-months",
+            "su-probation-sixtyone-months"
+          ],
+          "premises": [
+            "Die bestimmte Bewährungszeit in Monaten ist festzustellen; ohne Feststellung bleibt der Rahmenbefund offen."
+          ]
+        },
+        {
+          "id": "stgb.56a.2.probation-begins-and-adjustment-premise",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Bewährungszeit beginnt mit der Rechtskraft der Entscheidung über die Strafaussetzung. Sie kann nachträglich bis auf das Mindestmaß verkürzt oder vor ihrem Ablauf bis auf das Höchstmaß verlängert werden.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.probationBeginAdjustmentRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.probationCases"
+          ],
+          "caseIds": [
+            "su-probation-begin-adjustment"
+          ],
+          "premises": [
+            "Rechtskraftbeginn sowie Verkürzung bis zum Mindestmaß oder Verlängerung bis zum Höchstmaß vor Ablauf sind als gebündelte Prämisse festzustellen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "56b",
+      "xmlDocumentId": "BJNR001270871BJNE012703307",
+      "sha256": "ae97702ab1bbff62faaa62c611ab9d5f56773e0ab437b5d5ea4cac1ff3e206aa",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.56b.1.conditions-for-atonement-reasonable",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht kann dem Verurteilten Auflagen erteilen, die der Genugtuung für das begangene Unrecht dienen. Dabei dürfen an den Verurteilten keine unzumutbaren Anforderungen gestellt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.conditionsGeneralRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.conditionsDirectionsCases"
+          ],
+          "caseIds": [
+            "su-conditions-and-directions"
+          ],
+          "premises": [
+            "Genugtuungszweck und Fehlen unzumutbarer Anforderungen sind getrennt festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.56b.2.condition-catalogue-grouped",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht kann dem Verurteilten auferlegen, 1.nach Kräften den durch die Tat verursachten Schaden wiedergutzumachen, 2.einen Geldbetrag zugunsten einer gemeinnützigen Einrichtung zu zahlen, wenn dies im Hinblick auf die Tat und die Persönlichkeit des Täters angebracht ist, 3.sonst gemeinnützige Leistungen zu erbringen oder 4.einen Geldbetrag zugunsten der Staatskasse zu zahlen. Eine Auflage nach Satz 1 Nr. 2 bis 4 soll das Gericht nur erteilen, soweit die Erfüllung der Auflage einer Wiedergutmachung des Schadens nicht entgegensteht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.conditionsCatalogueRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.conditionsDirectionsCases",
+            "GermanLegalLean.StGB.Suspension.conditionConflict_blocksCatalogueCondition"
+          ],
+          "caseIds": [
+            "su-conditions-and-directions",
+            "su-condition-conflict-offer-promise"
+          ],
+          "premises": [
+            "Die Auswahl einer Auflage aus Nr. 1 bis 4 ist eine gebündelte Feststellung; ihr Entgegenstehen einer Wiedergutmachung wird nur bei ausdrücklichem Beleg verneint. Die konkrete Auflage und ihr Betrag werden nicht modelliert."
+          ]
+        },
+        {
+          "id": "stgb.56b.3.offer-refrain-from-conditions",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Erbietet sich der Verurteilte zu angemessenen Leistungen, die der Genugtuung für das begangene Unrecht dienen, so sieht das Gericht in der Regel von Auflagen vorläufig ab, wenn die Erfüllung des Anerbietens zu erwarten ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.offerRefrainRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.conditionsDirectionsCases"
+          ],
+          "caseIds": [
+            "su-condition-conflict-offer-promise"
+          ],
+          "premises": [
+            "Angemessenes Anerbieten und Erwartung seiner Erfüllung sind getrennt festzustellen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "56c",
+      "xmlDocumentId": "BJNR001270871BJNE012805360",
+      "sha256": "d6d14226ff3cced46ddca3c597e8048c723eca62cfee41794b1db203c4597448",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.56c.1.directions-needed-reasonable",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht erteilt dem Verurteilten für die Dauer der Bewährungszeit Weisungen, wenn er dieser Hilfe bedarf, um keine Straftaten mehr zu begehen. Dabei dürfen an die Lebensführung des Verurteilten keine unzumutbaren Anforderungen gestellt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.directionsGeneralRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.conditionsDirectionsCases"
+          ],
+          "caseIds": [
+            "su-conditions-and-directions"
+          ],
+          "premises": [
+            "Hilfebedarf zur Vermeidung weiterer Straftaten und Fehlen unzumutbarer Anforderungen sind getrennt festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.56c.2.direction-catalogue-grouped",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht kann den Verurteilten namentlich anweisen, 1.Anordnungen zu befolgen, die sich auf Aufenthalt, Ausbildung, Arbeit oder Freizeit oder auf die Ordnung seiner wirtschaftlichen Verhältnisse beziehen,2.sich zu bestimmten Zeiten bei Gericht oder einer anderen Stelle zu melden,3.zu der verletzten Person oder bestimmten Personen oder Personen einer bestimmten Gruppe, die ihm Gelegenheit oder Anreiz zu weiteren Straftaten bieten können, keinen Kontakt aufzunehmen, mit ihnen nicht zu verkehren, sie nicht zu beschäftigen, auszubilden oder zu beherbergen,4.bestimmte Gegenstände, die ihm Gelegenheit oder Anreiz zu weiteren Straftaten bieten können, nicht zu besitzen, bei sich zu führen oder verwahren zu lassen,5.Unterhaltspflichten nachzukommen oder6.sich psychiatrisch, psycho- oder sozialtherapeutisch betreuen und behandeln zu lassen (Therapieweisung).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.directionsCatalogueRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.conditionsDirectionsCases"
+          ],
+          "caseIds": [
+            "su-conditions-and-directions"
+          ],
+          "premises": [
+            "Die Auswahl einer Weisung aus Nr. 1 bis 6 ist eine gebündelte Feststellung; die einzelne Weisung wird nicht modelliert."
+          ]
+        },
+        {
+          "id": "stgb.56c.3.consent-directions",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Weisung, 1.sich einer Heilbehandlung, die mit einem körperlichen Eingriff verbunden ist, oder einer Entziehungskur zu unterziehen oder2.in einem geeigneten Heim oder einer geeigneten Anstalt Aufenthalt zu nehmen,darf nur mit Einwilligung des Verurteilten erteilt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.consentDirectionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.conditionsDirectionsCases",
+            "GermanLegalLean.StGB.Suspension.consentRefusal_blocksConsentDirection"
+          ],
+          "caseIds": [
+            "su-consent-direction"
+          ],
+          "premises": [
+            "Die Auswahl einer Weisung nach Absatz 3 und die Einwilligung des Verurteilten sind getrennt festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.56c.4.promise-refrain-from-directions",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Macht der Verurteilte entsprechende Zusagen für seine künftige Lebensführung, so sieht das Gericht in der Regel von Weisungen vorläufig ab, wenn die Einhaltung der Zusagen zu erwarten ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.promiseRefrainRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.conditionsDirectionsCases"
+          ],
+          "caseIds": [
+            "su-condition-conflict-offer-promise"
+          ],
+          "premises": [
+            "Zusagen für die künftige Lebensführung und Erwartung ihrer Einhaltung sind getrennt festzustellen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "56d",
+      "xmlDocumentId": "BJNR001270871BJNE012904377",
+      "sha256": "14aa26b3439d0e171caf87f6c258617d22a7a9b50774947a9876d32569ddc636",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.56d.1.supervision-if-indicated-and-regular",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht unterstellt die verurteilte Person für die Dauer oder einen Teil der Bewährungszeit der Aufsicht und Leitung einer Bewährungshelferin oder eines Bewährungshelfers, wenn dies angezeigt ist, um sie von Straftaten abzuhalten.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.supervisionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.premiseCases"
+          ],
+          "caseIds": [
+            "su-supervision-later-and-officer-role"
+          ],
+          "premises": [
+            "Absatz 2 (in der Regel bei mehr als neun Monaten und noch nicht 27 Jahren) ist als gebündelte Alternativprämisse mitmodelliert; Bestellung und haupt- oder ehrenamtliche Ausübung (Abs. 4 und 5) sind Grenzen."
+          ]
+        },
+        {
+          "id": "stgb.56d.3.officer-role-premise",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Bewährungshelferin oder der Bewährungshelfer steht der verurteilten Person helfend und betreuend zur Seite. Sie oder er überwacht im Einvernehmen mit dem Gericht die Erfüllung der Auflagen und Weisungen sowie der Anerbieten und Zusagen und berichtet über die Lebensführung der verurteilten Person in Zeitabständen, die das Gericht bestimmt. Gröbliche oder beharrliche Verstöße gegen Auflagen, Weisungen, Anerbieten oder Zusagen teilt die Bewährungshelferin oder der Bewährungshelfer dem Gericht mit.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.officerRoleRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.premiseCases"
+          ],
+          "caseIds": [
+            "su-supervision-later-and-officer-role"
+          ],
+          "premises": [
+            "Die Aufgaben der Bewährungshilfe nach Absatz 3 werden als gebündelte Prämisse festgestellt; Berichtsintervalle und Anweisungen des Gerichts werden nicht modelliert."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "56e",
+      "xmlDocumentId": "BJNR001270871BJNE013002307",
+      "sha256": "be56a832391bd7d32feeccb4a7d1938be8208fa0d66b0a136cb0ff2fe0c67468",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.56e.1.later-decisions-premise",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht kann Entscheidungen nach den §§ 56b bis 56d auch nachträglich treffen, ändern oder aufheben.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.laterDecisionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.premiseCases"
+          ],
+          "caseIds": [
+            "su-supervision-later-and-officer-role"
+          ],
+          "premises": [
+            "Dass eine Entscheidung nach den §§ 56b bis 56d nachträglich getroffen, geändert oder aufgehoben wird, ist festzustellen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "56f",
+      "xmlDocumentId": "BJNR001270871BJNE013106377",
+      "sha256": "fa2e4db44d3dbfcd22755f1b0b3d1b2452e81123741cde958832d4f4d5251a35",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.56f.1.revocation-new-offence",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht widerruft die Strafaussetzung, wenn die verurteilte Person 1.in der Bewährungszeit eine Straftat begeht und dadurch zeigt, daß die Erwartung, die der Strafaussetzung zugrunde lag, sich nicht erfüllt hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.revocationNewOffenceRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.revocationCases"
+          ],
+          "caseIds": [
+            "su-revocation-new-offence"
+          ],
+          "premises": [
+            "Die neue Straftat in der Bewährungszeit und das Scheitern der zugrunde liegenden Erwartung sind eine gebündelte Feststellung; die entsprechende Zeit vor Rechtskraft nach Satz 2 ist darin eingeschlossen."
+          ]
+        },
+        {
+          "id": "stgb.56f.1.revocation-direction-violation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "2.gegen Weisungen gröblich oder beharrlich verstößt oder sich der Aufsicht und Leitung der Bewährungshelferin oder des Bewährungshelfers beharrlich entzieht und dadurch Anlaß zu der Besorgnis gibt, daß sie erneut Straftaten begehen wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.revocationDirectionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.revocationCases"
+          ],
+          "caseIds": [
+            "su-revocation-and-refrain"
+          ],
+          "premises": [
+            "Gröblicher oder beharrlicher Weisungsverstoß oder beharrliches Entziehen von der Bewährungshilfe samt erneuter Besorgnis sind gebündelt festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.56f.1.revocation-condition-violation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "3.gegen Auflagen gröblich oder beharrlich verstößt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.revocationConditionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.revocationCases"
+          ],
+          "caseIds": [
+            "su-revocation-and-refrain"
+          ],
+          "premises": [
+            "Der gröbliche oder beharrliche Verstoß gegen Auflagen ist festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.56f.2.refrain-by-further-measures",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht sieht jedoch von dem Widerruf ab, wenn es ausreicht, 1.weitere Auflagen oder Weisungen zu erteilen, insbesondere die verurteilte Person einer Bewährungshelferin oder einem Bewährungshelfer zu unterstellen, oder 2.die Bewährungs- oder Unterstellungszeit zu verlängern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.refrainRevocationRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.revocationCases"
+          ],
+          "caseIds": [
+            "su-revocation-and-refrain"
+          ],
+          "premises": [
+            "Dass weitere Auflagen oder Weisungen, insbesondere Bewährungshilfe, ausreichen, ist festzustellen. Die Verlängerungsalternative wird durch die Halbjahresregel der folgenden Aussage begrenzt."
+          ]
+        },
+        {
+          "id": "stgb.56f.2.extension-half-cap",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "In den Fällen der Nummer 2 darf die Bewährungszeit nicht um mehr als die Hälfte der zunächst bestimmten Bewährungszeit verlängert werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.extensionHalfRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.extensionBoundaries",
+            "GermanLegalLean.StGB.Suspension.revocationCases",
+            "GermanLegalLean.StGB.Suspension.extensionOverHalf_refuted"
+          ],
+          "caseIds": [
+            "su-extension-within-half"
+          ],
+          "premises": [
+            "Ausgangs-Bewährungszeit und Verlängerung sind in ganzen Monaten festzustellen; geprüft wird extension*2 ≤ initial."
+          ]
+        },
+        {
+          "id": "stgb.56f.3.performance-credit-premise",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Leistungen, die die verurteilte Person zur Erfüllung von Auflagen, Anerbieten, Weisungen oder Zusagen erbracht hat, werden nicht erstattet. Das Gericht kann jedoch, wenn es die Strafaussetzung widerruft, Leistungen, die die verurteilte Person zur Erfüllung von Auflagen nach § 56b Abs. 2 Satz 1 Nr. 2 bis 4 oder entsprechenden Anerbieten nach § 56b Abs. 3 erbracht hat, auf die Strafe anrechnen.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.performanceCreditRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.revocationCases"
+          ],
+          "caseIds": [
+            "su-performance-credit-and-remission"
+          ],
+          "premises": [
+            "Nichtersattung nach Satz 1 ist Gesetz; die Anrechnung nach Satz 2 ist eine eigene gerichtliche Feststellung zu erbrachten Leistungen und zur Anrechnung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "56g",
+      "xmlDocumentId": "BJNR001270871BJNE013204140",
+      "sha256": "9ca5759a06db4d483821816a732a39830763794914c31bef52fe46e5e0b4a613",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.56g.1.remission-after-expiry",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Widerruft das Gericht die Strafaussetzung nicht, so erläßt es die Strafe nach Ablauf der Bewährungszeit. § 56f Abs. 3 Satz 1 ist anzuwenden.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.remissionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.revocationCases"
+          ],
+          "caseIds": [
+            "su-performance-credit-and-remission"
+          ],
+          "premises": [
+            "Nichtwiderruf und Ablauf der Bewährungszeit sind gebündelt festzustellen; § 56f Abs. 3 Satz 1 bleibt unberührt."
+          ]
+        },
+        {
+          "id": "stgb.56g.2.remission-revocation-premise",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht kann den Straferlaß widerrufen, wenn der Verurteilte wegen einer in der Bewährungszeit begangenen vorsätzlichen Straftat zu Freiheitsstrafe von mindestens sechs Monaten verurteilt wird. Der Widerruf ist nur innerhalb von einem Jahr nach Ablauf der Bewährungszeit und von sechs Monaten nach Rechtskraft der Verurteilung zulässig. § 56f Abs. 1 Satz 2 und Abs. 3 gilt entsprechend.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.remissionRevocationRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.revocationCases"
+          ],
+          "caseIds": [
+            "su-remission-revocation-premise",
+            "su-performance-credit-and-remission"
+          ],
+          "premises": [
+            "Die Verurteilung wegen vorsätzlicher Tat in der Bewährungszeit zu mindestens sechs Monaten und beide Fristen (ein Jahr nach Ablauf, sechs Monate nach Rechtskraft) sind als gebündelte Prämisse festzustellen und werden nicht aus Einzelmonaten berechnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "57",
+      "xmlDocumentId": "BJNR001270871BJNE013307123",
+      "sha256": "0bcf1ffc2ff53282346b88d92a3b663f0713327e2456b52a4bbc5ab6f29e194f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.57.1.rest-two-thirds",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht setzt die Vollstreckung des Restes einer zeitigen Freiheitsstrafe zur Bewährung aus, wenn 1.zwei Drittel der verhängten Strafe, mindestens jedoch zwei Monate, verbüßt sind,2.dies unter Berücksichtigung des Sicherheitsinteresses der Allgemeinheit verantwortet werden kann, und3.die verurteilte Person einwilligt.Bei der Entscheidung sind insbesondere die Persönlichkeit der verurteilten Person, ihr Vorleben, die Umstände ihrer Tat, das Gewicht des bei einem Rückfall bedrohten Rechtsguts, das Verhalten der verurteilten Person im Vollzug, ihre Lebensverhältnisse und die Wirkungen zu berücksichtigen, die von der Aussetzung für sie zu erwarten sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.restTwoThirdsRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.restBoundaries",
+            "GermanLegalLean.StGB.Suspension.restCases",
+            "GermanLegalLean.StGB.Suspension.restBelowTwoThirds_refuted"
+          ],
+          "caseIds": [
+            "su-rest-two-thirds-exact",
+            "su-rest-two-thirds-just-under"
+          ],
+          "premises": [
+            "Gesamtstrafe und verbüßte Zeit sind in Monaten festzustellen; geprüft wird served*3 ≥ total*2 ∧ served ≥ 2. Sicherheitsverantwortung, Erwägungsgrundlage des Satzes 2 und Einwilligung sind eigene Feststellungen."
+          ]
+        },
+        {
+          "id": "stgb.57.2.rest-half",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Schon nach Verbüßung der Hälfte einer zeitigen Freiheitsstrafe, mindestens jedoch von sechs Monaten, kann das Gericht die Vollstreckung des Restes zur Bewährung aussetzen, wenn 1.die verurteilte Person erstmals eine Freiheitsstrafe verbüßt und diese zwei Jahre nicht übersteigt oder2.die Gesamtwürdigung von Tat, Persönlichkeit der verurteilten Person und ihrer Entwicklung während des Strafvollzugs ergibt, daß besondere Umstände vorliegen,und die übrigen Voraussetzungen des Absatzes 1 erfüllt sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.restHalfRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.restBoundaries",
+            "GermanLegalLean.StGB.Suspension.restCases"
+          ],
+          "caseIds": [
+            "su-rest-half-exact",
+            "su-rest-half-below-six-months-minimum"
+          ],
+          "premises": [
+            "Geprüft wird served*2 ≥ total ∧ served ≥ 6; eine Alternative des Absatzes 2 Nr. 1 oder Nr. 2 sowie Sicherheitsverantwortung und Einwilligung sind gebündelt bzw. getrennt festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.57.3.corresponding-probation-officer-premise",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die §§ 56a bis 56e gelten entsprechend; die Bewährungszeit darf, auch wenn sie nachträglich verkürzt wird, die Dauer des Strafrestes nicht unterschreiten. Hat die verurteilte Person mindestens ein Jahr ihrer Strafe verbüßt, bevor deren Rest zur Bewährung ausgesetzt wird, unterstellt sie das Gericht in der Regel für die Dauer oder einen Teil der Bewährungszeit der Aufsicht und Leitung einer Bewährungshelferin oder eines Bewährungshelfers.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.restCorrespondingRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.restCases"
+          ],
+          "caseIds": [
+            "su-rest-corresponding-false-info-deadline"
+          ],
+          "premises": [
+            "Die entsprechende Anwendung der §§ 56a bis 56e, das Unterschreitungsverbot gegenüber dem Strafrest und die regelmäßige Bewährungshilfe nach einem verbüßten Jahr sind gebündelt festzustellen; das verbüßte Jahr wird zusätzlich an servedMonths geprüft."
+          ]
+        },
+        {
+          "id": "stgb.57.4.credited-sentence-counts-as-served",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit eine Freiheitsstrafe durch Anrechnung erledigt ist, gilt sie als verbüßte Strafe im Sinne der Absätze 1 bis 3.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.restTwoThirdsRule",
+            "GermanLegalLean.StGB.Suspension.restHalfRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.restCases"
+          ],
+          "caseIds": [
+            "su-rest-two-thirds-exact",
+            "su-rest-half-exact"
+          ],
+          "premises": [
+            "Angerechnete Freiheitsentziehung gilt als verbüßte Strafe und ist in servedMonths einzubeziehen; sie wird nicht gesondert berechnet."
+          ]
+        },
+        {
+          "id": "stgb.57.5.corresponding-revocation-premise",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die §§ 56f und 56g gelten entsprechend. Das Gericht widerruft die Strafaussetzung auch dann, wenn die verurteilte Person in der Zeit zwischen der Verurteilung und der Entscheidung über die Strafaussetzung eine Straftat begangen hat, die von dem Gericht bei der Entscheidung über die Strafaussetzung aus tatsächlichen Gründen nicht berücksichtigt werden konnte und die im Fall ihrer Berücksichtigung zur Versagung der Strafaussetzung geführt hätte; als Verurteilung gilt das Urteil, in dem die zugrunde liegenden tatsächlichen Feststellungen letztmals geprüft werden konnten.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.revocationNewOffenceRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.revocationCases"
+          ],
+          "caseIds": [
+            "su-revocation-new-offence"
+          ],
+          "premises": [
+            "Die entsprechende Geltung der §§ 56f und 56g und der besondere Widerrufsgrund für eine zwischen Verurteilung und Strafrestaussetzungsentscheidung begangene, damals nicht berücksichtigbare Tat sind als Prämisse an der Widerrufsregel geführt."
+          ]
+        },
+        {
+          "id": "stgb.57.6.false-info-may-refuse-rest",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht kann davon absehen, die Vollstreckung des Restes einer zeitigen Freiheitsstrafe zur Bewährung auszusetzen, wenn die verurteilte Person unzureichende oder falsche Angaben über den Verbleib von Gegenständen macht, die der Einziehung von Taterträgen unterliegen.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.restFalseInfoRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.restCases"
+          ],
+          "caseIds": [
+            "su-rest-corresponding-false-info-deadline"
+          ],
+          "premises": [
+            "Unzureichende oder falsche Angaben über einziehungsunterliegende Gegenstände sind festzustellen; das Absehen bleibt eine Kann-Entscheidung."
+          ]
+        },
+        {
+          "id": "stgb.57.7.rest-application-deadline-premise",
+          "absatz": "7",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht kann Fristen von höchstens sechs Monaten festsetzen, vor deren Ablauf ein Antrag der verurteilten Person, den Strafrest zur Bewährung auszusetzen, unzulässig ist.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.restDeadlineRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.restCases"
+          ],
+          "caseIds": [
+            "su-rest-corresponding-false-info-deadline"
+          ],
+          "premises": [
+            "Eine Frist von höchstens sechs Monaten und ihre Unzulässigkeitsfolge für einen früheren Antrag sind gebündelt festzustellen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "57a",
+      "xmlDocumentId": "BJNR001270871BJNE013404377",
+      "sha256": "e65b66e4ae1ed4cc53e66ba913d0e5cf7a11114191b0a18d2dbab76794c7073e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.57a.1.life-rest-premise",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht setzt die Vollstreckung des Restes einer lebenslangen Freiheitsstrafe zur Bewährung aus, wenn 1.fünfzehn Jahre der Strafe verbüßt sind, 2.nicht die besondere Schwere der Schuld des Verurteilten die weitere Vollstreckung gebietet und 3.die Voraussetzungen des § 57 Abs. 1 Satz 1 Nr. 2 und 3 vorliegen. § 57 Abs. 1 Satz 2 und Abs. 6 gilt entsprechend.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.lifeRestRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.premiseCases"
+          ],
+          "caseIds": [
+            "su-life-aggregate-premises"
+          ],
+          "premises": [
+            "Fünfzehn verbüßte Jahre, das Nichtgebieten der weiteren Vollstreckung wegen besonderer Schwere der Schuld sowie die Voraussetzungen des § 57 Abs. 1 Satz 1 Nr. 2 und 3 sind Feststellungen; Absatz 1 Satz 2 und Absatz 6 gelten entsprechend und sind in den Grenzen benannt."
+          ]
+        },
+        {
+          "id": "stgb.57a.2.life-served-credit-premise",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Als verbüßte Strafe im Sinne des Absatzes 1 Satz 1 Nr. 1 gilt jede Freiheitsentziehung, die der Verurteilte aus Anlaß der Tat erlitten hat.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.lifeRestRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.premiseCases"
+          ],
+          "caseIds": [
+            "su-life-aggregate-premises"
+          ],
+          "premises": [
+            "Jede aus Anlass der Tat erlittene Freiheitsentziehung gilt als verbüßte Strafe und ist in der gebündelten Fünfzehnjahresfeststellung eingeschlossen."
+          ]
+        },
+        {
+          "id": "stgb.57a.3.life-probation-five-years-corresponding",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Dauer der Bewährungszeit beträgt fünf Jahre. § 56a Abs. 2 Satz 1 und die §§ 56b bis 56g, 57 Abs. 3 Satz 2 und Abs. 5 Satz 2 gelten entsprechend.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.lifeRestRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.premiseCases"
+          ],
+          "caseIds": [
+            "su-life-aggregate-premises"
+          ],
+          "premises": [
+            "Die fünfjährige Bewährungszeit und die entsprechenden Verweisungen (§ 56a Abs. 2 Satz 1, §§ 56b bis 56g, § 57 Abs. 3 Satz 2 und Abs. 5 Satz 2) sind Prämissen an der Lebensrestaussetzungsregel."
+          ]
+        },
+        {
+          "id": "stgb.57a.4.life-rest-application-deadline-premise",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht kann Fristen von höchstens zwei Jahren festsetzen, vor deren Ablauf ein Antrag des Verurteilten, den Strafrest zur Bewährung auszusetzen, unzulässig ist.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.lifeRestRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.premiseCases"
+          ],
+          "caseIds": [
+            "su-life-aggregate-premises"
+          ],
+          "premises": [
+            "Eine Frist von höchstens zwei Jahren vor einem neuen Antrag ist Prämisse an der Lebensrestaussetzungsregel."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "57b",
+      "xmlDocumentId": "BJNR001270871BJNE058902307",
+      "sha256": "e0ac186ff0c57a5d6808a719277a0559631649fa7d8214c2bf968b7eb7e8b950",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.57b.1.life-aggregate-special-severity-premise",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist auf lebenslange Freiheitsstrafe als Gesamtstrafe erkannt, so werden bei der Feststellung der besonderen Schwere der Schuld (§ 57a Abs. 1 Satz 1 Nr. 2) die einzelnen Straftaten zusammenfassend gewürdigt.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.lifeAggregateRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.premiseCases"
+          ],
+          "caseIds": [
+            "su-life-aggregate-premises"
+          ],
+          "premises": [
+            "Das Erkennen auf lebenslange Freiheitsstrafe als Gesamtstrafe und die zusammenfassende Würdigung der Einzeltaten sind festzustellen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "58",
+      "xmlDocumentId": "BJNR001270871BJNE013502307",
+      "sha256": "edc49ec97922c1a10460a438e1d333cc0929694b6b6a417722bd57ec54182781",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.58.1.aggregate-sentence-decisive",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat jemand mehrere Straftaten begangen, so ist für die Strafaussetzung nach § 56 die Höhe der Gesamtstrafe maßgebend.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.aggregateDecisiveRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.premiseCases"
+          ],
+          "caseIds": [
+            "su-life-aggregate-premises"
+          ],
+          "premises": [
+            "Mehrere Straftaten und die Maßgeblichkeit der Gesamtstrafenhöhe für § 56 sind festzustellen; die Gesamtstrafe wird nicht aus Einzeltaten gebildet."
+          ]
+        },
+        {
+          "id": "stgb.58.2.aggregate-probation-minimum-reduction-premise",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist in den Fällen des § 55 Abs. 1 die Vollstreckung der in der früheren Entscheidung verhängten Freiheitsstrafe ganz oder für den Strafrest zur Bewährung ausgesetzt und wird auch die Gesamtstrafe zur Bewährung ausgesetzt, so verkürzt sich das Mindestmaß der neuen Bewährungszeit um die bereits abgelaufene Bewährungszeit, jedoch nicht auf weniger als ein Jahr. Wird die Gesamtstrafe nicht zur Bewährung ausgesetzt, so gilt § 56f Abs. 3 entsprechend.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.aggregateProbationMinRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.premiseCases"
+          ],
+          "caseIds": [
+            "su-life-aggregate-premises"
+          ],
+          "premises": [
+            "Die Fälle des § 55 Abs. 1, die bereits abgelaufene Bewährungszeit, die Einjahresuntergrenze und die entsprechende Anwendung des § 56f Abs. 3 ohne Gesamtstrafenaussetzung sind gebündelt festzustellen; abgelaufene Monate werden nicht berechnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "59",
+      "xmlDocumentId": "BJNR001270871BJNE013605123",
+      "sha256": "44d2a1016b9d2550be9e37aa1cbf8ac48d5f5bbbede4f482e4c4d1d4d0754ee2",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.59.1.warning-reserved-fine-up-to-180",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat jemand Geldstrafe bis zu einhundertachtzig Tagessätzen verwirkt, so kann das Gericht ihn neben dem Schuldspruch verwarnen, die Strafe bestimmen und die Verurteilung zu dieser Strafe vorbehalten, wenn 1.zu erwarten ist, daß der Täter künftig auch ohne Verurteilung zu Strafe keine Straftaten mehr begehen wird,2.nach der Gesamtwürdigung von Tat und Persönlichkeit des Täters besondere Umstände vorliegen, die eine Verhängung von Strafe entbehrlich machen, und3.die Verteidigung der Rechtsordnung die Verurteilung zu Strafe nicht gebietet.§ 56 Abs. 1 Satz 2 gilt entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.warningRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.warningBoundaries",
+            "GermanLegalLean.StGB.Suspension.warningCases"
+          ],
+          "caseIds": [
+            "su-warning-180-rates",
+            "su-warning-181-rates",
+            "su-warning-measures-and-forfeiture"
+          ],
+          "premises": [
+            "Die verwirkte Geldstrafe in Tagessätzen ist festzustellen; Prognose (einschließlich entsprechender Erwägungsgrundlage des § 56 Abs. 1 Satz 2), besondere Umstände und das fehlende Rechtsordnungsgebot sind getrennt festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.59.2.forfeiture-beside-warning",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Neben der Verwarnung kann auf Einziehung oder Unbrauchbarmachung erkannt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.forfeitureBesideWarningRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.warningCases"
+          ],
+          "caseIds": [
+            "su-warning-measures-and-forfeiture"
+          ],
+          "premises": [
+            "Das Erkennen auf Einziehung oder Unbrauchbarmachung neben der Verwarnung ist festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.59.2.warning-inadmissible-beside-measures",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Neben Maßregeln der Besserung und Sicherung ist die Verwarnung mit Strafvorbehalt nicht zulässig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.measuresBesideWarningRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.warningCases"
+          ],
+          "caseIds": [
+            "su-warning-measures-and-forfeiture"
+          ],
+          "premises": [
+            "Dass Maßregeln der Besserung und Sicherung daneben stehen, ist festzustellen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "59a",
+      "xmlDocumentId": "BJNR001270871BJNE013707360",
+      "sha256": "ddd9b204fdb7bc31911cc963614047e9500cf141a1e28c6e1f868e1168e815b6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.59a.1.warning-probation-one-to-two-years",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht bestimmt die Dauer der Bewährungszeit. Sie darf zwei Jahre nicht überschreiten und ein Jahr nicht unterschreiten.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.warningProbationFrameRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.probationBoundaries",
+            "GermanLegalLean.StGB.Suspension.warningCases"
+          ],
+          "caseIds": [
+            "su-warning-probation-and-reserved-premises",
+            "su-warning-181-rates"
+          ],
+          "premises": [
+            "Die Bewährungszeit bei Verwarnung in Monaten ist festzustellen; die Aussage ist eine Prämissenregel, weil das Gericht die Dauer bestimmt."
+          ]
+        },
+        {
+          "id": "stgb.59a.2.warning-directions-catalogue-premise",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht kann den Verwarnten anweisen, 1.sich zu bemühen, einen Ausgleich mit dem Verletzten zu erreichen oder sonst den durch die Tat verursachten Schaden wiedergutzumachen,2.seinen Unterhaltspflichten nachzukommen,3.einen Geldbetrag zugunsten einer gemeinnützigen Einrichtung oder der Staatskasse zu zahlen,4.sonst gemeinnützige Leistungen zu erbringen,5.sich einer ambulanten Heilbehandlung oder einer ambulanten Entziehungskur zu unterziehen, einschließlich sich psychiatrisch, psycho- oder sozialtherapeutisch betreuen und behandeln zu lassen (Therapieweisung),6.an einem sozialen Trainingskurs teilzunehmen oder7.an einem Verkehrsunterricht teilzunehmen.Das Gericht kann dem Verwarnten weitere Weisungen erteilen, wenn er dieser Hilfe bedarf, um keine Straftaten mehr zu begehen. An die Lebensführung des Verwarnten dürfen bei Auflagen und Weisungen keine unzumutbaren Anforderungen gestellt werden; auch dürfen die Auflagen und Weisungen nach Satz 1 Nummer 3 bis 7 und Satz 2 zur Bedeutung der vom Täter begangenen Tat nicht außer Verhältnis stehen. § 56c Abs. 3 und 4 und § 56e gelten entsprechend.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.warningDirectionCatalogueRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.warningCases"
+          ],
+          "caseIds": [
+            "su-warning-probation-and-reserved-premises"
+          ],
+          "premises": [
+            "Die Auswahl einer Weisung aus Nr. 1 bis 7 oder einer weiteren Weisung ist gebündelt festzustellen; Zumutbarkeit, Verhältnismäßigkeit zu Nr. 3 bis 7 und Satz 2 sowie die entsprechende Geltung von § 56c Abs. 3 und 4 und § 56e sind Grenzen in den premises."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "59b",
+      "xmlDocumentId": "BJNR001270871BJNE013802307",
+      "sha256": "263822368e0c612bf3426985bd29fb57b1a538bb60a2c3414d17e5e9828ed05f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.59b.1.reserved-sentence-56f-corresponding",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Verurteilung zu der vorbehaltenen Strafe gilt § 56f entsprechend.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.reservedConvictionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.premiseCases"
+          ],
+          "caseIds": [
+            "su-warning-probation-and-reserved-premises"
+          ],
+          "premises": [
+            "Die entsprechende Geltung des § 56f für die Verurteilung zu der vorbehaltenen Strafe ist festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.59b.2.warning-remains-after-expiry",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird der Verwarnte nicht zu der vorbehaltenen Strafe verurteilt, so stellt das Gericht nach Ablauf der Bewährungszeit fest, daß es bei der Verwarnung sein Bewenden hat.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.warningRemainsRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.premiseCases"
+          ],
+          "caseIds": [
+            "su-warning-probation-and-reserved-premises"
+          ],
+          "premises": [
+            "Nichtverurteilung zur vorbehaltenen Strafe, Ablauf der Bewährungszeit und die feststellende Entscheidung sind gebündelt festzustellen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "59c",
+      "xmlDocumentId": "BJNR001270871BJNE013902307",
+      "sha256": "88b05c3fc8fe7618af2c605e1a72d82221643f6288195d7892d51a0b78a79777",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.59c.1.aggregate-rules-reserved-sentence-premise",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat jemand mehrere Straftaten begangen, so sind bei der Verwarnung mit Strafvorbehalt für die Bestimmung der Strafe die §§ 53 bis 55 entsprechend anzuwenden.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.aggregateReservedRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.premiseCases"
+          ],
+          "caseIds": [
+            "su-warning-probation-and-reserved-premises"
+          ],
+          "premises": [
+            "Mehrere Straftaten und die entsprechende Anwendung der §§ 53 bis 55 für die Bestimmung der vorbehaltenen Strafe sind festzustellen; die Gesamtstrafe wird nicht gebildet."
+          ]
+        },
+        {
+          "id": "stgb.59c.2.subsequent-total-sentence-reserved-premise",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird der Verwarnte wegen einer vor der Verwarnung begangenen Straftat nachträglich zu Strafe verurteilt, so sind die Vorschriften über die Bildung einer Gesamtstrafe (§§ 53 bis 55 und 58) mit der Maßgabe anzuwenden, daß die vorbehaltene Strafe in den Fällen des § 55 einer erkannten Strafe gleichsteht.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.StGB.Suspension.subsequentTotalRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Suspension.premiseCases"
+          ],
+          "caseIds": [
+            "su-warning-probation-and-reserved-premises"
+          ],
+          "premises": [
+            "Nachträgliche Verurteilung wegen Vortat, Gesamtstrafenbildung nach §§ 53 bis 55 und 58 und die Gleichstellung in § 55-Fällen sind gebündelt festzustellen."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 1,
+  "id": "administrator-dispositions",
+  "normSet": "inso-gii-xml-20261204215518",
+  "leanModule": "GermanLegalLean.Statutes.InsO.AdministratorDispositions",
+  "limits": [
+    "Rechtliche und tatsächliche Merkmale — Eröffnung, Zugehörigkeit zur Insolvenzmasse, Verfügung durch den Schuldner, Zeitpunkt der Verfügung, Bereicherung der Masse, Zweck eines Veräußerungsverbots, Kenntnis der Eröffnung, Gläubigereigenschaft, Begründung durch Rechtshandlung des Verwalters und Vertragswahl des Verwalters — sind ausschließlich Evidence-Prämissen und werden nicht aus anderen Angaben abgeleitet.",
+    "§ 88: monthsBeforeApplication zählt volle Monate vor dem Antrag auf Eröffnung; der Wert 0 steht für den Antragsmonat oder die Zeit nach dem Antrag. Verglichen wird nur mit einem Monat (§ 88 Abs. 1) beziehungsweise drei Monaten im Verbraucherinsolvenzverfahren (§ 88 Abs. 2). Eine Umrechnung zwischen Zeiträumen oder Kalendertagen erfolgt nicht.",
+    "§ 90: monthsSinceOpening zählt volle Monate seit der Eröffnung; die Sperre greift bei weniger als sechs vollen Monaten, bei sechs vollen Monaten nicht mehr. Der Grenzverlauf innerhalb des sechsten Monats wird nicht modelliert.",
+    "Nicht modelliert sind insbesondere die Insolvenzanfechtung (§§ 129 bis 147), § 81 Abs. 1 Satz 2 und § 81 Abs. 2, der Finanzsicherheiten-Satz in § 81 Abs. 3 Satz 2, § 80 Abs. 2 Satz 2, die Ausnahme für Unterhalt und vorsätzliche unerlaubte Handlungen in § 89 Abs. 2 Satz 2, § 89 Abs. 3, § 90 Abs. 2 Nr. 2 und 3 sowie § 91 Abs. 2.",
+    "Gutglaubens- und sonstige Schutzausnahmen der §§ 892, 893 BGB und der in § 81 Abs. 1 Satz 2 und § 91 Abs. 2 genannten Vorschriften sind nicht Teil des Modells; alle Aussagen stehen unter dem Vorbehalt nicht erfasster Ausnahmen."
+  ],
+  "sections": [
+    {
+      "paragraph": "80",
+      "xmlDocumentId": "BJNR286600994BJNE008500000",
+      "sha256": "811b0723b6d2e08402091ae9d04574a0dd8b1bcca2ce8fdec5834b5669d7d7b7",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.80.1.1.transfer-to-administrator",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Durch die Eröffnung des Insolvenzverfahrens geht das Recht des Schuldners, das zur Insolvenzmasse gehörende Vermögen zu verwalten und über es zu verfügen, auf den Insolvenzverwalter über.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Disposition.authorityTransferred",
+            "GermanLegalLean.InsO.AdministratorDispositions.Disposition.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Examples.authority_transferred_to_administrator_when_opened"
+          ],
+          "caseIds": [
+            "inso-80-authority",
+            "inso-81-disposition"
+          ],
+          "premises": [
+            "Die Eröffnung des Insolvenzverfahrens ist festgestellt.",
+            "Die Zugehörigkeit des Vermögens zur Insolvenzmasse ist festgestellt."
+          ]
+        },
+        {
+          "id": "inso.80.2.1.certain-persons-prohibition-no-effect",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein gegen den Schuldner bestehendes Veräußerungsverbot, das nur den Schutz bestimmter Personen bezweckt (§§ 135, 136 des Bürgerlichen Gesetzbuchs), hat im Verfahren keine Wirkung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Disposition.certainPersonsProhibitionNoEffect"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Examples.prohibition_only_for_certain_persons_has_no_effect"
+          ],
+          "caseIds": [
+            "inso-80-prohibition",
+            "inso-80-prohibition-other"
+          ],
+          "premises": [
+            "Das Bestehen des Veräußerungsverbots ist festgestellt.",
+            "Dass das Verbot nur den Schutz bestimmter Personen bezweckt, ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "81",
+      "xmlDocumentId": "BJNR286600994BJNE008601301",
+      "sha256": "5c2d45924f2f9dd5dd808a16da7240be97eac299d09bc1ce9c12b5df85fb6be9",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.81.1.1.debtor-disposition-ineffective",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Schuldner nach der Eröffnung des Insolvenzverfahrens über einen Gegenstand der Insolvenzmasse verfügt, so ist diese Verfügung unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Disposition.debtorDispositionIneffective"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Examples.post_opening_debtor_disposition_ineffective",
+            "GermanLegalLean.InsO.AdministratorDispositions.Examples.same_day_disposition_presumed_after_opening"
+          ],
+          "caseIds": [
+            "inso-81-disposition",
+            "inso-81-same-day"
+          ],
+          "premises": [
+            "Die Verfügung wurde vom Schuldner vorgenommen, der Gegenstand gehört zur Insolvenzmasse und die Verfügung erfolgte nach der Eröffnung; das ist jeweils festgestellt."
+          ]
+        },
+        {
+          "id": "inso.81.1.2.counter-performance-refund",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Dem anderen Teil ist die Gegenleistung aus der Insolvenzmasse zurückzugewähren, soweit die Masse durch sie bereichert ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Disposition.counterPerformanceRefund"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Examples.counter_performance_refunded_when_estate_enriched"
+          ],
+          "caseIds": [
+            "inso-81-disposition",
+            "inso-81-not-enriched"
+          ],
+          "premises": [
+            "Die Bereicherung der Masse durch die Gegenleistung ist festgestellt."
+          ]
+        },
+        {
+          "id": "inso.81.3.1.same-day-presumption",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Schuldner am Tag der Eröffnung des Verfahrens verfügt, so wird vermutet, daß er nach der Eröffnung verfügt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Disposition.sameDayPresumedIneffective"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Examples.same_day_disposition_presumed_after_opening"
+          ],
+          "caseIds": [
+            "inso-81-same-day",
+            "inso-81-disposition"
+          ],
+          "premises": [
+            "Die Verfügung am Tag der Eröffnung durch den Schuldner über einen Gegenstand der Masse ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "82",
+      "xmlDocumentId": "BJNR286600994BJNE008700000",
+      "sha256": "cbd4104a02b6b2489c4ffd83befc4a576797b23710b84eab8c39532b070e4f88",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.82.1.1.performance-to-debtor-discharge",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist nach der Eröffnung des Insolvenzverfahrens zur Erfüllung einer Verbindlichkeit an den Schuldner geleistet worden, obwohl die Verbindlichkeit zur Insolvenzmasse zu erfüllen war, so wird der Leistende befreit, wenn er zur Zeit der Leistung die Eröffnung des Verfahrens nicht kannte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Disposition.performanceToDebtorDischarge"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Examples.performance_to_debtor_discharges_when_opening_unknown"
+          ],
+          "caseIds": [
+            "inso-82-discharge",
+            "inso-82-known-opening"
+          ],
+          "premises": [
+            "Leistung nach der Eröffnung an den Schuldner, Erfüllbarkeit zur Insolvenzmasse und fehlende Kenntnis des Leistenden sind festgestellt."
+          ]
+        },
+        {
+          "id": "inso.82.1.2.before-publication-presumption",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Hat er vor der öffentlichen Bekanntmachung der Eröffnung geleistet, so wird vermutet, daß er die Eröffnung nicht kannte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Disposition.performanceBeforePublicationPresumed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Examples.before_publication_performance_presumes_unknown_opening"
+          ],
+          "caseIds": [
+            "inso-82-before-publication",
+            "inso-82-discharge"
+          ],
+          "premises": [
+            "Die Leistung vor der öffentlichen Bekanntmachung der Eröffnung auf eine zur Insolvenzmasse zu erfüllende Verbindlichkeit ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "87",
+      "xmlDocumentId": "BJNR286600994BJNE009200000",
+      "sha256": "a5379ea81fd3ed07118d4297c444781c9b3471d33101fad46e48c6a8a1a43800",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.87.1.1.claims-only-in-procedure",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Insolvenzgläubiger können ihre Forderungen nur nach den Vorschriften über das Insolvenzverfahren verfolgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Disposition.claimsOnlyInProcedure"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Examples.insolvency_claims_only_in_procedure"
+          ],
+          "caseIds": [
+            "inso-87-only-procedure"
+          ],
+          "premises": [
+            "Die Eigenschaft als Insolvenzgläubiger und die Verfolgung außerhalb des Insolvenzverfahrens sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "88",
+      "xmlDocumentId": "BJNR286600994BJNE009301311",
+      "sha256": "bdceba2426d209a8acc02556af7a32a3064a8552afa89d65db37a69a02e7b6a8",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.88.1.1.recent-enforcement-security-ineffective",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat ein Insolvenzgläubiger im letzten Monat vor dem Antrag auf Eröffnung des Insolvenzverfahrens oder nach diesem Antrag durch Zwangsvollstreckung eine Sicherung an dem zur Insolvenzmasse gehörenden Vermögen des Schuldners erlangt, so wird diese Sicherung mit der Eröffnung des Verfahrens unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Disposition.enforcementSecurityIneffective",
+            "GermanLegalLean.InsO.AdministratorDispositions.inSecurityWindow"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Examples.enforcement_security_ineffective_in_last_month"
+          ],
+          "caseIds": [
+            "inso-88-last-month",
+            "inso-88-too-old"
+          ],
+          "premises": [
+            "Die Erlangung durch Zwangsvollstreckung, die Gläubigereigenschaft und der Zeitpunkt (Antragsmonat, letzter Monat vor dem Antrag oder danach) sind festgestellt; monthsBeforeApplication zählt volle Monate vor dem Antrag."
+          ]
+        },
+        {
+          "id": "inso.88.2.1.consumer-proceeding-three-months",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die in Absatz 1 genannte Frist beträgt drei Monate, wenn ein Verbraucherinsolvenzverfahren nach § 304 eröffnet wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Disposition.consumerEnforcementSecurityIneffective",
+            "GermanLegalLean.InsO.AdministratorDispositions.securityWindowMonths"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Examples.consumer_security_window_is_three_months"
+          ],
+          "caseIds": [
+            "inso-88-consumer",
+            "inso-88-last-month"
+          ],
+          "premises": [
+            "Dass ein Verbraucherinsolvenzverfahren nach § 304 eröffnet wird, ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "89",
+      "xmlDocumentId": "BJNR286600994BJNE009400000",
+      "sha256": "fa8aea0f6e0cb9aac23f7353fecc27016dc020f5fc9c73e0708302b65d863a17",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.89.1.1.enforcement-bar-insolvency-creditors",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zwangsvollstreckungen für einzelne Insolvenzgläubiger sind während der Dauer des Insolvenzverfahrens weder in die Insolvenzmasse noch in das sonstige Vermögen des Schuldners zulässig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Disposition.enforcementBarredForInsolvencyCreditors"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Examples.individual_enforcement_barred_during_proceedings"
+          ],
+          "caseIds": [
+            "inso-89-enforcement-bar",
+            "inso-87-only-procedure"
+          ],
+          "premises": [
+            "Die Dauer des Verfahrens, die Eigenschaft als einzelner Insolvenzgläubiger und der Betrieb der Zwangsvollstreckung sind festgestellt."
+          ]
+        },
+        {
+          "id": "inso.89.2.1.future-salary-claims-bar",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zwangsvollstreckungen in künftige Forderungen auf Bezüge aus einem Dienstverhältnis des Schuldners oder an deren Stelle tretende laufende Bezüge sind während der Dauer des Verfahrens auch für Gläubiger unzulässig, die keine Insolvenzgläubiger sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Disposition.futureSalaryEnforcementBarred"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Examples.future_salary_enforcement_barred_during_proceedings"
+          ],
+          "caseIds": [
+            "inso-89-future-salary"
+          ],
+          "premises": [
+            "Die Zwangsvollstreckung in künftige Bezüge aus einem Dienstverhältnis und die Dauer des Verfahrens sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "90",
+      "xmlDocumentId": "BJNR286600994BJNE009500000",
+      "sha256": "16f427b16f7423c14cf0cc5171dfc84e0caa4e7191e459ceb725082103414b4a",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.90.1.1.mass-obligations-six-month-bar",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zwangsvollstreckungen wegen Masseverbindlichkeiten, die nicht durch eine Rechtshandlung des Insolvenzverwalters begründet worden sind, sind für die Dauer von sechs Monaten seit der Eröffnung des Insolvenzverfahrens unzulässig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Disposition.massEnforcementBarred",
+            "GermanLegalLean.InsO.AdministratorDispositions.massBarWithinSixMonths"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Examples.mass_enforcement_barred_for_six_months"
+          ],
+          "caseIds": [
+            "inso-90-mass-bar",
+            "inso-90-after-six-months",
+            "inso-90-chosen-contract"
+          ],
+          "premises": [
+            "Die Masseverbindlichkeit, ihre nicht durch Rechtshandlung des Verwalters erfolgte Begründung und die Zahl voller Monate seit der Eröffnung sind festgestellt."
+          ]
+        },
+        {
+          "id": "inso.90.2.1.chosen-contract-excluded",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "aus einem gegenseitigen Vertrag, dessen Erfüllung der Verwalter gewählt hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Disposition.chosenContractExcludedFromMassBar"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Examples.chosen_contract_excluded_from_mass_bar"
+          ],
+          "caseIds": [
+            "inso-90-chosen-contract",
+            "inso-90-mass-bar"
+          ],
+          "premises": [
+            "Der gegenseitige Vertrag und die Wahl seiner Erfüllung durch den Verwalter sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "91",
+      "xmlDocumentId": "BJNR286600994BJNE009601307",
+      "sha256": "9df9757f8f374df6ccea2ff36fbb8267784e35dade80b5bf867bda497258650a",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.91.1.1.no-other-acquisition-of-rights",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Rechte an den Gegenständen der Insolvenzmasse können nach der Eröffnung des Insolvenzverfahrens nicht wirksam erworben werden, auch wenn keine Verfügung des Schuldners und keine Zwangsvollstreckung für einen Insolvenzgläubiger zugrunde liegt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Disposition.rightsAcquisitionBarred"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.AdministratorDispositions.Examples.rights_acquired_after_opening_cannot_be_acquired"
+          ],
+          "caseIds": [
+            "inso-91-rights"
+          ],
+          "premises": [
+            "Der Rechtserwerb nach der Eröffnung an einem Gegenstand der Insolvenzmasse ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

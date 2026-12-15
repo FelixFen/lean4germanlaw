@@ -1,0 +1,3052 @@
+{
+  "schemaVersion": 1,
+  "id": "valuation",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.Valuation",
+  "limits": [
+    "Modelliert werden die Rückstellungen nach § 249 (Pflicht für ungewisse Verbindlichkeiten, drohende Verluste, nachgeholte Instandhaltung innerhalb von drei Monaten, Abraum im folgenden Geschäftsjahr und Kulanzgewährleistung, Zweckbindung, Auflösung), die Rechnungsabgrenzung und das Disagio nach § 250, die Haftungsverhältnisse nach § 251, die allgemeinen Bewertungsgrundsätze des § 252, die Zugangs- und Folgebewertung nach § 253 (Wertobergrenze, Erfüllungsbetrag, Abzinsungspflicht und Zinssatzvorgaben, planmäßige und außerplanmäßige Abschreibungen mit Zehnjahresplan, Niederstwertprinzip, Wertaufholungsgebot und Wertaufholungsverbot für den Geschäftswert, Unterschiedsbetrag nach Absatz 6), die Bewertungseinheit nach § 254, die Bewertungsmaßstäbe des § 255, die Verbrauchsfolgeverfahren, den Festwert und die Gruppenbewertung nach § 256, die Währungsumrechnung nach § 256a, die Aufbewahrung von Unterlagen nach § 257 mit den Fristen von zehn, acht und sechs Jahren und dem Fristende am Schluss des Kalenderjahrs des Ereignisses zuzüglich der Jahre sowie die Vorlegung der Handelsbücher nach §§ 258 bis 260.",
+    "Beträge in Euro, Tage, Buchwerte, Zeitwerte, Marktpreise, Kurse und Zinssätze sind Eingaben und werden gerechnet oder verglichen; Tatsachen wie ungewisse Verbindlichkeit, dauernde Wertminderung, Vergleichbarkeit der Risiken, Ausgleich der Wertänderungen, Gleichartigkeit, Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung und gerichtliche Anordnung sind Belege. Die Abzinsung selbst wird nicht gerechnet: Der von der Deutschen Bundesbank bekannt gegebene Zinssatz für die Restlaufzeit ist Eingabe, geprüft werden die Abzinsungspflicht bei Restlaufzeit über einem Jahr, die Durchschnittsjahre (zehn bei Altersversorgung, sieben sonst), die pauschale Restlaufzeit von 15 Jahren und der Monat der Bekanntgabe. Der Unterschiedsbetrag nach § 253 Absatz 6 wird als Betrag der Differenz der beiden Rückstellungen gelesen. Die Drei-Monats-Frist des § 249 Absatz 1 Satz 2 Nummer 1 wird ab dem Tag nach dem Stichtag gerechnet, die Frist für Abraum bis zwölf Monate nach dem Stichtag. Die Frist nach § 257 beginnt mit dem Schluss des Kalenderjahrs des Ereignisses und endet am 31. Dezember des Jahres, das die Jahre später liegt.",
+    "§ 253 ist nicht vollständig inventarisiert: Absatz 2 Satz 5 (Rechtsverordnung des Bundesministeriums der Justiz über die Ermittlung der Zinssätze) richtet sich nicht an den Kaufmann und ist nicht modelliert. Für die Aufbewahrung nennt § 257 Absatz 5 kein Ereignis für Lageberichte, Konzernlageberichte und Organisationsunterlagen; sie sind in Absatz 1 Nummer 1 erfasst und mit zehn Jahren geprüft, die Fristbeginn-Prüfung gilt nur für die genannten Ereignisse. Bei Kleinstkapitalgesellschaften sind nur die Bewertungssätze des § 253 Absatz 1 Sätze 5 und 6 abgebildet, nicht die einzelnen Erleichterungen nach §§ 264, 266, 275 und 326. §§ 261 und 263 sind nicht Gegenstand dieses Pakets."
+  ],
+  "sections": [
+    {
+      "paragraph": "249",
+      "xmlDocumentId": "BJNR002190897BJNE004401140",
+      "sha256": "b5fbeae41f27107178a69f4e973fd5bfbf51b958d9b66e7886c395512e4f98da",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.249.1.1.provisions-for-uncertain-liabilities-and-pending-losses",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "für ungewisse Verbindlichkeiten und für drohende Verluste aus schwebenden Geschäften zu bilden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Provision.duty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.provisions_follow_duty_purpose_and_release_limits"
+          ],
+          "caseIds": [
+            "hgb-valuation-provision-regular",
+            "hgb-valuation-provision-missing",
+            "hgb-valuation-provision-maintenance",
+            "hgb-valuation-provision-maintenance-missing",
+            "hgb-valuation-provision-maintenance-too-late",
+            "hgb-valuation-provision-goodwill-warranty",
+            "hgb-valuation-provision-warranty-missing",
+            "hgb-valuation-provision-other-purpose",
+            "hgb-valuation-provision-over-released"
+          ],
+          "premises": [
+            "Ob eine Verbindlichkeit ungewiss ist, ein Verlust droht, Instandhaltung unterlassen oder eine Kulanzleistung zu erwarten ist, und ob der Grund einer Rückstellung entfallen ist, wird als Beleg eingegeben; Stichtag und Nachholungstag sind Eingaben und werden gegen die Drei-Monats-Frist und das folgende Geschäftsjahr gerechnet, Auflösungsbeträge werden verglichen."
+          ]
+        },
+        {
+          "id": "hgb.249.1.2.1.provision-for-deferred-maintenance-and-overburden",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "unterlassene Aufwendungen für Instandhaltung, die im folgenden Geschäftsjahr innerhalb von drei Monaten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Provision.makeupInTime",
+            "GermanLegalLean.HGB.Valuation.Provision.maintenance"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.provisions_follow_duty_purpose_and_release_limits"
+          ],
+          "caseIds": [
+            "hgb-valuation-provision-regular",
+            "hgb-valuation-provision-missing",
+            "hgb-valuation-provision-maintenance",
+            "hgb-valuation-provision-maintenance-missing",
+            "hgb-valuation-provision-maintenance-too-late",
+            "hgb-valuation-provision-goodwill-warranty",
+            "hgb-valuation-provision-warranty-missing",
+            "hgb-valuation-provision-other-purpose",
+            "hgb-valuation-provision-over-released"
+          ],
+          "premises": [
+            "Ob eine Verbindlichkeit ungewiss ist, ein Verlust droht, Instandhaltung unterlassen oder eine Kulanzleistung zu erwarten ist, und ob der Grund einer Rückstellung entfallen ist, wird als Beleg eingegeben; Stichtag und Nachholungstag sind Eingaben und werden gegen die Drei-Monats-Frist und das folgende Geschäftsjahr gerechnet, Auflösungsbeträge werden verglichen."
+          ]
+        },
+        {
+          "id": "hgb.249.1.2.2.provision-for-voluntary-warranty",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "Gewährleistungen, die ohne rechtliche Verpflichtung erbracht werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Provision.warranty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.provisions_follow_duty_purpose_and_release_limits"
+          ],
+          "caseIds": [
+            "hgb-valuation-provision-regular",
+            "hgb-valuation-provision-missing",
+            "hgb-valuation-provision-maintenance",
+            "hgb-valuation-provision-maintenance-missing",
+            "hgb-valuation-provision-maintenance-too-late",
+            "hgb-valuation-provision-goodwill-warranty",
+            "hgb-valuation-provision-warranty-missing",
+            "hgb-valuation-provision-other-purpose",
+            "hgb-valuation-provision-over-released"
+          ],
+          "premises": [
+            "Ob eine Verbindlichkeit ungewiss ist, ein Verlust droht, Instandhaltung unterlassen oder eine Kulanzleistung zu erwarten ist, und ob der Grund einer Rückstellung entfallen ist, wird als Beleg eingegeben; Stichtag und Nachholungstag sind Eingaben und werden gegen die Drei-Monats-Frist und das folgende Geschäftsjahr gerechnet, Auflösungsbeträge werden verglichen."
+          ]
+        },
+        {
+          "id": "hgb.249.2.1.no-provisions-for-other-purposes",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Rückstellungen nicht gebildet werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Provision.listedPurpose",
+            "GermanLegalLean.HGB.Valuation.Provision.otherPurposes"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.provisions_follow_duty_purpose_and_release_limits"
+          ],
+          "caseIds": [
+            "hgb-valuation-provision-regular",
+            "hgb-valuation-provision-missing",
+            "hgb-valuation-provision-maintenance",
+            "hgb-valuation-provision-maintenance-missing",
+            "hgb-valuation-provision-maintenance-too-late",
+            "hgb-valuation-provision-goodwill-warranty",
+            "hgb-valuation-provision-warranty-missing",
+            "hgb-valuation-provision-other-purpose",
+            "hgb-valuation-provision-over-released"
+          ],
+          "premises": [
+            "Ob eine Verbindlichkeit ungewiss ist, ein Verlust droht, Instandhaltung unterlassen oder eine Kulanzleistung zu erwarten ist, und ob der Grund einer Rückstellung entfallen ist, wird als Beleg eingegeben; Stichtag und Nachholungstag sind Eingaben und werden gegen die Drei-Monats-Frist und das folgende Geschäftsjahr gerechnet, Auflösungsbeträge werden verglichen."
+          ]
+        },
+        {
+          "id": "hgb.249.2.2.release-only-when-reason-ceases",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Rückstellungen dürfen nur aufgelöst werden, soweit der Grund hierfür entfallen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Provision.release"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.provisions_follow_duty_purpose_and_release_limits"
+          ],
+          "caseIds": [
+            "hgb-valuation-provision-regular",
+            "hgb-valuation-provision-missing",
+            "hgb-valuation-provision-maintenance",
+            "hgb-valuation-provision-maintenance-missing",
+            "hgb-valuation-provision-maintenance-too-late",
+            "hgb-valuation-provision-goodwill-warranty",
+            "hgb-valuation-provision-warranty-missing",
+            "hgb-valuation-provision-other-purpose",
+            "hgb-valuation-provision-over-released"
+          ],
+          "premises": [
+            "Ob eine Verbindlichkeit ungewiss ist, ein Verlust droht, Instandhaltung unterlassen oder eine Kulanzleistung zu erwarten ist, und ob der Grund einer Rückstellung entfallen ist, wird als Beleg eingegeben; Stichtag und Nachholungstag sind Eingaben und werden gegen die Drei-Monats-Frist und das folgende Geschäftsjahr gerechnet, Auflösungsbeträge werden verglichen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "250",
+      "xmlDocumentId": "BJNR002190897BJNE004501140",
+      "sha256": "7f9b892ff7df15b88294138075eac68b644ae686c1f3095ea7b628242a58c0ee",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.250.1.1.prepaid-expenses-as-asset-deferral",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ausgaben vor dem Abschlußstichtag auszuweisen, soweit sie Aufwand für eine bestimmte Zeit nach diesem Tag darstellen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Deferral.straddles",
+            "GermanLegalLean.HGB.Valuation.Deferral.active"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.deferrals_disagio_and_contingent_liabilities_follow_the_dates_and_amounts"
+          ],
+          "caseIds": [
+            "hgb-valuation-deferral-regular",
+            "hgb-valuation-deferral-missing",
+            "hgb-valuation-deferral-no-straddle"
+          ],
+          "premises": [
+            "Ob der Aufwand oder Ertrag eine bestimmte Zeit nach dem Stichtag betrifft, wird als Beleg eingegeben; Zahlungstag, Beginn der Zeit und Beträge sind Eingaben und werden verglichen."
+          ]
+        },
+        {
+          "id": "hgb.250.2.1.advance-income-as-liability-deferral",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Einnahmen vor dem Abschlußstichtag auszuweisen, soweit sie Ertrag für eine bestimmte Zeit nach diesem Tag darstellen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Deferral.straddles",
+            "GermanLegalLean.HGB.Valuation.Deferral.passive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.deferrals_disagio_and_contingent_liabilities_follow_the_dates_and_amounts"
+          ],
+          "caseIds": [
+            "hgb-valuation-deferral-regular",
+            "hgb-valuation-deferral-missing",
+            "hgb-valuation-deferral-no-straddle"
+          ],
+          "premises": [
+            "Ob der Aufwand oder Ertrag eine bestimmte Zeit nach dem Stichtag betrifft, wird als Beleg eingegeben; Zahlungstag, Beginn der Zeit und Beträge sind Eingaben und werden verglichen."
+          ]
+        },
+        {
+          "id": "hgb.250.3.1.difference-may-be-deferred",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "darf der Unterschiedsbetrag in den Rechnungsabgrenzungsposten auf der Aktivseite aufgenommen werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Disagio.difference",
+            "GermanLegalLean.HGB.Valuation.Disagio.allowed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.deferrals_disagio_and_contingent_liabilities_follow_the_dates_and_amounts"
+          ],
+          "caseIds": [
+            "hgb-valuation-disagio-regular",
+            "hgb-valuation-disagio-too-high",
+            "hgb-valuation-disagio-no-difference",
+            "hgb-valuation-disagio-slow-writeoff"
+          ],
+          "premises": [
+            "Ausgabebetrag, Erfüllungsbetrag, Laufzeit, abgelaufene Jahre und der noch aktivierte Rest sind Eingaben; die planmäßige Tilgung wird gegen die gleichmäßige Verteilung auf die gesamte Laufzeit gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.250.3.2.difference-written-off-annually",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "planmäßige jährliche Abschreibungen zu tilgen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Disagio.writtenOff"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.deferrals_disagio_and_contingent_liabilities_follow_the_dates_and_amounts"
+          ],
+          "caseIds": [
+            "hgb-valuation-disagio-regular",
+            "hgb-valuation-disagio-too-high",
+            "hgb-valuation-disagio-no-difference",
+            "hgb-valuation-disagio-slow-writeoff"
+          ],
+          "premises": [
+            "Ausgabebetrag, Erfüllungsbetrag, Laufzeit, abgelaufene Jahre und der noch aktivierte Rest sind Eingaben; die planmäßige Tilgung wird gegen die gleichmäßige Verteilung auf die gesamte Laufzeit gerechnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "251",
+      "xmlDocumentId": "BJNR002190897BJNE004600306",
+      "sha256": "d42f5061acf7cea1cde6d9f9182eeffe85614e772c907a65496bbd13402df2da",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.251.1.1.contingent-liabilities-noted-below-balance-sheet",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verbindlichkeiten aus der Begebung und Übertragung von Wechseln, aus Bürgschaften",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Contingent.relevant",
+            "GermanLegalLean.HGB.Valuation.Contingent.noted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.deferrals_disagio_and_contingent_liabilities_follow_the_dates_and_amounts"
+          ],
+          "caseIds": [
+            "hgb-valuation-contingent-regular",
+            "hgb-valuation-contingent-not-noted",
+            "hgb-valuation-contingent-liability-side",
+            "hgb-valuation-contingent-wrong-sum"
+          ],
+          "premises": [
+            "Art des Haftungsverhältnisses und Ausweis auf der Passivseite werden als Eingaben oder Belege übernommen; Einzelbeträge, Gesamtbetrag und Rückgriffsforderung sind Eingaben und werden verglichen."
+          ]
+        },
+        {
+          "id": "hgb.251.1.2.may-be-stated-in-one-amount",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sie dürfen in einem Betrag angegeben werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Contingent.oneAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.deferrals_disagio_and_contingent_liabilities_follow_the_dates_and_amounts"
+          ],
+          "caseIds": [
+            "hgb-valuation-contingent-regular",
+            "hgb-valuation-contingent-not-noted",
+            "hgb-valuation-contingent-liability-side",
+            "hgb-valuation-contingent-wrong-sum"
+          ],
+          "premises": [
+            "Art des Haftungsverhältnisses und Ausweis auf der Passivseite werden als Eingaben oder Belege übernommen; Einzelbeträge, Gesamtbetrag und Rückgriffsforderung sind Eingaben und werden verglichen."
+          ]
+        },
+        {
+          "id": "hgb.251.2.1.stated-despite-equivalent-recourse",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Haftungsverhältnisse sind auch anzugeben, wenn ihnen gleichwertige Rückgriffsforderungen gegenüberstehen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Contingent.recoursed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.deferrals_disagio_and_contingent_liabilities_follow_the_dates_and_amounts"
+          ],
+          "caseIds": [
+            "hgb-valuation-contingent-regular",
+            "hgb-valuation-contingent-not-noted",
+            "hgb-valuation-contingent-liability-side",
+            "hgb-valuation-contingent-wrong-sum"
+          ],
+          "premises": [
+            "Art des Haftungsverhältnisses und Ausweis auf der Passivseite werden als Eingaben oder Belege übernommen; Einzelbeträge, Gesamtbetrag und Rückgriffsforderung sind Eingaben und werden verglichen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "252",
+      "xmlDocumentId": "BJNR002190897BJNE004701140",
+      "sha256": "c679f857ba16815c039878b76e793dfa8b412f5f28d50bafba5f57a20125d5f0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.252.1.1.opening-values-equal-prior-closing",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Die Wertansätze in der Eröffnungsbilanz des Geschäftsjahrs müssen mit denen der Schlußbilanz des vorhergehenden Geschäftsjahrs übereinstimmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Principles.identity"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.general_principles_check_identity_going_concern_prudence_and_period"
+          ],
+          "caseIds": [
+            "hgb-valuation-principles-regular",
+            "hgb-valuation-principles-identity-broken",
+            "hgb-valuation-principles-going-concern-ignored",
+            "hgb-valuation-principles-late-valuation",
+            "hgb-valuation-principles-risk-ignored",
+            "hgb-valuation-principles-unrealised-gain",
+            "hgb-valuation-principles-payment-year",
+            "hgb-valuation-principles-methods-changed",
+            "hgb-valuation-principles-methods-changed-justified"
+          ],
+          "premises": [
+            "Fortführungsgegebenheiten, Einzelbewertung, Vorsicht, Methodenstetigkeit und Ausnahmegründe werden als Belege eingegeben; Stichtag, Aufstellungstag, Entstehungs- und Bekanntwerdetag eines Risikos, Realisationstag und Geschäftsjahre sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.252.1.2.going-concern-assumed",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "von der Fortführung der Unternehmenstätigkeit auszugehen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Principles.goingConcern"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.general_principles_check_identity_going_concern_prudence_and_period"
+          ],
+          "caseIds": [
+            "hgb-valuation-principles-regular",
+            "hgb-valuation-principles-identity-broken",
+            "hgb-valuation-principles-going-concern-ignored",
+            "hgb-valuation-principles-late-valuation",
+            "hgb-valuation-principles-risk-ignored",
+            "hgb-valuation-principles-unrealised-gain",
+            "hgb-valuation-principles-payment-year",
+            "hgb-valuation-principles-methods-changed",
+            "hgb-valuation-principles-methods-changed-justified"
+          ],
+          "premises": [
+            "Fortführungsgegebenheiten, Einzelbewertung, Vorsicht, Methodenstetigkeit und Ausnahmegründe werden als Belege eingegeben; Stichtag, Aufstellungstag, Entstehungs- und Bekanntwerdetag eines Risikos, Realisationstag und Geschäftsjahre sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.252.1.3.individual-valuation-at-balance-date",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "zum Abschlußstichtag einzeln zu bewerten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Principles.single"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.general_principles_check_identity_going_concern_prudence_and_period"
+          ],
+          "caseIds": [
+            "hgb-valuation-principles-regular",
+            "hgb-valuation-principles-identity-broken",
+            "hgb-valuation-principles-going-concern-ignored",
+            "hgb-valuation-principles-late-valuation",
+            "hgb-valuation-principles-risk-ignored",
+            "hgb-valuation-principles-unrealised-gain",
+            "hgb-valuation-principles-payment-year",
+            "hgb-valuation-principles-methods-changed",
+            "hgb-valuation-principles-methods-changed-justified"
+          ],
+          "premises": [
+            "Fortführungsgegebenheiten, Einzelbewertung, Vorsicht, Methodenstetigkeit und Ausnahmegründe werden als Belege eingegeben; Stichtag, Aufstellungstag, Entstehungs- und Bekanntwerdetag eines Risikos, Realisationstag und Geschäftsjahre sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.252.1.4.1.prudence-foreseeable-risks",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "alle vorhersehbaren Risiken und Verluste, die bis zum Abschlußstichtag entstanden sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Principles.riskMustCount",
+            "GermanLegalLean.HGB.Valuation.Principles.prudence"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.general_principles_check_identity_going_concern_prudence_and_period"
+          ],
+          "caseIds": [
+            "hgb-valuation-principles-regular",
+            "hgb-valuation-principles-identity-broken",
+            "hgb-valuation-principles-going-concern-ignored",
+            "hgb-valuation-principles-late-valuation",
+            "hgb-valuation-principles-risk-ignored",
+            "hgb-valuation-principles-unrealised-gain",
+            "hgb-valuation-principles-payment-year",
+            "hgb-valuation-principles-methods-changed",
+            "hgb-valuation-principles-methods-changed-justified"
+          ],
+          "premises": [
+            "Fortführungsgegebenheiten, Einzelbewertung, Vorsicht, Methodenstetigkeit und Ausnahmegründe werden als Belege eingegeben; Stichtag, Aufstellungstag, Entstehungs- und Bekanntwerdetag eines Risikos, Realisationstag und Geschäftsjahre sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.252.1.4.2.gains-only-when-realised",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "Gewinne sind nur zu berücksichtigen, wenn sie am Abschlußstichtag realisiert sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Principles.realisation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.general_principles_check_identity_going_concern_prudence_and_period"
+          ],
+          "caseIds": [
+            "hgb-valuation-principles-regular",
+            "hgb-valuation-principles-identity-broken",
+            "hgb-valuation-principles-going-concern-ignored",
+            "hgb-valuation-principles-late-valuation",
+            "hgb-valuation-principles-risk-ignored",
+            "hgb-valuation-principles-unrealised-gain",
+            "hgb-valuation-principles-payment-year",
+            "hgb-valuation-principles-methods-changed",
+            "hgb-valuation-principles-methods-changed-justified"
+          ],
+          "premises": [
+            "Fortführungsgegebenheiten, Einzelbewertung, Vorsicht, Methodenstetigkeit und Ausnahmegründe werden als Belege eingegeben; Stichtag, Aufstellungstag, Entstehungs- und Bekanntwerdetag eines Risikos, Realisationstag und Geschäftsjahre sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.252.1.5.accrual-regardless-of-payment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 5,
+          "excerpt": "unabhängig von den Zeitpunkten der entsprechenden Zahlungen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Principles.periodAccrual"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.general_principles_check_identity_going_concern_prudence_and_period"
+          ],
+          "caseIds": [
+            "hgb-valuation-principles-regular",
+            "hgb-valuation-principles-identity-broken",
+            "hgb-valuation-principles-going-concern-ignored",
+            "hgb-valuation-principles-late-valuation",
+            "hgb-valuation-principles-risk-ignored",
+            "hgb-valuation-principles-unrealised-gain",
+            "hgb-valuation-principles-payment-year",
+            "hgb-valuation-principles-methods-changed",
+            "hgb-valuation-principles-methods-changed-justified"
+          ],
+          "premises": [
+            "Fortführungsgegebenheiten, Einzelbewertung, Vorsicht, Methodenstetigkeit und Ausnahmegründe werden als Belege eingegeben; Stichtag, Aufstellungstag, Entstehungs- und Bekanntwerdetag eines Risikos, Realisationstag und Geschäftsjahre sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.252.1.6.valuation-methods-kept",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 6,
+          "excerpt": "Bewertungsmethoden sind beizubehalten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Principles.methods"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.general_principles_check_identity_going_concern_prudence_and_period"
+          ],
+          "caseIds": [
+            "hgb-valuation-principles-regular",
+            "hgb-valuation-principles-identity-broken",
+            "hgb-valuation-principles-going-concern-ignored",
+            "hgb-valuation-principles-late-valuation",
+            "hgb-valuation-principles-risk-ignored",
+            "hgb-valuation-principles-unrealised-gain",
+            "hgb-valuation-principles-payment-year",
+            "hgb-valuation-principles-methods-changed",
+            "hgb-valuation-principles-methods-changed-justified"
+          ],
+          "premises": [
+            "Fortführungsgegebenheiten, Einzelbewertung, Vorsicht, Methodenstetigkeit und Ausnahmegründe werden als Belege eingegeben; Stichtag, Aufstellungstag, Entstehungs- und Bekanntwerdetag eines Risikos, Realisationstag und Geschäftsjahre sind Eingaben und werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.252.2.1.deviation-only-in-justified-exceptions",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "nur in begründeten Ausnahmefällen abgewichen werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Principles.exception"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.general_principles_check_identity_going_concern_prudence_and_period"
+          ],
+          "caseIds": [
+            "hgb-valuation-principles-regular",
+            "hgb-valuation-principles-identity-broken",
+            "hgb-valuation-principles-going-concern-ignored",
+            "hgb-valuation-principles-late-valuation",
+            "hgb-valuation-principles-risk-ignored",
+            "hgb-valuation-principles-unrealised-gain",
+            "hgb-valuation-principles-payment-year",
+            "hgb-valuation-principles-methods-changed",
+            "hgb-valuation-principles-methods-changed-justified"
+          ],
+          "premises": [
+            "Fortführungsgegebenheiten, Einzelbewertung, Vorsicht, Methodenstetigkeit und Ausnahmegründe werden als Belege eingegeben; Stichtag, Aufstellungstag, Entstehungs- und Bekanntwerdetag eines Risikos, Realisationstag und Geschäftsjahre sind Eingaben und werden gerechnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "253",
+      "xmlDocumentId": "BJNR002190897BJNE004807360",
+      "sha256": "504e87f28aa274ad945b75df8c9415c893380cda3b08f06f1f9f4cc7b13fe0d2",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "hgb.253.1.1.assets-at-most-at-cost-less-depreciation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Vermögensgegenstände sind höchstens mit den Anschaffungs- oder Herstellungskosten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Measurement.ceiling",
+            "GermanLegalLean.HGB.Valuation.Measurement.costCeiling"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.measurement_discounting_and_pension_gap_are_computed_from_the_inputs"
+          ],
+          "caseIds": [
+            "hgb-valuation-measurement-regular",
+            "hgb-valuation-measurement-above-cost",
+            "hgb-valuation-measurement-liability",
+            "hgb-valuation-measurement-provision-wrong",
+            "hgb-valuation-measurement-securities-pension",
+            "hgb-valuation-measurement-offset-asset",
+            "hgb-valuation-measurement-micro-fair-value"
+          ],
+          "premises": [
+            "Anschaffungs- oder Herstellungskosten, Abschreibungen, Buchwerte, Erfüllungsbeträge und Zeitwerte sind Eingaben in Euro und werden verglichen; die Eigenschaft als Kleinstkapitalgesellschaft und die Inanspruchnahme von Erleichterungen sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.253.1.2.liabilities-at-settlement-amount",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Verbindlichkeiten sind zu ihrem Erfüllungsbetrag",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Measurement.settlement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.measurement_discounting_and_pension_gap_are_computed_from_the_inputs"
+          ],
+          "caseIds": [
+            "hgb-valuation-measurement-regular",
+            "hgb-valuation-measurement-above-cost",
+            "hgb-valuation-measurement-liability",
+            "hgb-valuation-measurement-provision-wrong",
+            "hgb-valuation-measurement-securities-pension",
+            "hgb-valuation-measurement-offset-asset",
+            "hgb-valuation-measurement-micro-fair-value"
+          ],
+          "premises": [
+            "Anschaffungs- oder Herstellungskosten, Abschreibungen, Buchwerte, Erfüllungsbeträge und Zeitwerte sind Eingaben in Euro und werden verglichen; die Eigenschaft als Kleinstkapitalgesellschaft und die Inanspruchnahme von Erleichterungen sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.253.1.3.securities-linked-pension-at-fair-value",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "sind Rückstellungen hierfür zum beizulegenden Zeitwert dieser Wertpapiere anzusetzen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Measurement.securitiesPension"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.measurement_discounting_and_pension_gap_are_computed_from_the_inputs"
+          ],
+          "caseIds": [
+            "hgb-valuation-measurement-regular",
+            "hgb-valuation-measurement-above-cost",
+            "hgb-valuation-measurement-liability",
+            "hgb-valuation-measurement-provision-wrong",
+            "hgb-valuation-measurement-securities-pension",
+            "hgb-valuation-measurement-offset-asset",
+            "hgb-valuation-measurement-micro-fair-value"
+          ],
+          "premises": [
+            "Anschaffungs- oder Herstellungskosten, Abschreibungen, Buchwerte, Erfüllungsbeträge und Zeitwerte sind Eingaben in Euro und werden verglichen; die Eigenschaft als Kleinstkapitalgesellschaft und die Inanspruchnahme von Erleichterungen sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.253.1.4.offset-assets-at-fair-value",
+          "absatz": "1",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "zu verrechnende Vermögensgegenstände sind mit ihrem beizulegenden Zeitwert zu bewerten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Measurement.offsetAsset"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.measurement_discounting_and_pension_gap_are_computed_from_the_inputs"
+          ],
+          "caseIds": [
+            "hgb-valuation-measurement-regular",
+            "hgb-valuation-measurement-above-cost",
+            "hgb-valuation-measurement-liability",
+            "hgb-valuation-measurement-provision-wrong",
+            "hgb-valuation-measurement-securities-pension",
+            "hgb-valuation-measurement-offset-asset",
+            "hgb-valuation-measurement-micro-fair-value"
+          ],
+          "premises": [
+            "Anschaffungs- oder Herstellungskosten, Abschreibungen, Buchwerte, Erfüllungsbeträge und Zeitwerte sind Eingaben in Euro und werden verglichen; die Eigenschaft als Kleinstkapitalgesellschaft und die Inanspruchnahme von Erleichterungen sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.253.1.5.micro-entities-fair-value-only-without-reliefs",
+          "absatz": "1",
+          "satz": 5,
+          "nummer": null,
+          "excerpt": "Kleinstkapitalgesellschaften (§ 267a) dürfen eine Bewertung zum beizulegenden Zeitwert nur vornehmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Measurement.micro"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.measurement_discounting_and_pension_gap_are_computed_from_the_inputs"
+          ],
+          "caseIds": [
+            "hgb-valuation-measurement-regular",
+            "hgb-valuation-measurement-above-cost",
+            "hgb-valuation-measurement-liability",
+            "hgb-valuation-measurement-provision-wrong",
+            "hgb-valuation-measurement-securities-pension",
+            "hgb-valuation-measurement-offset-asset",
+            "hgb-valuation-measurement-micro-fair-value"
+          ],
+          "premises": [
+            "Anschaffungs- oder Herstellungskosten, Abschreibungen, Buchwerte, Erfüllungsbeträge und Zeitwerte sind Eingaben in Euro und werden verglichen; die Eigenschaft als Kleinstkapitalgesellschaft und die Inanspruchnahme von Erleichterungen sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.253.1.6.micro-entities-with-reliefs-at-cost",
+          "absatz": "1",
+          "satz": 6,
+          "nummer": null,
+          "excerpt": "erfolgt die Bewertung der Vermögensgegenstände nach Satz 1",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Measurement.microRelief"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.measurement_discounting_and_pension_gap_are_computed_from_the_inputs"
+          ],
+          "caseIds": [
+            "hgb-valuation-measurement-regular",
+            "hgb-valuation-measurement-above-cost",
+            "hgb-valuation-measurement-liability",
+            "hgb-valuation-measurement-provision-wrong",
+            "hgb-valuation-measurement-securities-pension",
+            "hgb-valuation-measurement-offset-asset",
+            "hgb-valuation-measurement-micro-fair-value"
+          ],
+          "premises": [
+            "Anschaffungs- oder Herstellungskosten, Abschreibungen, Buchwerte, Erfüllungsbeträge und Zeitwerte sind Eingaben in Euro und werden verglichen; die Eigenschaft als Kleinstkapitalgesellschaft und die Inanspruchnahme von Erleichterungen sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.253.2.1.provisions-over-one-year-discounted",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Rückstellungen mit einer Restlaufzeit von mehr als einem Jahr sind abzuzinsen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.moreThanOneYear",
+            "GermanLegalLean.HGB.Valuation.Discounting.longTerm",
+            "GermanLegalLean.HGB.Valuation.Discounting.mustDiscount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.measurement_discounting_and_pension_gap_are_computed_from_the_inputs"
+          ],
+          "caseIds": [
+            "hgb-valuation-discounting-regular",
+            "hgb-valuation-discounting-missing",
+            "hgb-valuation-discounting-short",
+            "hgb-valuation-discounting-wrong-years",
+            "hgb-valuation-discounting-pension-flat",
+            "hgb-valuation-discounting-flat-for-other",
+            "hgb-valuation-discounting-annuity",
+            "hgb-valuation-discounting-annuity-missing",
+            "hgb-valuation-discounting-wrong-rate"
+          ],
+          "premises": [
+            "Restlaufzeit aus Stichtag und Fälligkeit wird gerechnet; der von der Deutschen Bundesbank bekannt gegebene Zinssatz und sein Monat sind Eingaben, die Abzinsung selbst wird nicht gerechnet; Gegenleistung und Vergleichbarkeit der Verpflichtung sind Belege."
+          ]
+        },
+        {
+          "id": "hgb.253.2.1.2.average-rate-over-ten-or-seven-years",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "der sich im Falle von Rückstellungen für Altersversorgungsverpflichtungen aus den vergangenen zehn Geschäftsjahren und im Falle sonstiger Rückstellungen aus den vergangenen sieben Geschäftsjahren ergibt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Discounting.basis"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.measurement_discounting_and_pension_gap_are_computed_from_the_inputs"
+          ],
+          "caseIds": [
+            "hgb-valuation-discounting-regular",
+            "hgb-valuation-discounting-missing",
+            "hgb-valuation-discounting-short",
+            "hgb-valuation-discounting-wrong-years",
+            "hgb-valuation-discounting-pension-flat",
+            "hgb-valuation-discounting-flat-for-other",
+            "hgb-valuation-discounting-annuity",
+            "hgb-valuation-discounting-annuity-missing",
+            "hgb-valuation-discounting-wrong-rate"
+          ],
+          "premises": [
+            "Restlaufzeit aus Stichtag und Fälligkeit wird gerechnet; der von der Deutschen Bundesbank bekannt gegebene Zinssatz und sein Monat sind Eingaben, die Abzinsung selbst wird nicht gerechnet; Gegenleistung und Vergleichbarkeit der Verpflichtung sind Belege."
+          ]
+        },
+        {
+          "id": "hgb.253.2.2.flat-rate-fifteen-years-for-pensions",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "pauschal mit dem durchschnittlichen Marktzinssatz abgezinst werden, der sich bei einer angenommenen Restlaufzeit von 15 Jahren ergibt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Discounting.flat"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.measurement_discounting_and_pension_gap_are_computed_from_the_inputs"
+          ],
+          "caseIds": [
+            "hgb-valuation-discounting-regular",
+            "hgb-valuation-discounting-missing",
+            "hgb-valuation-discounting-short",
+            "hgb-valuation-discounting-wrong-years",
+            "hgb-valuation-discounting-pension-flat",
+            "hgb-valuation-discounting-flat-for-other",
+            "hgb-valuation-discounting-annuity",
+            "hgb-valuation-discounting-annuity-missing",
+            "hgb-valuation-discounting-wrong-rate"
+          ],
+          "premises": [
+            "Restlaufzeit aus Stichtag und Fälligkeit wird gerechnet; der von der Deutschen Bundesbank bekannt gegebene Zinssatz und sein Monat sind Eingaben, die Abzinsung selbst wird nicht gerechnet; Gegenleistung und Vergleichbarkeit der Verpflichtung sind Belege."
+          ]
+        },
+        {
+          "id": "hgb.253.2.3.annuity-liabilities-discounted-likewise",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Sätze 1 und 2 gelten entsprechend für auf Rentenverpflichtungen beruhende Verbindlichkeiten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Discounting.annuity"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.measurement_discounting_and_pension_gap_are_computed_from_the_inputs"
+          ],
+          "caseIds": [
+            "hgb-valuation-discounting-regular",
+            "hgb-valuation-discounting-missing",
+            "hgb-valuation-discounting-short",
+            "hgb-valuation-discounting-wrong-years",
+            "hgb-valuation-discounting-pension-flat",
+            "hgb-valuation-discounting-flat-for-other",
+            "hgb-valuation-discounting-annuity",
+            "hgb-valuation-discounting-annuity-missing",
+            "hgb-valuation-discounting-wrong-rate"
+          ],
+          "premises": [
+            "Restlaufzeit aus Stichtag und Fälligkeit wird gerechnet; der von der Deutschen Bundesbank bekannt gegebene Zinssatz und sein Monat sind Eingaben, die Abzinsung selbst wird nicht gerechnet; Gegenleistung und Vergleichbarkeit der Verpflichtung sind Belege."
+          ]
+        },
+        {
+          "id": "hgb.253.2.4.rate-published-monthly-by-bundesbank",
+          "absatz": "2",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Der nach den Sätzen 1 und 2 anzuwendende Abzinsungszinssatz wird von der Deutschen Bundesbank",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Discounting.rate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.measurement_discounting_and_pension_gap_are_computed_from_the_inputs"
+          ],
+          "caseIds": [
+            "hgb-valuation-discounting-regular",
+            "hgb-valuation-discounting-missing",
+            "hgb-valuation-discounting-short",
+            "hgb-valuation-discounting-wrong-years",
+            "hgb-valuation-discounting-pension-flat",
+            "hgb-valuation-discounting-flat-for-other",
+            "hgb-valuation-discounting-annuity",
+            "hgb-valuation-discounting-annuity-missing",
+            "hgb-valuation-discounting-wrong-rate"
+          ],
+          "premises": [
+            "Restlaufzeit aus Stichtag und Fälligkeit wird gerechnet; der von der Deutschen Bundesbank bekannt gegebene Zinssatz und sein Monat sind Eingaben, die Abzinsung selbst wird nicht gerechnet; Gegenleistung und Vergleichbarkeit der Verpflichtung sind Belege."
+          ]
+        },
+        {
+          "id": "hgb.253.3.1.planned-depreciation-for-limited-use",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sind die Anschaffungs- oder die Herstellungskosten um planmäßige Abschreibungen zu vermindern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Writedown.fixed",
+            "GermanLegalLean.HGB.Valuation.Writedown.scheduled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.write_downs_follow_cost_market_permanence_and_the_ban_on_goodwill_write_ups"
+          ],
+          "caseIds": [
+            "hgb-valuation-writedown-regular",
+            "hgb-valuation-writedown-no-plan",
+            "hgb-valuation-writedown-plan-short",
+            "hgb-valuation-writedown-ten-years-self",
+            "hgb-valuation-writedown-goodwill-too-fast",
+            "hgb-valuation-writedown-permanent-missing",
+            "hgb-valuation-writedown-nonpermanent-tangible",
+            "hgb-valuation-writedown-nonpermanent-financial",
+            "hgb-valuation-writedown-current-market",
+            "hgb-valuation-writedown-current-above-market",
+            "hgb-valuation-writedown-current-no-market",
+            "hgb-valuation-writedown-write-up-missing",
+            "hgb-valuation-writedown-write-up-done",
+            "hgb-valuation-writedown-goodwill-up"
+          ],
+          "premises": [
+            "Dauer der Wertminderung und Verlässlichkeit der Nutzungsdauerschätzung sind Belege; Kosten, Abschreibungsplan, Buchwert, Marktpreis, beizulegender Wert und fortgeführte Kosten sind Eingaben und werden gerechnet (Niederstwert als Minimum, Wertaufholung gleich dem niedrigeren von fortgeführten Kosten und Wert, Zehnjahresplan über die gesamten Kosten)."
+          ]
+        },
+        {
+          "id": "hgb.253.3.2.plan-spreads-cost-over-useful-life",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Plan muss die Anschaffungs- oder Herstellungskosten auf die Geschäftsjahre verteilen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Writedown.planSpread"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.write_downs_follow_cost_market_permanence_and_the_ban_on_goodwill_write_ups"
+          ],
+          "caseIds": [
+            "hgb-valuation-writedown-regular",
+            "hgb-valuation-writedown-no-plan",
+            "hgb-valuation-writedown-plan-short",
+            "hgb-valuation-writedown-ten-years-self",
+            "hgb-valuation-writedown-goodwill-too-fast",
+            "hgb-valuation-writedown-permanent-missing",
+            "hgb-valuation-writedown-nonpermanent-tangible",
+            "hgb-valuation-writedown-nonpermanent-financial",
+            "hgb-valuation-writedown-current-market",
+            "hgb-valuation-writedown-current-above-market",
+            "hgb-valuation-writedown-current-no-market",
+            "hgb-valuation-writedown-write-up-missing",
+            "hgb-valuation-writedown-write-up-done",
+            "hgb-valuation-writedown-goodwill-up"
+          ],
+          "premises": [
+            "Dauer der Wertminderung und Verlässlichkeit der Nutzungsdauerschätzung sind Belege; Kosten, Abschreibungsplan, Buchwert, Marktpreis, beizulegender Wert und fortgeführte Kosten sind Eingaben und werden gerechnet (Niederstwert als Minimum, Wertaufholung gleich dem niedrigeren von fortgeführten Kosten und Wert, Zehnjahresplan über die gesamten Kosten)."
+          ]
+        },
+        {
+          "id": "hgb.253.3.3.self-created-intangibles-ten-years",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "planmäßige Abschreibungen auf die Herstellungskosten über einen Zeitraum von zehn Jahren vorzunehmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Writedown.tenYears",
+            "GermanLegalLean.HGB.Valuation.Writedown.tenSelf"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.write_downs_follow_cost_market_permanence_and_the_ban_on_goodwill_write_ups"
+          ],
+          "caseIds": [
+            "hgb-valuation-writedown-regular",
+            "hgb-valuation-writedown-no-plan",
+            "hgb-valuation-writedown-plan-short",
+            "hgb-valuation-writedown-ten-years-self",
+            "hgb-valuation-writedown-goodwill-too-fast",
+            "hgb-valuation-writedown-permanent-missing",
+            "hgb-valuation-writedown-nonpermanent-tangible",
+            "hgb-valuation-writedown-nonpermanent-financial",
+            "hgb-valuation-writedown-current-market",
+            "hgb-valuation-writedown-current-above-market",
+            "hgb-valuation-writedown-current-no-market",
+            "hgb-valuation-writedown-write-up-missing",
+            "hgb-valuation-writedown-write-up-done",
+            "hgb-valuation-writedown-goodwill-up"
+          ],
+          "premises": [
+            "Dauer der Wertminderung und Verlässlichkeit der Nutzungsdauerschätzung sind Belege; Kosten, Abschreibungsplan, Buchwert, Marktpreis, beizulegender Wert und fortgeführte Kosten sind Eingaben und werden gerechnet (Niederstwert als Minimum, Wertaufholung gleich dem niedrigeren von fortgeführten Kosten und Wert, Zehnjahresplan über die gesamten Kosten)."
+          ]
+        },
+        {
+          "id": "hgb.253.3.4.acquired-goodwill-ten-years",
+          "absatz": "3",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Satz 3 findet auf einen entgeltlich erworbenen Geschäfts- oder Firmenwert entsprechende Anwendung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Writedown.tenYears",
+            "GermanLegalLean.HGB.Valuation.Writedown.tenGoodwill"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.write_downs_follow_cost_market_permanence_and_the_ban_on_goodwill_write_ups"
+          ],
+          "caseIds": [
+            "hgb-valuation-writedown-regular",
+            "hgb-valuation-writedown-no-plan",
+            "hgb-valuation-writedown-plan-short",
+            "hgb-valuation-writedown-ten-years-self",
+            "hgb-valuation-writedown-goodwill-too-fast",
+            "hgb-valuation-writedown-permanent-missing",
+            "hgb-valuation-writedown-nonpermanent-tangible",
+            "hgb-valuation-writedown-nonpermanent-financial",
+            "hgb-valuation-writedown-current-market",
+            "hgb-valuation-writedown-current-above-market",
+            "hgb-valuation-writedown-current-no-market",
+            "hgb-valuation-writedown-write-up-missing",
+            "hgb-valuation-writedown-write-up-done",
+            "hgb-valuation-writedown-goodwill-up"
+          ],
+          "premises": [
+            "Dauer der Wertminderung und Verlässlichkeit der Nutzungsdauerschätzung sind Belege; Kosten, Abschreibungsplan, Buchwert, Marktpreis, beizulegender Wert und fortgeführte Kosten sind Eingaben und werden gerechnet (Niederstwert als Minimum, Wertaufholung gleich dem niedrigeren von fortgeführten Kosten und Wert, Zehnjahresplan über die gesamten Kosten)."
+          ]
+        },
+        {
+          "id": "hgb.253.3.5.unscheduled-write-down-for-permanent-impairment",
+          "absatz": "3",
+          "satz": 5,
+          "nummer": null,
+          "excerpt": "bei voraussichtlich dauernder Wertminderung außerplanmäßige Abschreibungen vorzunehmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Writedown.permanent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.write_downs_follow_cost_market_permanence_and_the_ban_on_goodwill_write_ups"
+          ],
+          "caseIds": [
+            "hgb-valuation-writedown-regular",
+            "hgb-valuation-writedown-no-plan",
+            "hgb-valuation-writedown-plan-short",
+            "hgb-valuation-writedown-ten-years-self",
+            "hgb-valuation-writedown-goodwill-too-fast",
+            "hgb-valuation-writedown-permanent-missing",
+            "hgb-valuation-writedown-nonpermanent-tangible",
+            "hgb-valuation-writedown-nonpermanent-financial",
+            "hgb-valuation-writedown-current-market",
+            "hgb-valuation-writedown-current-above-market",
+            "hgb-valuation-writedown-current-no-market",
+            "hgb-valuation-writedown-write-up-missing",
+            "hgb-valuation-writedown-write-up-done",
+            "hgb-valuation-writedown-goodwill-up"
+          ],
+          "premises": [
+            "Dauer der Wertminderung und Verlässlichkeit der Nutzungsdauerschätzung sind Belege; Kosten, Abschreibungsplan, Buchwert, Marktpreis, beizulegender Wert und fortgeführte Kosten sind Eingaben und werden gerechnet (Niederstwert als Minimum, Wertaufholung gleich dem niedrigeren von fortgeführten Kosten und Wert, Zehnjahresplan über die gesamten Kosten)."
+          ]
+        },
+        {
+          "id": "hgb.253.3.6.financial-assets-write-down-without-permanence",
+          "absatz": "3",
+          "satz": 6,
+          "nummer": null,
+          "excerpt": "Bei Finanzanlagen können außerplanmäßige Abschreibungen auch bei voraussichtlich nicht dauernder Wertminderung vorgenommen werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Writedown.financialPermitted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.write_downs_follow_cost_market_permanence_and_the_ban_on_goodwill_write_ups"
+          ],
+          "caseIds": [
+            "hgb-valuation-writedown-regular",
+            "hgb-valuation-writedown-no-plan",
+            "hgb-valuation-writedown-plan-short",
+            "hgb-valuation-writedown-ten-years-self",
+            "hgb-valuation-writedown-goodwill-too-fast",
+            "hgb-valuation-writedown-permanent-missing",
+            "hgb-valuation-writedown-nonpermanent-tangible",
+            "hgb-valuation-writedown-nonpermanent-financial",
+            "hgb-valuation-writedown-current-market",
+            "hgb-valuation-writedown-current-above-market",
+            "hgb-valuation-writedown-current-no-market",
+            "hgb-valuation-writedown-write-up-missing",
+            "hgb-valuation-writedown-write-up-done",
+            "hgb-valuation-writedown-goodwill-up"
+          ],
+          "premises": [
+            "Dauer der Wertminderung und Verlässlichkeit der Nutzungsdauerschätzung sind Belege; Kosten, Abschreibungsplan, Buchwert, Marktpreis, beizulegender Wert und fortgeführte Kosten sind Eingaben und werden gerechnet (Niederstwert als Minimum, Wertaufholung gleich dem niedrigeren von fortgeführten Kosten und Wert, Zehnjahresplan über die gesamten Kosten)."
+          ]
+        },
+        {
+          "id": "hgb.253.4.1.current-assets-to-market-price",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "mit einem niedrigeren Wert anzusetzen, der sich aus einem Börsen- oder Marktpreis am Abschlussstichtag ergibt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Writedown.market"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.write_downs_follow_cost_market_permanence_and_the_ban_on_goodwill_write_ups"
+          ],
+          "caseIds": [
+            "hgb-valuation-writedown-regular",
+            "hgb-valuation-writedown-no-plan",
+            "hgb-valuation-writedown-plan-short",
+            "hgb-valuation-writedown-ten-years-self",
+            "hgb-valuation-writedown-goodwill-too-fast",
+            "hgb-valuation-writedown-permanent-missing",
+            "hgb-valuation-writedown-nonpermanent-tangible",
+            "hgb-valuation-writedown-nonpermanent-financial",
+            "hgb-valuation-writedown-current-market",
+            "hgb-valuation-writedown-current-above-market",
+            "hgb-valuation-writedown-current-no-market",
+            "hgb-valuation-writedown-write-up-missing",
+            "hgb-valuation-writedown-write-up-done",
+            "hgb-valuation-writedown-goodwill-up"
+          ],
+          "premises": [
+            "Dauer der Wertminderung und Verlässlichkeit der Nutzungsdauerschätzung sind Belege; Kosten, Abschreibungsplan, Buchwert, Marktpreis, beizulegender Wert und fortgeführte Kosten sind Eingaben und werden gerechnet (Niederstwert als Minimum, Wertaufholung gleich dem niedrigeren von fortgeführten Kosten und Wert, Zehnjahresplan über die gesamten Kosten)."
+          ]
+        },
+        {
+          "id": "hgb.253.4.2.current-assets-to-attributable-value",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist ein Börsen- oder Marktpreis nicht festzustellen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Writedown.attributable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.write_downs_follow_cost_market_permanence_and_the_ban_on_goodwill_write_ups"
+          ],
+          "caseIds": [
+            "hgb-valuation-writedown-regular",
+            "hgb-valuation-writedown-no-plan",
+            "hgb-valuation-writedown-plan-short",
+            "hgb-valuation-writedown-ten-years-self",
+            "hgb-valuation-writedown-goodwill-too-fast",
+            "hgb-valuation-writedown-permanent-missing",
+            "hgb-valuation-writedown-nonpermanent-tangible",
+            "hgb-valuation-writedown-nonpermanent-financial",
+            "hgb-valuation-writedown-current-market",
+            "hgb-valuation-writedown-current-above-market",
+            "hgb-valuation-writedown-current-no-market",
+            "hgb-valuation-writedown-write-up-missing",
+            "hgb-valuation-writedown-write-up-done",
+            "hgb-valuation-writedown-goodwill-up"
+          ],
+          "premises": [
+            "Dauer der Wertminderung und Verlässlichkeit der Nutzungsdauerschätzung sind Belege; Kosten, Abschreibungsplan, Buchwert, Marktpreis, beizulegender Wert und fortgeführte Kosten sind Eingaben und werden gerechnet (Niederstwert als Minimum, Wertaufholung gleich dem niedrigeren von fortgeführten Kosten und Wert, Zehnjahresplan über die gesamten Kosten)."
+          ]
+        },
+        {
+          "id": "hgb.253.5.1.lower-value-not-kept-when-reasons-cease",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "darf nicht beibehalten werden, wenn die Gründe dafür nicht mehr bestehen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Writedown.writeUp"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.write_downs_follow_cost_market_permanence_and_the_ban_on_goodwill_write_ups"
+          ],
+          "caseIds": [
+            "hgb-valuation-writedown-regular",
+            "hgb-valuation-writedown-no-plan",
+            "hgb-valuation-writedown-plan-short",
+            "hgb-valuation-writedown-ten-years-self",
+            "hgb-valuation-writedown-goodwill-too-fast",
+            "hgb-valuation-writedown-permanent-missing",
+            "hgb-valuation-writedown-nonpermanent-tangible",
+            "hgb-valuation-writedown-nonpermanent-financial",
+            "hgb-valuation-writedown-current-market",
+            "hgb-valuation-writedown-current-above-market",
+            "hgb-valuation-writedown-current-no-market",
+            "hgb-valuation-writedown-write-up-missing",
+            "hgb-valuation-writedown-write-up-done",
+            "hgb-valuation-writedown-goodwill-up"
+          ],
+          "premises": [
+            "Dauer der Wertminderung und Verlässlichkeit der Nutzungsdauerschätzung sind Belege; Kosten, Abschreibungsplan, Buchwert, Marktpreis, beizulegender Wert und fortgeführte Kosten sind Eingaben und werden gerechnet (Niederstwert als Minimum, Wertaufholung gleich dem niedrigeren von fortgeführten Kosten und Wert, Zehnjahresplan über die gesamten Kosten)."
+          ]
+        },
+        {
+          "id": "hgb.253.5.2.goodwill-write-down-kept",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein niedrigerer Wertansatz eines entgeltlich erworbenen Geschäfts- oder Firmenwertes ist beizubehalten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Writedown.goodwillUp"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.write_downs_follow_cost_market_permanence_and_the_ban_on_goodwill_write_ups"
+          ],
+          "caseIds": [
+            "hgb-valuation-writedown-regular",
+            "hgb-valuation-writedown-no-plan",
+            "hgb-valuation-writedown-plan-short",
+            "hgb-valuation-writedown-ten-years-self",
+            "hgb-valuation-writedown-goodwill-too-fast",
+            "hgb-valuation-writedown-permanent-missing",
+            "hgb-valuation-writedown-nonpermanent-tangible",
+            "hgb-valuation-writedown-nonpermanent-financial",
+            "hgb-valuation-writedown-current-market",
+            "hgb-valuation-writedown-current-above-market",
+            "hgb-valuation-writedown-current-no-market",
+            "hgb-valuation-writedown-write-up-missing",
+            "hgb-valuation-writedown-write-up-done",
+            "hgb-valuation-writedown-goodwill-up"
+          ],
+          "premises": [
+            "Dauer der Wertminderung und Verlässlichkeit der Nutzungsdauerschätzung sind Belege; Kosten, Abschreibungsplan, Buchwert, Marktpreis, beizulegender Wert und fortgeführte Kosten sind Eingaben und werden gerechnet (Niederstwert als Minimum, Wertaufholung gleich dem niedrigeren von fortgeführten Kosten und Wert, Zehnjahresplan über die gesamten Kosten)."
+          ]
+        },
+        {
+          "id": "hgb.253.6.1.difference-between-ten-and-seven-year-rate",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Unterschiedsbetrag zwischen dem Ansatz der Rückstellungen nach Maßgabe des entsprechenden durchschnittlichen Marktzinssatzes aus den vergangenen zehn Geschäftsjahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.PensionGap.gap",
+            "GermanLegalLean.HGB.Valuation.PensionGap.determined"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.measurement_discounting_and_pension_gap_are_computed_from_the_inputs"
+          ],
+          "caseIds": [
+            "hgb-valuation-gap-regular",
+            "hgb-valuation-gap-wrong-amount",
+            "hgb-valuation-gap-reserves-too-low",
+            "hgb-valuation-gap-undisclosed"
+          ],
+          "premises": [
+            "Die Rückstellungen nach dem Zehn- und dem Siebenjahresdurchschnitt, Rücklagen, Gewinn- und Verlustvortrag nach Ausschüttung und der Ort der Darstellung sind Eingaben; der Unterschiedsbetrag wird als Betrag der Differenz gerechnet und mit dem verfügbaren Eigenkapital verglichen."
+          ]
+        },
+        {
+          "id": "hgb.253.6.2.distribution-only-with-reserves-covering-difference",
+          "absatz": "6",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Gewinne dürfen nur ausgeschüttet werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.PensionGap.payout"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.measurement_discounting_and_pension_gap_are_computed_from_the_inputs"
+          ],
+          "caseIds": [
+            "hgb-valuation-gap-regular",
+            "hgb-valuation-gap-wrong-amount",
+            "hgb-valuation-gap-reserves-too-low",
+            "hgb-valuation-gap-undisclosed"
+          ],
+          "premises": [
+            "Die Rückstellungen nach dem Zehn- und dem Siebenjahresdurchschnitt, Rücklagen, Gewinn- und Verlustvortrag nach Ausschüttung und der Ort der Darstellung sind Eingaben; der Unterschiedsbetrag wird als Betrag der Differenz gerechnet und mit dem verfügbaren Eigenkapital verglichen."
+          ]
+        },
+        {
+          "id": "hgb.253.6.3.difference-shown-in-notes-or-below-balance-sheet",
+          "absatz": "6",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "im Anhang oder unter der Bilanz darzustellen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.PensionGap.disclosed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.measurement_discounting_and_pension_gap_are_computed_from_the_inputs"
+          ],
+          "caseIds": [
+            "hgb-valuation-gap-regular",
+            "hgb-valuation-gap-wrong-amount",
+            "hgb-valuation-gap-reserves-too-low",
+            "hgb-valuation-gap-undisclosed"
+          ],
+          "premises": [
+            "Die Rückstellungen nach dem Zehn- und dem Siebenjahresdurchschnitt, Rücklagen, Gewinn- und Verlustvortrag nach Ausschüttung und der Ort der Darstellung sind Eingaben; der Unterschiedsbetrag wird als Betrag der Differenz gerechnet und mit dem verfügbaren Eigenkapital verglichen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "254",
+      "xmlDocumentId": "BJNR002190897BJNE004901140",
+      "sha256": "dd2ef232194df48ace36b876c7fe3a3f46989e121fd22c84858e9a0e04062b03",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.254.1.1.valuation-unit-suspends-valuation-rules",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in dem Umfang und für den Zeitraum nicht anzuwenden, in dem die gegenläufigen Wertänderungen oder Zahlungsströme sich ausgleichen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Hedge.openLoss",
+            "GermanLegalLean.HGB.Valuation.Hedge.effect",
+            "GermanLegalLean.HGB.Valuation.Hedge.valuationUnit"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.valuation_unit_leaves_only_the_open_loss_and_accepts_commodity_forwards"
+          ],
+          "caseIds": [
+            "hgb-valuation-hedge-regular",
+            "hgb-valuation-hedge-full-loss",
+            "hgb-valuation-hedge-commodity-forward",
+            "hgb-valuation-hedge-plain-goods",
+            "hgb-valuation-hedge-too-long"
+          ],
+          "premises": [
+            "Vergleichbarkeit der Risiken und Ausgleich der Wertänderungen werden als Belege eingegeben; die gegenläufigen Wertänderungen sind Eingaben, der nicht ausgeglichene Verlust wird gerechnet und mit dem berücksichtigten Verlust verglichen."
+          ]
+        },
+        {
+          "id": "hgb.254.1.2.commodity-forwards-are-financial-instruments",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Als Finanzinstrumente im Sinn des Satzes 1 gelten auch Termingeschäfte über den Erwerb oder die Veräußerung von Waren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Instrument.qualifies",
+            "GermanLegalLean.HGB.Valuation.Hedge.forward"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.valuation_unit_leaves_only_the_open_loss_and_accepts_commodity_forwards"
+          ],
+          "caseIds": [
+            "hgb-valuation-hedge-regular",
+            "hgb-valuation-hedge-full-loss",
+            "hgb-valuation-hedge-commodity-forward",
+            "hgb-valuation-hedge-plain-goods",
+            "hgb-valuation-hedge-too-long"
+          ],
+          "premises": [
+            "Vergleichbarkeit der Risiken und Ausgleich der Wertänderungen werden als Belege eingegeben; die gegenläufigen Wertänderungen sind Eingaben, der nicht ausgeglichene Verlust wird gerechnet und mit dem berücksichtigten Verlust verglichen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "255",
+      "xmlDocumentId": "BJNR002190897BJNE005002360",
+      "sha256": "0117c236a2681413838ef3f0a129c40dad48f80c268ecff22301a095f2f83123",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.255.1.1.acquisition-cost-purchase-and-readiness",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Anschaffungskosten sind die Aufwendungen, die geleistet werden, um einen Vermögensgegenstand zu erwerben und ihn in einen betriebsbereiten Zustand zu versetzen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Acquisition.cost"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.acquisition_and_production_cost_are_summed_and_fair_value_follows_its_fallbacks"
+          ],
+          "caseIds": [
+            "hgb-valuation-acquisition-regular",
+            "hgb-valuation-acquisition-no-reduction",
+            "hgb-valuation-acquisition-without-ancillary"
+          ],
+          "premises": [
+            "Einzelzurechenbarkeit wird als Beleg eingegeben; Kaufpreis, Nebenkosten, nachträgliche Kosten, Preisminderungen und der angesetzte Betrag sind Eingaben in Euro und werden summiert."
+          ]
+        },
+        {
+          "id": "hgb.255.1.2.ancillary-and-subsequent-costs-included",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Zu den Anschaffungskosten gehören auch die Nebenkosten sowie die nachträglichen Anschaffungskosten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Acquisition.gross",
+            "GermanLegalLean.HGB.Valuation.Acquisition.ancillaryCosts"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.acquisition_and_production_cost_are_summed_and_fair_value_follows_its_fallbacks"
+          ],
+          "caseIds": [
+            "hgb-valuation-acquisition-regular",
+            "hgb-valuation-acquisition-no-reduction",
+            "hgb-valuation-acquisition-without-ancillary"
+          ],
+          "premises": [
+            "Einzelzurechenbarkeit wird als Beleg eingegeben; Kaufpreis, Nebenkosten, nachträgliche Kosten, Preisminderungen und der angesetzte Betrag sind Eingaben in Euro und werden summiert."
+          ]
+        },
+        {
+          "id": "hgb.255.1.3.price-reductions-deducted",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Anschaffungspreisminderungen, die dem Vermögensgegenstand einzeln zugeordnet werden können, sind abzusetzen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Acquisition.reduced"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.acquisition_and_production_cost_are_summed_and_fair_value_follows_its_fallbacks"
+          ],
+          "caseIds": [
+            "hgb-valuation-acquisition-regular",
+            "hgb-valuation-acquisition-no-reduction",
+            "hgb-valuation-acquisition-without-ancillary"
+          ],
+          "premises": [
+            "Einzelzurechenbarkeit wird als Beleg eingegeben; Kaufpreis, Nebenkosten, nachträgliche Kosten, Preisminderungen und der angesetzte Betrag sind Eingaben in Euro und werden summiert."
+          ]
+        },
+        {
+          "id": "hgb.255.2.1.production-cost-consumption-of-goods-and-services",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Herstellungskosten sind die Aufwendungen, die durch den Verbrauch von Gütern und die Inanspruchnahme von Diensten für die Herstellung eines Vermögensgegenstands",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Production.basic"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.acquisition_and_production_cost_are_summed_and_fair_value_follows_its_fallbacks"
+          ],
+          "caseIds": [
+            "hgb-valuation-production-regular",
+            "hgb-valuation-production-too-low",
+            "hgb-valuation-production-too-high",
+            "hgb-valuation-production-research-included",
+            "hgb-valuation-production-interest-included",
+            "hgb-valuation-production-interest-excess",
+            "hgb-valuation-production-inseparable",
+            "hgb-valuation-production-no-development"
+          ],
+          "premises": [
+            "Verbrauch von Gütern und Diensten, Anwendung von Wissen, eigenständige Suche, Trennbarkeit von Forschung und Entwicklung und der Finanzierungszweck werden als Belege eingegeben; Kostenbestandteile in Euro sind Eingaben und werden summiert und mit den Pflicht- und Wahlbestandteilen verglichen."
+          ]
+        },
+        {
+          "id": "hgb.255.2.2.material-labour-special-and-overheads",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dazu gehören die Materialkosten, die Fertigungskosten und die Sonderkosten der Fertigung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Production.required",
+            "GermanLegalLean.HGB.Valuation.Production.withoutInterest",
+            "GermanLegalLean.HGB.Valuation.Production.mandatory"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.acquisition_and_production_cost_are_summed_and_fair_value_follows_its_fallbacks"
+          ],
+          "caseIds": [
+            "hgb-valuation-production-regular",
+            "hgb-valuation-production-too-low",
+            "hgb-valuation-production-too-high",
+            "hgb-valuation-production-research-included",
+            "hgb-valuation-production-interest-included",
+            "hgb-valuation-production-interest-excess",
+            "hgb-valuation-production-inseparable",
+            "hgb-valuation-production-no-development"
+          ],
+          "premises": [
+            "Verbrauch von Gütern und Diensten, Anwendung von Wissen, eigenständige Suche, Trennbarkeit von Forschung und Entwicklung und der Finanzierungszweck werden als Belege eingegeben; Kostenbestandteile in Euro sind Eingaben und werden summiert und mit den Pflicht- und Wahlbestandteilen verglichen."
+          ]
+        },
+        {
+          "id": "hgb.255.2.3.administration-and-social-costs-optional",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "dürfen angemessene Teile der Kosten der allgemeinen Verwaltung sowie angemessene Aufwendungen für soziale Einrichtungen des Betriebs",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Production.optional",
+            "GermanLegalLean.HGB.Valuation.Production.optionalCosts"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.acquisition_and_production_cost_are_summed_and_fair_value_follows_its_fallbacks"
+          ],
+          "caseIds": [
+            "hgb-valuation-production-regular",
+            "hgb-valuation-production-too-low",
+            "hgb-valuation-production-too-high",
+            "hgb-valuation-production-research-included",
+            "hgb-valuation-production-interest-included",
+            "hgb-valuation-production-interest-excess",
+            "hgb-valuation-production-inseparable",
+            "hgb-valuation-production-no-development"
+          ],
+          "premises": [
+            "Verbrauch von Gütern und Diensten, Anwendung von Wissen, eigenständige Suche, Trennbarkeit von Forschung und Entwicklung und der Finanzierungszweck werden als Belege eingegeben; Kostenbestandteile in Euro sind Eingaben und werden summiert und mit den Pflicht- und Wahlbestandteilen verglichen."
+          ]
+        },
+        {
+          "id": "hgb.255.2.4.research-and-distribution-excluded",
+          "absatz": "2",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Forschungs- und Vertriebskosten dürfen nicht einbezogen werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Production.excluded"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.acquisition_and_production_cost_are_summed_and_fair_value_follows_its_fallbacks"
+          ],
+          "caseIds": [
+            "hgb-valuation-production-regular",
+            "hgb-valuation-production-too-low",
+            "hgb-valuation-production-too-high",
+            "hgb-valuation-production-research-included",
+            "hgb-valuation-production-interest-included",
+            "hgb-valuation-production-interest-excess",
+            "hgb-valuation-production-inseparable",
+            "hgb-valuation-production-no-development"
+          ],
+          "premises": [
+            "Verbrauch von Gütern und Diensten, Anwendung von Wissen, eigenständige Suche, Trennbarkeit von Forschung und Entwicklung und der Finanzierungszweck werden als Belege eingegeben; Kostenbestandteile in Euro sind Eingaben und werden summiert und mit den Pflicht- und Wahlbestandteilen verglichen."
+          ]
+        },
+        {
+          "id": "hgb.255.2a.1.development-costs-of-self-created-intangibles",
+          "absatz": "2a",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Herstellungskosten eines selbst geschaffenen immateriellen Vermögensgegenstands des Anlagevermögens sind die bei dessen Entwicklung anfallenden Aufwendungen nach Absatz 2",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Production.developmentCost"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.acquisition_and_production_cost_are_summed_and_fair_value_follows_its_fallbacks"
+          ],
+          "caseIds": [
+            "hgb-valuation-production-regular",
+            "hgb-valuation-production-too-low",
+            "hgb-valuation-production-too-high",
+            "hgb-valuation-production-research-included",
+            "hgb-valuation-production-interest-included",
+            "hgb-valuation-production-interest-excess",
+            "hgb-valuation-production-inseparable",
+            "hgb-valuation-production-no-development"
+          ],
+          "premises": [
+            "Verbrauch von Gütern und Diensten, Anwendung von Wissen, eigenständige Suche, Trennbarkeit von Forschung und Entwicklung und der Finanzierungszweck werden als Belege eingegeben; Kostenbestandteile in Euro sind Eingaben und werden summiert und mit den Pflicht- und Wahlbestandteilen verglichen."
+          ]
+        },
+        {
+          "id": "hgb.255.2a.2.development-defined",
+          "absatz": "2a",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Entwicklung ist die Anwendung von Forschungsergebnissen oder von anderem Wissen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Production.development"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.acquisition_and_production_cost_are_summed_and_fair_value_follows_its_fallbacks"
+          ],
+          "caseIds": [
+            "hgb-valuation-production-regular",
+            "hgb-valuation-production-too-low",
+            "hgb-valuation-production-too-high",
+            "hgb-valuation-production-research-included",
+            "hgb-valuation-production-interest-included",
+            "hgb-valuation-production-interest-excess",
+            "hgb-valuation-production-inseparable",
+            "hgb-valuation-production-no-development"
+          ],
+          "premises": [
+            "Verbrauch von Gütern und Diensten, Anwendung von Wissen, eigenständige Suche, Trennbarkeit von Forschung und Entwicklung und der Finanzierungszweck werden als Belege eingegeben; Kostenbestandteile in Euro sind Eingaben und werden summiert und mit den Pflicht- und Wahlbestandteilen verglichen."
+          ]
+        },
+        {
+          "id": "hgb.255.2a.3.research-defined",
+          "absatz": "2a",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Forschung ist die eigenständige und planmäßige Suche nach neuen wissenschaftlichen oder technischen Erkenntnissen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Production.research"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.acquisition_and_production_cost_are_summed_and_fair_value_follows_its_fallbacks"
+          ],
+          "caseIds": [
+            "hgb-valuation-production-regular",
+            "hgb-valuation-production-too-low",
+            "hgb-valuation-production-too-high",
+            "hgb-valuation-production-research-included",
+            "hgb-valuation-production-interest-included",
+            "hgb-valuation-production-interest-excess",
+            "hgb-valuation-production-inseparable",
+            "hgb-valuation-production-no-development"
+          ],
+          "premises": [
+            "Verbrauch von Gütern und Diensten, Anwendung von Wissen, eigenständige Suche, Trennbarkeit von Forschung und Entwicklung und der Finanzierungszweck werden als Belege eingegeben; Kostenbestandteile in Euro sind Eingaben und werden summiert und mit den Pflicht- und Wahlbestandteilen verglichen."
+          ]
+        },
+        {
+          "id": "hgb.255.2a.4.no-capitalisation-if-research-and-development-inseparable",
+          "absatz": "2a",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Können Forschung und Entwicklung nicht verlässlich voneinander unterschieden werden, ist eine Aktivierung ausgeschlossen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Production.separable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.acquisition_and_production_cost_are_summed_and_fair_value_follows_its_fallbacks"
+          ],
+          "caseIds": [
+            "hgb-valuation-production-regular",
+            "hgb-valuation-production-too-low",
+            "hgb-valuation-production-too-high",
+            "hgb-valuation-production-research-included",
+            "hgb-valuation-production-interest-included",
+            "hgb-valuation-production-interest-excess",
+            "hgb-valuation-production-inseparable",
+            "hgb-valuation-production-no-development"
+          ],
+          "premises": [
+            "Verbrauch von Gütern und Diensten, Anwendung von Wissen, eigenständige Suche, Trennbarkeit von Forschung und Entwicklung und der Finanzierungszweck werden als Belege eingegeben; Kostenbestandteile in Euro sind Eingaben und werden summiert und mit den Pflicht- und Wahlbestandteilen verglichen."
+          ]
+        },
+        {
+          "id": "hgb.255.3.1.borrowing-interest-not-production-cost",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zinsen für Fremdkapital gehören nicht zu den Herstellungskosten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Production.interestBan"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.acquisition_and_production_cost_are_summed_and_fair_value_follows_its_fallbacks"
+          ],
+          "caseIds": [
+            "hgb-valuation-production-regular",
+            "hgb-valuation-production-too-low",
+            "hgb-valuation-production-too-high",
+            "hgb-valuation-production-research-included",
+            "hgb-valuation-production-interest-included",
+            "hgb-valuation-production-interest-excess",
+            "hgb-valuation-production-inseparable",
+            "hgb-valuation-production-no-development"
+          ],
+          "premises": [
+            "Verbrauch von Gütern und Diensten, Anwendung von Wissen, eigenständige Suche, Trennbarkeit von Forschung und Entwicklung und der Finanzierungszweck werden als Belege eingegeben; Kostenbestandteile in Euro sind Eingaben und werden summiert und mit den Pflicht- und Wahlbestandteilen verglichen."
+          ]
+        },
+        {
+          "id": "hgb.255.3.2.interest-during-production-may-be-included",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "dürfen angesetzt werden, soweit sie auf den Zeitraum der Herstellung entfallen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Production.interestPermitted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.acquisition_and_production_cost_are_summed_and_fair_value_follows_its_fallbacks"
+          ],
+          "caseIds": [
+            "hgb-valuation-production-regular",
+            "hgb-valuation-production-too-low",
+            "hgb-valuation-production-too-high",
+            "hgb-valuation-production-research-included",
+            "hgb-valuation-production-interest-included",
+            "hgb-valuation-production-interest-excess",
+            "hgb-valuation-production-inseparable",
+            "hgb-valuation-production-no-development"
+          ],
+          "premises": [
+            "Verbrauch von Gütern und Diensten, Anwendung von Wissen, eigenständige Suche, Trennbarkeit von Forschung und Entwicklung und der Finanzierungszweck werden als Belege eingegeben; Kostenbestandteile in Euro sind Eingaben und werden summiert und mit den Pflicht- und Wahlbestandteilen verglichen."
+          ]
+        },
+        {
+          "id": "hgb.255.4.1.fair-value-is-market-price",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der beizulegende Zeitwert entspricht dem Marktpreis",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.FairValue.market"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.acquisition_and_production_cost_are_summed_and_fair_value_follows_its_fallbacks"
+          ],
+          "caseIds": [
+            "hgb-valuation-fair-value-regular",
+            "hgb-valuation-fair-value-by-method",
+            "hgb-valuation-fair-value-undeterminable",
+            "hgb-valuation-fair-value-last-known",
+            "hgb-valuation-fair-value-wrong"
+          ],
+          "premises": [
+            "Aktiver Markt und Ermittelbarkeit des Zeitwerts werden als Belege eingegeben; Marktpreis, Methodenwert, zuletzt ermittelter Zeitwert und fortgeführte Kosten sind Eingaben und werden verglichen."
+          ]
+        },
+        {
+          "id": "hgb.255.4.2.fair-value-by-recognised-methods",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "mit Hilfe allgemein anerkannter Bewertungsmethoden zu bestimmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.FairValue.method"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.acquisition_and_production_cost_are_summed_and_fair_value_follows_its_fallbacks"
+          ],
+          "caseIds": [
+            "hgb-valuation-fair-value-regular",
+            "hgb-valuation-fair-value-by-method",
+            "hgb-valuation-fair-value-undeterminable",
+            "hgb-valuation-fair-value-last-known",
+            "hgb-valuation-fair-value-wrong"
+          ],
+          "premises": [
+            "Aktiver Markt und Ermittelbarkeit des Zeitwerts werden als Belege eingegeben; Marktpreis, Methodenwert, zuletzt ermittelter Zeitwert und fortgeführte Kosten sind Eingaben und werden verglichen."
+          ]
+        },
+        {
+          "id": "hgb.255.4.3.continue-cost-if-no-fair-value",
+          "absatz": "4",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "sind die Anschaffungs- oder Herstellungskosten gemäß § 253 Abs. 4 fortzuführen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.FairValue.fallback"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.acquisition_and_production_cost_are_summed_and_fair_value_follows_its_fallbacks"
+          ],
+          "caseIds": [
+            "hgb-valuation-fair-value-regular",
+            "hgb-valuation-fair-value-by-method",
+            "hgb-valuation-fair-value-undeterminable",
+            "hgb-valuation-fair-value-last-known",
+            "hgb-valuation-fair-value-wrong"
+          ],
+          "premises": [
+            "Aktiver Markt und Ermittelbarkeit des Zeitwerts werden als Belege eingegeben; Marktpreis, Methodenwert, zuletzt ermittelter Zeitwert und fortgeführte Kosten sind Eingaben und werden verglichen."
+          ]
+        },
+        {
+          "id": "hgb.255.4.4.last-fair-value-deemed-cost",
+          "absatz": "4",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Der zuletzt nach Satz 1 oder 2 ermittelte beizulegende Zeitwert gilt als Anschaffungs- oder Herstellungskosten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.FairValue.deemed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.acquisition_and_production_cost_are_summed_and_fair_value_follows_its_fallbacks"
+          ],
+          "caseIds": [
+            "hgb-valuation-fair-value-regular",
+            "hgb-valuation-fair-value-by-method",
+            "hgb-valuation-fair-value-undeterminable",
+            "hgb-valuation-fair-value-last-known",
+            "hgb-valuation-fair-value-wrong"
+          ],
+          "premises": [
+            "Aktiver Markt und Ermittelbarkeit des Zeitwerts werden als Belege eingegeben; Marktpreis, Methodenwert, zuletzt ermittelter Zeitwert und fortgeführte Kosten sind Eingaben und werden verglichen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "256",
+      "xmlDocumentId": "BJNR002190897BJNE005101140",
+      "sha256": "0ba9cadc5cf86338c7cb532682bcbb9e3e4c67f8d886f3dd9a2ca7482de7abab",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.256.1.1.first-in-first-out-or-last-in-first-out",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "daß die zuerst oder daß die zuletzt angeschafften oder hergestellten Vermögensgegenstände zuerst verbraucht oder veräußert worden sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.consume",
+            "GermanLegalLean.HGB.Valuation.stockValue",
+            "GermanLegalLean.HGB.Valuation.valueByFlow",
+            "GermanLegalLean.HGB.Valuation.Simplification.fifoLifo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.flow_assumptions_and_currency_translation_are_computed"
+          ],
+          "caseIds": [
+            "hgb-valuation-simplification-regular",
+            "hgb-valuation-simplification-lifo",
+            "hgb-valuation-simplification-wrong-flow",
+            "hgb-valuation-simplification-not-gob",
+            "hgb-valuation-simplification-fixed-unstable",
+            "hgb-valuation-simplification-group-wrong-average"
+          ],
+          "premises": [
+            "Gleichartigkeit, Grundsätze ordnungsmäßiger Buchführung und die Voraussetzungen des Festwerts werden als Belege eingegeben; Zugänge (Menge, Einzelpreis), verbrauchte Menge und Bestandswert sind Eingaben, der Bestandswert nach Fifo und Lifo und der gewogene Durchschnitt werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.256.2.1.fixed-value-applies-to-annual-accounts",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 240 Abs. 3 und 4 ist auch auf den Jahresabschluß anwendbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Simplification.fixedValue"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.flow_assumptions_and_currency_translation_are_computed"
+          ],
+          "caseIds": [
+            "hgb-valuation-simplification-regular",
+            "hgb-valuation-simplification-lifo",
+            "hgb-valuation-simplification-wrong-flow",
+            "hgb-valuation-simplification-not-gob",
+            "hgb-valuation-simplification-fixed-unstable",
+            "hgb-valuation-simplification-group-wrong-average"
+          ],
+          "premises": [
+            "Gleichartigkeit, Grundsätze ordnungsmäßiger Buchführung und die Voraussetzungen des Festwerts werden als Belege eingegeben; Zugänge (Menge, Einzelpreis), verbrauchte Menge und Bestandswert sind Eingaben, der Bestandswert nach Fifo und Lifo und der gewogene Durchschnitt werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.256.2.2.group-valuation-applies-to-annual-accounts",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 240 Abs. 3 und 4 ist auch auf den Jahresabschluß anwendbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Simplification.groupValue"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.flow_assumptions_and_currency_translation_are_computed"
+          ],
+          "caseIds": [
+            "hgb-valuation-simplification-regular",
+            "hgb-valuation-simplification-lifo",
+            "hgb-valuation-simplification-wrong-flow",
+            "hgb-valuation-simplification-not-gob",
+            "hgb-valuation-simplification-fixed-unstable",
+            "hgb-valuation-simplification-group-wrong-average"
+          ],
+          "premises": [
+            "Gleichartigkeit, Grundsätze ordnungsmäßiger Buchführung und die Voraussetzungen des Festwerts werden als Belege eingegeben; Zugänge (Menge, Einzelpreis), verbrauchte Menge und Bestandswert sind Eingaben, der Bestandswert nach Fifo und Lifo und der gewogene Durchschnitt werden gerechnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "256a",
+      "xmlDocumentId": "BJNR002190897BJNE099900140",
+      "sha256": "25525a6f3b127f14b7e2d32e1e6127372d68776f9bc880f8d7153286b94d31b8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.256a.1.1.foreign-currency-at-mid-spot-rate",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "zum Devisenkassamittelkurs am Abschlussstichtag umzurechnen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Currency.converted",
+            "GermanLegalLean.HGB.Valuation.Currency.translation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.flow_assumptions_and_currency_translation_are_computed"
+          ],
+          "caseIds": [
+            "hgb-valuation-currency-regular",
+            "hgb-valuation-currency-wrong-amount",
+            "hgb-valuation-currency-wrong-kind",
+            "hgb-valuation-currency-long-gain",
+            "hgb-valuation-currency-long-no-gain"
+          ],
+          "premises": [
+            "Betrag in Fremdwährung, Kurs (Euro je Einheit mal 1 000 000), Kurstag, Stichtag, Fälligkeit, Anschaffungskosten und Euro-Betrag sind Eingaben; der Euro-Betrag und die Restlaufzeit werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.256a.1.2.up-to-one-year-without-cost-ceiling",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Bei einer Restlaufzeit von einem Jahr oder weniger sind § 253 Abs. 1 Satz 1 und § 252 Abs. 1 Nr. 4 Halbsatz 2 nicht anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.moreThanOneYear",
+            "GermanLegalLean.HGB.Valuation.Currency.shortTerm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.flow_assumptions_and_currency_translation_are_computed"
+          ],
+          "caseIds": [
+            "hgb-valuation-currency-regular",
+            "hgb-valuation-currency-wrong-amount",
+            "hgb-valuation-currency-wrong-kind",
+            "hgb-valuation-currency-long-gain",
+            "hgb-valuation-currency-long-no-gain"
+          ],
+          "premises": [
+            "Betrag in Fremdwährung, Kurs (Euro je Einheit mal 1 000 000), Kurstag, Stichtag, Fälligkeit, Anschaffungskosten und Euro-Betrag sind Eingaben; der Euro-Betrag und die Restlaufzeit werden gerechnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "257",
+      "xmlDocumentId": "BJNR002190897BJNE005204129",
+      "sha256": "65d32ea09de6fa72b4d50013e90d084912a0916fbdc77bfc1dcb2aac72043251",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.257.1.1.retain-books-inventories-accounts",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Handelsbücher, Inventare, Eröffnungsbilanzen, Jahresabschlüsse",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Retention.keep",
+            "GermanLegalLean.HGB.Valuation.Retention.books"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.retention_periods_end_with_the_calendar_year_plus_ten_eight_or_six_years"
+          ],
+          "caseIds": [
+            "hgb-valuation-retention-accounts",
+            "hgb-valuation-retention-accounts-short",
+            "hgb-valuation-retention-accounts-start-wrong",
+            "hgb-valuation-retention-letter",
+            "hgb-valuation-retention-letter-short",
+            "hgb-valuation-retention-letter-private",
+            "hgb-valuation-retention-voucher",
+            "hgb-valuation-retention-voucher-short",
+            "hgb-valuation-retention-voucher-bank",
+            "hgb-valuation-retention-voucher-securities",
+            "hgb-valuation-retention-voucher-insurer",
+            "hgb-valuation-retention-books",
+            "hgb-valuation-retention-books-unordered",
+            "hgb-valuation-retention-inventory",
+            "hgb-valuation-retention-individual-accounts",
+            "hgb-valuation-retention-letter-start-wrong",
+            "hgb-valuation-retention-voucher-start-wrong",
+            "hgb-valuation-retention-accounts-reproduction",
+            "hgb-valuation-retention-letter-reproduction",
+            "hgb-valuation-retention-letter-reproduction-bad",
+            "hgb-valuation-retention-printout",
+            "hgb-valuation-retention-printout-not-made-on-carrier"
+          ],
+          "premises": [
+            "Art der Unterlage, Ordnung, Bezug zu einem Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung, Übereinstimmung und Lesbarkeit der Wiedergabe sowie die Herstellung auf Datenträgern werden als Belege eingegeben; Ereignistag, Zählbeginn und Aufbewahrungsende sind Eingaben, das Ende der Frist wird als Schluss des Kalenderjahrs des Ereignisses zuzüglich zehn, acht oder sechs Jahre gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.257.1.2.retain-received-commercial-letters",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "die empfangenen Handelsbriefe",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Retention.letters",
+            "GermanLegalLean.HGB.Valuation.Retention.received"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.retention_periods_end_with_the_calendar_year_plus_ten_eight_or_six_years"
+          ],
+          "caseIds": [
+            "hgb-valuation-retention-accounts",
+            "hgb-valuation-retention-accounts-short",
+            "hgb-valuation-retention-accounts-start-wrong",
+            "hgb-valuation-retention-letter",
+            "hgb-valuation-retention-letter-short",
+            "hgb-valuation-retention-letter-private",
+            "hgb-valuation-retention-voucher",
+            "hgb-valuation-retention-voucher-short",
+            "hgb-valuation-retention-voucher-bank",
+            "hgb-valuation-retention-voucher-securities",
+            "hgb-valuation-retention-voucher-insurer",
+            "hgb-valuation-retention-books",
+            "hgb-valuation-retention-books-unordered",
+            "hgb-valuation-retention-inventory",
+            "hgb-valuation-retention-individual-accounts",
+            "hgb-valuation-retention-letter-start-wrong",
+            "hgb-valuation-retention-voucher-start-wrong",
+            "hgb-valuation-retention-accounts-reproduction",
+            "hgb-valuation-retention-letter-reproduction",
+            "hgb-valuation-retention-letter-reproduction-bad",
+            "hgb-valuation-retention-printout",
+            "hgb-valuation-retention-printout-not-made-on-carrier"
+          ],
+          "premises": [
+            "Art der Unterlage, Ordnung, Bezug zu einem Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung, Übereinstimmung und Lesbarkeit der Wiedergabe sowie die Herstellung auf Datenträgern werden als Belege eingegeben; Ereignistag, Zählbeginn und Aufbewahrungsende sind Eingaben, das Ende der Frist wird als Schluss des Kalenderjahrs des Ereignisses zuzüglich zehn, acht oder sechs Jahre gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.257.1.3.retain-copies-of-sent-letters",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "Wiedergaben der abgesandten Handelsbriefe",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Retention.letters",
+            "GermanLegalLean.HGB.Valuation.Retention.sent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.retention_periods_end_with_the_calendar_year_plus_ten_eight_or_six_years"
+          ],
+          "caseIds": [
+            "hgb-valuation-retention-accounts",
+            "hgb-valuation-retention-accounts-short",
+            "hgb-valuation-retention-accounts-start-wrong",
+            "hgb-valuation-retention-letter",
+            "hgb-valuation-retention-letter-short",
+            "hgb-valuation-retention-letter-private",
+            "hgb-valuation-retention-voucher",
+            "hgb-valuation-retention-voucher-short",
+            "hgb-valuation-retention-voucher-bank",
+            "hgb-valuation-retention-voucher-securities",
+            "hgb-valuation-retention-voucher-insurer",
+            "hgb-valuation-retention-books",
+            "hgb-valuation-retention-books-unordered",
+            "hgb-valuation-retention-inventory",
+            "hgb-valuation-retention-individual-accounts",
+            "hgb-valuation-retention-letter-start-wrong",
+            "hgb-valuation-retention-voucher-start-wrong",
+            "hgb-valuation-retention-accounts-reproduction",
+            "hgb-valuation-retention-letter-reproduction",
+            "hgb-valuation-retention-letter-reproduction-bad",
+            "hgb-valuation-retention-printout",
+            "hgb-valuation-retention-printout-not-made-on-carrier"
+          ],
+          "premises": [
+            "Art der Unterlage, Ordnung, Bezug zu einem Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung, Übereinstimmung und Lesbarkeit der Wiedergabe sowie die Herstellung auf Datenträgern werden als Belege eingegeben; Ereignistag, Zählbeginn und Aufbewahrungsende sind Eingaben, das Ende der Frist wird als Schluss des Kalenderjahrs des Ereignisses zuzüglich zehn, acht oder sechs Jahre gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.257.1.4.retain-vouchers",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "Belege für Buchungen in den von ihm nach § 238 Abs. 1 zu führenden Büchern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Retention.keep",
+            "GermanLegalLean.HGB.Valuation.Retention.vouchers"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.retention_periods_end_with_the_calendar_year_plus_ten_eight_or_six_years"
+          ],
+          "caseIds": [
+            "hgb-valuation-retention-accounts",
+            "hgb-valuation-retention-accounts-short",
+            "hgb-valuation-retention-accounts-start-wrong",
+            "hgb-valuation-retention-letter",
+            "hgb-valuation-retention-letter-short",
+            "hgb-valuation-retention-letter-private",
+            "hgb-valuation-retention-voucher",
+            "hgb-valuation-retention-voucher-short",
+            "hgb-valuation-retention-voucher-bank",
+            "hgb-valuation-retention-voucher-securities",
+            "hgb-valuation-retention-voucher-insurer",
+            "hgb-valuation-retention-books",
+            "hgb-valuation-retention-books-unordered",
+            "hgb-valuation-retention-inventory",
+            "hgb-valuation-retention-individual-accounts",
+            "hgb-valuation-retention-letter-start-wrong",
+            "hgb-valuation-retention-voucher-start-wrong",
+            "hgb-valuation-retention-accounts-reproduction",
+            "hgb-valuation-retention-letter-reproduction",
+            "hgb-valuation-retention-letter-reproduction-bad",
+            "hgb-valuation-retention-printout",
+            "hgb-valuation-retention-printout-not-made-on-carrier"
+          ],
+          "premises": [
+            "Art der Unterlage, Ordnung, Bezug zu einem Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung, Übereinstimmung und Lesbarkeit der Wiedergabe sowie die Herstellung auf Datenträgern werden als Belege eingegeben; Ereignistag, Zählbeginn und Aufbewahrungsende sind Eingaben, das Ende der Frist wird als Schluss des Kalenderjahrs des Ereignisses zuzüglich zehn, acht oder sechs Jahre gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.257.2.1.commercial-letters-concern-a-commercial-transaction",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Handelsbriefe sind nur Schriftstücke, die ein Handelsgeschäft betreffen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Retention.commercialLetter"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.retention_periods_end_with_the_calendar_year_plus_ten_eight_or_six_years"
+          ],
+          "caseIds": [
+            "hgb-valuation-retention-accounts",
+            "hgb-valuation-retention-accounts-short",
+            "hgb-valuation-retention-accounts-start-wrong",
+            "hgb-valuation-retention-letter",
+            "hgb-valuation-retention-letter-short",
+            "hgb-valuation-retention-letter-private",
+            "hgb-valuation-retention-voucher",
+            "hgb-valuation-retention-voucher-short",
+            "hgb-valuation-retention-voucher-bank",
+            "hgb-valuation-retention-voucher-securities",
+            "hgb-valuation-retention-voucher-insurer",
+            "hgb-valuation-retention-books",
+            "hgb-valuation-retention-books-unordered",
+            "hgb-valuation-retention-inventory",
+            "hgb-valuation-retention-individual-accounts",
+            "hgb-valuation-retention-letter-start-wrong",
+            "hgb-valuation-retention-voucher-start-wrong",
+            "hgb-valuation-retention-accounts-reproduction",
+            "hgb-valuation-retention-letter-reproduction",
+            "hgb-valuation-retention-letter-reproduction-bad",
+            "hgb-valuation-retention-printout",
+            "hgb-valuation-retention-printout-not-made-on-carrier"
+          ],
+          "premises": [
+            "Art der Unterlage, Ordnung, Bezug zu einem Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung, Übereinstimmung und Lesbarkeit der Wiedergabe sowie die Herstellung auf Datenträgern werden als Belege eingegeben; Ereignistag, Zählbeginn und Aufbewahrungsende sind Eingaben, das Ende der Frist wird als Schluss des Kalenderjahrs des Ereignisses zuzüglich zehn, acht oder sechs Jahre gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.257.3.1.1.statements-not-only-as-reproduction",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Ausnahme der Eröffnungsbilanzen und Abschlüsse",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.DocKind.statement",
+            "GermanLegalLean.HGB.Valuation.Retention.statementsNotOnlyReproduced"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.retention_periods_end_with_the_calendar_year_plus_ten_eight_or_six_years"
+          ],
+          "caseIds": [
+            "hgb-valuation-retention-accounts",
+            "hgb-valuation-retention-accounts-short",
+            "hgb-valuation-retention-accounts-start-wrong",
+            "hgb-valuation-retention-letter",
+            "hgb-valuation-retention-letter-short",
+            "hgb-valuation-retention-letter-private",
+            "hgb-valuation-retention-voucher",
+            "hgb-valuation-retention-voucher-short",
+            "hgb-valuation-retention-voucher-bank",
+            "hgb-valuation-retention-voucher-securities",
+            "hgb-valuation-retention-voucher-insurer",
+            "hgb-valuation-retention-books",
+            "hgb-valuation-retention-books-unordered",
+            "hgb-valuation-retention-inventory",
+            "hgb-valuation-retention-individual-accounts",
+            "hgb-valuation-retention-letter-start-wrong",
+            "hgb-valuation-retention-voucher-start-wrong",
+            "hgb-valuation-retention-accounts-reproduction",
+            "hgb-valuation-retention-letter-reproduction",
+            "hgb-valuation-retention-letter-reproduction-bad",
+            "hgb-valuation-retention-printout",
+            "hgb-valuation-retention-printout-not-made-on-carrier"
+          ],
+          "premises": [
+            "Art der Unterlage, Ordnung, Bezug zu einem Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung, Übereinstimmung und Lesbarkeit der Wiedergabe sowie die Herstellung auf Datenträgern werden als Belege eingegeben; Ereignistag, Zählbeginn und Aufbewahrungsende sind Eingaben, das Ende der Frist wird als Schluss des Kalenderjahrs des Ereignisses zuzüglich zehn, acht oder sechs Jahre gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.257.3.1.2.reproduction-follows-principles",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn dies den Grundsätzen ordnungsmäßiger Buchführung entspricht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Retention.reproductionGob"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.retention_periods_end_with_the_calendar_year_plus_ten_eight_or_six_years"
+          ],
+          "caseIds": [
+            "hgb-valuation-retention-accounts",
+            "hgb-valuation-retention-accounts-short",
+            "hgb-valuation-retention-accounts-start-wrong",
+            "hgb-valuation-retention-letter",
+            "hgb-valuation-retention-letter-short",
+            "hgb-valuation-retention-letter-private",
+            "hgb-valuation-retention-voucher",
+            "hgb-valuation-retention-voucher-short",
+            "hgb-valuation-retention-voucher-bank",
+            "hgb-valuation-retention-voucher-securities",
+            "hgb-valuation-retention-voucher-insurer",
+            "hgb-valuation-retention-books",
+            "hgb-valuation-retention-books-unordered",
+            "hgb-valuation-retention-inventory",
+            "hgb-valuation-retention-individual-accounts",
+            "hgb-valuation-retention-letter-start-wrong",
+            "hgb-valuation-retention-voucher-start-wrong",
+            "hgb-valuation-retention-accounts-reproduction",
+            "hgb-valuation-retention-letter-reproduction",
+            "hgb-valuation-retention-letter-reproduction-bad",
+            "hgb-valuation-retention-printout",
+            "hgb-valuation-retention-printout-not-made-on-carrier"
+          ],
+          "premises": [
+            "Art der Unterlage, Ordnung, Bezug zu einem Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung, Übereinstimmung und Lesbarkeit der Wiedergabe sowie die Herstellung auf Datenträgern werden als Belege eingegeben; Ereignistag, Zählbeginn und Aufbewahrungsende sind Eingaben, das Ende der Frist wird als Schluss des Kalenderjahrs des Ereignisses zuzüglich zehn, acht oder sechs Jahre gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.257.3.1.3.reproduction-matches-original",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "mit den empfangenen Handelsbriefen und den Buchungsbelegen bildlich und mit den anderen Unterlagen inhaltlich übereinstimmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Retention.reproductionMatches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.retention_periods_end_with_the_calendar_year_plus_ten_eight_or_six_years"
+          ],
+          "caseIds": [
+            "hgb-valuation-retention-accounts",
+            "hgb-valuation-retention-accounts-short",
+            "hgb-valuation-retention-accounts-start-wrong",
+            "hgb-valuation-retention-letter",
+            "hgb-valuation-retention-letter-short",
+            "hgb-valuation-retention-letter-private",
+            "hgb-valuation-retention-voucher",
+            "hgb-valuation-retention-voucher-short",
+            "hgb-valuation-retention-voucher-bank",
+            "hgb-valuation-retention-voucher-securities",
+            "hgb-valuation-retention-voucher-insurer",
+            "hgb-valuation-retention-books",
+            "hgb-valuation-retention-books-unordered",
+            "hgb-valuation-retention-inventory",
+            "hgb-valuation-retention-individual-accounts",
+            "hgb-valuation-retention-letter-start-wrong",
+            "hgb-valuation-retention-voucher-start-wrong",
+            "hgb-valuation-retention-accounts-reproduction",
+            "hgb-valuation-retention-letter-reproduction",
+            "hgb-valuation-retention-letter-reproduction-bad",
+            "hgb-valuation-retention-printout",
+            "hgb-valuation-retention-printout-not-made-on-carrier"
+          ],
+          "premises": [
+            "Art der Unterlage, Ordnung, Bezug zu einem Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung, Übereinstimmung und Lesbarkeit der Wiedergabe sowie die Herstellung auf Datenträgern werden als Belege eingegeben; Ereignistag, Zählbeginn und Aufbewahrungsende sind Eingaben, das Ende der Frist wird als Schluss des Kalenderjahrs des Ereignisses zuzüglich zehn, acht oder sechs Jahre gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.257.3.1.4.reproduction-available-and-legible",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "während der Dauer der Aufbewahrungsfrist verfügbar sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Retention.reproductionAvailable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.retention_periods_end_with_the_calendar_year_plus_ten_eight_or_six_years"
+          ],
+          "caseIds": [
+            "hgb-valuation-retention-accounts",
+            "hgb-valuation-retention-accounts-short",
+            "hgb-valuation-retention-accounts-start-wrong",
+            "hgb-valuation-retention-letter",
+            "hgb-valuation-retention-letter-short",
+            "hgb-valuation-retention-letter-private",
+            "hgb-valuation-retention-voucher",
+            "hgb-valuation-retention-voucher-short",
+            "hgb-valuation-retention-voucher-bank",
+            "hgb-valuation-retention-voucher-securities",
+            "hgb-valuation-retention-voucher-insurer",
+            "hgb-valuation-retention-books",
+            "hgb-valuation-retention-books-unordered",
+            "hgb-valuation-retention-inventory",
+            "hgb-valuation-retention-individual-accounts",
+            "hgb-valuation-retention-letter-start-wrong",
+            "hgb-valuation-retention-voucher-start-wrong",
+            "hgb-valuation-retention-accounts-reproduction",
+            "hgb-valuation-retention-letter-reproduction",
+            "hgb-valuation-retention-letter-reproduction-bad",
+            "hgb-valuation-retention-printout",
+            "hgb-valuation-retention-printout-not-made-on-carrier"
+          ],
+          "premises": [
+            "Art der Unterlage, Ordnung, Bezug zu einem Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung, Übereinstimmung und Lesbarkeit der Wiedergabe sowie die Herstellung auf Datenträgern werden als Belege eingegeben; Ereignistag, Zählbeginn und Aufbewahrungsende sind Eingaben, das Ende der Frist wird als Schluss des Kalenderjahrs des Ereignisses zuzüglich zehn, acht oder sechs Jahre gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.257.3.2.1.printout-instead-of-data-carrier",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "können statt des Datenträgers die Daten auch ausgedruckt aufbewahrt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Retention.printout"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.retention_periods_end_with_the_calendar_year_plus_ten_eight_or_six_years"
+          ],
+          "caseIds": [
+            "hgb-valuation-retention-accounts",
+            "hgb-valuation-retention-accounts-short",
+            "hgb-valuation-retention-accounts-start-wrong",
+            "hgb-valuation-retention-letter",
+            "hgb-valuation-retention-letter-short",
+            "hgb-valuation-retention-letter-private",
+            "hgb-valuation-retention-voucher",
+            "hgb-valuation-retention-voucher-short",
+            "hgb-valuation-retention-voucher-bank",
+            "hgb-valuation-retention-voucher-securities",
+            "hgb-valuation-retention-voucher-insurer",
+            "hgb-valuation-retention-books",
+            "hgb-valuation-retention-books-unordered",
+            "hgb-valuation-retention-inventory",
+            "hgb-valuation-retention-individual-accounts",
+            "hgb-valuation-retention-letter-start-wrong",
+            "hgb-valuation-retention-voucher-start-wrong",
+            "hgb-valuation-retention-accounts-reproduction",
+            "hgb-valuation-retention-letter-reproduction",
+            "hgb-valuation-retention-letter-reproduction-bad",
+            "hgb-valuation-retention-printout",
+            "hgb-valuation-retention-printout-not-made-on-carrier"
+          ],
+          "premises": [
+            "Art der Unterlage, Ordnung, Bezug zu einem Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung, Übereinstimmung und Lesbarkeit der Wiedergabe sowie die Herstellung auf Datenträgern werden als Belege eingegeben; Ereignistag, Zählbeginn und Aufbewahrungsende sind Eingaben, das Ende der Frist wird als Schluss des Kalenderjahrs des Ereignisses zuzüglich zehn, acht oder sechs Jahre gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.257.4.1.1.ten-years-for-books-and-accounts",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "zehn Jahre",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.yearEnd",
+            "GermanLegalLean.HGB.Valuation.retentionEnd",
+            "GermanLegalLean.HGB.Valuation.Retention.period",
+            "GermanLegalLean.HGB.Valuation.Retention.tenYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.retention_periods_end_with_the_calendar_year_plus_ten_eight_or_six_years"
+          ],
+          "caseIds": [
+            "hgb-valuation-retention-accounts",
+            "hgb-valuation-retention-accounts-short",
+            "hgb-valuation-retention-accounts-start-wrong",
+            "hgb-valuation-retention-letter",
+            "hgb-valuation-retention-letter-short",
+            "hgb-valuation-retention-letter-private",
+            "hgb-valuation-retention-voucher",
+            "hgb-valuation-retention-voucher-short",
+            "hgb-valuation-retention-voucher-bank",
+            "hgb-valuation-retention-voucher-securities",
+            "hgb-valuation-retention-voucher-insurer",
+            "hgb-valuation-retention-books",
+            "hgb-valuation-retention-books-unordered",
+            "hgb-valuation-retention-inventory",
+            "hgb-valuation-retention-individual-accounts",
+            "hgb-valuation-retention-letter-start-wrong",
+            "hgb-valuation-retention-voucher-start-wrong",
+            "hgb-valuation-retention-accounts-reproduction",
+            "hgb-valuation-retention-letter-reproduction",
+            "hgb-valuation-retention-letter-reproduction-bad",
+            "hgb-valuation-retention-printout",
+            "hgb-valuation-retention-printout-not-made-on-carrier"
+          ],
+          "premises": [
+            "Art der Unterlage, Ordnung, Bezug zu einem Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung, Übereinstimmung und Lesbarkeit der Wiedergabe sowie die Herstellung auf Datenträgern werden als Belege eingegeben; Ereignistag, Zählbeginn und Aufbewahrungsende sind Eingaben, das Ende der Frist wird als Schluss des Kalenderjahrs des Ereignisses zuzüglich zehn, acht oder sechs Jahre gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.257.4.1.2.eight-years-for-vouchers",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Absatz 1 Nummer 4 aufgeführten Unterlagen acht Jahre",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.yearEnd",
+            "GermanLegalLean.HGB.Valuation.retentionEnd",
+            "GermanLegalLean.HGB.Valuation.Retention.period",
+            "GermanLegalLean.HGB.Valuation.Retention.eightYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.retention_periods_end_with_the_calendar_year_plus_ten_eight_or_six_years"
+          ],
+          "caseIds": [
+            "hgb-valuation-retention-accounts",
+            "hgb-valuation-retention-accounts-short",
+            "hgb-valuation-retention-accounts-start-wrong",
+            "hgb-valuation-retention-letter",
+            "hgb-valuation-retention-letter-short",
+            "hgb-valuation-retention-letter-private",
+            "hgb-valuation-retention-voucher",
+            "hgb-valuation-retention-voucher-short",
+            "hgb-valuation-retention-voucher-bank",
+            "hgb-valuation-retention-voucher-securities",
+            "hgb-valuation-retention-voucher-insurer",
+            "hgb-valuation-retention-books",
+            "hgb-valuation-retention-books-unordered",
+            "hgb-valuation-retention-inventory",
+            "hgb-valuation-retention-individual-accounts",
+            "hgb-valuation-retention-letter-start-wrong",
+            "hgb-valuation-retention-voucher-start-wrong",
+            "hgb-valuation-retention-accounts-reproduction",
+            "hgb-valuation-retention-letter-reproduction",
+            "hgb-valuation-retention-letter-reproduction-bad",
+            "hgb-valuation-retention-printout",
+            "hgb-valuation-retention-printout-not-made-on-carrier"
+          ],
+          "premises": [
+            "Art der Unterlage, Ordnung, Bezug zu einem Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung, Übereinstimmung und Lesbarkeit der Wiedergabe sowie die Herstellung auf Datenträgern werden als Belege eingegeben; Ereignistag, Zählbeginn und Aufbewahrungsende sind Eingaben, das Ende der Frist wird als Schluss des Kalenderjahrs des Ereignisses zuzüglich zehn, acht oder sechs Jahre gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.257.4.1.3.six-years-for-other-documents",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die sonstigen in Absatz 1 aufgeführten Unterlagen sechs Jahre aufzubewahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.yearEnd",
+            "GermanLegalLean.HGB.Valuation.retentionEnd",
+            "GermanLegalLean.HGB.Valuation.Retention.period",
+            "GermanLegalLean.HGB.Valuation.Retention.sixYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.retention_periods_end_with_the_calendar_year_plus_ten_eight_or_six_years"
+          ],
+          "caseIds": [
+            "hgb-valuation-retention-accounts",
+            "hgb-valuation-retention-accounts-short",
+            "hgb-valuation-retention-accounts-start-wrong",
+            "hgb-valuation-retention-letter",
+            "hgb-valuation-retention-letter-short",
+            "hgb-valuation-retention-letter-private",
+            "hgb-valuation-retention-voucher",
+            "hgb-valuation-retention-voucher-short",
+            "hgb-valuation-retention-voucher-bank",
+            "hgb-valuation-retention-voucher-securities",
+            "hgb-valuation-retention-voucher-insurer",
+            "hgb-valuation-retention-books",
+            "hgb-valuation-retention-books-unordered",
+            "hgb-valuation-retention-inventory",
+            "hgb-valuation-retention-individual-accounts",
+            "hgb-valuation-retention-letter-start-wrong",
+            "hgb-valuation-retention-voucher-start-wrong",
+            "hgb-valuation-retention-accounts-reproduction",
+            "hgb-valuation-retention-letter-reproduction",
+            "hgb-valuation-retention-letter-reproduction-bad",
+            "hgb-valuation-retention-printout",
+            "hgb-valuation-retention-printout-not-made-on-carrier"
+          ],
+          "premises": [
+            "Art der Unterlage, Ordnung, Bezug zu einem Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung, Übereinstimmung und Lesbarkeit der Wiedergabe sowie die Herstellung auf Datenträgern werden als Belege eingegeben; Ereignistag, Zählbeginn und Aufbewahrungsende sind Eingaben, das Ende der Frist wird als Schluss des Kalenderjahrs des Ereignisses zuzüglich zehn, acht oder sechs Jahre gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.257.4.2.1.vouchers-ten-years-credit-institutions",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "Institute im Sinne des § 1 Absatz 1b des Kreditwesengesetzes",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Retention.institutionVouchers",
+            "GermanLegalLean.HGB.Valuation.Retention.credit"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.retention_periods_end_with_the_calendar_year_plus_ten_eight_or_six_years"
+          ],
+          "caseIds": [
+            "hgb-valuation-retention-accounts",
+            "hgb-valuation-retention-accounts-short",
+            "hgb-valuation-retention-accounts-start-wrong",
+            "hgb-valuation-retention-letter",
+            "hgb-valuation-retention-letter-short",
+            "hgb-valuation-retention-letter-private",
+            "hgb-valuation-retention-voucher",
+            "hgb-valuation-retention-voucher-short",
+            "hgb-valuation-retention-voucher-bank",
+            "hgb-valuation-retention-voucher-securities",
+            "hgb-valuation-retention-voucher-insurer",
+            "hgb-valuation-retention-books",
+            "hgb-valuation-retention-books-unordered",
+            "hgb-valuation-retention-inventory",
+            "hgb-valuation-retention-individual-accounts",
+            "hgb-valuation-retention-letter-start-wrong",
+            "hgb-valuation-retention-voucher-start-wrong",
+            "hgb-valuation-retention-accounts-reproduction",
+            "hgb-valuation-retention-letter-reproduction",
+            "hgb-valuation-retention-letter-reproduction-bad",
+            "hgb-valuation-retention-printout",
+            "hgb-valuation-retention-printout-not-made-on-carrier"
+          ],
+          "premises": [
+            "Art der Unterlage, Ordnung, Bezug zu einem Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung, Übereinstimmung und Lesbarkeit der Wiedergabe sowie die Herstellung auf Datenträgern werden als Belege eingegeben; Ereignistag, Zählbeginn und Aufbewahrungsende sind Eingaben, das Ende der Frist wird als Schluss des Kalenderjahrs des Ereignisses zuzüglich zehn, acht oder sechs Jahre gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.257.4.2.2.vouchers-ten-years-insurers",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "der Aufsicht nach § 1 Absatz 1 des Versicherungsaufsichtsgesetzes unterliegen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Retention.institutionVouchers",
+            "GermanLegalLean.HGB.Valuation.Retention.insured"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.retention_periods_end_with_the_calendar_year_plus_ten_eight_or_six_years"
+          ],
+          "caseIds": [
+            "hgb-valuation-retention-accounts",
+            "hgb-valuation-retention-accounts-short",
+            "hgb-valuation-retention-accounts-start-wrong",
+            "hgb-valuation-retention-letter",
+            "hgb-valuation-retention-letter-short",
+            "hgb-valuation-retention-letter-private",
+            "hgb-valuation-retention-voucher",
+            "hgb-valuation-retention-voucher-short",
+            "hgb-valuation-retention-voucher-bank",
+            "hgb-valuation-retention-voucher-securities",
+            "hgb-valuation-retention-voucher-insurer",
+            "hgb-valuation-retention-books",
+            "hgb-valuation-retention-books-unordered",
+            "hgb-valuation-retention-inventory",
+            "hgb-valuation-retention-individual-accounts",
+            "hgb-valuation-retention-letter-start-wrong",
+            "hgb-valuation-retention-voucher-start-wrong",
+            "hgb-valuation-retention-accounts-reproduction",
+            "hgb-valuation-retention-letter-reproduction",
+            "hgb-valuation-retention-letter-reproduction-bad",
+            "hgb-valuation-retention-printout",
+            "hgb-valuation-retention-printout-not-made-on-carrier"
+          ],
+          "premises": [
+            "Art der Unterlage, Ordnung, Bezug zu einem Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung, Übereinstimmung und Lesbarkeit der Wiedergabe sowie die Herstellung auf Datenträgern werden als Belege eingegeben; Ereignistag, Zählbeginn und Aufbewahrungsende sind Eingaben, das Ende der Frist wird als Schluss des Kalenderjahrs des Ereignisses zuzüglich zehn, acht oder sechs Jahre gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.257.4.2.3.vouchers-ten-years-securities-firms",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": 3,
+          "excerpt": "Wertpapierinstitute im Sinne des § 2 Absatz 1 des Wertpapierinstitutsgesetzes sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Retention.institutionVouchers",
+            "GermanLegalLean.HGB.Valuation.Retention.securities"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.retention_periods_end_with_the_calendar_year_plus_ten_eight_or_six_years"
+          ],
+          "caseIds": [
+            "hgb-valuation-retention-accounts",
+            "hgb-valuation-retention-accounts-short",
+            "hgb-valuation-retention-accounts-start-wrong",
+            "hgb-valuation-retention-letter",
+            "hgb-valuation-retention-letter-short",
+            "hgb-valuation-retention-letter-private",
+            "hgb-valuation-retention-voucher",
+            "hgb-valuation-retention-voucher-short",
+            "hgb-valuation-retention-voucher-bank",
+            "hgb-valuation-retention-voucher-securities",
+            "hgb-valuation-retention-voucher-insurer",
+            "hgb-valuation-retention-books",
+            "hgb-valuation-retention-books-unordered",
+            "hgb-valuation-retention-inventory",
+            "hgb-valuation-retention-individual-accounts",
+            "hgb-valuation-retention-letter-start-wrong",
+            "hgb-valuation-retention-voucher-start-wrong",
+            "hgb-valuation-retention-accounts-reproduction",
+            "hgb-valuation-retention-letter-reproduction",
+            "hgb-valuation-retention-letter-reproduction-bad",
+            "hgb-valuation-retention-printout",
+            "hgb-valuation-retention-printout-not-made-on-carrier"
+          ],
+          "premises": [
+            "Art der Unterlage, Ordnung, Bezug zu einem Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung, Übereinstimmung und Lesbarkeit der Wiedergabe sowie die Herstellung auf Datenträgern werden als Belege eingegeben; Ereignistag, Zählbeginn und Aufbewahrungsende sind Eingaben, das Ende der Frist wird als Schluss des Kalenderjahrs des Ereignisses zuzüglich zehn, acht oder sechs Jahre gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.257.5.1.1.period-starts-after-last-entry",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die letzte Eintragung in das Handelsbuch gemacht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.yearEnd",
+            "GermanLegalLean.HGB.Valuation.Retention.start"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.retention_periods_end_with_the_calendar_year_plus_ten_eight_or_six_years"
+          ],
+          "caseIds": [
+            "hgb-valuation-retention-accounts",
+            "hgb-valuation-retention-accounts-short",
+            "hgb-valuation-retention-accounts-start-wrong",
+            "hgb-valuation-retention-letter",
+            "hgb-valuation-retention-letter-short",
+            "hgb-valuation-retention-letter-private",
+            "hgb-valuation-retention-voucher",
+            "hgb-valuation-retention-voucher-short",
+            "hgb-valuation-retention-voucher-bank",
+            "hgb-valuation-retention-voucher-securities",
+            "hgb-valuation-retention-voucher-insurer",
+            "hgb-valuation-retention-books",
+            "hgb-valuation-retention-books-unordered",
+            "hgb-valuation-retention-inventory",
+            "hgb-valuation-retention-individual-accounts",
+            "hgb-valuation-retention-letter-start-wrong",
+            "hgb-valuation-retention-voucher-start-wrong",
+            "hgb-valuation-retention-accounts-reproduction",
+            "hgb-valuation-retention-letter-reproduction",
+            "hgb-valuation-retention-letter-reproduction-bad",
+            "hgb-valuation-retention-printout",
+            "hgb-valuation-retention-printout-not-made-on-carrier"
+          ],
+          "premises": [
+            "Art der Unterlage, Ordnung, Bezug zu einem Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung, Übereinstimmung und Lesbarkeit der Wiedergabe sowie die Herstellung auf Datenträgern werden als Belege eingegeben; Ereignistag, Zählbeginn und Aufbewahrungsende sind Eingaben, das Ende der Frist wird als Schluss des Kalenderjahrs des Ereignisses zuzüglich zehn, acht oder sechs Jahre gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.257.5.1.2.period-starts-after-inventory-prepared",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "das Inventar aufgestellt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.yearEnd",
+            "GermanLegalLean.HGB.Valuation.Retention.start"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.retention_periods_end_with_the_calendar_year_plus_ten_eight_or_six_years"
+          ],
+          "caseIds": [
+            "hgb-valuation-retention-accounts",
+            "hgb-valuation-retention-accounts-short",
+            "hgb-valuation-retention-accounts-start-wrong",
+            "hgb-valuation-retention-letter",
+            "hgb-valuation-retention-letter-short",
+            "hgb-valuation-retention-letter-private",
+            "hgb-valuation-retention-voucher",
+            "hgb-valuation-retention-voucher-short",
+            "hgb-valuation-retention-voucher-bank",
+            "hgb-valuation-retention-voucher-securities",
+            "hgb-valuation-retention-voucher-insurer",
+            "hgb-valuation-retention-books",
+            "hgb-valuation-retention-books-unordered",
+            "hgb-valuation-retention-inventory",
+            "hgb-valuation-retention-individual-accounts",
+            "hgb-valuation-retention-letter-start-wrong",
+            "hgb-valuation-retention-voucher-start-wrong",
+            "hgb-valuation-retention-accounts-reproduction",
+            "hgb-valuation-retention-letter-reproduction",
+            "hgb-valuation-retention-letter-reproduction-bad",
+            "hgb-valuation-retention-printout",
+            "hgb-valuation-retention-printout-not-made-on-carrier"
+          ],
+          "premises": [
+            "Art der Unterlage, Ordnung, Bezug zu einem Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung, Übereinstimmung und Lesbarkeit der Wiedergabe sowie die Herstellung auf Datenträgern werden als Belege eingegeben; Ereignistag, Zählbeginn und Aufbewahrungsende sind Eingaben, das Ende der Frist wird als Schluss des Kalenderjahrs des Ereignisses zuzüglich zehn, acht oder sechs Jahre gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.257.5.1.3.period-starts-after-accounts-adopted",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Eröffnungsbilanz oder der Jahresabschluß festgestellt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.yearEnd",
+            "GermanLegalLean.HGB.Valuation.Retention.start",
+            "GermanLegalLean.HGB.Valuation.Retention.startAdopted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.retention_periods_end_with_the_calendar_year_plus_ten_eight_or_six_years"
+          ],
+          "caseIds": [
+            "hgb-valuation-retention-accounts",
+            "hgb-valuation-retention-accounts-short",
+            "hgb-valuation-retention-accounts-start-wrong",
+            "hgb-valuation-retention-letter",
+            "hgb-valuation-retention-letter-short",
+            "hgb-valuation-retention-letter-private",
+            "hgb-valuation-retention-voucher",
+            "hgb-valuation-retention-voucher-short",
+            "hgb-valuation-retention-voucher-bank",
+            "hgb-valuation-retention-voucher-securities",
+            "hgb-valuation-retention-voucher-insurer",
+            "hgb-valuation-retention-books",
+            "hgb-valuation-retention-books-unordered",
+            "hgb-valuation-retention-inventory",
+            "hgb-valuation-retention-individual-accounts",
+            "hgb-valuation-retention-letter-start-wrong",
+            "hgb-valuation-retention-voucher-start-wrong",
+            "hgb-valuation-retention-accounts-reproduction",
+            "hgb-valuation-retention-letter-reproduction",
+            "hgb-valuation-retention-letter-reproduction-bad",
+            "hgb-valuation-retention-printout",
+            "hgb-valuation-retention-printout-not-made-on-carrier"
+          ],
+          "premises": [
+            "Art der Unterlage, Ordnung, Bezug zu einem Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung, Übereinstimmung und Lesbarkeit der Wiedergabe sowie die Herstellung auf Datenträgern werden als Belege eingegeben; Ereignistag, Zählbeginn und Aufbewahrungsende sind Eingaben, das Ende der Frist wird als Schluss des Kalenderjahrs des Ereignisses zuzüglich zehn, acht oder sechs Jahre gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.257.5.1.4.period-starts-after-individual-or-group-accounts-prepared",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "der Einzelabschluss nach § 325 Abs. 2a oder der Konzernabschluß aufgestellt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.yearEnd",
+            "GermanLegalLean.HGB.Valuation.Retention.start"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.retention_periods_end_with_the_calendar_year_plus_ten_eight_or_six_years"
+          ],
+          "caseIds": [
+            "hgb-valuation-retention-accounts",
+            "hgb-valuation-retention-accounts-short",
+            "hgb-valuation-retention-accounts-start-wrong",
+            "hgb-valuation-retention-letter",
+            "hgb-valuation-retention-letter-short",
+            "hgb-valuation-retention-letter-private",
+            "hgb-valuation-retention-voucher",
+            "hgb-valuation-retention-voucher-short",
+            "hgb-valuation-retention-voucher-bank",
+            "hgb-valuation-retention-voucher-securities",
+            "hgb-valuation-retention-voucher-insurer",
+            "hgb-valuation-retention-books",
+            "hgb-valuation-retention-books-unordered",
+            "hgb-valuation-retention-inventory",
+            "hgb-valuation-retention-individual-accounts",
+            "hgb-valuation-retention-letter-start-wrong",
+            "hgb-valuation-retention-voucher-start-wrong",
+            "hgb-valuation-retention-accounts-reproduction",
+            "hgb-valuation-retention-letter-reproduction",
+            "hgb-valuation-retention-letter-reproduction-bad",
+            "hgb-valuation-retention-printout",
+            "hgb-valuation-retention-printout-not-made-on-carrier"
+          ],
+          "premises": [
+            "Art der Unterlage, Ordnung, Bezug zu einem Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung, Übereinstimmung und Lesbarkeit der Wiedergabe sowie die Herstellung auf Datenträgern werden als Belege eingegeben; Ereignistag, Zählbeginn und Aufbewahrungsende sind Eingaben, das Ende der Frist wird als Schluss des Kalenderjahrs des Ereignisses zuzüglich zehn, acht oder sechs Jahre gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.257.5.1.5.period-starts-after-letter-sent-or-received",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "der Handelsbrief empfangen oder abgesandt worden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.yearEnd",
+            "GermanLegalLean.HGB.Valuation.Retention.start"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.retention_periods_end_with_the_calendar_year_plus_ten_eight_or_six_years"
+          ],
+          "caseIds": [
+            "hgb-valuation-retention-accounts",
+            "hgb-valuation-retention-accounts-short",
+            "hgb-valuation-retention-accounts-start-wrong",
+            "hgb-valuation-retention-letter",
+            "hgb-valuation-retention-letter-short",
+            "hgb-valuation-retention-letter-private",
+            "hgb-valuation-retention-voucher",
+            "hgb-valuation-retention-voucher-short",
+            "hgb-valuation-retention-voucher-bank",
+            "hgb-valuation-retention-voucher-securities",
+            "hgb-valuation-retention-voucher-insurer",
+            "hgb-valuation-retention-books",
+            "hgb-valuation-retention-books-unordered",
+            "hgb-valuation-retention-inventory",
+            "hgb-valuation-retention-individual-accounts",
+            "hgb-valuation-retention-letter-start-wrong",
+            "hgb-valuation-retention-voucher-start-wrong",
+            "hgb-valuation-retention-accounts-reproduction",
+            "hgb-valuation-retention-letter-reproduction",
+            "hgb-valuation-retention-letter-reproduction-bad",
+            "hgb-valuation-retention-printout",
+            "hgb-valuation-retention-printout-not-made-on-carrier"
+          ],
+          "premises": [
+            "Art der Unterlage, Ordnung, Bezug zu einem Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung, Übereinstimmung und Lesbarkeit der Wiedergabe sowie die Herstellung auf Datenträgern werden als Belege eingegeben; Ereignistag, Zählbeginn und Aufbewahrungsende sind Eingaben, das Ende der Frist wird als Schluss des Kalenderjahrs des Ereignisses zuzüglich zehn, acht oder sechs Jahre gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.257.5.1.6.period-starts-after-voucher-arose",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "der Buchungsbeleg entstanden ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.yearEnd",
+            "GermanLegalLean.HGB.Valuation.Retention.start"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.retention_periods_end_with_the_calendar_year_plus_ten_eight_or_six_years"
+          ],
+          "caseIds": [
+            "hgb-valuation-retention-accounts",
+            "hgb-valuation-retention-accounts-short",
+            "hgb-valuation-retention-accounts-start-wrong",
+            "hgb-valuation-retention-letter",
+            "hgb-valuation-retention-letter-short",
+            "hgb-valuation-retention-letter-private",
+            "hgb-valuation-retention-voucher",
+            "hgb-valuation-retention-voucher-short",
+            "hgb-valuation-retention-voucher-bank",
+            "hgb-valuation-retention-voucher-securities",
+            "hgb-valuation-retention-voucher-insurer",
+            "hgb-valuation-retention-books",
+            "hgb-valuation-retention-books-unordered",
+            "hgb-valuation-retention-inventory",
+            "hgb-valuation-retention-individual-accounts",
+            "hgb-valuation-retention-letter-start-wrong",
+            "hgb-valuation-retention-voucher-start-wrong",
+            "hgb-valuation-retention-accounts-reproduction",
+            "hgb-valuation-retention-letter-reproduction",
+            "hgb-valuation-retention-letter-reproduction-bad",
+            "hgb-valuation-retention-printout",
+            "hgb-valuation-retention-printout-not-made-on-carrier"
+          ],
+          "premises": [
+            "Art der Unterlage, Ordnung, Bezug zu einem Handelsgeschäft, Grundsätze ordnungsmäßiger Buchführung, Übereinstimmung und Lesbarkeit der Wiedergabe sowie die Herstellung auf Datenträgern werden als Belege eingegeben; Ereignistag, Zählbeginn und Aufbewahrungsende sind Eingaben, das Ende der Frist wird als Schluss des Kalenderjahrs des Ereignisses zuzüglich zehn, acht oder sechs Jahre gerechnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "258",
+      "xmlDocumentId": "BJNR002190897BJNE005300306",
+      "sha256": "9efbef18c990792a95c469c0cd83e5f563418e475be1d9ae82851ff67afad981",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.258.1.1.court-may-order-production-of-books",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Vorlegung der Handelsbücher einer Partei anordnen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Court.order"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.books_are_produced_in_lawsuits_only_as_far_as_the_dispute_and_wholly_in_asset_divisions"
+          ],
+          "caseIds": [
+            "hgb-valuation-production-order-regular",
+            "hgb-valuation-production-order-no-order",
+            "hgb-valuation-production-order-zpo-displaced",
+            "hgb-valuation-production-order-whole-book",
+            "hgb-valuation-production-order-no-excerpt",
+            "hgb-valuation-production-order-overdisclosure",
+            "hgb-valuation-production-order-division",
+            "hgb-valuation-production-order-division-ordinary"
+          ],
+          "premises": [
+            "Anhängiger Rechtsstreit, Anordnung des Gerichts, Eigentum an den Handelsbüchern, Zuziehung der Parteien, Eignung eines Auszugs, Notwendigkeit der Offenlegung und die Vermögensauseinandersetzung werden als Belege eingegeben; Umfang der Einsicht, Initiative und die Fertigung des Auszugs sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.258.2.1.civil-procedure-duties-unaffected",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Vorschriften der Zivilprozeßordnung über die Verpflichtung des Prozeßgegners zur Vorlegung von Urkunden bleiben unberührt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Court.zpo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.books_are_produced_in_lawsuits_only_as_far_as_the_dispute_and_wholly_in_asset_divisions"
+          ],
+          "caseIds": [
+            "hgb-valuation-production-order-regular",
+            "hgb-valuation-production-order-no-order",
+            "hgb-valuation-production-order-zpo-displaced",
+            "hgb-valuation-production-order-whole-book",
+            "hgb-valuation-production-order-no-excerpt",
+            "hgb-valuation-production-order-overdisclosure",
+            "hgb-valuation-production-order-division",
+            "hgb-valuation-production-order-division-ordinary"
+          ],
+          "premises": [
+            "Anhängiger Rechtsstreit, Anordnung des Gerichts, Eigentum an den Handelsbüchern, Zuziehung der Parteien, Eignung eines Auszugs, Notwendigkeit der Offenlegung und die Vermögensauseinandersetzung werden als Belege eingegeben; Umfang der Einsicht, Initiative und die Fertigung des Auszugs sind Eingaben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "259",
+      "xmlDocumentId": "BJNR002190897BJNE005400306",
+      "sha256": "381e5750b4f967dfbac606e73f06c5f300fe4be1d1155606c676b23715d5e273",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.259.1.1.inspect-disputed-contents-with-parties",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "unter Zuziehung der Parteien Einsicht zu nehmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Court.inspection"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.books_are_produced_in_lawsuits_only_as_far_as_the_dispute_and_wholly_in_asset_divisions"
+          ],
+          "caseIds": [
+            "hgb-valuation-production-order-regular",
+            "hgb-valuation-production-order-no-order",
+            "hgb-valuation-production-order-zpo-displaced",
+            "hgb-valuation-production-order-whole-book",
+            "hgb-valuation-production-order-no-excerpt",
+            "hgb-valuation-production-order-overdisclosure",
+            "hgb-valuation-production-order-division",
+            "hgb-valuation-production-order-division-ordinary"
+          ],
+          "premises": [
+            "Anhängiger Rechtsstreit, Anordnung des Gerichts, Eigentum an den Handelsbüchern, Zuziehung der Parteien, Eignung eines Auszugs, Notwendigkeit der Offenlegung und die Vermögensauseinandersetzung werden als Belege eingegeben; Umfang der Einsicht, Initiative und die Fertigung des Auszugs sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.259.1.2.excerpt-where-suitable",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "geeignetenfalls ein Auszug zu fertigen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Court.excerpt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.books_are_produced_in_lawsuits_only_as_far_as_the_dispute_and_wholly_in_asset_divisions"
+          ],
+          "caseIds": [
+            "hgb-valuation-production-order-regular",
+            "hgb-valuation-production-order-no-order",
+            "hgb-valuation-production-order-zpo-displaced",
+            "hgb-valuation-production-order-whole-book",
+            "hgb-valuation-production-order-no-excerpt",
+            "hgb-valuation-production-order-overdisclosure",
+            "hgb-valuation-production-order-division",
+            "hgb-valuation-production-order-division-ordinary"
+          ],
+          "premises": [
+            "Anhängiger Rechtsstreit, Anordnung des Gerichts, Eigentum an den Handelsbüchern, Zuziehung der Parteien, Eignung eines Auszugs, Notwendigkeit der Offenlegung und die Vermögensauseinandersetzung werden als Belege eingegeben; Umfang der Einsicht, Initiative und die Fertigung des Auszugs sind Eingaben."
+          ]
+        },
+        {
+          "id": "hgb.259.2.1.rest-disclosed-only-as-needed-for-proper-keeping",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der übrige Inhalt der Bücher ist dem Gericht insoweit offenzulegen, als es zur Prüfung ihrer ordnungsmäßigen Führung notwendig ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Court.disclosure"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.books_are_produced_in_lawsuits_only_as_far_as_the_dispute_and_wholly_in_asset_divisions"
+          ],
+          "caseIds": [
+            "hgb-valuation-production-order-regular",
+            "hgb-valuation-production-order-no-order",
+            "hgb-valuation-production-order-zpo-displaced",
+            "hgb-valuation-production-order-whole-book",
+            "hgb-valuation-production-order-no-excerpt",
+            "hgb-valuation-production-order-overdisclosure",
+            "hgb-valuation-production-order-division",
+            "hgb-valuation-production-order-division-ordinary"
+          ],
+          "premises": [
+            "Anhängiger Rechtsstreit, Anordnung des Gerichts, Eigentum an den Handelsbüchern, Zuziehung der Parteien, Eignung eines Auszugs, Notwendigkeit der Offenlegung und die Vermögensauseinandersetzung werden als Belege eingegeben; Umfang der Einsicht, Initiative und die Fertigung des Auszugs sind Eingaben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "260",
+      "xmlDocumentId": "BJNR002190897BJNE005500306",
+      "sha256": "ae3fff87248fa6b48fb5071af1b9394014fe8a917210d4b08d6a2045db9ca24e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.260.1.1.production-of-whole-books-in-asset-divisions",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "zur Kenntnisnahme von ihrem ganzen Inhalt anordnen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.Valuation.Court.division"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.Valuation.Examples.books_are_produced_in_lawsuits_only_as_far_as_the_dispute_and_wholly_in_asset_divisions"
+          ],
+          "caseIds": [
+            "hgb-valuation-production-order-regular",
+            "hgb-valuation-production-order-no-order",
+            "hgb-valuation-production-order-zpo-displaced",
+            "hgb-valuation-production-order-whole-book",
+            "hgb-valuation-production-order-no-excerpt",
+            "hgb-valuation-production-order-overdisclosure",
+            "hgb-valuation-production-order-division",
+            "hgb-valuation-production-order-division-ordinary"
+          ],
+          "premises": [
+            "Anhängiger Rechtsstreit, Anordnung des Gerichts, Eigentum an den Handelsbüchern, Zuziehung der Parteien, Eignung eines Auszugs, Notwendigkeit der Offenlegung und die Vermögensauseinandersetzung werden als Belege eingegeben; Umfang der Einsicht, Initiative und die Fertigung des Auszugs sind Eingaben."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1490 @@
+{
+  "schemaVersion": 1,
+  "id": "carrier-liability",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.CarrierLiability",
+  "limits": [
+    "Modelliert werden aus den §§ 423 bis 438 die Lieferfrist (§ 423), die Verlustvermutung mit Benachrichtigung, Wiederauffinden und freier Verfügung (§ 424), die Haftung für Güter- und Verspätungsschäden mit Schadensteilung (§ 425), der Haftungsausschluss (§ 426) und die besonderen Ausschlussgründe mit Vermutung und Einschränkungen (§ 427), die Haftung für andere (§ 428), der Wertersatz (§ 429), die Schadensfeststellungskosten (§ 430), der Haftungshöchstbetrag von 8,33 Rechnungseinheiten je Kilogramm, die Berechnungsgrundlage bei Teilentwertung und die dreifache Fracht bei Verspätung (§ 431), der Ersatz sonstiger Kosten (§ 432), der Höchstbetrag bei sonstigen Vermögensschäden (§ 433), außervertragliche Ansprüche (§ 434), der Wegfall der Befreiungen (§ 435), die Haftung der Leute (§ 436), der ausführende Frachtführer (§ 437) und die Schadensanzeige (§ 438). Tatsachen wie Obhut, Verursachung, unvermeidbare Umstände, Gefahren, Maßnahmen, Vorsatz, Leichtfertigkeit mit Bewusstsein, Zustimmung, Textform und die Deutlichkeit der Anzeige werden als Belege oder Eingaben übernommen. Beträge sind Cent, Gewichte ganze Kilogramm, der Kurs je Sonderziehungsrecht am Tag der Übernahme ist eine Eingabe in Cent; der Höchstbetrag ist Rohgewicht mal 8,33 mal Kurs, abgerundet. Die Befreiungen nach den §§ 426 und 427 werden als vollständige Befreiung behandelt, nicht nach dem Maß des Kausalanteils; die Schadensteilung nach § 425 Absatz 2 mindert nur den Wertersatz, nicht die Feststellungskosten und sonstigen Kosten. Bei teilweisem Verlust werden die sonstigen Kosten nach § 432 im Verhältnis des verlorenen Teils erstattet. Der Betrag bei Verlust nach § 433 ist der Wert des Gutes, begrenzt nach § 431, ohne Feststellungskosten. Die Monatsfrist des § 424 Absatz 3 endet am gleichen Tag des Folgemonats, die Fristen der §§ 424 und 438 zählen in Kalendertagen. Nicht abgebildet sind § 424 Absatz 3 Satz 2 (Fracht und Schadensersatz bleiben unberührt), die Berechnungsmethode des Internationalen Währungsfonds nach § 431 Absatz 4 Satz 3, die Ermittlung der Lieferfrist aus den Umständen im Einzelnen und die Einzelfälle der Gefahren nach § 427 Absatz 1 Nr. 1 bis 6 über die Nummer der Gefahr hinaus. Die Zulässigkeit abweichender Vereinbarungen nach § 449 wird nur als Beleg berücksichtigt."
+  ],
+  "sections": [
+    {
+      "paragraph": "423",
+      "xmlDocumentId": "BJNR002190897BJNE089900307",
+      "sha256": "e3844ce8b69d81df418a9c792af32cdbea9573927d7950deb068df8ca898fb97",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.423.1.1.carrier-delivers-within-delivery-period",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Frachtführer ist verpflichtet, das Gut innerhalb der vereinbarten Frist oder mangels Vereinbarung innerhalb der Frist abzuliefern, die einem sorgfältigen Frachtführer unter Berücksichtigung der Umstände vernünftigerweise zuzubilligen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Delivery.inTime",
+            "GermanLegalLean.HGB.CarrierLiability.Delivery.exceeded",
+            "GermanLegalLean.HGB.CarrierLiability.Delivery.period"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.delivery_periods_loss_deadline_and_recovery_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-delivery",
+            "hgb-carrier-liability-delivery-late",
+            "hgb-carrier-liability-delivery-lost",
+            "hgb-carrier-liability-delivery-abroad",
+            "hgb-carrier-liability-delivery-recovered",
+            "hgb-carrier-liability-delivery-recovered-late"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "424",
+      "xmlDocumentId": "BJNR002190897BJNE090000307",
+      "sha256": "c56836beb39dc30ee72bc9f3e28f2e9c8102bc6e132145e204e3fc0e0a0399bb",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "hgb.424.1.1.goods-may-be-treated-as-lost-after-extended-period",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Anspruchsberechtigte kann das Gut als verloren betrachten, wenn es weder innerhalb der Lieferfrist noch innerhalb eines weiteren Zeitraums abgeliefert wird, der der Lieferfrist entspricht, mindestens aber zwanzig Tage, bei einer grenzüberschreitenden Beförderung dreißig Tage beträgt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Delivery.lost",
+            "GermanLegalLean.HGB.CarrierLiability.Delivery.lossDeadline"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.delivery_periods_loss_deadline_and_recovery_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-delivery-lost",
+            "hgb-carrier-liability-delivery-recovered",
+            "hgb-carrier-liability-delivery-recovered-late",
+            "hgb-carrier-liability-delivery",
+            "hgb-carrier-liability-delivery-late",
+            "hgb-carrier-liability-delivery-abroad"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.424.2.1.claimant-may-demand-notice-of-recovery",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Erhält der Anspruchsberechtigte eine Entschädigung für den Verlust des Gutes, so kann er bei deren Empfang verlangen, daß er unverzüglich benachrichtigt wird, wenn das Gut wiederaufgefunden wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Delivery.noticeRight"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.delivery_periods_loss_deadline_and_recovery_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-delivery-lost",
+            "hgb-carrier-liability-delivery-abroad",
+            "hgb-carrier-liability-delivery-recovered",
+            "hgb-carrier-liability-delivery-recovered-late",
+            "hgb-carrier-liability-delivery",
+            "hgb-carrier-liability-delivery-late"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.424.3.1.claimant-may-demand-delivery-against-refund-within-a-month",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Anspruchsberechtigte kann innerhalb eines Monats nach Empfang der Benachrichtigung von dem Wiederauffinden des Gutes verlangen, daß ihm das Gut Zug um Zug gegen Erstattung der Entschädigung, gegebenenfalls abzüglich der in der Entschädigung enthaltenen Kosten, abgeliefert wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Delivery.redelivery",
+            "GermanLegalLean.HGB.CarrierLiability.Delivery.demandedInTime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.delivery_periods_loss_deadline_and_recovery_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-delivery-recovered",
+            "hgb-carrier-liability-delivery",
+            "hgb-carrier-liability-delivery-late",
+            "hgb-carrier-liability-delivery-lost",
+            "hgb-carrier-liability-delivery-abroad"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.424.4.1.carrier-may-dispose-freely-of-recovered-goods",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann der Frachtführer über das Gut frei verfügen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Delivery.freeDisposal"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.delivery_periods_loss_deadline_and_recovery_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-delivery-recovered-late",
+            "hgb-carrier-liability-delivery",
+            "hgb-carrier-liability-delivery-late",
+            "hgb-carrier-liability-delivery-lost",
+            "hgb-carrier-liability-delivery-abroad"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "425",
+      "xmlDocumentId": "BJNR002190897BJNE090100307",
+      "sha256": "bb9aa10c8c1a3e0d0c4c5045e30c15f3d0b2bfe24dfd2952a231e3c79ae75a29",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.425.1.1.carrier-liable-for-loss-damage-and-delay",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Frachtführer haftet für den Schaden, der durch Verlust oder Beschädigung des Gutes in der Zeit von der Übernahme zur Beförderung bis zur Ablieferung oder durch Überschreitung der Lieferfrist entsteht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.base",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.liable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.exemptions_hazards_and_presumptions_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-invoice",
+            "hgb-carrier-liability-claim-delay",
+            "hgb-carrier-liability-claim-unavoidable",
+            "hgb-carrier-liability-claim-pecuniary"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.425.2.1.contribution-reduces-compensation",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so hängen die Verpflichtung zum Ersatz sowie der Umfang des zu leistenden Ersatzes davon ab, inwieweit diese Umstände zu dem Schaden beigetragen haben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.apportioned",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.shareOfDamage"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.contribution_and_the_persons_for_whom_the_carrier_answers"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-contribution",
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-invoice"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "426",
+      "xmlDocumentId": "BJNR002190897BJNE090200307",
+      "sha256": "0723d9bf11d87e760885c44d626a78722b659114d2df94c948ee5263963c4de1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.426.1.1.no-liability-for-unavoidable-circumstances",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Frachtführer ist von der Haftung befreit, soweit der Verlust, die Beschädigung oder die Überschreitung der Lieferfrist auf Umständen beruht, die der Frachtführer auch bei größter Sorgfalt nicht vermeiden und deren Folgen er nicht abwenden konnte",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.exempt426"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.exemptions_hazards_and_presumptions_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-unavoidable",
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-invoice"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "427",
+      "xmlDocumentId": "BJNR002190897BJNE090300307",
+      "sha256": "917d1cf74baf6529e2f562a04b18bdeb1a86a30a46b82b91485f5d0d5c7b9ec1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.427.1.1.no-liability-for-special-hazards",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Frachtführer ist von seiner Haftung befreit, soweit der Verlust, die Beschädigung oder die Überschreitung der Lieferfrist auf eine der folgenden Gefahren zurückzuführen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.hazardExempt",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.usable",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.exempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.exemptions_hazards_and_presumptions_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-hazard",
+            "hgb-carrier-liability-claim-presumption",
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-invoice"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.427.2.1.damage-presumed-from-possible-hazard",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so wird vermutet, daß der Schaden aus dieser Gefahr entstanden ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.presumption",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.presumes"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.exemptions_hazards_and_presumptions_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-presumption",
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-invoice"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.427.2.2.no-presumption-for-open-vehicle-and-extraordinary-loss",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Diese Vermutung gilt im Falle des Absatzes 1 Nr. 1 nicht bei außergewöhnlich großem Verlust",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.presumptionBarred"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.exemptions_hazards_and_presumptions_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-presumption-barred",
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-invoice"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.427.3.1.open-vehicle-defence-lost-if-instruction-ignored",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Frachtführer kann sich auf Absatz 1 Nr. 1 nur berufen, soweit der Verlust, die Beschädigung oder die Überschreitung der Lieferfrist nicht darauf zurückzuführen ist, daß der Frachtführer besondere Weisungen des Absenders im Hinblick auf die Beförderung des Gutes nicht beachtet hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.openVehicleBarred"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.exemptions_hazards_and_presumptions_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-open-vehicle",
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-invoice"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.427.4.1.natural-quality-defence-needs-protective-measures",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann er sich auf Absatz 1 Nr. 4 nur berufen, wenn er alle ihm nach den Umständen obliegenden Maßnahmen, insbesondere hinsichtlich der Auswahl, Instandhaltung und Verwendung besonderer Einrichtungen, getroffen und besondere Weisungen beachtet hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.climateBarred"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.exemptions_hazards_and_presumptions_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-climate",
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-invoice"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.427.5.1.live-animal-defence-needs-measures",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Frachtführer kann sich auf Absatz 1 Nr. 6 nur berufen, wenn er alle ihm nach den Umständen obliegenden Maßnahmen getroffen und besondere Weisungen beachtet hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.animalBarred"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.exemptions_hazards_and_presumptions_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-animals",
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-invoice"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "428",
+      "xmlDocumentId": "BJNR002190897BJNE090400307",
+      "sha256": "38f4188eb92e677b9aefdaa75e1d93d93559826235b6007cd8360174207d99a6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.428.1.1.carrier-answers-for-staff",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Frachtführer hat Handlungen und Unterlassungen seiner Leute in gleichem Umfange zu vertreten wie eigene Handlungen und Unterlassungen, wenn die Leute in Ausübung ihrer Verrichtungen handeln",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.staffAct"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.contribution_and_the_persons_for_whom_the_carrier_answers"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-staff",
+            "hgb-carrier-liability-claim-lifted",
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-invoice"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.428.1.2.carrier-answers-for-other-persons-used",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Gleiches gilt für Handlungen und Unterlassungen anderer Personen, deren er sich bei Ausführung der Beförderung bedient",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.helperAct"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.contribution_and_the_persons_for_whom_the_carrier_answers"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-helper",
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-invoice"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "429",
+      "xmlDocumentId": "BJNR002190897BJNE090500307",
+      "sha256": "2bca2916d6770721ab62aff2312fac87ea2e1e56056452f7d3321f3d2802e274",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.429.1.1.loss-compensated-at-value-at-takeover",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so ist der Wert am Ort und zur Zeit der Übernahme zur Beförderung zu ersetzen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.lossValue",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.damage0"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.values_follow_market_price_invoice_and_difference"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-invoice",
+            "hgb-carrier-liability-claim-unavoidable",
+            "hgb-carrier-liability-claim-hazard",
+            "hgb-carrier-liability-claim-open-vehicle",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-delay",
+            "hgb-carrier-liability-claim-lifted",
+            "hgb-carrier-liability-claim-pecuniary"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.429.2.1.damage-compensated-by-difference-in-value",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei Beschädigung des Gutes ist der Unterschied zwischen dem Wert des unbeschädigten Gutes am Ort und zur Zeit der Übernahme zur Beförderung und dem Wert zu ersetzen, den das beschädigte Gut am Ort und zur Zeit der Übernahme gehabt hätte",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.damageValue"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.values_follow_market_price_invoice_and_difference"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-invoice",
+            "hgb-carrier-liability-claim-delay"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.429.2.2.repair-costs-presumed-equal-to-difference",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Es wird vermutet, daß die zur Schadensminderung und Schadensbehebung aufzuwendenden Kosten dem nach Satz 1 zu ermittelnden Unterschiedsbetrag entsprechen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.costPresumption"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.values_follow_market_price_invoice_and_difference"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-invoice",
+            "hgb-carrier-liability-claim-delay"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.429.3.1.value-is-market-price-or-common-value",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Wert des Gutes bestimmt sich nach dem Marktpreis, sonst nach dem gemeinen Wert von Gütern gleicher Art und Beschaffenheit",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.marketValue",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.goodsValue"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.values_follow_market_price_invoice_and_difference"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-invoice",
+            "hgb-carrier-liability-claim-delay",
+            "hgb-carrier-liability-claim-unavoidable",
+            "hgb-carrier-liability-claim-pecuniary"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.429.3.2.invoice-price-presumed-market-price",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist das Gut unmittelbar vor Übernahme zur Beförderung verkauft worden, so wird vermutet, daß der in der Rechnung des Verkäufers ausgewiesene Kaufpreis abzüglich darin enthaltener Beförderungskosten der Marktpreis ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.invoicePresumption"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.values_follow_market_price_invoice_and_difference"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-invoice",
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-delay"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "430",
+      "xmlDocumentId": "BJNR002190897BJNE090600307",
+      "sha256": "2d830525d77f13a4b182e997658b77c387ee53c179ebbabe17b6f6c0a58d0577",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.430.1.1.carrier-bears-cost-of-determining-damage",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei Verlust oder Beschädigung des Gutes hat der Frachtführer über den nach § 429 zu leistenden Ersatz hinaus die Kosten der Feststellung des Schadens zu tragen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.determination"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.values_follow_market_price_invoice_and_difference"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-invoice",
+            "hgb-carrier-liability-claim-unavoidable",
+            "hgb-carrier-liability-claim-hazard",
+            "hgb-carrier-liability-claim-open-vehicle",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-delay",
+            "hgb-carrier-liability-claim-pecuniary"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "431",
+      "xmlDocumentId": "BJNR002190897BJNE090702377",
+      "sha256": "a439bf147076a65f658d04193c13f5b404734aaca5bcd94b445e7f681908da12",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "hgb.431.1.1.cap-of-8-33-units-per-kilogram",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die nach den §§ 429 und 430 zu leistende Entschädigung wegen Verlust oder Beschädigung ist auf einen Betrag von 8,33 Rechnungseinheiten für jedes Kilogramm des Rohgewichts des Gutes begrenzt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.capApplies",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.capCents",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.compensation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.the_caps_are_8_33_units_per_kilogram_three_times_freight_and_three_times_the_loss"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-part-devalued",
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-invoice",
+            "hgb-carrier-liability-claim-delay"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.431.2.nr1.whole-consignment-is-basis-if-wholly-devalued",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die gesamte Sendung zu Grunde zu legen, wenn die gesamte Sendung entwertet ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.capWhole",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.baseKg"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.the_caps_are_8_33_units_per_kilogram_three_times_freight_and_three_times_the_loss"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-whole-devalued",
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-invoice"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.431.2.nr2.devalued-part-is-basis-if-partly-devalued",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der entwertete Teil der Sendung zu Grunde zu legen, wenn nur ein Teil der Sendung entwertet ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.capPart",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.baseKg"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.the_caps_are_8_33_units_per_kilogram_three_times_freight_and_three_times_the_loss"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-part-devalued",
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-invoice"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.431.3.1.delay-liability-capped-at-three-times-freight",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Haftung des Frachtführers wegen Überschreitung der Lieferfrist ist auf den dreifachen Betrag der Fracht begrenzt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.delayCapApplies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.the_caps_are_8_33_units_per_kilogram_three_times_freight_and_three_times_the_loss"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-delay",
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-invoice"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.431.4.1.unit-is-special-drawing-right-at-takeover-day",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Betrag wird in Euro entsprechend dem Wert des Euro gegenüber dem Sonderziehungsrecht am Tag der Übernahme des Gutes zur Beförderung oder an dem von den Parteien vereinbarten Tag umgerechnet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.unit"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.the_caps_are_8_33_units_per_kilogram_three_times_freight_and_three_times_the_loss"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-invoice",
+            "hgb-carrier-liability-claim-delay",
+            "hgb-carrier-liability-claim-unavoidable",
+            "hgb-carrier-liability-claim-pecuniary"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "432",
+      "xmlDocumentId": "BJNR002190897BJNE090800307",
+      "sha256": "a5a656096787b6bf3537055f2c953750a0633ef30ad3f4ea9c1b0045806e328b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.432.1.1.carrier-refunds-freight-duties-and-costs",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so hat er über den nach den §§ 429 bis 431 zu leistenden Ersatz hinaus die Fracht, öffentliche Abgaben und sonstige Kosten aus Anlaß der Beförderung des Gutes zu erstatten, im Fall der Beschädigung jedoch nur in dem nach § 429 Abs. 2 zu ermittelnden Wertverhältnis",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.costs",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.costShare",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.costTotal"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.values_follow_market_price_invoice_and_difference"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-invoice",
+            "hgb-carrier-liability-claim-unavoidable",
+            "hgb-carrier-liability-claim-hazard",
+            "hgb-carrier-liability-claim-delay",
+            "hgb-carrier-liability-claim-pecuniary"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.432.2.1.no-further-damage",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Weiteren Schaden hat er nicht zu ersetzen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.furtherExcluded"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.values_follow_market_price_invoice_and_difference"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-further",
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-invoice"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "433",
+      "xmlDocumentId": "BJNR002190897BJNE090900307",
+      "sha256": "98eba088cd44f2c068d0fe74f9639250a969af724c5d2d23fc1984dde1a6bb1f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.433.1.1.pecuniary-loss-capped-at-three-times-loss-amount",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Haftet der Frachtführer wegen der Verletzung einer mit der Ausführung der Beförderung des Gutes zusammenhängenden vertraglichen Pflicht für Schäden, die nicht durch Verlust oder Beschädigung des Gutes oder durch Überschreitung der Lieferfrist entstehen, und handelt es sich um andere Schäden als Sach- oder Personenschäden, so ist auch in diesem Falle die Haftung begrenzt, und zwar auf das Dreifache des Betrages, der bei Verlust des Gutes zu zahlen wäre",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.pecuniary",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.lossAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.the_caps_are_8_33_units_per_kilogram_three_times_freight_and_three_times_the_loss"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-pecuniary",
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-invoice"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "434",
+      "xmlDocumentId": "BJNR002190897BJNE091001377",
+      "sha256": "22f13ee48b1a81172b41702ae2a5f06723cf94d051bfdfcfad55da8048f3f924",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.434.1.1.exemptions-apply-to-claims-outside-contract",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "gelten auch für einen außervertraglichen Anspruch des Absenders oder des Empfängers gegen den Frachtführer wegen Verlust oder Beschädigung des Gutes oder wegen Überschreitung der Lieferfrist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.partyClaim"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.outside_claims_staff_and_executing_carrier_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-outside-party",
+            "hgb-carrier-liability-outside-third",
+            "hgb-carrier-liability-outside-agreement",
+            "hgb-carrier-liability-outside-low-cap",
+            "hgb-carrier-liability-outside-no-consent"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.434.2.1.carrier-may-invoke-defences-against-third-parties",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Frachtführer kann auch gegenüber außervertraglichen Ansprüchen Dritter wegen Verlust oder Beschädigung des Gutes die Einwendungen nach Absatz 1 geltend machen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.thirdDefence"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.outside_claims_staff_and_executing_carrier_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-outside-third",
+            "hgb-carrier-liability-outside-low-cap",
+            "hgb-carrier-liability-outside-staff",
+            "hgb-carrier-liability-outside-staff-reckless",
+            "hgb-carrier-liability-outside-executing",
+            "hgb-carrier-liability-outside-executing-no-consent",
+            "hgb-carrier-liability-outside-party",
+            "hgb-carrier-liability-outside-agreement",
+            "hgb-carrier-liability-outside-no-consent",
+            "hgb-carrier-liability-outside-lost"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.434.2.2.nr1.defence-barred-if-based-on-agreement-to-senders-detriment",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "sie auf eine Vereinbarung gestützt werden, die von den in § 449 Absatz 1 Satz 1 genannten Vorschriften zu Lasten des Absenders abweicht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.thirdClaim",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.barredAgreement",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.nr1"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.outside_claims_staff_and_executing_carrier_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-outside-agreement",
+            "hgb-carrier-liability-outside-third",
+            "hgb-carrier-liability-outside-party",
+            "hgb-carrier-liability-outside-low-cap",
+            "hgb-carrier-liability-outside-no-consent"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.434.2.2.nr2.defence-barred-if-third-did-not-consent-and-carrier-knew",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "der Dritte der Beförderung nicht zugestimmt hat und der Frachtführer die fehlende Befugnis des Absenders, das Gut zu versenden, kannte oder infolge grober Fahrlässigkeit nicht kannte",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.thirdClaim",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.barredConsent",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.nr2"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.outside_claims_staff_and_executing_carrier_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-outside-no-consent",
+            "hgb-carrier-liability-outside-third",
+            "hgb-carrier-liability-outside-party",
+            "hgb-carrier-liability-outside-agreement",
+            "hgb-carrier-liability-outside-low-cap"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.434.2.2.nr3.defence-barred-if-goods-were-lost-by-third",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 3,
+          "excerpt": "das Gut vor Übernahme zur Beförderung dem Dritten oder einer Person, die von diesem ihr Recht zum Besitz ableitet, abhanden gekommen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.thirdClaim",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.barredLost",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.nr3"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.outside_claims_staff_and_executing_carrier_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-outside-lost",
+            "hgb-carrier-liability-outside-third",
+            "hgb-carrier-liability-outside-party",
+            "hgb-carrier-liability-outside-agreement",
+            "hgb-carrier-liability-outside-low-cap"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.434.2.3.1.agreed-cap-of-at-least-two-units-stays-valid",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Satz 2 Nummer 1 gilt jedoch nicht für eine nach § 449 zulässige Vereinbarung über die Begrenzung der vom Frachtführer zu leistenden Entschädigung wegen Verlust oder Beschädigung des Gutes auf einen niedrigeren als den gesetzlich vorgesehenen Betrag, wenn dieser den Betrag von 2 Rechnungseinheiten nicht unterschreitet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.thirdClaim",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.lowCap",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.lowCapValid"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.outside_claims_staff_and_executing_carrier_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-outside-low-cap",
+            "hgb-carrier-liability-outside-third",
+            "hgb-carrier-liability-outside-party",
+            "hgb-carrier-liability-outside-agreement",
+            "hgb-carrier-liability-outside-no-consent"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "435",
+      "xmlDocumentId": "BJNR002190897BJNE091100307",
+      "sha256": "ce1a6a238de38b4287258e22d167efd0017bff39188317b82d98fb4bb6a753e8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.435.1.1.exemptions-lost-on-intent-or-reckless-conduct",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "gelten nicht, wenn der Schaden auf eine Handlung oder Unterlassung zurückzuführen ist, die der Frachtführer oder eine in § 428 genannte Person vorsätzlich oder leichtfertig und in dem Bewußtsein, daß ein Schaden mit Wahrscheinlichkeit eintreten werde, begangen hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Claim.lifted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.the_caps_are_8_33_units_per_kilogram_three_times_freight_and_three_times_the_loss"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-claim-lifted",
+            "hgb-carrier-liability-claim-loss",
+            "hgb-carrier-liability-claim-loss-capped",
+            "hgb-carrier-liability-claim-damage",
+            "hgb-carrier-liability-claim-invoice"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "436",
+      "xmlDocumentId": "BJNR002190897BJNE091200307",
+      "sha256": "f2fc94bd1edd5c657b4949ecd13d9e52332fdd42abe26780204a0ea2a46c84e9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.436.1.1.staff-may-invoke-exemptions",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann sich auch jener auf die in diesem Unterabschnitt und im Frachtvertrag vorgesehenen Haftungsbefreiungen und -begrenzungen berufen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.staffClaim",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.staffInvoke",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.qualified"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.outside_claims_staff_and_executing_carrier_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-outside-staff",
+            "hgb-carrier-liability-outside-executing-staff",
+            "hgb-carrier-liability-outside-third",
+            "hgb-carrier-liability-outside-party",
+            "hgb-carrier-liability-outside-agreement",
+            "hgb-carrier-liability-outside-low-cap"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.436.2.1.staff-loses-exemptions-on-qualified-fault",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht, wenn er vorsätzlich oder leichtfertig und in dem Bewußtsein, daß ein Schaden mit Wahrscheinlichkeit eintreten werde, gehandelt hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.staffClaim",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.staffBarred"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.outside_claims_staff_and_executing_carrier_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-outside-staff-reckless",
+            "hgb-carrier-liability-outside-third",
+            "hgb-carrier-liability-outside-party",
+            "hgb-carrier-liability-outside-agreement",
+            "hgb-carrier-liability-outside-low-cap"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "437",
+      "xmlDocumentId": "BJNR002190897BJNE091302125",
+      "sha256": "34e378a5eaa29196824a4ff9c25dd9595379712819c405dbe40cdb9f94b5bb84",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.437.1.1.executing-carrier-liable-as-carrier",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so haftet dieser für den Schaden, der durch Verlust oder Beschädigung des Gutes oder durch Überschreitung der Lieferfrist während der durch ihn ausgeführten Beförderung entsteht, so, als wäre er der Frachtführer",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.executingBase",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.executingLiable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.outside_claims_staff_and_executing_carrier_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-outside-executing",
+            "hgb-carrier-liability-outside-executing-no-consent",
+            "hgb-carrier-liability-outside-executing-staff",
+            "hgb-carrier-liability-outside-third",
+            "hgb-carrier-liability-outside-party",
+            "hgb-carrier-liability-outside-agreement",
+            "hgb-carrier-liability-outside-low-cap"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.437.1.2.extended-liability-binds-executing-carrier-only-with-consent",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Vertragliche Vereinbarungen mit dem Absender oder Empfänger, durch die der Frachtführer seine Haftung erweitert, wirken gegen den ausführenden Frachtführer nur, soweit er ihnen in Textform zugestimmt hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.executingBase",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.extensionBinds"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.outside_claims_staff_and_executing_carrier_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-outside-executing",
+            "hgb-carrier-liability-outside-executing-staff",
+            "hgb-carrier-liability-outside-third",
+            "hgb-carrier-liability-outside-party",
+            "hgb-carrier-liability-outside-agreement",
+            "hgb-carrier-liability-outside-low-cap"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.437.2.1.executing-carrier-has-carriers-defences",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der ausführende Frachtführer kann alle Einwendungen und Einreden geltend machen, die dem Frachtführer aus dem Frachtvertrag zustehen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.executingBase",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.defences"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.outside_claims_staff_and_executing_carrier_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-outside-executing",
+            "hgb-carrier-liability-outside-executing-no-consent",
+            "hgb-carrier-liability-outside-executing-staff",
+            "hgb-carrier-liability-outside-third",
+            "hgb-carrier-liability-outside-party",
+            "hgb-carrier-liability-outside-agreement",
+            "hgb-carrier-liability-outside-low-cap"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.437.3.1.carrier-and-executing-carrier-are-joint-debtors",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Frachtführer und ausführender Frachtführer haften als Gesamtschuldner",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.executingBase",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.joint"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.outside_claims_staff_and_executing_carrier_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-outside-executing",
+            "hgb-carrier-liability-outside-executing-no-consent",
+            "hgb-carrier-liability-outside-executing-staff",
+            "hgb-carrier-liability-outside-third",
+            "hgb-carrier-liability-outside-party",
+            "hgb-carrier-liability-outside-agreement",
+            "hgb-carrier-liability-outside-low-cap"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.437.4.1.staff-of-executing-carrier-covered-by-436",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so gilt für diese § 436 entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.executingBase",
+            "GermanLegalLean.HGB.CarrierLiability.Outside.executingStaff"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.outside_claims_staff_and_executing_carrier_follow_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-outside-executing-staff",
+            "hgb-carrier-liability-outside-third",
+            "hgb-carrier-liability-outside-party",
+            "hgb-carrier-liability-outside-agreement",
+            "hgb-carrier-liability-outside-low-cap"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "438",
+      "xmlDocumentId": "BJNR002190897BJNE091402377",
+      "sha256": "b8e7f42a77ab66473d94598b860e7466dfa28b36e8c1940b5388a39e39d06342",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.438.1.1.unnoticed-visible-damage-presumes-faultless-delivery",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist ein Verlust oder eine Beschädigung des Gutes äußerlich erkennbar und zeigt der Empfänger oder der Absender dem Frachtführer Verlust oder Beschädigung nicht spätestens bei Ablieferung des Gutes an, so wird vermutet, daß das Gut vollständig und unbeschädigt abgeliefert worden ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Notice.visibleUnnoticed",
+            "GermanLegalLean.HGB.CarrierLiability.Notice.timely",
+            "GermanLegalLean.HGB.CarrierLiability.Notice.partyOk"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.damage_notices_follow_the_deadlines_of_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-notice-missing",
+            "hgb-carrier-liability-notice-unclear",
+            "hgb-carrier-liability-notice",
+            "hgb-carrier-liability-notice-hidden-late",
+            "hgb-carrier-liability-notice-dispatch",
+            "hgb-carrier-liability-notice-delay-lapsed"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.438.1.2.notice-must-describe-loss-or-damage-clearly",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Anzeige muß den Verlust oder die Beschädigung hinreichend deutlich kennzeichnen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Notice.unclear"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.damage_notices_follow_the_deadlines_of_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-notice-unclear",
+            "hgb-carrier-liability-notice",
+            "hgb-carrier-liability-notice-missing",
+            "hgb-carrier-liability-notice-hidden-late",
+            "hgb-carrier-liability-notice-dispatch"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.438.2.1.hidden-damage-needs-notice-within-seven-days",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vermutung nach Absatz 1 gilt auch, wenn der Verlust oder die Beschädigung äußerlich nicht erkennbar war und nicht innerhalb von sieben Tagen nach Ablieferung angezeigt worden ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Notice.hiddenUnnoticed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.damage_notices_follow_the_deadlines_of_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-notice-hidden-late",
+            "hgb-carrier-liability-notice",
+            "hgb-carrier-liability-notice-missing",
+            "hgb-carrier-liability-notice-unclear",
+            "hgb-carrier-liability-notice-dispatch"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.438.3.1.delay-claims-lapse-without-notice-within-21-days",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ansprüche wegen Überschreitung der Lieferfrist erlöschen, wenn der Empfänger dem Frachtführer die Überschreitung der Lieferfrist nicht innerhalb von einundzwanzig Tagen nach Ablieferung anzeigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Notice.delayLapsed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.damage_notices_follow_the_deadlines_of_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-notice-delay-lapsed",
+            "hgb-carrier-liability-notice",
+            "hgb-carrier-liability-notice-missing",
+            "hgb-carrier-liability-notice-unclear",
+            "hgb-carrier-liability-notice-hidden-late"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.438.4.1.late-notice-must-be-in-text-form",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Schadensanzeige nach Ablieferung ist in Textform zu erstatten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Notice.formRequired"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.damage_notices_follow_the_deadlines_of_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-notice-hidden-late",
+            "hgb-carrier-liability-notice-dispatch",
+            "hgb-carrier-liability-notice-delay-lapsed",
+            "hgb-carrier-liability-notice",
+            "hgb-carrier-liability-notice-missing",
+            "hgb-carrier-liability-notice-unclear",
+            "hgb-carrier-liability-notice-deliverer"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.438.4.2.timely-dispatch-preserves-the-deadline",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Zur Wahrung der Frist genügt die rechtzeitige Absendung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Notice.dispatchSuffices"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.damage_notices_follow_the_deadlines_of_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-notice-dispatch",
+            "hgb-carrier-liability-notice",
+            "hgb-carrier-liability-notice-missing",
+            "hgb-carrier-liability-notice-unclear",
+            "hgb-carrier-liability-notice-hidden-late"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.438.5.1.notice-to-deliverer-suffices",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so genügt die Anzeige gegenüber demjenigen, der das Gut abliefert",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CarrierLiability.sc",
+            "GermanLegalLean.HGB.CarrierLiability.Notice.delivererSuffices"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CarrierLiability.Examples.damage_notices_follow_the_deadlines_of_the_statute"
+          ],
+          "caseIds": [
+            "hgb-carrier-liability-notice-deliverer",
+            "hgb-carrier-liability-notice",
+            "hgb-carrier-liability-notice-missing",
+            "hgb-carrier-liability-notice-unclear",
+            "hgb-carrier-liability-notice-hidden-late"
+          ],
+          "premises": [
+            "Tatsachen, Verursachung, Sorgfalt, Vorsatz und Leichtfertigkeit werden als Belege oder Eingaben übernommen; Beträge sind Cent, der Kurs je Sonderziehungsrecht ist eine Eingabe."
+          ]
+        }
+      ]
+    }
+  ]
+}

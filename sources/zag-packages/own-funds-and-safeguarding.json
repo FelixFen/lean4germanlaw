@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "id": "own-funds-and-safeguarding",
+  "normSet": "zag-gii-xml-20260702-215526",
+  "leanModule": "GermanLegalLean.Statutes.ZAG.OwnFundsAndSafeguarding",
+  "limits": [
+    "Die Berechnung des Anfangskapitals nach § 12 Nummer 3 und des Betrags nach der Rechtsverordnung zu Absatz 3 sind Eingaben; modelliert ist nur, ob die festgestellten Eigenmittel den jeweils höheren Betrag erreichen.",
+    "Die Angemessenheit der Eigenmittel im Übrigen, die Kreditverhältnisse nach § 15 Abs. 1 Satz 2, die Gruppen- und Korrekturpostenregeln sowie die Verordnungsermächtigung nach § 15 Abs. 3 sind nicht modelliert.",
+    "Der andere Meldezeitraum nach einer Rechtsverordnung (§ 15 Abs. 2 Satz 2) ist nicht modelliert; modelliert ist nur die vierteljährliche Einreichung mit höchstens drei Monaten seit der Meldung.",
+    "Die Bewertungsgrundlagen der Bundesanstalt für eine Abweichung nach § 15 Abs. 2 Satz 3 sind Eingabe; modelliert ist nur die 20-Prozent-Grenze bei festgestellter Vorschrift.",
+    "Umfang, Gebiets- und Haftungserstreckung sowie die Mitteilungspflichten bei der Absicherung nach § 16 Abs. 1 Satz 2 bis Abs. 4 und die Verordnungsermächtigung sind nicht modelliert.",
+    "Die inhaltlichen Anforderungen der Methoden 1 und 2 in § 17 Abs. 1 Satz 2, die Anteile nach § 17 Abs. 2 und der Nachweis nach § 17 Abs. 3 sind nicht modelliert; modelliert ist nur die Wahl einer der beiden Methoden bei festgestellter Entgegennahme.",
+    "Die Gutschrift oder Bereitstellung auf dem Zahlungskonto im Sinne des § 18 und die entsprechende Geltung des § 17 sind nicht modelliert; modelliert ist nur die Fünf-Geschäftstage-Grenze bei Zahlung mittels Zahlungsinstrument."
+  ],
+  "sections": [
+    {
+      "paragraph": "15",
+      "xmlDocumentId": "BJNR244610017BJNE001602128",
+      "sha256": "79cae071cdd5f0f05058a911d50f9f1c4730cdd2c82322d38b55bf28440771cb",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zag.15.1.1.own-funds-not-below-higher-of-initial-and-computed-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Eigenmittel des Instituts dürfen zu keinem Zeitpunkt unter den Betrag des Anfangskapitals nach § 12 Nummer 3",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.OwnFundsAndSafeguarding.Facts.ownFundsSufficient",
+            "GermanLegalLean.ZAG.OwnFundsAndSafeguarding.Facts.ownFundsOk",
+            "GermanLegalLean.ZAG.OwnFundsAndSafeguarding.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.OwnFundsAndSafeguarding.Examples.own_funds_equal_to_higher_amount_is_sufficient"
+          ],
+          "caseIds": [
+            "zag-15-own-funds-sufficient-ok",
+            "zag-15-own-funds-below-required"
+          ],
+          "premises": [
+            "Eigenmittel und der jeweils höhere Betrag aus Anfangskapital und berechneter Eigenmittelanforderung in Euro sind festgestellt."
+          ]
+        },
+        {
+          "id": "zag.15.2.1.quarterly-own-funds-reporting",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Institute haben der Bundesanstalt und der Deutschen Bundesbank vierteljährlich die für die Überprüfung der angemessenen Eigenmittelausstattung erforderlichen Angaben einzureichen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.OwnFundsAndSafeguarding.Facts.quarterlyReporting",
+            "GermanLegalLean.ZAG.OwnFundsAndSafeguarding.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.OwnFundsAndSafeguarding.Examples.quarterly_reporting_within_three_months"
+          ],
+          "caseIds": [
+            "zag-15-quarterly-reporting-ok",
+            "zag-15-quarterly-reporting-too-old",
+            "zag-15-quarterly-reporting-not-established"
+          ],
+          "premises": [
+            "Die Einreichung der vierteljährlichen Angaben bei Bundesanstalt und Deutscher Bundesbank ist festgestellt.",
+            "Die Zahl der Monate seit der Meldung ist festgestellt."
+          ]
+        },
+        {
+          "id": "zag.15.2.3.deviation-up-to-20-percent",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "um bis zu 20 Prozent von den Solvabilitätsgrundsätzen abweicht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.OwnFundsAndSafeguarding.Facts.deviationWithin20Percent",
+            "GermanLegalLean.ZAG.OwnFundsAndSafeguarding.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.OwnFundsAndSafeguarding.Examples.deviation_up_to_20_percent_if_prescribed"
+          ],
+          "caseIds": [
+            "zag-15-deviation-20-percent-ok",
+            "zag-15-deviation-21-percent",
+            "zag-15-deviation-not-established"
+          ],
+          "premises": [
+            "Die von der Bundesanstalt vorgeschriebene Abweichung in Prozent von den Solvabilitätsgrundsätzen ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "16",
+      "xmlDocumentId": "BJNR244610017BJNE001700000",
+      "sha256": "fb22568462c09b791c1298b487800df590a71fff963120b83ec0bda0ffe6bb58",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zag.16.1.1.payment-initiation-liability-insurance-required",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "hat eine Berufshaftpflichtversicherung oder eine andere gleichwertige Garantie abzuschließen und während der Gültigkeitsdauer seiner Erlaubnis aufrechtzuerhalten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.OwnFundsAndSafeguarding.Facts.paymentInitiationInsurance",
+            "GermanLegalLean.ZAG.OwnFundsAndSafeguarding.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.OwnFundsAndSafeguarding.Examples.payment_initiation_insurance_required_and_concluded"
+          ],
+          "caseIds": [
+            "zag-16-payment-initiation-insurance-ok",
+            "zag-16-payment-initiation-insurance-not-established",
+            "zag-16-payment-initiation-no-insurance"
+          ],
+          "premises": [
+            "Die Erbringung von Zahlungsauslösediensten ist festgestellt.",
+            "Der Abschluss einer Berufshaftpflichtversicherung oder gleichwertigen Garantie ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "17",
+      "xmlDocumentId": "BJNR244610017BJNE001801119",
+      "sha256": "6630ca0292cdef7ed488a37def2ff8c07f2486dfaaf61098818bdc8f4c076097",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zag.17.1.1.safeguard-received-funds-by-method-1-or-2",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "nach den Methoden 1 oder 2 zu sichern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.OwnFundsAndSafeguarding.Facts.methodValid",
+            "GermanLegalLean.ZAG.OwnFundsAndSafeguarding.Facts.safeguarding",
+            "GermanLegalLean.ZAG.OwnFundsAndSafeguarding.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.OwnFundsAndSafeguarding.Examples.safeguarding_method_one_or_two"
+          ],
+          "caseIds": [
+            "zag-17-safeguarding-method-1",
+            "zag-17-safeguarding-method-2",
+            "zag-17-safeguarding-method-3",
+            "zag-17-safeguarding-method-0"
+          ],
+          "premises": [
+            "Die Entgegennahme von Geldbeträgen für die Ausführung von Zahlungsvorgängen oder die Ausgabe von E-Geld ist festgestellt.",
+            "Die gewählte Sicherungsmethode ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "18",
+      "xmlDocumentId": "BJNR244610017BJNE001900000",
+      "sha256": "b99f78272f9b44bc9d5e92133f88da028a28f25c26f51cb085a5886306de9b13",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zag.18.0.1.emoney-funds-secured-within-five-business-days",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "spätestens jedoch fünf Geschäftstage im Sinne des § 675n Absatz 1 Satz 4 des Bürgerlichen Gesetzbuchs nach Ausgabe des E-Geldes zu sichern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.OwnFundsAndSafeguarding.Facts.emoneySecuringWithinFiveDays",
+            "GermanLegalLean.ZAG.OwnFundsAndSafeguarding.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.OwnFundsAndSafeguarding.Examples.emoney_funds_secured_within_five_business_days"
+          ],
+          "caseIds": [
+            "zag-18-emoney-five-business-days-ok",
+            "zag-18-emoney-six-business-days",
+            "zag-18-emoney-not-established"
+          ],
+          "premises": [
+            "Die Entgegennahme von Geldbeträgen zum Zweck der Ausgabe von E-Geld durch Zahlung mittels eines Zahlungsinstruments ist festgestellt.",
+            "Die Zahl der Geschäftstage bis zur Sicherung ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 1,
+  "id": "civil-non-discrimination",
+  "normSet": "agg-gii-xml-20260506175555",
+  "leanModule": "GermanLegalLean.Statutes.AGG.CivilNonDiscrimination",
+  "limits": [
+    "Der Benachteiligungsgrund ist als Zahl codiert (1 = Rasse oder ethnische Herkunft, 2 = Geschlecht, 3 = Religion, 4 = Behinderung, 5 = Alter, 6 = sexuelle Identität in der Reihenfolge des § 19 Abs. 1). Ob ein Schuldverhältnis zu § 2 Abs. 1 Nr. 5 bis 8 gehört und ob ein sachlicher Grund, ein Massengeschäft oder eine privatrechtliche Versicherung vorliegt, ist festgestellte Eingabe.",
+    "§ 19 Abs. 5 Satz 2 (Beispiel des Wohnens auf demselben Grundstück) ist kein eigener Zweig. § 19 Abs. 5 Satz 3 ist eine Regelvermutung („in der Regel“); ihr Vorliegen und die Vermietung zum nicht nur vorübergehenden Gebrauch sind Eingaben, die Zahl von 50 Wohnungen ist die einzige numerisch geprüfte Grenze.",
+    "§ 20 Abs. 1 Nr. 1 bis 4 sind nicht einzeln modelliert; der sachliche Grund ist Eingabe. Bei § 20 Abs. 2 Satz 2 prüft der Zweig nur den Grundcode 2 bis 6 und die risikoadäquate Kalkulation; ob der konkrete Grund in der Aufzählung des Satzes 2 (ohne Geschlecht und Rasse) steht und ob eine versicherungsmathematisch ermittelte Risikobewertung unter Heranziehung statistischer Erhebungen vorliegt, ist Eingabe.",
+    "§ 21 Abs. 3 (Ansprüche aus unerlaubter Handlung) ist nicht modelliert, daher ist das Inventar des § 21 unvollständig. Die Fristzweige stellen Verstoß und Monatszahl fest; Art und Zeitpunkt der Geltendmachung sind Eingabe. Das Vertretenmüssen und alle Schadensarten sind festgestellte Eingaben.",
+    "§ 22 modelliert nur die Beweislastverteilung beim Beweis von Indizien. Ob Indizien eine Benachteiligung vermuten lassen und ob die andere Partei einen Verstoß widerlegt, ist Eingabe; der Gegenbeweis ist keine Guard-Bedingung."
+  ],
+  "sections": [
+    {
+      "paragraph": "19",
+      "xmlDocumentId": "BJNR189710006BJNE001900000",
+      "sha256": "993c7e21415939de02c1aa680de0f365f434397c8e2de3d0a383ce9240269ccd",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "agg.19.1.1.mass-transactions",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "typischerweise ohne Ansehen der Person zu vergleichbaren Bedingungen in einer Vielzahl von Fällen zustande kommen (Massengeschäfte)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.massInadmissible",
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Examples.mass_or_insurance_inadmissible_without_exclusions"
+          ],
+          "caseIds": [
+            "agg-civil-19-mass"
+          ],
+          "premises": [
+            "Das Schuldverhältnis und seine Einordnung als Massengeschäft sind festgestellt; Familien-, Erb- und Näheverhältnis sind als nicht vorliegend festgestellt."
+          ]
+        },
+        {
+          "id": "agg.19.1.2.private-insurance-transactions",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "eine privatrechtliche Versicherung zum Gegenstand haben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.insuranceInadmissible",
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Examples.mass_or_insurance_inadmissible_without_exclusions"
+          ],
+          "caseIds": [
+            "agg-civil-19-insurance"
+          ],
+          "premises": [
+            "Das Schuldverhältnis hat eine privatrechtliche Versicherung zum Gegenstand; Familien-, Erb- und Näheverhältnis sind als nicht vorliegend festgestellt."
+          ]
+        },
+        {
+          "id": "agg.19.1.1.inadmissible-in-mass-and-insurance",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Benachteiligung aus Gründen der Rasse oder wegen der ethnischen Herkunft, wegen des Geschlechts, der Religion, einer Behinderung, des Alters oder der sexuellen Identität bei der Begründung, Durchführung und Beendigung zivilrechtlicher Schuldverhältnisse, die",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.massInadmissible",
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.insuranceInadmissible",
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Examples.mass_or_insurance_inadmissible_without_exclusions"
+          ],
+          "caseIds": [
+            "agg-civil-19-mass",
+            "agg-civil-19-insurance"
+          ],
+          "premises": [
+            "Grundcode 1 bis 6 und ein Schuldverhältnis nach Nummer 1 oder Nummer 2 sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.19.2.1.race-ethnic-also-other-obligations",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Benachteiligung aus Gründen der Rasse oder wegen der ethnischen Herkunft ist darüber hinaus auch bei der Begründung, Durchführung und Beendigung sonstiger zivilrechtlicher Schuldverhältnisse im Sinne des § 2 Abs. 1 Nr. 5 bis 8 unzulässig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.raceEthnicOtherInadmissible",
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Examples.race_ethnic_in_other_obligations_and_housing"
+          ],
+          "caseIds": [
+            "agg-civil-19-race-other"
+          ],
+          "premises": [
+            "Der Grund ist Rasse oder ethnische Herkunft (Code 1) und das Schuldverhältnis gehört zu § 2 Abs. 1 Nr. 5 bis 8."
+          ]
+        },
+        {
+          "id": "agg.19.3.1.housing-social-structures-permissible",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei der Vermietung von Wohnraum ist eine unterschiedliche Behandlung im Hinblick auf die Schaffung und Erhaltung sozial stabiler Bewohnerstrukturen und ausgewogener Siedlungsstrukturen sowie ausgeglichener wirtschaftlicher, sozialer und kultureller Verhältnisse zulässig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.housingPermissible",
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Examples.race_ethnic_in_other_obligations_and_housing"
+          ],
+          "caseIds": [
+            "agg-civil-19-housing"
+          ],
+          "premises": [
+            "Die Vermietung von Wohnraum und das Ziel sozial stabiler Bewohner- und Siedlungsstrukturen sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.19.4.1.family-inheritance-excluded",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschriften dieses Abschnitts finden keine Anwendung auf familien- und erbrechtliche Schuldverhältnisse.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.familyExcluded",
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Examples.family_and_closeness_exclusions_and_small_landlord"
+          ],
+          "caseIds": [
+            "agg-civil-19-family"
+          ],
+          "premises": [
+            "Die familien- oder erbrechtliche Einordnung ist festgestellt."
+          ]
+        },
+        {
+          "id": "agg.19.5.1.special-closeness-excluded",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschriften dieses Abschnitts finden keine Anwendung auf zivilrechtliche Schuldverhältnisse, bei denen ein besonderes Nähe- oder Vertrauensverhältnis der Parteien oder ihrer Angehörigen begründet wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.closenessExcluded",
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Examples.family_and_closeness_exclusions_and_small_landlord"
+          ],
+          "caseIds": [
+            "agg-civil-19-closeness"
+          ],
+          "premises": [
+            "Das besondere Nähe- oder Vertrauensverhältnis ist festgestellt."
+          ]
+        },
+        {
+          "id": "agg.19.5.3.small-landlord-regularly-no-mass",
+          "absatz": "5",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Vermietung von Wohnraum zum nicht nur vorübergehenden Gebrauch ist in der Regel kein Geschäft im Sinne des Absatzes 1 Nr. 1, wenn der Vermieter insgesamt nicht mehr als 50 Wohnungen vermietet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.smallLandlordRegularNoMass",
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Examples.family_and_closeness_exclusions_and_small_landlord"
+          ],
+          "caseIds": [
+            "agg-civil-19-small-landlord"
+          ],
+          "premises": [
+            "Die Vermietung zum nicht nur vorübergehenden Gebrauch, die Gesamtzahl der Wohnungen und die Regelvermutung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "20",
+      "xmlDocumentId": "BJNR189710006BJNE002002377",
+      "sha256": "f06c9c731f9bcd338754c8038d0423d39263aa7da5c0bf1b942c3aa85a9a5630",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "agg.20.1.1.objective-reason-no-violation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Verletzung des Benachteiligungsverbots ist nicht gegeben, wenn für eine unterschiedliche Behandlung wegen der Religion, einer Behinderung, des Alters, der sexuellen Identität oder des Geschlechts ein sachlicher Grund vorliegt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.objectiveReasonNoViolation",
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Examples.objective_reason_pregnancy_and_risk_adequate_insurance"
+          ],
+          "caseIds": [
+            "agg-civil-20-objective"
+          ],
+          "premises": [
+            "Der Grund hat den Code 2 bis 6 und der sachliche Grund ist festgestellt."
+          ]
+        },
+        {
+          "id": "agg.20.2.1.pregnancy-costs-never-different-premiums",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kosten im Zusammenhang mit Schwangerschaft und Mutterschaft dürfen auf keinen Fall zu unterschiedlichen Prämien oder Leistungen führen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.pregnancyCostsNeverDifferent",
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Examples.objective_reason_pregnancy_and_risk_adequate_insurance"
+          ],
+          "caseIds": [
+            "agg-civil-20-pregnancy"
+          ],
+          "premises": [
+            "Der Zusammenhang der Kosten mit Schwangerschaft und Mutterschaft ist festgestellt."
+          ]
+        },
+        {
+          "id": "agg.20.2.2.insurance-risk-adequate-only",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "ist im Falle des § 19 Abs. 1 Nr. 2 nur zulässig, wenn diese auf anerkannten Prinzipien risikoadäquater Kalkulation beruht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.insuranceRiskAdequatePermissible",
+            "GermanLegalLean.AGG.CivilNonDiscrimination.CivilRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Examples.objective_reason_pregnancy_and_risk_adequate_insurance"
+          ],
+          "caseIds": [
+            "agg-civil-20-insurance-risk"
+          ],
+          "premises": [
+            "Grundcode 2 bis 6, privatrechtliche Versicherung und anerkannte Prinzipien risikoadäquater Kalkulation sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "21",
+      "xmlDocumentId": "BJNR189710006BJNE002100000",
+      "sha256": "99bd2948982cb6eec436c436efb30e542b073f3aa1249ed8ffb01b173927ca40",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "agg.21.1.1.removal-of-impairment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Benachteiligte kann bei einem Verstoß gegen das Benachteiligungsverbot unbeschadet weiterer Ansprüche die Beseitigung der Beeinträchtigung verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Claim21.removal",
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Claim21.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Examples.timely_removal_and_damages_claims"
+          ],
+          "caseIds": [
+            "agg-civil-21-damages-timely",
+            "agg-civil-21-injunction-nonpecuniary"
+          ],
+          "premises": [
+            "Der Verstoß gegen das Benachteiligungsverbot ist festgestellt."
+          ]
+        },
+        {
+          "id": "agg.21.1.2.injunction-if-further-impairment-feared",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sind weitere Beeinträchtigungen zu besorgen, so kann er auf Unterlassung klagen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Claim21.injunction",
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Claim21.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Examples.injunction_nonpecuniary_and_no_invocation"
+          ],
+          "caseIds": [
+            "agg-civil-21-injunction-nonpecuniary"
+          ],
+          "premises": [
+            "Verstoß und Besorgnis weiterer Beeinträchtigungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.21.2.1.damages-unless-not-responsible",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei einer Verletzung des Benachteiligungsverbots ist der Benachteiligende verpflichtet, den hierdurch entstandenen Schaden zu ersetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Claim21.damages",
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Claim21.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Examples.timely_removal_and_damages_claims"
+          ],
+          "caseIds": [
+            "agg-civil-21-damages-timely"
+          ],
+          "premises": [
+            "Verletzung, entstandener Schaden und Vertretenmüssen sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.21.2.2.no-damages-if-not-responsible",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht, wenn der Benachteiligende die Pflichtverletzung nicht zu vertreten hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Claim21.damages",
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Claim21.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Examples.timely_removal_and_damages_claims"
+          ],
+          "caseIds": [
+            "agg-civil-21-damages-timely"
+          ],
+          "premises": [
+            "Das Vertretenmüssen ist festgestellt; bei festgestelltem Nichtzuvertretenhaben ist der Schadenszweig widerlegt."
+          ]
+        },
+        {
+          "id": "agg.21.2.3.nonpecuniary-compensation",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Wegen eines Schadens, der nicht Vermögensschaden ist, kann der Benachteiligte eine angemessene Entschädigung in Geld verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Claim21.nonpecuniaryCompensation",
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Claim21.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Examples.injunction_nonpecuniary_and_no_invocation"
+          ],
+          "caseIds": [
+            "agg-civil-21-injunction-nonpecuniary"
+          ],
+          "premises": [
+            "Verletzung und ein Schaden, der kein Vermögensschaden ist, sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.21.4.1.no-invocation-of-deviating-agreement",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf eine Vereinbarung, die von dem Benachteiligungsverbot abweicht, kann sich der Benachteiligende nicht berufen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Claim21.noInvocation",
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Claim21.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Examples.injunction_nonpecuniary_and_no_invocation"
+          ],
+          "caseIds": [
+            "agg-civil-21-no-invocation"
+          ],
+          "premises": [
+            "Verstoß und die vom Benachteiligungsverbot abweichende Vereinbarung, auf die sich der Benachteiligende beruft, sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.21.5.1.two-months-deadline",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Anspruch nach den Absätzen 1 und 2 muss innerhalb einer Frist von zwei Monaten geltend gemacht werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Claim21.timely",
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Claim21.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Examples.timely_removal_and_damages_claims"
+          ],
+          "caseIds": [
+            "agg-civil-21-damages-timely"
+          ],
+          "premises": [
+            "Anspruchsgrund und die Zahl der seit dem Anspruch verstrichenen Monate sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.21.5.2.late-claim-only-without-fault",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Nach Ablauf der Frist kann der Anspruch nur geltend gemacht werden, wenn der Benachteiligte ohne Verschulden an der Einhaltung der Frist verhindert war.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Claim21.lateWithoutFault",
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Claim21.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Examples.late_claim_only_without_fault"
+          ],
+          "caseIds": [
+            "agg-civil-21-late-without-fault"
+          ],
+          "premises": [
+            "Anspruchsgrund, Fristablauf und Verhinderung ohne Verschulden sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "22",
+      "xmlDocumentId": "BJNR189710006BJNE002200000",
+      "sha256": "0f361a9d69301db647ae537c912c9e62f19a79bf76f216a7619f20b155a72300",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "agg.22.1.burden-shift-on-indicia",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wenn im Streitfall die eine Partei Indizien beweist, die eine Benachteiligung wegen eines in § 1 genannten Grundes vermuten lassen, trägt die andere Partei die Beweislast dafür, dass kein Verstoß gegen die Bestimmungen zum Schutz vor Benachteiligung vorgelegen hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Burden22.burdenShift",
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Burden22.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.CivilNonDiscrimination.Examples.burden_shift_only_on_proven_indicia"
+          ],
+          "caseIds": [
+            "agg-civil-22-burden-shift",
+            "agg-civil-22-no-indicia"
+          ],
+          "premises": [
+            "Der Streitfall und die bewiesenen Indizien sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

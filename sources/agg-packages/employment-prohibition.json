@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "id": "employment-prohibition",
+  "normSet": "agg-gii-xml-20260506175555",
+  "leanModule": "GermanLegalLean.Statutes.AGG.EmploymentProhibition",
+  "limits": [
+    "Die Einordnung einer Person in die Kategorien des § 6 Abs. 1 Satz 1, als Bewerberin oder Bewerber beziehungsweise ehemalige Beschäftigte, als Selbstständige oder Organmitglied sowie der Bezug zu Zugang zur Erwerbstätigkeit oder beruflichem Aufstieg sind Evidence-Eingaben. § 6 Abs. 1 Satz 1 Nr. 2 und Nr. 3 werden in dieser Kategorie gebündelt und nicht als eigene Aussagen verankert; daher ist die Inventarisierung zu § 6 unvollständig.",
+    "Wer Arbeitgeber im Sinne des § 6 Abs. 2 ist, wer Beschäftigte einem Dritten zur Arbeitsleistung überlässt und wer Auftraggeber oder Zwischenmeister für in Heimarbeit Beschäftigte ist, sind Evidence-Eingaben.",
+    "Ob eine Benachteiligung wegen eines Grundes nach § 1 erfolgt, ob dieser Grund nur angenommen wird, ob eine Bestimmung gegen § 7 Abs. 1 verstößt und ob Arbeitgeber oder Beschäftigte benachteiligen, sind Evidence-Eingaben.",
+    "Bei § 8 Abs. 2 wird das gesetzlich angeordnete negative Ergebnis modelliert: Die geringere Vergütung für gleiche oder gleichwertige Arbeit und die Berufung auf besondere Schutzvorschriften sind Evidence-Eingaben; der Zweig sagt aus, dass die geringere Vergütung dadurch nicht gerechtfertigt wird.",
+    "Alle Rechtfertigungsvoraussetzungen der §§ 8 bis 10 sind Evidence-Eingaben und müssen für den jeweiligen Zweig ausdrücklich mit .yes festgestellt sein: wesentliche und entscheidende berufliche Anforderung, rechtmäßiger Zweck und angemessene Anforderung (§ 8 Abs. 1); Arbeitgeber nach § 9 Abs. 1 und gerechtfertigte berufliche Anforderung wegen einer bestimmten Religion oder Weltanschauung (§ 9 Abs. 2 verlangt zusätzlich das verlangte loyale und aufrichtige Verhalten); objektive und angemessene Behandlung, legitimes Ziel sowie angemessene und erforderliche Mittel (§ 10).",
+    "Die Inventarisierung zu § 9 ist unvollständig: Die übrigen tatbestandlichen Elemente des § 9 Abs. 1 und Abs. 2, insbesondere die einbezogenen Religionsgemeinschaften, zugeordneten Einrichtungen und Vereinigungen sowie Selbstverständnis und Selbstbestimmungsrecht, werden nicht gesondert modelliert, sondern in den Evidence-Eingaben gebündelt.",
+    "Die Inventarisierung zu § 10 ist unvollständig: Nur die Sätze 1 und 2 sind modelliert; die in Satz 3 mit Nr. 1 bis 6 beispielhaft genannten unterschiedlichen Behandlungen sind nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "6",
+      "xmlDocumentId": "BJNR189710006BJNE000600000",
+      "sha256": "07c7530ba8c51dd7ad8956e73b08dedc98edabc72a614738b2b3b3ea1c3ff1da",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "agg.6.1.1.employee-categories",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Arbeitnehmerinnen und Arbeitnehmer",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmploymentProhibition.PersonRec.employeeStatus",
+            "GermanLegalLean.AGG.EmploymentProhibition.PersonRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmploymentProhibition.Examples.employee_and_applicant_cases"
+          ],
+          "caseIds": [
+            "agg-employment-employee"
+          ],
+          "premises": [
+            "Die Einordnung der Person in eine Kategorie des § 6 Abs. 1 Satz 1 ist festgestellt."
+          ]
+        },
+        {
+          "id": "agg.6.1.2.applicants-and-former-employees",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Als Beschäftigte gelten auch die Bewerberinnen und Bewerber für ein Beschäftigungsverhältnis sowie die Personen, deren Beschäftigungsverhältnis beendet ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmploymentProhibition.PersonRec.applicantOrFormerStatus",
+            "GermanLegalLean.AGG.EmploymentProhibition.PersonRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmploymentProhibition.Examples.employee_and_applicant_cases"
+          ],
+          "caseIds": [
+            "agg-employment-applicant"
+          ],
+          "premises": [
+            "Die Person ist Bewerberin oder Bewerber für ein Beschäftigungsverhältnis oder ihr Beschäftigungsverhältnis ist beendet."
+          ]
+        },
+        {
+          "id": "agg.6.2.1.employer-definition",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Arbeitgeber (Arbeitgeber und Arbeitgeberinnen) im Sinne dieses Abschnitts sind natürliche und juristische Personen sowie rechtsfähige Personengesellschaften, die Personen nach Absatz 1 beschäftigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmploymentProhibition.EmployerRec.employerStatus",
+            "GermanLegalLean.AGG.EmploymentProhibition.EmployerRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmploymentProhibition.Examples.employer_lender_and_homework_cases"
+          ],
+          "caseIds": [
+            "agg-employment-employer"
+          ],
+          "premises": [
+            "Der Arbeitgeber beschäftigt Personen nach § 6 Abs. 1."
+          ]
+        },
+        {
+          "id": "agg.6.2.2.lender-also-employer",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Werden Beschäftigte einem Dritten zur Arbeitsleistung überlassen, so gilt auch dieser als Arbeitgeber im Sinne dieses Abschnitts.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmploymentProhibition.EmployerRec.lenderStatus",
+            "GermanLegalLean.AGG.EmploymentProhibition.EmployerRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmploymentProhibition.Examples.employer_lender_and_homework_cases"
+          ],
+          "caseIds": [
+            "agg-employment-lender-as-employer"
+          ],
+          "premises": [
+            "Beschäftigte werden einem Dritten zur Arbeitsleistung überlassen."
+          ]
+        },
+        {
+          "id": "agg.6.2.3.homework-principal-takes-employer-place",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Für die in Heimarbeit Beschäftigten und die ihnen Gleichgestellten tritt an die Stelle des Arbeitgebers der Auftraggeber oder Zwischenmeister.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmploymentProhibition.EmployerRec.homeworkStatus",
+            "GermanLegalLean.AGG.EmploymentProhibition.EmployerRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmploymentProhibition.Examples.employer_lender_and_homework_cases"
+          ],
+          "caseIds": [
+            "agg-employment-homework-principal"
+          ],
+          "premises": [
+            "Der bezeichnete Arbeitgeber ist Auftraggeber oder Zwischenmeister für in Heimarbeit Beschäftigte oder ihnen Gleichgestellte."
+          ]
+        },
+        {
+          "id": "agg.6.3.1.self-employed-organ-members-access-promotion",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "gelten die Vorschriften dieses Abschnitts für Selbstständige und Organmitglieder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmploymentProhibition.PersonRec.selfEmployedScope",
+            "GermanLegalLean.AGG.EmploymentProhibition.PersonRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmploymentProhibition.Examples.self_employed_access_case"
+          ],
+          "caseIds": [
+            "agg-employment-self-employed-access"
+          ],
+          "premises": [
+            "Die Person ist selbstständig oder Organmitglied.",
+            "Bedingungen für den Zugang zur Erwerbstätigkeit oder den beruflichen Aufstieg sind betroffen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "7",
+      "xmlDocumentId": "BJNR189710006BJNE000700000",
+      "sha256": "44d3cad14d2a7bf8766f0d210ccfb97c85a07d9d547ad17d467133bf4b0e89ae",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "agg.7.1.1.employees-must-not-be-disadvantaged",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Beschäftigte dürfen nicht wegen eines in § 1 genannten Grundes benachteiligt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmploymentProhibition.BanRec.mustNotDisadvantage",
+            "GermanLegalLean.AGG.EmploymentProhibition.BanRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmploymentProhibition.Examples.must_not_and_assumed_ground_cases"
+          ],
+          "caseIds": [
+            "agg-employment-must-not-disadvantage",
+            "agg-employment-assumed-ground"
+          ],
+          "premises": [
+            "Die Person wird wegen eines in § 1 genannten Grundes benachteiligt."
+          ]
+        },
+        {
+          "id": "agg.7.1.2.only-assumed-ground-also-covered",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "dies gilt auch, wenn die Person, die die Benachteiligung begeht, das Vorliegen eines in § 1 genannten Grundes bei der Benachteiligung nur annimmt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmploymentProhibition.BanRec.assumedGroundCovered",
+            "GermanLegalLean.AGG.EmploymentProhibition.BanRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmploymentProhibition.Examples.must_not_and_assumed_ground_cases"
+          ],
+          "caseIds": [
+            "agg-employment-assumed-ground"
+          ],
+          "premises": [
+            "Die Person wird wegen eines in § 1 genannten Grundes benachteiligt.",
+            "Die benachteiligende Person nimmt das Vorliegen eines § 1-Grundes nur an."
+          ]
+        },
+        {
+          "id": "agg.7.2.1.violating-clauses-ineffective",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bestimmungen in Vereinbarungen, die gegen das Benachteiligungsverbot des Absatzes 1 verstoßen, sind unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmploymentProhibition.BanRec.clauseIneffective",
+            "GermanLegalLean.AGG.EmploymentProhibition.BanRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmploymentProhibition.Examples.clause_ineffective_and_breach_cases"
+          ],
+          "caseIds": [
+            "agg-employment-clause-ineffective"
+          ],
+          "premises": [
+            "Die Bestimmung in einer Vereinbarung verstößt gegen das Benachteiligungsverbot des § 7 Abs. 1."
+          ]
+        },
+        {
+          "id": "agg.7.3.1.breach-of-contractual-duties",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Benachteiligung nach Absatz 1 durch Arbeitgeber oder Beschäftigte ist eine Verletzung vertraglicher Pflichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmploymentProhibition.BanRec.breachOfDuties",
+            "GermanLegalLean.AGG.EmploymentProhibition.BanRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmploymentProhibition.Examples.clause_ineffective_and_breach_cases"
+          ],
+          "caseIds": [
+            "agg-employment-breach-of-duties"
+          ],
+          "premises": [
+            "Die Person wird wegen eines in § 1 genannten Grundes benachteiligt.",
+            "Die Benachteiligung erfolgt durch Arbeitgeber oder Beschäftigte."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "8",
+      "xmlDocumentId": "BJNR189710006BJNE000800000",
+      "sha256": "20f308d847534fed6e1e88967fe5955683b9f14d2f3f7149edbef3375f9597c1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "agg.8.1.1.essential-decisive-occupational-requirement",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine unterschiedliche Behandlung wegen eines in § 1 genannten Grundes ist zulässig, wenn dieser Grund wegen der Art der auszuübenden Tätigkeit oder der Bedingungen ihrer Ausübung eine wesentliche und entscheidende berufliche Anforderung darstellt, sofern der Zweck rechtmäßig und die Anforderung angemessen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmploymentProhibition.JustificationRec.essentialJustified",
+            "GermanLegalLean.AGG.EmploymentProhibition.JustificationRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmploymentProhibition.Examples.essential_requirement_justifies_case"
+          ],
+          "caseIds": [
+            "agg-employment-essential-justified"
+          ],
+          "premises": [
+            "Der Grund stellt wegen der Art der auszuübenden Tätigkeit oder der Bedingungen ihrer Ausübung eine wesentliche und entscheidende berufliche Anforderung dar.",
+            "Der Zweck ist rechtmäßig und die Anforderung ist angemessen."
+          ]
+        },
+        {
+          "id": "agg.8.2.1.lower-pay-not-justified-by-protective-rules",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vereinbarung einer geringeren Vergütung für gleiche oder gleichwertige Arbeit wegen eines in § 1 genannten Grundes wird nicht dadurch gerechtfertigt, dass wegen eines in § 1 genannten Grundes besondere Schutzvorschriften gelten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmploymentProhibition.JustificationRec.lowerPayNotJustified",
+            "GermanLegalLean.AGG.EmploymentProhibition.JustificationRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmploymentProhibition.Examples.lower_pay_not_justified_by_protective_rules_case"
+          ],
+          "caseIds": [
+            "agg-employment-lower-pay-protective-rules"
+          ],
+          "premises": [
+            "Eine geringere Vergütung für gleiche oder gleichwertige Arbeit wird wegen eines in § 1 genannten Grundes vereinbart.",
+            "Die geringere Vergütung soll mit besonderen Schutzvorschriften wegen eines in § 1 genannten Grundes gerechtfertigt werden."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "9",
+      "xmlDocumentId": "BJNR189710006BJNE000900000",
+      "sha256": "cf3dab22f690724d880026c121e86b4a04a83dc958fb799547e9c62312548236",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "agg.9.1.1.religion-employer-justified-requirement",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "auch zulässig, wenn eine bestimmte Religion oder Weltanschauung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmploymentProhibition.JustificationRec.religionJustified",
+            "GermanLegalLean.AGG.EmploymentProhibition.JustificationRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmploymentProhibition.Examples.religion_justified_and_loyal_conduct_cases"
+          ],
+          "caseIds": [
+            "agg-employment-religion-justified"
+          ],
+          "premises": [
+            "Die Behandlung erfolgt bei der Beschäftigung durch einen Arbeitgeber nach § 9 Abs. 1.",
+            "Eine bestimmte Religion oder Weltanschauung stellt eine gerechtfertigte berufliche Anforderung dar."
+          ]
+        },
+        {
+          "id": "agg.9.2.1.loyal-conduct-demand-unaffected",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Verbot unterschiedlicher Behandlung wegen der Religion oder der Weltanschauung berührt nicht das Recht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmploymentProhibition.JustificationRec.loyalConductUnaffected",
+            "GermanLegalLean.AGG.EmploymentProhibition.JustificationRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmploymentProhibition.Examples.religion_justified_and_loyal_conduct_cases"
+          ],
+          "caseIds": [
+            "agg-employment-loyal-conduct"
+          ],
+          "premises": [
+            "Die Beschäftigte oder der Beschäftigte ist bei einem Arbeitgeber nach § 9 Abs. 1 beschäftigt.",
+            "Es wird ein loyales und aufrichtiges Verhalten im Sinne des jeweiligen Selbstverständnisses verlangt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "10",
+      "xmlDocumentId": "BJNR189710006BJNE001001377",
+      "sha256": "a4221c055ca585dfe6a0850073d8ea498ecb0313e32ee50cc68b33b8becb3ef2",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "agg.10.1.1.age-treatment-objective-appropriate-legitimate",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ist eine unterschiedliche Behandlung wegen des Alters auch zulässig, wenn sie objektiv und angemessen und durch ein legitimes Ziel gerechtfertigt ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmploymentProhibition.JustificationRec.ageJustified",
+            "GermanLegalLean.AGG.EmploymentProhibition.JustificationRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmploymentProhibition.Examples.age_justified_and_not_necessary_cases"
+          ],
+          "caseIds": [
+            "agg-employment-age-justified",
+            "agg-employment-age-not-necessary"
+          ],
+          "premises": [
+            "Die unterschiedliche Behandlung wegen des Alters ist objektiv und angemessen.",
+            "Sie ist durch ein legitimes Ziel gerechtfertigt."
+          ]
+        },
+        {
+          "id": "agg.10.1.2.age-means-appropriate-and-necessary",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Mittel zur Erreichung dieses Ziels müssen angemessen und erforderlich sein.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmploymentProhibition.JustificationRec.ageJustified",
+            "GermanLegalLean.AGG.EmploymentProhibition.JustificationRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmploymentProhibition.Examples.age_justified_and_not_necessary_cases"
+          ],
+          "caseIds": [
+            "agg-employment-age-justified",
+            "agg-employment-age-not-necessary"
+          ],
+          "premises": [
+            "Die Mittel zur Erreichung des legitimen Ziels sind angemessen und erforderlich."
+          ]
+        }
+      ]
+    }
+  ]
+}

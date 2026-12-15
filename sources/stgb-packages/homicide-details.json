@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "id": "homicide-details",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.HomicideDetails",
+  "limits": [
+    "Tötung, jedes Mordmerkmal, die Provokations-Alternative und der sonstige minder schwere Fall sind Fallfeststellungen; die Auslegung unbestimmter Merkmale (etwa heimtückisch, grausam oder niedrige Beweggründe) wird nicht aus Tatsachen abgeleitet.",
+    "§211 Abs. 2 enthält im Quelltext keine nummerierte Liste. Die Mordmerkmal-Aussagen folgen der Aufzählungsreihenfolge im Satz und sind in der Aussagenkennung nummeriert (2.1 bis 2.8); das Nummer-Feld ist deshalb null und jeder Ausschnitt ein wörtlicher Teilausschnitt des Satzes.",
+    "Die Ermöglichungs- und Verdeckungsabsicht (§211 Abs. 2) ist eine einzige Feststellung mit zwei Zwecalternativen; sie werden nicht getrennt ausgewiesen. Die Beweggrund-Gruppe (Mordlust, Geschlechtstrieb, Habgier, sonstige niedrige Beweggründe), die Ausführungs-Gruppe (heimtückisch, grausam, gemeingefährliche Mittel) und die Absicht können je ein Mordmerkmal begründen.",
+    "Die Provokations-Alternative des §213 ist eine zusammengesetzte Feststellung (ohne eigene Schuld, Mißhandlung oder schwere Beleidigung gegen Täter oder Angehörige, Zorn durch den getöteten Menschen, Hingerissensein auf der Stelle) und wird nicht in ihre Einzelelemente zerlegt.",
+    "§212 Abs. 2 (besonders schwerer Fall, lebenslange Freiheitsstrafe) ist kein eigener Zweig: Die besonders schwere Fallgestaltung wird weder festgestellt noch verneint, und der Totschlag-Zweig gibt die Grundstrafe des Abs. 1 aus. Die Abs.-2-Aussage ist an diesem Zweig gebunden und im Ergebnistext als nicht gesondert ausgewiesen kenntlich gemacht.",
+    "Der Totschlag-Zweig bleibt auch bei festgestelltem minder schwerem Fall gestützt; §213 mildert nur den Strafrahmen. Rechtswidrigkeit, Schuld, Versuch, Unterlassung, Beteiligung und Strafzumessung sind nicht Gegenstand dieses Pakets."
+  ],
+  "sections": [
+    {
+      "paragraph": "211",
+      "xmlDocumentId": "BJNR001270871BJNE038302307",
+      "sha256": "6a35e380749d2b3a0d20f2e35511b21e1502201a51cd54057fe4f2c0fb489012",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.211.1.life-imprisonment-for-murder",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Mörder wird mit lebenslanger Freiheitsstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.HomicideDetails.murderRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.HomicideDetails.murderCases"
+          ],
+          "caseIds": [
+            "ho-insidious",
+            "ho-greed",
+            "ho-plain-manslaughter"
+          ],
+          "premises": [
+            "Mörder ist, wer einen Menschen mit einem Merkmal des §211 Abs. 2 tötet; die Strafe ist lebenslange Freiheitsstrafe."
+          ]
+        },
+        {
+          "id": "stgb.211.2.kills-a-person",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "einen Menschen tötet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.HomicideDetails.murderRule",
+            "GermanLegalLean.StGB.HomicideDetails.killsGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.HomicideDetails.murderCases"
+          ],
+          "caseIds": [
+            "ho-insidious",
+            "ho-greed"
+          ],
+          "premises": [
+            "Festzustellen ist, dass eine Person einen anderen Menschen tötet."
+          ]
+        },
+        {
+          "id": "stgb.211.2.1.murder-lust",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "aus Mordlust",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.HomicideDetails.murderRule",
+            "GermanLegalLean.StGB.HomicideDetails.motiveGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.HomicideDetails.murderCases"
+          ],
+          "caseIds": [
+            "ho-murder-lust",
+            "ho-plain-manslaughter"
+          ],
+          "premises": [
+            "Ob die Tötung aus Mordlust geschieht, ist als eigenes Mordmerkmal festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.211.2.2.sexual-gratification",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "zur Befriedigung des Geschlechtstriebs",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.HomicideDetails.murderRule",
+            "GermanLegalLean.StGB.HomicideDetails.motiveGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.HomicideDetails.murderCases"
+          ],
+          "caseIds": [
+            "ho-sexual-gratification",
+            "ho-plain-manslaughter"
+          ],
+          "premises": [
+            "Ob die Tötung zur Befriedigung des Geschlechtstriebs geschieht, ist als eigenes Mordmerkmal festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.211.2.3.greed",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "aus Habgier",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.HomicideDetails.murderRule",
+            "GermanLegalLean.StGB.HomicideDetails.motiveGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.HomicideDetails.murderCases",
+            "GermanLegalLean.StGB.HomicideDetails.manslaughterCases"
+          ],
+          "caseIds": [
+            "ho-greed",
+            "ho-feature-open",
+            "ho-plain-manslaughter"
+          ],
+          "premises": [
+            "Ob die Tötung aus Habgier geschieht, ist als eigenes Mordmerkmal festzustellen; ist es ungeklärt und kein anderes Merkmal festgestellt, bleibt die Mord-/Totschlag-Einstufung offen."
+          ]
+        },
+        {
+          "id": "stgb.211.2.4.low-motives",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sonst aus niedrigen Beweggründen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.HomicideDetails.murderRule",
+            "GermanLegalLean.StGB.HomicideDetails.motiveGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.HomicideDetails.murderCases"
+          ],
+          "caseIds": [
+            "ho-low-motives",
+            "ho-plain-manslaughter"
+          ],
+          "premises": [
+            "Ob die Tötung sonst aus niedrigen Beweggründen geschieht, ist als eigenes Mordmerkmal festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.211.2.5.insidious",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "heimtückisch",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.HomicideDetails.murderRule",
+            "GermanLegalLean.StGB.HomicideDetails.executionGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.HomicideDetails.murderCases",
+            "GermanLegalLean.StGB.HomicideDetails.manslaughterCases"
+          ],
+          "caseIds": [
+            "ho-insidious",
+            "ho-murder-not-less-serious",
+            "ho-plain-manslaughter"
+          ],
+          "premises": [
+            "Ob die Tötung heimtückisch geschieht, ist als eigenes Mordmerkmal festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.211.2.6.cruel",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "grausam",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.HomicideDetails.murderRule",
+            "GermanLegalLean.StGB.HomicideDetails.executionGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.HomicideDetails.murderCases"
+          ],
+          "caseIds": [
+            "ho-cruel",
+            "ho-plain-manslaughter"
+          ],
+          "premises": [
+            "Ob die Tötung grausam geschieht, ist als eigenes Mordmerkmal festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.211.2.7.common-dangerous-means",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "mit gemeingefährlichen Mitteln",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.HomicideDetails.murderRule",
+            "GermanLegalLean.StGB.HomicideDetails.executionGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.HomicideDetails.murderCases"
+          ],
+          "caseIds": [
+            "ho-common-dangerous-means",
+            "ho-plain-manslaughter"
+          ],
+          "premises": [
+            "Ob die Tötung mit gemeingefährlichen Mitteln geschieht, ist als eigenes Mordmerkmal festzustellen."
+          ]
+        },
+        {
+          "id": "stgb.211.2.8.enable-or-conceal-offence",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "um eine andere Straftat zu ermöglichen oder zu verdecken",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.HomicideDetails.murderRule",
+            "GermanLegalLean.StGB.HomicideDetails.purposeGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.HomicideDetails.murderCases"
+          ],
+          "caseIds": [
+            "ho-enable-or-conceal",
+            "ho-plain-manslaughter"
+          ],
+          "premises": [
+            "Ob die Tötung geschieht, um eine andere Straftat zu ermöglichen oder zu verdecken, ist als eine Absicht mit zwei Zwecalternativen festzustellen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "212",
+      "xmlDocumentId": "BJNR001270871BJNE038402307",
+      "sha256": "cc1b0a31001e9b8ea69021503e111439b0dbdc7cf127af265b26b2c435af42b3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.212.1.manslaughter-basic",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einen Menschen tötet, ohne Mörder zu sein, wird als Totschläger mit Freiheitsstrafe nicht unter fünf Jahren bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.HomicideDetails.manslaughterRule",
+            "GermanLegalLean.StGB.HomicideDetails.lessSeriousRule",
+            "GermanLegalLean.StGB.HomicideDetails.killsGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.HomicideDetails.manslaughterCases",
+            "GermanLegalLean.StGB.HomicideDetails.lessSeriousCases"
+          ],
+          "caseIds": [
+            "ho-plain-manslaughter",
+            "ho-less-serious-provocation",
+            "ho-no-killing",
+            "ho-killing-open"
+          ],
+          "premises": [
+            "Festzustellen sind die Tötung eines anderen Menschen und das Fehlen jedes Mordmerkmals; die Verneinung folgt nur aus ausdrücklichen Gegenfeststellungen zu allen Merkmalen."
+          ]
+        },
+        {
+          "id": "stgb.212.2.especially-serious-life-imprisonment",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen ist auf lebenslange Freiheitsstrafe zu erkennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.HomicideDetails.manslaughterRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.HomicideDetails.manslaughterCases"
+          ],
+          "caseIds": [
+            "ho-plain-manslaughter",
+            "ho-less-serious-provocation"
+          ],
+          "premises": [
+            "Ob ein besonders schwerer Fall des Totschlags vorliegt, ist gesondert festzustellen; dieser Zweig weist ihn nicht aus, sondern nennt nur die Grundstrafe des §212 Abs. 1."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "213",
+      "xmlDocumentId": "BJNR001270871BJNE038503307",
+      "sha256": "d05ca24db8da280b937cdfd24d486fabf5a0561e0fe8869979e24cb090927e62",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.213.1.provoked-on-the-spot",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "War der Totschläger ohne eigene Schuld durch eine ihm oder einem Angehörigen zugefügte Mißhandlung oder schwere Beleidigung von dem getöteten Menschen zum Zorn gereizt und hierdurch auf der Stelle zur Tat hingerissen worden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.HomicideDetails.lessSeriousRule",
+            "GermanLegalLean.StGB.HomicideDetails.lessSeriousGroundGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.HomicideDetails.lessSeriousCases",
+            "GermanLegalLean.StGB.HomicideDetails.manslaughterCases"
+          ],
+          "caseIds": [
+            "ho-less-serious-provocation",
+            "ho-less-serious-other",
+            "ho-plain-manslaughter",
+            "ho-murder-not-less-serious"
+          ],
+          "premises": [
+            "Die Provokations-Alternative ist als zusammengesetzte Feststellung einzugeben: ohne eigene Schuld, Mißhandlung oder schwere Beleidigung gegen den Täter oder einen Angehörigen, Reizung zum Zorn durch den getöteten Menschen und Hingerissensein auf der Stelle."
+          ]
+        },
+        {
+          "id": "stgb.213.2.other-less-serious-case",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "liegt sonst ein minder schwerer Fall vor, so ist die Strafe Freiheitsstrafe von einem Jahr bis zu zehn Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.HomicideDetails.lessSeriousRule",
+            "GermanLegalLean.StGB.HomicideDetails.lessSeriousGroundGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.HomicideDetails.lessSeriousCases"
+          ],
+          "caseIds": [
+            "ho-less-serious-other",
+            "ho-less-serious-provocation",
+            "ho-plain-manslaughter",
+            "ho-less-serious-open"
+          ],
+          "premises": [
+            "Ob sonst ein minder schwerer Fall des Totschlags vorliegt, ist gesondert festzustellen; die Strafe ist dann Freiheitsstrafe von einem Jahr bis zu zehn Jahren."
+          ]
+        }
+      ]
+    }
+  ]
+}

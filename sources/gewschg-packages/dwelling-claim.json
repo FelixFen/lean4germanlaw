@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "dwelling-claim",
+  "normSet": "gewschg-gii-xml-20260904215504",
+  "leanModule": "GermanLegalLean.Statutes.GewSchG.DwellingClaim",
+  "limits": [
+    "Ob eine Tat nach § 1 Abs. 1 oder Abs. 3 oder eine Drohung nach § 1 Abs. 2 Satz 1 Nr. 1, auch in Verbindung mit Abs. 3, vorliegt, ist Evidence-Eingabe und wird nicht aus § 1 abgeleitet.",
+    "Dauerhaftigkeit des gemeinsamen Haushalts, Erforderlichkeit zur Vermeidung einer unbilligen Härte, Beeinträchtigung des Kindeswohls und die entsprechende Anwendung der Absätze 2 bis 5 sind Evidence-Eingaben; eine wertende Prüfung erfolgt nicht.",
+    "Befristung, Ausschluss und weitere Folgen nach § 2 Abs. 2 bis 5 werden in diesem Paket nicht als inhaltliche Grenzen modelliert; sie sind Gegenstand des Pakets dwelling-limits. Hier ist nur der Verweis in Abs. 6 Satz 3 als eigener Zweig abgebildet.",
+    "Eigentum, Erbbaurecht, Nießbrauch, Miete, Wohnungseigentum, Dauerwohnrecht und dingliches Wohnrecht werden nicht modelliert.",
+    "Verfahren, Zuständigkeit und Vollstreckung nach dem FamFG sowie landesrechtliche Zuständigkeiten werden nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "2",
+      "xmlDocumentId": "BJNR351310001BJNE000200000",
+      "sha256": "9c1130436f18568a5569ca92c65f10f1c1d63507eb0b85d54eb5b5d6dcc4d3be",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "gewschg.2.1.common-durable-household-at-act",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat die verletzte Person zum Zeitpunkt einer Tat nach § 1 Abs. 1 Satz 1, auch in Verbindung mit Abs. 3, mit dem Täter einen auf Dauer angelegten gemeinsamen Haushalt geführt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.DwellingClaim.Facts.injuryDwelling",
+            "GermanLegalLean.GewSchG.DwellingClaim.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.DwellingClaim.Examples.injury_dwelling_requires_act_and_common_durable_household"
+          ],
+          "caseIds": [
+            "gewschg-2-injury-supported",
+            "gewschg-2-injury-no-household"
+          ],
+          "premises": [
+            "Die Tat nach § 1 Abs. 1 oder Abs. 3 und der auf Dauer angelegte gemeinsame Haushalt zum Tatzeitpunkt sind festgestellt."
+          ]
+        },
+        {
+          "id": "gewschg.2.1.demand-exclusive-use",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann sie von diesem verlangen, ihr die gemeinsam genutzte Wohnung zur alleinigen Benutzung zu überlassen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.DwellingClaim.Facts.injuryDwelling",
+            "GermanLegalLean.GewSchG.DwellingClaim.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.DwellingClaim.Examples.injury_dwelling_requires_act_and_common_durable_household"
+          ],
+          "caseIds": [
+            "gewschg-2-injury-supported",
+            "gewschg-2-injury-no-household"
+          ],
+          "premises": [
+            "Die verletzte Person und der Täter sowie die Voraussetzungen des § 2 Abs. 1 sind festgestellt."
+          ]
+        },
+        {
+          "id": "gewschg.2.6.threat-common-durable-household",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat die bedrohte Person zum Zeitpunkt einer Drohung nach § 1 Abs. 2 Satz 1 Nr. 1, auch in Verbindung mit Abs. 3, einen auf Dauer angelegten gemeinsamen Haushalt mit dem Täter geführt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.DwellingClaim.Facts.threatDwellingHardship",
+            "GermanLegalLean.GewSchG.DwellingClaim.Facts.childHardship",
+            "GermanLegalLean.GewSchG.DwellingClaim.Facts.correspondingLimits",
+            "GermanLegalLean.GewSchG.DwellingClaim.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.DwellingClaim.Examples.threat_dwelling_requires_hardship_avoidance",
+            "GermanLegalLean.GewSchG.DwellingClaim.Examples.child_welfare_impairment_supports_hardship_branch",
+            "GermanLegalLean.GewSchG.DwellingClaim.Examples.paragraphs_2_to_5_correspondingly_apply_to_threat_dwelling"
+          ],
+          "caseIds": [
+            "gewschg-2-threat-supported",
+            "gewschg-2-threat-refuted",
+            "gewschg-2-child-supported"
+          ],
+          "premises": [
+            "Die Drohung nach § 1 Abs. 2 Satz 1 Nr. 1, auch in Verbindung mit Abs. 3, und der gemeinsame Haushalt zum Drohzeitpunkt sind festgestellt."
+          ]
+        },
+        {
+          "id": "gewschg.2.6.demand-exclusive-use-to-avoid-hardship",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "kann sie die Überlassung der gemeinsam genutzten Wohnung verlangen, wenn dies erforderlich ist, um eine unbillige Härte zu vermeiden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.DwellingClaim.Facts.threatDwellingHardship",
+            "GermanLegalLean.GewSchG.DwellingClaim.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.DwellingClaim.Examples.threat_dwelling_requires_hardship_avoidance",
+            "GermanLegalLean.GewSchG.DwellingClaim.Examples.child_welfare_impairment_supports_hardship_branch"
+          ],
+          "caseIds": [
+            "gewschg-2-threat-supported",
+            "gewschg-2-threat-hardship-open",
+            "gewschg-2-threat-refuted"
+          ],
+          "premises": [
+            "Die Erforderlichkeit der Überlassung zur Vermeidung einer unbilligen Härte ist festgestellt."
+          ]
+        },
+        {
+          "id": "gewschg.2.6.child-welfare-can-be-hardship",
+          "absatz": "6",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Eine unbillige Härte kann auch dann gegeben sein, wenn das Wohl von im Haushalt lebenden Kindern beeinträchtigt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.DwellingClaim.Facts.childHardship",
+            "GermanLegalLean.GewSchG.DwellingClaim.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.DwellingClaim.Examples.child_welfare_impairment_supports_hardship_branch"
+          ],
+          "caseIds": [
+            "gewschg-2-child-supported",
+            "gewschg-2-threat-refuted"
+          ],
+          "premises": [
+            "Die Beeinträchtigung des Wohls von im Haushalt lebenden Kindern ist festgestellt."
+          ]
+        },
+        {
+          "id": "gewschg.2.6.paragraphs-2-to-5-correspondingly",
+          "absatz": "6",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Im Übrigen gelten die Absätze 2 bis 5 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.GewSchG.DwellingClaim.Facts.correspondingLimits",
+            "GermanLegalLean.GewSchG.DwellingClaim.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.GewSchG.DwellingClaim.Examples.paragraphs_2_to_5_correspondingly_apply_to_threat_dwelling"
+          ],
+          "caseIds": [
+            "gewschg-2-corresponding-supported",
+            "gewschg-2-threat-refuted"
+          ],
+          "premises": [
+            "Die entsprechende Anwendung der Absätze 2 bis 5 ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}
