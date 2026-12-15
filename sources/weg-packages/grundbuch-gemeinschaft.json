@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "id": "grundbuch-gemeinschaft",
+  "normSet": "weg-gii-xml-20260506174720",
+  "leanModule": "GermanLegalLean.Statutes.WEG.GrundbuchGemeinschaft",
+  "limits": [
+    "Nur ein Ausschnitt der §§ 6–9b ist modelliert; die Inventur ist je Paragraph unvollständig. Nicht modelliert sind unter anderem § 7 Abs. 2, 4 und 5, § 8 Abs. 2 und 3, § 9 Abs. 2 und 3, § 9a Abs. 1 Satz 2 und 3 als eigene Aussagen (die Entstehung mit der Anlegung der Wohnungsgrundbücher geht nur als Belegvoraussetzung ein), § 9a Abs. 3, § 9a Abs. 4 Satz 2 und 3 einschließlich der Verweisungen auf § 728b und § 770 BGB sowie § 9b Abs. 1 Satz 3 und Abs. 2.",
+    "Qualitative Voraussetzungen sind als Evidence festgestellt, nicht aus dem Gesetzestext abgeleitet: Erklärung gegenüber dem Grundbuchamt und Verbindung jedes Anteils mit Sondereigentum (§ 8), Fall des § 3 Absatz 1 (§ 7), Anlegung der Wohnungsgrundbücher (§ 9a), Aufhebung der Sondereigentumsrechte und Vereinigung sämtlicher Wohnungseigentumsrechte in einer Person (§ 9), Rechte aus dem gemeinschaftlichen Eigentum beziehungsweise Erfordernis einheitlicher Rechtsverfolgung (§ 9a Abs. 2), Entstehung oder Fälligkeit während der Zugehörigkeit (§ 9a Abs. 4), Vorhandensein eines Verwalters und Vorliegen eines Beschlusses (§ 9b).",
+    "Die Haftung nach § 9a Abs. 4 wird als ganzzahliger Nat-Bruch Schuld × Anteil / Gesamtanteil in Euro berechnet und abgerundet; Centbeträge, Rundungsfragen und die Stellung nach einer Veräußerung sind nicht modelliert.",
+    "Die Vertretung nach § 9b ist nach der Vertragsart getrennt: Die allgemeine Verwaltervertretung wird nur für sonstige Verträge modelliert, Grundstückskauf- und Darlehensverträge nur in der eigenen Branch, die einen Beschluss verlangt. Eine Beschränkung der Vertretungsmacht (Satz 3) ist nicht modelliert.",
+    "§ 7 Abs. 1 wird über die festgestellte Anzahl der Miteigentumsanteile und Wohnungsgrundbuchblätter als Nat-Gleichheit abgebildet; die Eintragungsinhalte des Satzes 2 und die Schließung des Grundstücksblatts in Satz 3 sind keine eigenen Bedingungen. § 9a Abs. 5 wird nur für ein bezeichnetes Gemeinschaftsvermögen geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "6",
+      "xmlDocumentId": "BJNR001750951BJNE001801360",
+      "sha256": "a16ae4c235f3ed2a96731699974eeadda95da6e471309686d35df30398c5c163",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.6.1.unselbstaendigkeit-des-sondereigentums",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Sondereigentum kann ohne den Miteigentumsanteil, zu dem es gehört, nicht veräußert oder belastet werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.sonderOhneAnteil",
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.Sachverhalt.bezeichnungenVorhanden"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.Examples.sonderohneanteil_nicht_veraeusserbar"
+          ],
+          "caseIds": [
+            "weg-6-veraeusserung-ohne-anteil",
+            "weg-6-belastung-mit-anteil"
+          ],
+          "premises": [
+            "Die Art der Verfügung ist festgestellt.",
+            "Ob die Verfügung den Miteigentumsanteil einschließt, ist festgestellt."
+          ]
+        },
+        {
+          "id": "weg.6.2.rechte-am-miteigentumsanteil",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Rechte an dem Miteigentumsanteil erstrecken sich auf das zu ihm gehörende Sondereigentum.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.rechteAmMiteigentumsanteil",
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.Sachverhalt.bezeichnungenVorhanden"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.Examples.rechte_am_anteil_erstrecken_sich_aufs_sondereigentum"
+          ],
+          "caseIds": [
+            "weg-6-veraeusserung-ohne-anteil",
+            "weg-6-belastung-mit-anteil"
+          ],
+          "premises": [
+            "Sondereigentum und Miteigentumsanteil sind bezeichnet und verschieden.",
+            "Das Recht an dem Miteigentumsanteil ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "7",
+      "xmlDocumentId": "BJNR001750951BJNE001904360",
+      "sha256": "4f237ad5f78639cdf9c3202e84a8d03b59dc87b9d03cf3f9203c46f48651add2",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.7.1.wohnungsgrundbuch-von-amts-wegen",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Fall des § 3 Absatz 1 wird für jeden Miteigentumsanteil von Amts wegen ein besonderes Grundbuchblatt (Wohnungsgrundbuch, Teileigentumsgrundbuch) angelegt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.wohnungsgrundbuchVonAmtsWegen",
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.Sachverhalt.bezeichnungenVorhanden"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.Examples.wohnungsgrundbuch_fuer_jeden_anteil_von_amts_wegen"
+          ],
+          "caseIds": [
+            "weg-7-wohnungsgrundbuchblaetter",
+            "weg-7-3-sonstige-bezeichnung"
+          ],
+          "premises": [
+            "Der Fall des § 3 Absatz 1 ist festgestellt.",
+            "Die Anzahl der Miteigentumsanteile und der Wohnungsgrundbuchblätter ist festgestellt."
+          ]
+        },
+        {
+          "id": "weg.7.3.ausdrueckliche-eintragung",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Veräußerungsbeschränkungen (§ 12) und die Haftung von Sondernachfolgern für Geldschulden sind jedoch ausdrücklich einzutragen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.ausdruecklicheEintragung",
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.Sachverhalt.bezeichnungenVorhanden"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.Examples.veraeusserungsbeschraenkung_und_sondernachfolgerhaftung_ausdruecklich"
+          ],
+          "caseIds": [
+            "weg-7-wohnungsgrundbuchblaetter",
+            "weg-7-3-sonstige-bezeichnung"
+          ],
+          "premises": [
+            "Die Art der Eintragung ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "8",
+      "xmlDocumentId": "BJNR001750951BJNE002002360",
+      "sha256": "ee56cd07cdcc884d8b13606b4fb81af131f659852ac91355c62f9120dcef0a6b",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.8.1.teilung-durch-erklaerung-gegenueber-grundbuchamt",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Eigentümer eines Grundstücks kann durch Erklärung gegenüber dem Grundbuchamt das Eigentum an dem Grundstück in Miteigentumsanteile in der Weise teilen, dass mit jedem Anteil Sondereigentum verbunden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.teilungDurchErklaerung",
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.Sachverhalt.bezeichnungenVorhanden"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.Examples.teilung_durch_erklaerung_gegenueber_grundbuchamt"
+          ],
+          "caseIds": [
+            "weg-8-teilungserklaerung",
+            "weg-6-veraeusserung-ohne-anteil"
+          ],
+          "premises": [
+            "Die Erklärung gegenüber dem Grundbuchamt ist festgestellt.",
+            "Die Verbindung jedes Anteils mit Sondereigentum ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "9",
+      "xmlDocumentId": "BJNR001750951BJNE002102360",
+      "sha256": "7a39ed884761622c57681e00078c666e0794a1e3061b9f889ab39b6e986207a8",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.9.1.schliessung-der-wohnungsgrundbuecher",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Wohnungsgrundbücher werden geschlossen: 1.von Amts wegen, wenn die Sondereigentumsrechte gemäß § 4 aufgehoben werden;2.auf Antrag des Eigentümers, wenn sich sämtliche Wohnungseigentumsrechte in einer Person vereinigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.schliessungVonAmtsWegen",
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.schliessungAufAntrag"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.Examples.schliessung_bei_aufhebung_und_bei_vereinigung_auf_antrag"
+          ],
+          "caseIds": [
+            "weg-9-schliessung-aufgehoben",
+            "weg-9-schliessung-vereinigung-antrag",
+            "weg-6-veraeusserung-ohne-anteil"
+          ],
+          "premises": [
+            "Die Aufhebung der Sondereigentumsrechte ist festgestellt.",
+            "Die Vereinigung sämtlicher Wohnungseigentumsrechte in einer Person ist festgestellt.",
+            "Der Antrag des Eigentümers ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "9a",
+      "xmlDocumentId": "BJNR001750951BJNE007902360",
+      "sha256": "a55f2b1b4039e5ac90413ab3380b7fe3b404f14ef5a2015d7a5d076b6475c801",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.9a.1.rechtsfaehigkeit-der-gemeinschaft",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Gemeinschaft der Wohnungseigentümer kann Rechte erwerben und Verbindlichkeiten eingehen, vor Gericht klagen und verklagt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.rechtsfaehigkeitDerGemeinschaft",
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.Sachverhalt.bezeichnungenVorhanden"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.Examples.gemeinschaft_entsteht_mit_anlegung_der_wohnungsgrundbuecher"
+          ],
+          "caseIds": [
+            "weg-9a-haftung-nach-anteil",
+            "weg-9a-ohne-wohnungsgrundbuecher"
+          ],
+          "premises": [
+            "Die Anlegung der Wohnungsgrundbücher ist festgestellt."
+          ]
+        },
+        {
+          "id": "weg.9a.2.einheitliche-rechtsverfolgung",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Gemeinschaft der Wohnungseigentümer übt die sich aus dem gemeinschaftlichen Eigentum ergebenden Rechte sowie solche Rechte der Wohnungseigentümer aus, die eine einheitliche Rechtsverfolgung erfordern, und nimmt die entsprechenden Pflichten der Wohnungseigentümer wahr.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.einheitlicheRechtsverfolgung",
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.Sachverhalt.bezeichnungenVorhanden"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.Examples.einheitliche_rechtsverfolgung_durch_die_gemeinschaft"
+          ],
+          "caseIds": [
+            "weg-9a-haftung-nach-anteil",
+            "weg-6-veraeusserung-ohne-anteil"
+          ],
+          "premises": [
+            "Die Betroffenheit des gemeinschaftlichen Eigentums ist festgestellt.",
+            "Das Erfordernis einheitlicher Rechtsverfolgung ist festgestellt."
+          ]
+        },
+        {
+          "id": "weg.9a.4.haftung-nach-miteigentumsanteil",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Jeder Wohnungseigentümer haftet einem Gläubiger nach dem Verhältnis seines Miteigentumsanteils (§ 16 Absatz 1 Satz 2) für Verbindlichkeiten der Gemeinschaft der Wohnungseigentümer, die während seiner Zugehörigkeit entstanden oder während dieses Zeitraums fällig geworden sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.haftungNachMiteigentumsanteil",
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.Sachverhalt.haftungsAnteil"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.Examples.haftung_nach_miteigentumsanteil"
+          ],
+          "caseIds": [
+            "weg-9a-haftung-nach-anteil",
+            "weg-9a-haftung-nicht-zugehoerig"
+          ],
+          "premises": [
+            "Schuldbetrag, Anteilszähler und Gesamtanteil sind als Nat-Größen festgestellt.",
+            "Die Entstehung oder Fälligkeit während der Zugehörigkeit ist festgestellt."
+          ]
+        },
+        {
+          "id": "weg.9a.5.keine-insolvenz-ueber-gemeinschaftsvermoegen",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Insolvenzverfahren über das Gemeinschaftsvermögen findet nicht statt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.keineInsolvenzUeberGemeinschaftsvermoegen",
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.Sachverhalt.bezeichnungenVorhanden"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.Examples.keine_insolvenz_ueber_das_gemeinschaftsvermoegen"
+          ],
+          "caseIds": [
+            "weg-9a-haftung-nach-anteil",
+            "weg-6-veraeusserung-ohne-anteil"
+          ],
+          "premises": [
+            "Das Gemeinschaftsvermögen ist bezeichnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "9b",
+      "xmlDocumentId": "BJNR001750951BJNE008001360",
+      "sha256": "c2364aafe440e9d1abda2f60bcee0772e8f1ef9d39614b258ae302c9fcabd231",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.9b.1.vertretung-durch-verwalter",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Gemeinschaft der Wohnungseigentümer wird durch den Verwalter gerichtlich und außergerichtlich vertreten, beim Abschluss eines Grundstückskauf- oder Darlehensvertrags aber nur aufgrund eines Beschlusses der Wohnungseigentümer.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.vertretungDurchVerwalter",
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.gemeinschaftlicheVertretungOhneVerwalter"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.Examples.vertretung_durch_verwalter_oder_gemeinschaftlich_ohne_verwalter"
+          ],
+          "caseIds": [
+            "weg-9b-verwalter-sonstiger-vertrag",
+            "weg-9b-ohne-verwalter",
+            "weg-9b-grundstueckskauf-ohne-beschluss"
+          ],
+          "premises": [
+            "Das Vorhandensein eines Verwalters ist festgestellt.",
+            "Der Verwalter ist namentlich bezeichnet."
+          ]
+        },
+        {
+          "id": "weg.9b.1.grundstueckskauf-und-darlehen-nur-mit-beschluss",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "beim Abschluss eines Grundstückskauf- oder Darlehensvertrags aber nur aufgrund eines Beschlusses der Wohnungseigentümer.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.vertretungGrundstueckskaufNurMitBeschluss",
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.vertretungDurchVerwalter"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.GrundbuchGemeinschaft.Examples.grundstueckskauf_und_darlehen_nur_mit_beschluss"
+          ],
+          "caseIds": [
+            "weg-9b-darlehen-mit-beschluss",
+            "weg-9b-grundstueckskauf-ohne-beschluss"
+          ],
+          "premises": [
+            "Die Vertragsart ist festgestellt.",
+            "Das Vorhandensein eines Verwalters ist festgestellt.",
+            "Das Vorliegen eines Beschlusses der Wohnungseigentümer ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

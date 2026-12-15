@@ -1,0 +1,477 @@
+{
+  "schemaVersion": 1,
+  "id": "service",
+  "normSet": "zpo-gii-xml-20261130215505",
+  "leanModule": "GermanLegalLean.Statutes.ZPO.Service",
+  "limits": [
+    "Zustellungssachverhalte (Empfängerrolle, Form und tatsächlicher Vorgang) sind Evidence-Prämissen; die Zustellungsurkunde des § 182, die öffentliche Zustellung (§ 185), Auslandszustellung (§ 183) und die Zustellung von Anwalt zu Anwalt (§ 195) sind nicht modelliert.",
+    "Zeitangaben sind Tages-Ticks; die elektronische Zustellung des § 173 Abs. 4 wird als Eingangstag zuzüglich vier Tage gerechnet, ohne eine kalenderische Feiertagsverschiebung."
+  ],
+  "sections": [
+    {
+      "paragraph": "166",
+      "xmlDocumentId": "BJNR005330950BJNE020003301",
+      "sha256": "5a541be7bdf36b922545cbdf0375a6b9d768cc2f36a4f0bbaecdf8ee78dab822",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.166.1.1.service-is-delivery-in-prescribed-form",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zustellung ist die Bekanntgabe eines Dokuments an eine Person in der in diesem Titel bestimmten Form.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Service.ServiceCase.definition"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Service.Examples.basicServiceChecked"
+          ],
+          "caseIds": [
+            "zpo-service-base"
+          ],
+          "premises": [
+            "Dokument, Person und bestimmte Form sind festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.166.2.1.documents-to-be-served-ex-officio",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Dokumente, deren Zustellung vorgeschrieben oder vom Gericht angeordnet ist, sind von Amts wegen zuzustellen, soweit nicht anderes bestimmt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Service.ServiceCase.exOfficioService"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Service.Examples.basicServiceChecked"
+          ],
+          "caseIds": [
+            "zpo-service-base"
+          ],
+          "premises": [
+            "Vorschrift oder Anordnung der Zustellung ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "167",
+      "xmlDocumentId": "BJNR005330950BJNE020104360",
+      "sha256": "f533163d9d010ae04949a3b97392bf427bd6b1cddf88c520dc0cc197b20a4af2",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.167.1.retroactive-effect-if-service-follows-soon",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soll durch die Zustellung eine Frist gewahrt werden oder die Verjährung neu beginnen oder nach § 204 oder § 204a des Bürgerlichen Gesetzbuchs gehemmt werden, tritt diese Wirkung bereits mit Eingang des Antrags oder der Erklärung ein, wenn die Zustellung demnächst erfolgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Service.ServiceCase.retroactiveEffect"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Service.Examples.basicServiceChecked"
+          ],
+          "caseIds": [
+            "zpo-service-base"
+          ],
+          "premises": [
+            "Zweck und demnächstige Zustellung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "170",
+      "xmlDocumentId": "BJNR005330950BJNE020403301",
+      "sha256": "f9daf5b51b263e3d866ade1d4c86bda7907ed8430c663c35ea687d8e3316ef02",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.170.1.1.service-on-statutory-representative-of-incapable",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei nicht prozessfähigen Personen ist an ihren gesetzlichen Vertreter zuzustellen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Service.ServiceCase.toStatutoryRepresentative"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Service.Examples.basicServiceChecked"
+          ],
+          "caseIds": [
+            "zpo-service-incapable-rep"
+          ],
+          "premises": [
+            "Nichtprozessfähigkeit und Zustellung an den Vertreter sind festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.170.1.2.service-on-incapable-person-itself-ineffective",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Zustellung an die nicht prozessfähige Person ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Service.ServiceCase.toIncapableIneffective"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Service.Examples.basicServiceChecked"
+          ],
+          "caseIds": [
+            "zpo-service-incapable-direct"
+          ],
+          "premises": [
+            "Unmittelbare Zustellung an die nicht prozessfähige Person ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.170.2.1.service-on-head-of-non-natural-addressee-suffices",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist der Zustellungsadressat keine natürliche Person, genügt die Zustellung an den Leiter.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Service.ServiceCase.toHead"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Service.Examples.basicServiceChecked"
+          ],
+          "caseIds": [
+            "zpo-service-company"
+          ],
+          "premises": [
+            "Nichtnatürlicher Adressat und Leiterempfang sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "171",
+      "xmlDocumentId": "BJNR005330950BJNE020503301",
+      "sha256": "5c08b907bf117dcdb6c2f3c4ee47b72de5a0b04d3157eb341f04c96dedbf1c61",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.171.1.service-on-authorised-agent-same-effect",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "An den rechtsgeschäftlich bestellten Vertreter kann mit gleicher Wirkung wie an den Vertretenen zugestellt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Service.ServiceCase.toAgent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Service.Examples.representativeServiceChecked"
+          ],
+          "caseIds": [
+            "zpo-service-agent"
+          ],
+          "premises": [
+            "Vertreterempfang ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.171.2.agent-must-present-written-power",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Vertreter hat eine schriftliche Vollmacht vorzulegen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Service.ServiceCase.agentPowerPresented"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Service.Examples.representativeServiceChecked"
+          ],
+          "caseIds": [
+            "zpo-service-agent"
+          ],
+          "premises": [
+            "Schriftliche Vollmachtsvorlage ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "172",
+      "xmlDocumentId": "BJNR005330950BJNE020603301",
+      "sha256": "88ee3daa1776998372c79fe68d0b4c6fb342b4795c30fc8d8760663c82b06f2a",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.172.1.1.service-on-instance-agent-in-pending-case",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In einem anhängigen Verfahren hat die Zustellung an den für den Rechtszug bestellten Prozessbevollmächtigten zu erfolgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Service.ServiceCase.toInstanceAgent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Service.Examples.representativeServiceChecked"
+          ],
+          "caseIds": [
+            "zpo-service-agent"
+          ],
+          "premises": [
+            "Anhängigkeit und Bestellung für den Rechtszug sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "173",
+      "xmlDocumentId": "BJNR005330950BJNE169003125",
+      "sha256": "e1d56ec9017f4c18b7c25ff318aa714b9d8159b0bfdc5a510c9a5a7ba5cf73f4",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.173.4.4.electronic-document-deemed-served-on-fourth-day",
+          "absatz": "4",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Ein elektronisches Dokument gilt am vierten Tag nach dem auf der automatisierten Eingangsbestätigung ausgewiesenen Tag des Eingangs in dem vom Empfänger eröffneten elektronischen Postfach als zugestellt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Service.electronicDeemedTick",
+            "GermanLegalLean.ZPO.Service.ServiceCase.electronicDeemedServed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Service.Examples.substituteAndDeemedChecked"
+          ],
+          "caseIds": [
+            "zpo-service-base"
+          ],
+          "premises": [
+            "Postfacheingang und fehlender Gegenbeweis sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "174",
+      "xmlDocumentId": "BJNR005330950BJNE020704125",
+      "sha256": "6c65bab995be1a978d4e6e7677a4bc2401eedf81a7cfacb3da9143fda531b8c3",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.174.1.service-by-handover-at-office",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Schriftstück kann dem Adressaten oder seinem rechtsgeschäftlich bestellten Vertreter durch Aushändigung an der Amtsstelle zugestellt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Service.ServiceCase.officeHandover"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Service.Examples.representativeServiceChecked"
+          ],
+          "caseIds": [
+            "zpo-service-counter"
+          ],
+          "premises": [
+            "Aushändigung an der Amtsstelle ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "176",
+      "xmlDocumentId": "BJNR005330950BJNE021004125",
+      "sha256": "cd058a9bcef0d55281ec09e7104399502e57f506bca78820cb996461a8fec008",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.176.1.2.return-receipt-proves-registered-service",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Zum Nachweis der Zustellung genügt der Rückschein.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Service.ServiceCase.registeredPost"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Service.Examples.representativeServiceChecked"
+          ],
+          "caseIds": [
+            "zpo-service-counter"
+          ],
+          "premises": [
+            "Rückschein liegt vor."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "177",
+      "xmlDocumentId": "BJNR005330950BJNE021103301",
+      "sha256": "5785adf8a103d0c82288ed1243a4a42bd07427c64efd92afc16344ef315e1c25",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.177.1.personal-handover-wherever-addressee-found",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Schriftstück kann der Person, der zugestellt werden soll, an jedem Ort übergeben werden, an dem sie angetroffen wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Service.ServiceCase.personalHandover"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Service.Examples.representativeServiceChecked"
+          ],
+          "caseIds": [
+            "zpo-service-counter"
+          ],
+          "premises": [
+            "Übergabe am Antreffensort ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "178",
+      "xmlDocumentId": "BJNR005330950BJNE021203301",
+      "sha256": "86af07abfe2717ae9fa9f9c65556692d3e09d17b7781a8fd48b220f15ef47894",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.178.1.1.substitute-service-to-adult-family-member-at-home",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "in der Wohnung einem erwachsenen Familienangehörigen, einer in der Familie beschäftigten Person oder einem erwachsenen ständigen Mitbewohner",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Service.ServiceCase.substituteAtHome"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Service.Examples.substituteAndDeemedChecked"
+          ],
+          "caseIds": [
+            "zpo-service-substitute"
+          ],
+          "premises": [
+            "Nichtantreffen und Ersatzempfang in der Wohnung sind festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.178.2.1.no-substitute-service-to-opponent",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Zustellung an eine der in Absatz 1 bezeichneten Personen ist unwirksam, wenn diese an dem Rechtsstreit als Gegner der Person, der zugestellt werden soll, beteiligt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Service.ServiceCase.substituteOpponentInvalid"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Service.Examples.substituteAndDeemedChecked"
+          ],
+          "caseIds": [
+            "zpo-service-opponent"
+          ],
+          "premises": [
+            "Gegnerstellung der Ersatzperson ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "179",
+      "xmlDocumentId": "BJNR005330950BJNE021302301",
+      "sha256": "b1d08281beb8eb2335224d6054fb368b3c05d84e0410b7b209e2a96fbf746e9c",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.179.3.deemed-served-on-unjustified-refusal",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Mit der Annahmeverweigerung gilt das Schriftstück als zugestellt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Service.ServiceCase.refusalDeemed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Service.Examples.substituteAndDeemedChecked"
+          ],
+          "caseIds": [
+            "zpo-service-deemed"
+          ],
+          "premises": [
+            "Unberechtigte Verweigerung ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "180",
+      "xmlDocumentId": "BJNR005330950BJNE021403301",
+      "sha256": "9e5e998d0333a94d98fb9c0eff825001bec81f5501c1e8da8569e7fd123d60d8",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.180.2.deemed-served-on-mailbox-deposit",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Mit der Einlegung gilt das Schriftstück als zugestellt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Service.ServiceCase.mailboxDeemed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Service.Examples.substituteAndDeemedChecked"
+          ],
+          "caseIds": [
+            "zpo-service-deemed"
+          ],
+          "premises": [
+            "Nichtausführbarkeit der Ersatzzustellung und Briefkasteneinlegung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "181",
+      "xmlDocumentId": "BJNR005330950BJNE021505301",
+      "sha256": "26374acf74e5433986a81da7072f8b812b7dd09979f8fa2e4f26a66970e14a39",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.181.1.4.deemed-served-on-deposit-notice",
+          "absatz": "1",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Das Schriftstück gilt mit der Abgabe der schriftlichen Mitteilung als zugestellt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Service.ServiceCase.depositDeemed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Service.Examples.substituteAndDeemedChecked"
+          ],
+          "caseIds": [
+            "zpo-service-deemed"
+          ],
+          "premises": [
+            "Niederlegung und schriftliche Mitteilung sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

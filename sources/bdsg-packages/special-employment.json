@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "id": "special-employment",
+  "normSet": "bdsg-gii-xml-20261119215526",
+  "leanModule": "GermanLegalLean.Statutes.BDSG.SpecialEmployment",
+  "limits": [
+    "Die Zwecke des § 26 Abs. 1 Satz 1 sind Bool-Eingaben; die Erforderlichkeit ist Evidence-Eingabe und wird nicht aus dem Sachverhalt abgeleitet. Ebenso sind die Interessenabwägungen der §§ 22, 26 und 27 Evidence-Eingaben (.yes/.no/.unknown): der Interessenvorrang des § 22 Abs. 1 Schlusssatzes nur in den Fällen der Nummer 1 Buchstabe d und der Nummer 2, das Nichtüberwiegen in § 26 Abs. 1 Satz 2 und Abs. 3, das erhebliche Überwiegen in § 27 Abs. 1 sowie die Verhältnismäßigkeit werden nicht selbst gewichtet oder nachgerechnet.",
+    "Die Freiwilligkeitsindizien des § 26 Abs. 2 Satz 2 (rechtlicher oder wirtschaftlicher Vorteil oder gleichgelagerte Interessen) sind als eigener Indiz-Zweig modelliert und keine notwendige Voraussetzung des Freiwilligkeitszweigs aus § 26 Abs. 2 Satz 1, 3 und 4.",
+    "§ 26 Abs. 3 und Abs. 4 sind als eigene Zweige modelliert, aber an der verzeichneten Aussage zu § 26 Abs. 1 Satz 1 verankert: Abs. 3 mit dem gesonderten Eingabe-Nichtüberwiegen und den entsprechend geltenden Maßnahmen des § 22 Abs. 2, Abs. 4 mit der Eingabe einer Kollektivvereinbarung als alternativem Rechtsgrund. Für Abs. 3 und Abs. 4 ist kein eigener modeled statement verzeichnet.",
+    "§ 27 Abs. 3 wird als Anonymisierungspflicht bei nach dem Zweck möglicher Anonymisierung und fehlenden entgegenstehenden berechtigten Interessen modelliert; die gesonderte Speicherung der Merkmale und das Zusammenführungsverbot (§ 27 Abs. 3 Satz 2 und 3), die Rechtebeschränkungen des § 27 Abs. 2 und § 26 Abs. 5 bis 8 sind nicht modelliert.",
+    "Die DSGVO (insbesondere Art. 9 und Art. 88) ist nicht Gegenstand dieses Pakets; modelliert sind nur die BDSG-Öffnungsklauseln der §§ 22, 26 und 27. Die zugrunde liegenden Tatbestände des § 22 Abs. 1 Nr. 1 und 2 sind Eingaben und werden nicht einzeln durchenumeriert."
+  ],
+  "sections": [
+    {
+      "paragraph": "22",
+      "xmlDocumentId": "BJNR209710017BJNE002301116",
+      "sha256": "4290c22449a1cad02eb9ae10304404f3cf1a29e2f61cc26eae12903691280697",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bdsg.22.1.1.controller-interest-prevails-in-listed-cases",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "soweit die Interessen des Verantwortlichen an der Datenverarbeitung in den Fällen der Nummer 1 Buchstabe d und der Nummer 2 die Interessen der betroffenen Person überwiegen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.SpecialEmployment.Processing.specialCategoryInterest",
+            "GermanLegalLean.BDSG.SpecialEmployment.Processing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.SpecialEmployment.Examples.special_interest_prevails_only_with_safeguards_in_listed_cases"
+          ],
+          "caseIds": [
+            "bdsg-special-22-controller-interest"
+          ],
+          "premises": [
+            "Der Fall der Nummer 1 Buchstabe d oder der Nummer 2 des § 22 Abs. 1 liegt vor.",
+            "Die Interessenabwägung und die vorgesehenen Maßnahmen sind festgestellt."
+          ]
+        },
+        {
+          "id": "bdsg.22.2.1.adequate-specific-safeguards-required",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In den Fällen des Absatzes 1 sind angemessene und spezifische Maßnahmen zur Wahrung der Interessen der betroffenen Person vorzusehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.SpecialEmployment.Processing.safeguards",
+            "GermanLegalLean.BDSG.SpecialEmployment.Processing.specialCategoryInterest",
+            "GermanLegalLean.BDSG.SpecialEmployment.Processing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.SpecialEmployment.Examples.special_interest_prevails_only_with_safeguards_in_listed_cases"
+          ],
+          "caseIds": [
+            "bdsg-special-22-controller-interest",
+            "bdsg-special-26-special-categories",
+            "bdsg-special-research-anonymisation"
+          ],
+          "premises": [
+            "Die angemessenen und spezifischen Maßnahmen sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "26",
+      "xmlDocumentId": "BJNR209710017BJNE002701116",
+      "sha256": "6e85020dae60ae872f43d7f1fb5a450c54c1955a086ffb0c410f6f5c61f36cdd",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bdsg.26.1.1.employment-purpose-necessary",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Personenbezogene Daten von Beschäftigten dürfen für Zwecke des Beschäftigungsverhältnisses verarbeitet werden, wenn dies für die Entscheidung über die Begründung eines Beschäftigungsverhältnisses oder nach Begründung des Beschäftigungsverhältnisses für dessen Durchführung oder Beendigung oder zur Ausübung oder Erfüllung der sich aus einem Gesetz oder einem Tarifvertrag, einer Betriebs- oder Dienstvereinbarung (Kollektivvereinbarung) ergebenden Rechte und Pflichten der Interessenvertretung der Beschäftigten erforderlich ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.SpecialEmployment.Processing.employmentPurpose",
+            "GermanLegalLean.BDSG.SpecialEmployment.Processing.specialEmploymentCategories",
+            "GermanLegalLean.BDSG.SpecialEmployment.Processing.collectiveAgreementProcessing",
+            "GermanLegalLean.BDSG.SpecialEmployment.Processing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.SpecialEmployment.Examples.employment_purpose_needs_any_purpose_and_necessity",
+            "GermanLegalLean.BDSG.SpecialEmployment.Examples.special_employment_and_collective_agreement_are_separate_branches"
+          ],
+          "caseIds": [
+            "bdsg-special-employment-purpose",
+            "bdsg-special-26-special-categories",
+            "bdsg-special-collective-agreement"
+          ],
+          "premises": [
+            "Der Zweck des Beschäftigungsverhältnisses und die Erforderlichkeit sind festgestellt.",
+            "Für die abgegrenzten Zweige des § 26 Abs. 3 und Abs. 4 werden Erforderlichkeit, Nichtüberwiegen, Maßnahmen und das Vorliegen einer Kollektivvereinbarung gesondert festgestellt."
+          ]
+        },
+        {
+          "id": "bdsg.26.1.2.crime-detection-documented-indicia",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Zur Aufdeckung von Straftaten dürfen personenbezogene Daten von Beschäftigten nur dann verarbeitet werden, wenn zu dokumentierende tatsächliche Anhaltspunkte den Verdacht begründen, dass die betroffene Person im Beschäftigungsverhältnis eine Straftat begangen hat, die Verarbeitung zur Aufdeckung erforderlich ist und das schutzwürdige Interesse der oder des Beschäftigten an dem Ausschluss der Verarbeitung nicht überwiegt, insbesondere Art und Ausmaß im Hinblick auf den Anlass nicht unverhältnismäßig sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.SpecialEmployment.Processing.crimeDetection",
+            "GermanLegalLean.BDSG.SpecialEmployment.Processing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.SpecialEmployment.Examples.crime_detection_needs_documented_indicia_and_all_conditions"
+          ],
+          "caseIds": [
+            "bdsg-special-crime-documented",
+            "bdsg-special-crime-undocumented"
+          ],
+          "premises": [
+            "Die dokumentierten Anhaltspunkte, die Erforderlichkeit, die Interessenlage und die Verhältnismäßigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "bdsg.26.2.1.consent-voluntariness-form-and-information",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Erfolgt die Verarbeitung personenbezogener Daten von Beschäftigten auf der Grundlage einer Einwilligung, so sind für die Beurteilung der Freiwilligkeit der Einwilligung insbesondere die im Beschäftigungsverhältnis bestehende Abhängigkeit der beschäftigten Person sowie die Umstände, unter denen die Einwilligung erteilt worden ist, zu berücksichtigen. Freiwilligkeit kann insbesondere vorliegen, wenn für die beschäftigte Person ein rechtlicher oder wirtschaftlicher Vorteil erreicht wird oder Arbeitgeber und beschäftigte Person gleichgelagerte Interessen verfolgen. Die Einwilligung hat schriftlich oder elektronisch zu erfolgen, soweit nicht wegen besonderer Umstände eine andere Form angemessen ist. Der Arbeitgeber hat die beschäftigte Person über den Zweck der Datenverarbeitung und über ihr Widerrufsrecht nach Artikel 7 Absatz 3 der Verordnung (EU) 2016/679 in Textform aufzuklären.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.SpecialEmployment.Processing.consentVoluntariness",
+            "GermanLegalLean.BDSG.SpecialEmployment.Processing.voluntarinessIndicium",
+            "GermanLegalLean.BDSG.SpecialEmployment.Processing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.SpecialEmployment.Examples.consent_voluntariness_open_and_refuted_cases"
+          ],
+          "caseIds": [
+            "bdsg-special-consent-voluntary",
+            "bdsg-special-consent-open",
+            "bdsg-special-consent-refuted"
+          ],
+          "premises": [
+            "Abhängigkeit und Umstände der Einwilligung, die Form und die Textform-Aufklärung über Zweck und Widerrufsrecht sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "27",
+      "xmlDocumentId": "BJNR209710017BJNE002800000",
+      "sha256": "18583e670b5a1f2002d64bf90bf93ae05f0a9b76ebc0a78e7952f91986fc1918",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bdsg.27.1.1.research-or-statistics-interest-significantly-prevails",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Abweichend von Artikel 9 Absatz 1 der Verordnung (EU) 2016/679 ist die Verarbeitung besonderer Kategorien personenbezogener Daten im Sinne des Artikels 9 Absatz 1 der Verordnung (EU) 2016/679 auch ohne Einwilligung für wissenschaftliche oder historische Forschungszwecke oder für statistische Zwecke zulässig, wenn die Verarbeitung zu diesen Zwecken erforderlich ist und die Interessen des Verantwortlichen an der Verarbeitung die Interessen der betroffenen Person an einem Ausschluss der Verarbeitung erheblich überwiegen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.SpecialEmployment.Processing.researchProcessing",
+            "GermanLegalLean.BDSG.SpecialEmployment.Processing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.SpecialEmployment.Examples.research_needs_significant_prevailing_and_anonymisation"
+          ],
+          "caseIds": [
+            "bdsg-special-research-anonymisation",
+            "bdsg-special-research-not-prevailing"
+          ],
+          "premises": [
+            "Die Erforderlichkeit für Forschungs- oder Statistikzwecke, das erhebliche Überwiegen und die Maßnahmen sind festgestellt."
+          ]
+        },
+        {
+          "id": "bdsg.27.3.1.anonymization-as-soon-as-possible",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ergänzend zu den in § 22 Absatz 2 genannten Maßnahmen sind zu wissenschaftlichen oder historischen Forschungszwecken oder zu statistischen Zwecken verarbeitete besondere Kategorien personenbezogener Daten im Sinne des Artikels 9 Absatz 1 der Verordnung (EU) 2016/679 zu anonymisieren, sobald dies nach dem Forschungs- oder Statistikzweck möglich ist, es sei denn, berechtigte Interessen der betroffenen Person stehen dem entgegen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.SpecialEmployment.Processing.anonymisationDue",
+            "GermanLegalLean.BDSG.SpecialEmployment.Processing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.SpecialEmployment.Examples.research_needs_significant_prevailing_and_anonymisation"
+          ],
+          "caseIds": [
+            "bdsg-special-research-anonymisation"
+          ],
+          "premises": [
+            "Die Möglichkeit der Anonymisierung nach dem Zweck und fehlende entgegenstehende berechtigte Interessen sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}
