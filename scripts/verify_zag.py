@@ -225,8 +225,8 @@ def verify(source, root, packages, coverage, clean):
         write_case_archive(archive, report)
         index.write_text(json_report(report_index(report, archive)), encoding="utf-8")
         artifacts = {
-            "agg-pakete.md": markdown(report, index, archive, statute="AGG",
-                                       manifest="zag-manifest.json", package_directory="agg-packages"),
+            "zag-pakete.md": markdown(report, index, archive, statute="ZAG",
+                                       manifest="zag-manifest.json", package_directory="zag-packages"),
             "zag-inventar.json": json_report(coverage),
             "zag-inventar.md": inventory_markdown(coverage),
         }
