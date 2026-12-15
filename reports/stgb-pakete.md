@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-435 der 519 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 2223 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 363 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 363 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+440 der 519 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 2235 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 368 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 368 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 536 Beweisterme und 2830 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 2734 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 541 Beweisterme und 2842 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 2782 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 1929 der 2223 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 1941 der 2235 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
-| 1 · Allgemeiner Teil | 138 | 89 | 49 |
-| 2 · Besonderer Teil | 381 | 346 | 35 |
+| 1 · Allgemeiner Teil | 138 | 92 | 46 |
+| 2 · Besonderer Teil | 381 | 348 | 33 |
 
 ## Menschenraub, Verschleppung, Entziehung Minderjähriger und Kinderhandel nach §§ 234, 234a, 235, 236 StGB
 
@@ -414,6 +414,79 @@ Für 1929 der 2223 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `stgb-64-prospect-disputed` | Die Erfolgsaussicht der Behandlung ist streitig. | Die Maßregel steht nicht außer Verhältnis · Die Voraussetzungen der Regelanordnung nach § 64 Satz 1 liegen vor | 0 | 2 |
 | `stgb-64-not-from-habit` | Die Tat geht nicht überwiegend auf den Hang zurück. | Die Maßregel steht nicht außer Verhältnis | 2 | 1 |
 | `stgb-64-disproportionate` | Entziehungsanstalt außer Verhältnis zur Bedeutung der zu erwartenden Taten. | Die Voraussetzungen der Regelanordnung nach § 64 Satz 1 liegen vor | 3 | 0 |
+
+## Antragsberechtigung bei Amtsträgern, wechselseitige Taten, Ermächtigung und Strafverlangen sowie Strafantrag und Einziehung bei Wilderei nach §§ 77a, 77c, 77e, 294 und 295 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/complaint-and-self-interest.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/ComplaintAndSelfInterest.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 77a | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 77c | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 77e | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 294 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 295 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert sind §§ 77a, 77c, 77e, 294 und 295 StGB; §§ 77, 77b und 77d stehen im Paket criminal-complaint, §§ 292 und 293 im Paket enforcement-and-poaching, § 74a in einem anderen Paket. Jeder Satz der fünf Paragraphen hat eine Aussage (inventoryComplete); keiner der Paragraphen hat Nummern.
+- Stellung des Betroffenen, Antragsteller, Dienstvorgesetzten- und Unterstellungsverhältnisse, Wechselseitigkeit der Taten, die Ermächtigung, der Verletztenantrag, die Zugehörigkeit zu Jagd- oder Fischwilderei, die Angehörigeneigenschaft, der Ort beschränkter Jagdbefugnis, das Mitführen oder Verwenden, Eigentum Dritter und Leichtfertigkeit sind Eingaben (`Evidence`, `Option`) mit Voreinstellung unbekannt; eine unbekannte oder bestrittene Tatsache stellt keinen Befund fest. Strafrahmen enthalten die Paragraphen nicht.
+- § 77a: Die Befunde sagen nur, ob die genannte Stelle antragsberechtigt ist. Absatz 1 verlangt die Tat von oder gegen einen Amtsträger, besonders Verpflichteten, Richter oder Soldaten, die Verfolgbarkeit nur auf Antrag des Dienstvorgesetzten, den Dienstvorgesetzten als Antragsteller und die Unterstellung zur Tatzeit. Absatz 2 setzt auf Absatz 1 auf (Dienstaufsicht beim Berufsrichter, Disziplinarvorgesetzter beim Soldaten). Absatz 3 Satz 1 ist als Berechtigung der Dienststelle gelesen, die keinen Dienstvorgesetzten hat; Satz 2 betrifft den Leiter der Dienststelle und die staatliche Aufsichtsbehörde. Absatz 4 trennt Bundes- und Landesregierung. Die Frist des § 77b wird hier nicht geprüft.
+- § 77c: Tage sind natürliche Zahlen (Zählung ab beliebigem Anfang); verglichen werden nur der Tag des eigenen Antrags und der Tag der Beendigung des letzten Wortes im ersten Rechtszug. Satz 1 stellt das Erlöschen fest, wenn das letzte Wort beendet ist und der andere bis dahin nicht beantragt hat; Satz 2 stellt fest, dass der Antrag bis einschließlich dieses Tages gestellt werden kann; ob die Antragsfrist des § 77b verstrichen ist, ist für die Aussage unerheblich und wird nicht eingegeben. Dass die Taten wechselseitig begangen, zusammenhängend und nur auf Antrag verfolgbar sind, und dass ein Berechtigter den anderen angezeigt hat, sind Eingaben.
+- § 77e: Der Befund sagt, dass die Tat mit Ermächtigung oder auf Strafverlangen verfolgbar ist: Sie ist erteilt oder gestellt, von einem Berechtigten (§ 77 entsprechend), und nicht bis zum rechtskräftigen Abschluss zurückgenommen (§ 77d Abs. 1 Satz 1 und 2 entsprechend; Tage als Zählung, Zurücknahme am Tag der Rechtskraft zählt als rechtzeitig) und nicht nach der Zurücknahme erneut erteilt oder gestellt (§ 77d Abs. 1 Satz 3). Die Zurücknahme nach Rechtskraft ist unwirksam. Die Berechtigung im Einzelnen (§ 77) wird als Eingabe übernommen.
+- § 294: Der Befund verlangt Jagdwilderei nach § 292 Abs. 1 oder Fischwilderei nach § 293, die Begehung durch einen Angehörigen oder an einem Ort beschränkter Jagd- oder Fischereibefugnis und den Strafantrag des Verletzten. Ohne eines der beiden Merkmale besteht kein Antragserfordernis, der Befund entfällt dann (die Tat ist von Amts wegen verfolgbar). Antragsfrist und Antragsberechtigung werden nicht geprüft.
+- § 295: Satz 1 und 2 sind Kann-Vorschriften; die Befunde sagen nur, dass die Voraussetzungen vorliegen. Dass sich § 295 auf die Taten der §§ 292 und 293 bezieht (einschließlich des besonders schweren Falls nach § 292 Abs. 2), ergibt sich aus der Stellung der Vorschrift und ist hier so angenommen. Satz 2 (§ 74a) ist als Einziehung bei einem Dritten abgebildet: Der Gegenstand gehört einem Dritten, der mindestens leichtfertig zur Verwendung als Tatmittel beigetragen oder den Gegenstand in Kenntnis der Umstände in verwerflicher Weise erworben hat. Tatobjekte kennt § 295 Satz 1 nicht.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-77a-clerk-and-superior` | Ein Amtsträger wird von dem Dienstvorgesetzten angezeigt, dem er zur Tatzeit unterstellt war. | Der Dienstvorgesetzte, dem der Betreffende zur Zeit der Tat unterstellt war, ist antragsberechtigt | 9 | 2 |
+| `stgb-77a-wrong-claimant` | Antragsteller ist nicht der Dienstvorgesetzte. | — | 9 | 3 |
+| `stgb-77a-not-subordinate` | Der Betreffende war dem Antragsteller zur Tatzeit nicht unterstellt. | — | 10 | 2 |
+| `stgb-77a-no-superior-complaint-offence` | Die Tat ist nicht auf Antrag des Dienstvorgesetzten verfolgbar. | — | 10 | 2 |
+| `stgb-77a-judge-with-supervision` | Der Antrag wird von dem gestellt, der die Dienstaufsicht über den Berufsrichter führt. | Der Dienstvorgesetzte, dem der Betreffende zur Zeit der Tat unterstellt war, ist antragsberechtigt · Bei Berufsrichtern ist antragsberechtigt, wer die Dienstaufsicht führt | 8 | 2 |
+| `stgb-77a-judge-without-supervision` | Der Antragsteller führt nicht die Dienstaufsicht über den Richter. | Der Dienstvorgesetzte, dem der Betreffende zur Zeit der Tat unterstellt war, ist antragsberechtigt | 9 | 2 |
+| `stgb-77a-soldier-disciplinary-superior` | Der Antrag kommt vom Disziplinarvorgesetzten des Soldaten. | Der Dienstvorgesetzte, dem der Betreffende zur Zeit der Tat unterstellt war, ist antragsberechtigt · Bei Soldaten ist Dienstvorgesetzter der Disziplinarvorgesetzte | 8 | 2 |
+| `stgb-77a-soldier-not-disciplinary-superior` | Der Antragsteller ist nicht Disziplinarvorgesetzter. | Der Dienstvorgesetzte, dem der Betreffende zur Zeit der Tat unterstellt war, ist antragsberechtigt | 9 | 2 |
+| `stgb-77a-agency-without-superior` | Der Betreffende hat keinen Dienstvorgesetzten; die Dienststelle, für die er tätig war, stellt den Antrag. | Ohne Dienstvorgesetzten kann die Dienststelle den Antrag stellen | 9 | 2 |
+| `stgb-77a-agency-has-a-superior` | Der Betreffende hat doch einen Dienstvorgesetzten. | — | 10 | 2 |
+| `stgb-77a-other-agency` | Der Antrag kommt nicht von der Dienststelle, für die er tätig war. | — | 10 | 2 |
+| `stgb-77a-head-of-agency` | Der Betreffende leitet die Dienststelle selbst; die staatliche Aufsichtsbehörde stellt den Antrag. | Leitet der Betreffende die Dienststelle selbst, ist die staatliche Aufsichtsbehörde antragsberechtigt | 9 | 2 |
+| `stgb-77a-head-claimed-by-agency` | Den Antrag stellt die Dienststelle statt der Aufsichtsbehörde. | — | 10 | 2 |
+| `stgb-77a-federal-minister` | Ein Mitglied der Bundesregierung; die Bundesregierung stellt den Antrag. | Die Regierung ist für ihre Mitglieder antragsberechtigt | 9 | 2 |
+| `stgb-77a-state-minister` | Ein Mitglied einer Landesregierung; die Landesregierung stellt den Antrag. | Die Regierung ist für ihre Mitglieder antragsberechtigt | 9 | 2 |
+| `stgb-77a-minister-wrong-government` | Den Antrag für das Mitglied der Bundesregierung stellt die Landesregierung. | — | 10 | 2 |
+| `stgb-77c-complaint-filed-before-the-last-word` | Der andere stellt am 40. Tag den Antrag; das letzte Wort ist am 90. Tag. | Der Antrag kann noch bis zur Beendigung des letzten Wortes gestellt werden, auch nach verstrichener Antragsfrist | 9 | 2 |
+| `stgb-77c-complaint-on-the-day-of-the-last-word` | Der andere stellt den Antrag am Tag des letzten Wortes. | Der Antrag kann noch bis zur Beendigung des letzten Wortes gestellt werden, auch nach verstrichener Antragsfrist | 9 | 2 |
+| `stgb-77c-no-complaint-by-the-last-word` | Der andere hat bis zum letzten Wort keinen Antrag gestellt. | Das Antragsrecht des anderen erlischt mit der Beendigung des letzten Wortes im ersten Rechtszug | 9 | 2 |
+| `stgb-77c-complaint-after-the-last-word` | Der andere stellt den Antrag erst am 91. Tag. | Das Antragsrecht des anderen erlischt mit der Beendigung des letzten Wortes im ersten Rechtszug | 9 | 2 |
+| `stgb-77c-trial-not-concluded` | Das erste Rechtszug dauert an; der andere hat noch keinen Antrag gestellt. | — | 10 | 2 |
+| `stgb-77c-not-mutual` | Die Taten sind nicht wechselseitig begangen. | — | 10 | 2 |
+| `stgb-77c-no-first-complaint` | Kein Berechtigter hat die Strafverfolgung des anderen beantragt. | — | 10 | 2 |
+| `stgb-77e-authorised` | Die Ermächtigung ist erteilt und nicht zurückgenommen. | Die Tat ist mit Ermächtigung oder auf Strafverlangen verfolgbar; §§ 77 und 77d gelten entsprechend | 10 | 1 |
+| `stgb-77e-withdrawn-before-judgment` | Die Ermächtigung wird vor dem rechtskräftigen Abschluss zurückgenommen. | — | 11 | 1 |
+| `stgb-77e-withdrawn-in-open-proceedings` | Das Verfahren läuft noch, die Ermächtigung wird zurückgenommen. | — | 11 | 1 |
+| `stgb-77e-withdrawal-after-judgment` | Die Zurücknahme kommt nach dem rechtskräftigen Abschluss und ist wirkungslos. | Die Tat ist mit Ermächtigung oder auf Strafverlangen verfolgbar; §§ 77 und 77d gelten entsprechend | 10 | 1 |
+| `stgb-77e-renewed-after-withdrawal` | Nach der Zurücknahme wird die Ermächtigung erneut erteilt. | — | 11 | 1 |
+| `stgb-77e-not-entitled` | Die Ermächtigung stammt nicht von einem Berechtigten. | — | 11 | 1 |
+| `stgb-77e-not-given` | Die Ermächtigung ist nicht erteilt. | — | 11 | 1 |
+| `stgb-77e-no-authorisation-needed` | Die Tat ist ohne Ermächtigung verfolgbar. | — | 11 | 1 |
+| `stgb-294-relative-with-complaint` | Jagdwilderei durch einen Angehörigen; der Verletzte stellt Strafantrag. | Die Tat wird nur auf Antrag des Verletzten verfolgt; der Antrag liegt vor | 10 | 1 |
+| `stgb-294-limited-hunting-place` | Jagdwilderei an einem Ort, an dem der Täter beschränkt jagen durfte; der Verletzte stellt Strafantrag. | Die Tat wird nur auf Antrag des Verletzten verfolgt; der Antrag liegt vor | 10 | 1 |
+| `stgb-294-fishing-with-complaint` | Fischwilderei durch einen Angehörigen; der Verletzte stellt Strafantrag. | Die Tat wird nur auf Antrag des Verletzten verfolgt; der Antrag liegt vor | 10 | 1 |
+| `stgb-294-without-complaint` | Der Verletzte stellt keinen Strafantrag. | — | 11 | 1 |
+| `stgb-294-open-complaint` | Ob der Verletzte Strafantrag stellt, ist offen. | — | 10 | 2 |
+| `stgb-294-neither-relative-nor-limited-place` | Weder ein Angehöriger noch ein Ort beschränkter Jagdbefugnis. | — | 11 | 1 |
+| `stgb-294-other-offence` | Die Tat ist weder Jagd- noch Fischwilderei. | — | 11 | 1 |
+| `stgb-295-hunting-gear` | Die Jagdwaffe, die der Täter bei der Jagdwilderei führte, kann eingezogen werden. | Das Gericht kann den Gegenstand einziehen (Ermessen; hier nur die Voraussetzungen) | 9 | 2 |
+| `stgb-295-dog` | Der Hund wurde bei besonders schwerer Jagdwilderei verwendet. | Das Gericht kann den Gegenstand einziehen (Ermessen; hier nur die Voraussetzungen) | 10 | 1 |
+| `stgb-295-fishing-gear` | Das Angelgerät wurde bei der Fischwilderei verwendet. | Das Gericht kann den Gegenstand einziehen (Ermessen; hier nur die Voraussetzungen) | 9 | 2 |
+| `stgb-295-other-object` | Der Gegenstand ist weder Jagd- und Fischereigerät noch Tier. | — | 10 | 2 |
+| `stgb-295-not-carried` | Der Gegenstand wurde bei der Tat nicht mitgeführt oder verwendet. | — | 10 | 2 |
+| `stgb-295-not-poaching` | Die Tat ist keine Jagd- oder Fischwilderei. | — | 11 | 1 |
+| `stgb-295-third-party-negligent` | Der Gegenstand gehört einem Dritten, der leichtfertig zur Verwendung beitrug (§ 74a). | Das Gericht kann den Gegenstand einziehen (Ermessen; hier nur die Voraussetzungen) · Die Einziehung ist nach § 74a auch bei einem Dritten möglich (Ermessen; hier nur die Voraussetzungen) | 8 | 2 |
+| `stgb-295-third-party-reprehensible` | Ein Dritter erwarb den Gegenstand in Kenntnis der Umstände in verwerflicher Weise (§ 74a). | Das Gericht kann den Gegenstand einziehen (Ermessen; hier nur die Voraussetzungen) · Die Einziehung ist nach § 74a auch bei einem Dritten möglich (Ermessen; hier nur die Voraussetzungen) | 8 | 2 |
+| `stgb-295-third-party-innocent` | Der Dritte trifft kein Vorwurf. | Das Gericht kann den Gegenstand einziehen (Ermessen; hier nur die Voraussetzungen) | 9 | 2 |
+| `stgb-295-offender-owned` | Der Gegenstand gehört dem Täter; § 74a ist nicht nötig. | Das Gericht kann den Gegenstand einziehen (Ermessen; hier nur die Voraussetzungen) | 9 | 2 |
 
 ## Tateinheit, Tatmehrheit und Gesamtstrafe nach §§ 52–55 StGB
 

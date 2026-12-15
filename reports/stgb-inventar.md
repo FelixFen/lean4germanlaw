@@ -8,7 +8,7 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 | `010010` | Das Strafgesetz | 12 | 9 | 3 | 0 |
 | `010020` | Die Tat | 25 | 25 | 0 | 0 |
 | `010030` | Rechtsfolgen der Tat | 88 | 23 | 19 | 46 |
-| `010040` | Strafantrag, Ermächtigung, Strafverlangen | 6 | 0 | 3 | 3 |
+| `010040` | Strafantrag, Ermächtigung, Strafverlangen | 6 | 3 | 3 | 0 |
 | `010050` | Verjährung | 7 | 1 | 6 | 0 |
 | `020010` | Friedensverrat, Hochverrat und Gefährdung des demokratischen Rechtsstaates | 25 | 22 | 3 | 0 |
 | `020020` | Landesverrat und Gefährdung der äußeren Sicherheit | 13 | 13 | 0 | 0 |
@@ -34,7 +34,7 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 | `020220` | Betrug und Untreue | 13 | 10 | 3 | 0 |
 | `020230` | Urkundenfälschung | 15 | 15 | 0 | 0 |
 | `020240` | Insolvenzstraftaten | 5 | 5 | 0 | 0 |
-| `020250` | Strafbarer Eigennutz | 13 | 11 | 0 | 2 |
+| `020250` | Strafbarer Eigennutz | 13 | 13 | 0 | 0 |
 | `020260` | Straftaten gegen den Wettbewerb | 6 | 6 | 0 | 0 |
 | `020270` | Sachbeschädigung | 7 | 6 | 1 | 0 |
 | `020280` | Gemeingefährliche Straftaten | 36 | 32 | 3 | 1 |
