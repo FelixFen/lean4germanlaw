@@ -31,7 +31,7 @@ abbrev s193A := "stgb.193.1.critical-judgements-on-scientific-artistic-or-commer
 abbrev s193B := "stgb.193.1.statements-under-section-192a-for-legitimate-interests"
 abbrev s193C := "stgb.193.1.reprimands-of-superiors-to-subordinates"
 abbrev s193D := "stgb.193.1.official-reports-and-judgements-of-an-official"
-abbrev s193E := "stgb.193.1.similar-cases"
+abbrev s193E := "stgb.193.1.similar-defence-cases"
 abbrev s193F := "stgb.193.1.punishable-only-if-form-or-circumstances-show-an-insult"
 -- § 199
 abbrev s199A := "stgb.199.1.insult-retorted-on-the-spot"

@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "id": "begruendung-begriffe",
+  "normSet": "weg-gii-xml-20260506174720",
+  "leanModule": "GermanLegalLean.Statutes.WEG.BegruendungBegriffe",
+  "limits": [
+    "Qualitative Merkmale — Sondereigentum an bestimmten Räumen, Abgeschlossenheit und Aufteilungsplan (§ 3 Abs. 3), Einigung und Eintragung (§ 4 Abs. 1), Fehlen einer Bedingung oder Zeitbestimmung (§ 4 Abs. 2 Satz 2), Veränderbarkeit ohne Beeinträchtigung über das unvermeidliche Maß hinaus oder Veränderung der äußeren Gestaltung (§ 5 Abs. 1) sowie Erforderlichkeit für Bestand oder Sicherheit und Dienen zum gemeinschaftlichen Gebrauch (§ 5 Abs. 2) — gehen als Evidence ein; ob sie vorliegen, wird nicht aus Urkunden, Bauakten oder Wertungen abgeleitet.",
+    "§ 1 Abs. 4 (keine Verbindung des Sondereigentums mit Miteigentum an mehreren Grundstücken), § 1 Abs. 6 (entsprechende Geltung der Vorschriften über das Wohnungseigentum für das Teileigentum), § 3 Abs. 2, § 4 Abs. 2 Satz 1 (Form der Auflassung als selbständige Aussage), § 4 Abs. 3, § 5 Abs. 3 und 4 sowie die Voraussetzungen der Teilung (§ 8) sind nicht als eigene Aussagen modelliert. § 2 wird nur für Wohnungseigentum geprüft, ohne die Erstreckung über § 1 Abs. 6.",
+    "§ 3 Abs. 3 wird als Soll-Guard modelliert (die beiden festgestellten Merkmale), nicht als Wirksamkeitsvoraussetzung. Stellplätze werden rechnerisch nur in § 3 Abs. 1 als Räume behandelt; die Maßangaben im Aufteilungsplan sind eine einzige festgestellte Evidence.",
+    "§ 5 Abs. 1 fasst die Veränderbarkeit ohne Beeinträchtigung und ohne Veränderung der äußeren Gestaltung zu einer einzigen festgestellten Evidence zusammen; das unvermeidliche Maß bei einem geordneten Zusammenleben wird nicht wertend geprüft. Das „selbst wenn“ des § 5 Abs. 2 (Befinden im Bereich der Räume oder Grundstücksteile) wird nicht als eigenes Bereichsmerkmal modelliert.",
+    "Zahlen und Zuordnungen werden nur als Bool- oder Nat-Prüfungen verwendet: Raumart als Enum (Wohnung, nicht zu Wohnzwecken dienend, unbestimmt), Begründungsart und Handlungsart als Enum, Miteigentümeranzahl größer null, Gebäude errichtet oder zu errichten, Grundstück oder Gebäude sowie nicht im Sondereigentum und nicht im Eigentum eines Dritten stehend."
+  ],
+  "sections": [
+    {
+      "paragraph": "1",
+      "xmlDocumentId": "BJNR001750951BJNE001202360",
+      "sha256": "1d5d36b565020e48f23545ac8c887499ddb93593e6ee0206f671b4a9b417cfc4",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.1.1.wohnungseigentum-und-teileigentum-begruendung",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "kann an Wohnungen das Wohnungseigentum, an nicht zu Wohnzwecken dienenden Räumen eines Gebäudes das Teileigentum begründet werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.BegruendungBegriffe.RaumArt",
+            "GermanLegalLean.WEG.BegruendungBegriffe.Einheit.begruendbarNachAbsatz1",
+            "GermanLegalLean.WEG.BegruendungBegriffe.Einheit.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.BegruendungBegriffe.Examples.absatz1_folgt_der_raumart"
+          ],
+          "caseIds": [
+            "weg-1-wohnung",
+            "weg-1-teil",
+            "weg-1-unbestimmt"
+          ],
+          "premises": [
+            "Die Einheit ist bezeichnet (Bool-Prüfung).",
+            "Die Raumart ist als Enum festgestellt: Wohnung, nicht zu Wohnzwecken dienender Raum oder unbestimmt (Bool-Prüfung ungleich unbestimmt)."
+          ]
+        },
+        {
+          "id": "weg.1.2.wohnungseigentum-definition",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wohnungseigentum ist das Sondereigentum an einer Wohnung in Verbindung mit dem Miteigentumsanteil an dem gemeinschaftlichen Eigentum, zu dem es gehört.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.BegruendungBegriffe.Einheit.wohnungseigentumDefinition",
+            "GermanLegalLean.WEG.BegruendungBegriffe.Einheit.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.BegruendungBegriffe.Examples.definitionen_folgen_der_raumart"
+          ],
+          "caseIds": [
+            "weg-1-wohnung",
+            "weg-1-teil"
+          ],
+          "premises": [
+            "Die Raumart ist Wohnung (Bool-Prüfung).",
+            "Sondereigentum an einer Wohnung ist festgestellt (Evidence).",
+            "Die Verbindung mit dem Miteigentumsanteil an dem gemeinschaftlichen Eigentum ist festgestellt (Evidence)."
+          ]
+        },
+        {
+          "id": "weg.1.3.teileigentum-definition",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Teileigentum ist das Sondereigentum an nicht zu Wohnzwecken dienenden Räumen eines Gebäudes in Verbindung mit dem Miteigentumsanteil an dem gemeinschaftlichen Eigentum, zu dem es gehört.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.BegruendungBegriffe.Einheit.teileigentumDefinition",
+            "GermanLegalLean.WEG.BegruendungBegriffe.Einheit.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.BegruendungBegriffe.Examples.definitionen_folgen_der_raumart"
+          ],
+          "caseIds": [
+            "weg-1-teil",
+            "weg-1-wohnung"
+          ],
+          "premises": [
+            "Die Raumart ist nicht zu Wohnzwecken dienend (Bool-Prüfung).",
+            "Sondereigentum an nicht zu Wohnzwecken dienenden Räumen eines Gebäudes ist festgestellt (Evidence).",
+            "Die Verbindung mit dem Miteigentumsanteil an dem gemeinschaftlichen Eigentum ist festgestellt (Evidence)."
+          ]
+        },
+        {
+          "id": "weg.1.5.gemeinschaftliches-eigentum",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gemeinschaftliches Eigentum im Sinne dieses Gesetzes sind das Grundstück und das Gebäude, soweit sie nicht im Sondereigentum oder im Eigentum eines Dritten stehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.BegruendungBegriffe.Gemeinschaftsteil",
+            "GermanLegalLean.WEG.BegruendungBegriffe.Gemeinschaftsteil.istGemeinschaftlichesEigentum",
+            "GermanLegalLean.WEG.BegruendungBegriffe.Gemeinschaftsteil.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.BegruendungBegriffe.Examples.gemeinschaftliches_eigentum_ausserhalb_von_sondereigentum_und_dritteigentum"
+          ],
+          "caseIds": [
+            "weg-1-5-gemeinschaftlich",
+            "weg-1-5-sondereigentum"
+          ],
+          "premises": [
+            "Der Teil ist bezeichnet und ist das Grundstück oder das Gebäude (Bool-Prüfungen).",
+            "Der Teil steht nicht im Sondereigentum (Bool-Prüfung).",
+            "Der Teil steht nicht im Eigentum eines Dritten (Bool-Prüfung)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2",
+      "xmlDocumentId": "BJNR001750951BJNE001401360",
+      "sha256": "e6aee668b782012d6f09d58e7f0039f2b0ecdf911e8f0604fd5e2c6dd9ca8d5f",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.2.1.arten-der-begruendung",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wohnungseigentum wird durch die vertragliche Einräumung von Sondereigentum (§ 3) oder durch Teilung (§ 8) begründet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.BegruendungBegriffe.Begruendungsart",
+            "GermanLegalLean.WEG.BegruendungBegriffe.Einheit.artenDerBegruendung",
+            "GermanLegalLean.WEG.BegruendungBegriffe.Einheit.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.BegruendungBegriffe.Examples.arten_und_vertragliche_einraeumung"
+          ],
+          "caseIds": [
+            "weg-1-wohnung",
+            "weg-2-teilung",
+            "weg-1-teil"
+          ],
+          "premises": [
+            "Die Raumart ist Wohnung (Bool-Prüfung).",
+            "Die Begründungsart ist als Enum festgestellt: vertragliche Einräumung oder Teilung (Bool-Prüfungen)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "3",
+      "xmlDocumentId": "BJNR001750951BJNE001504360",
+      "sha256": "2f685392eff65b373edf4b7934b6f7e16e09843dbb6cbfec0fa750017bada276",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.3.1.vertragliche-einraeumung",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Miteigentum (§ 1008 des Bürgerlichen Gesetzbuchs) an einem Grundstück kann durch Vertrag der Miteigentümer in der Weise beschränkt werden, dass jedem der Miteigentümer abweichend von § 93 des Bürgerlichen Gesetzbuchs das Eigentum an einer bestimmten Wohnung oder an nicht zu Wohnzwecken dienenden bestimmten Räumen in einem auf dem Grundstück errichteten oder zu errichtenden Gebäude (Sondereigentum) eingeräumt wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.BegruendungBegriffe.Einheit.vertraglicheEinraeumung",
+            "GermanLegalLean.WEG.BegruendungBegriffe.Einheit.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.BegruendungBegriffe.Examples.arten_und_vertragliche_einraeumung"
+          ],
+          "caseIds": [
+            "weg-1-wohnung",
+            "weg-1-unbestimmt"
+          ],
+          "premises": [
+            "Die Einheit ist bezeichnet, mindestens ein Miteigentümer ist bezeichnet und das Gebäude ist auf dem Grundstück errichtet oder zu errichten (Bool- und Nat-Prüfungen).",
+            "Die Einheit ist eine Wohnung, ein nicht zu Wohnzwecken dienender Raum oder ein Stellplatz (Bool-Prüfung; Stellplätze gelten als Räume).",
+            "Der Vertrag der Miteigentümer ist festgestellt (Evidence).",
+            "Das Eigentum an einer bestimmten Wohnung oder an nicht zu Wohnzwecken dienenden bestimmten Räumen (Sondereigentum) ist festgestellt (Evidence)."
+          ]
+        },
+        {
+          "id": "weg.3.3.abgeschlossenheit-und-aufteilungsplan",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sondereigentum soll nur eingeräumt werden, wenn die Wohnungen oder sonstigen Räume in sich abgeschlossen sind und Stellplätze sowie außerhalb des Gebäudes liegende Teile des Grundstücks durch Maßangaben im Aufteilungsplan bestimmt sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.BegruendungBegriffe.AbgeschlossenheitFall",
+            "GermanLegalLean.WEG.BegruendungBegriffe.AbgeschlossenheitFall.sollErfuellt",
+            "GermanLegalLean.WEG.BegruendungBegriffe.AbgeschlossenheitFall.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.BegruendungBegriffe.Examples.abgeschlossenheit_und_aufteilungsplan"
+          ],
+          "caseIds": [
+            "weg-3-3-abgeschlossen",
+            "weg-3-3-nicht-abgeschlossen"
+          ],
+          "premises": [
+            "Die Einheit ist bezeichnet (Bool-Prüfung).",
+            "Die Wohnungen oder sonstigen Räume sind in sich abgeschlossen (Evidence).",
+            "Stellplätze sowie außerhalb des Gebäudes liegende Teile des Grundstücks sind durch Maßangaben im Aufteilungsplan bestimmt (Evidence)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "4",
+      "xmlDocumentId": "BJNR001750951BJNE001602360",
+      "sha256": "368ae024bfa12a1429f937cda9d8eba1f75e449a139c2b7ece2232cbdc1afa80",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.4.1.einigung-und-eintragung",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zur Einräumung und zur Aufhebung des Sondereigentums ist die Einigung der Beteiligten über den Eintritt der Rechtsänderung und die Eintragung in das Grundbuch erforderlich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.BegruendungBegriffe.FormFall",
+            "GermanLegalLean.WEG.BegruendungBegriffe.FormFall.einigungUndEintragungErforderlich",
+            "GermanLegalLean.WEG.BegruendungBegriffe.FormFall.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.BegruendungBegriffe.Examples.einigung_und_eintragung_und_keine_bedingung"
+          ],
+          "caseIds": [
+            "weg-4-einigung-eintragung",
+            "weg-4-ohne-eintragung"
+          ],
+          "premises": [
+            "Der Vorgang ist die Einräumung oder die Aufhebung des Sondereigentums (Bool-Prüfung über die Handlungsart).",
+            "Die Einigung der Beteiligten über den Eintritt der Rechtsänderung ist festgestellt (Evidence).",
+            "Die Eintragung in das Grundbuch ist festgestellt (Evidence)."
+          ]
+        },
+        {
+          "id": "weg.4.2.keine-bedingung-oder-zeitbestimmung",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sondereigentum kann nicht unter einer Bedingung oder Zeitbestimmung eingeräumt oder aufgehoben werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.BegruendungBegriffe.FormFall.keineBedingungOderZeitbestimmung",
+            "GermanLegalLean.WEG.BegruendungBegriffe.FormFall.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.BegruendungBegriffe.Examples.einigung_und_eintragung_und_keine_bedingung"
+          ],
+          "caseIds": [
+            "weg-4-einigung-eintragung",
+            "weg-4-bedingung"
+          ],
+          "premises": [
+            "Der Vorgang ist die Einräumung oder die Aufhebung des Sondereigentums (Bool-Prüfung über die Handlungsart).",
+            "Es ist festgestellt, dass das Sondereigentum nicht unter einer Bedingung oder Zeitbestimmung eingeräumt oder aufgehoben wird (negierte Evidence)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "5",
+      "xmlDocumentId": "BJNR001750951BJNE001703360",
+      "sha256": "23bd27d57c717055f4c27d60a3ec69d69a7c664557ee6fc533e782247f8ad549",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "weg.5.1.gegenstand-des-sondereigentums",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die zu diesen Räumen gehörenden Bestandteile des Gebäudes, die verändert, beseitigt oder eingefügt werden können, ohne dass dadurch das gemeinschaftliche Eigentum oder ein auf Sondereigentum beruhendes Recht eines anderen Wohnungseigentümers über das bei einem geordneten Zusammenleben unvermeidliche Maß hinaus beeinträchtigt oder die äußere Gestaltung des Gebäudes verändert wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.BegruendungBegriffe.BestandteilFall",
+            "GermanLegalLean.WEG.BegruendungBegriffe.BestandteilFall.gegenstandNachAbsatz1",
+            "GermanLegalLean.WEG.BegruendungBegriffe.BestandteilFall.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.BegruendungBegriffe.Examples.gegenstand_und_nichtgegenstand"
+          ],
+          "caseIds": [
+            "weg-5-gegenstand",
+            "weg-5-nicht-gegenstand"
+          ],
+          "premises": [
+            "Der Bestandteil ist bezeichnet (Bool-Prüfung).",
+            "Ein gemäß § 3 Absatz 1 Satz 1 bestimmter Raum oder ein zu diesem Raum gehörender Bestandteil des Gebäudes ist festgestellt (Evidence).",
+            "Veränderung, Beseitigung oder Einfügung ohne Beeinträchtigung über das unvermeidliche Maß hinaus und ohne Veränderung der äußeren Gestaltung ist festgestellt (Evidence)."
+          ]
+        },
+        {
+          "id": "weg.5.2.nicht-gegenstand-des-sondereigentums",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Teile des Gebäudes, die für dessen Bestand oder Sicherheit erforderlich sind, sowie Anlagen und Einrichtungen, die dem gemeinschaftlichen Gebrauch der Wohnungseigentümer dienen, sind nicht Gegenstand des Sondereigentums, selbst wenn sie sich im Bereich der im Sondereigentum stehenden Räume oder Teile des Grundstücks befinden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.WEG.BegruendungBegriffe.BestandteilFall.nichtGegenstandNachAbsatz2",
+            "GermanLegalLean.WEG.BegruendungBegriffe.BestandteilFall.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.WEG.BegruendungBegriffe.Examples.gegenstand_und_nichtgegenstand"
+          ],
+          "caseIds": [
+            "weg-5-nicht-gegenstand",
+            "weg-5-gegenstand"
+          ],
+          "premises": [
+            "Festgestellt ist, dass der Teil für Bestand oder Sicherheit des Gebäudes erforderlich ist oder dass die Anlage oder Einrichtung dem gemeinschaftlichen Gebrauch der Wohnungseigentümer dient (Evidence, Alternative genügt)."
+          ]
+        }
+      ]
+    }
+  ]
+}

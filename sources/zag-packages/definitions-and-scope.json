@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "id": "definitions-and-scope",
+  "normSet": "zag-gii-xml-20260702-215526",
+  "leanModule": "GermanLegalLean.Statutes.ZAG.DefinitionsAndScope",
+  "limits": [
+    "Die weiteren Begriffsbestimmungen des § 1 (unter anderem Zahlungsdienstleister, Zahlungsdienste, E-Geld, Zahlungsvorgang und die übrigen Nummern) sind nicht modelliert.",
+    "Die Einstufung als Zahlungsinstitut oder E-Geld-Institut im Einzelfall, einschließlich Erlaubnis- und Zulassungsvoraussetzungen, ist Eingabe; modelliert ist nur die Sammeldefinition des § 1 Abs. 3 in Verbindung mit der festgestellten gewerbsmäßigen Tätigkeit.",
+    "Die Unabhängigkeit der Authentifizierungselemente im Sinne des § 1 Abs. 24 Satz 1 und die Kategorien Besitz und Inhärenz sind nicht als eigene Prüfung modelliert; die Zahl unabhängiger Elemente und die Kategorie Wissen sind Eingaben.",
+    "Die Zusammensetzung des Kernkapitals nach der Verordnung (EU) Nr. 575/2013, insbesondere hartes Kernkapital nach Artikel 50, ist nicht modelliert; nur die Prozent- und Drittelgrenzen des § 1 Abs. 29 werden an festgestellten Beträgen geprüft.",
+    "Die übrigen Ausnahmen des § 2 Abs. 1 (Nummern 2 bis 4 und 6 bis 15), die Anzeigepflichten nach § 2 Abs. 2 und 3 sowie die Verordnungsermächtigung nach § 2 Abs. 5 sind nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "1",
+      "xmlDocumentId": "BJNR244610017BJNE000203128",
+      "sha256": "97922e0f2ff6e1bdaf76aba189015497480d61309eca85bd01f7bc7db438ae6e",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zag.1.3.1.institutes-are-payment-and-emoney-institutes",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Institute im Sinne dieses Gesetzes sind Zahlungsinstitute und E-Geld-Institute.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Facts.isInstitute",
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Examples.institute_is_payment_or_emoney_institute_if_commercial"
+          ],
+          "caseIds": [
+            "zag-1-institute-definition",
+            "zag-1-institute-not-established"
+          ],
+          "premises": [
+            "Der Betreiber ist bezeichnet.",
+            "Die gewerbsmäßige oder kaufmännische Erbringung von Zahlungsdiensten durch den Betreiber ist festgestellt."
+          ]
+        },
+        {
+          "id": "zag.1.24.1.strong-auth-at-least-two-independent-elements",
+          "absatz": "24",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die unter Heranziehung von mindestens zwei der folgenden, in dem Sinne voneinander unabhängigen Elementen geschieht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Facts.strongAuthAtLeastTwo",
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Facts.strongAuth",
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Examples.strong_authentication_requires_at_least_two_independent_elements"
+          ],
+          "caseIds": [
+            "zag-1-strong-authentication-two-elements",
+            "zag-1-strong-authentication-one-element"
+          ],
+          "premises": [
+            "Die Zahl der herangezogenen voneinander unabhängigen Authentifizierungselemente ist festgestellt."
+          ]
+        },
+        {
+          "id": "zag.1.24.1.knowledge-category-only-user-knows",
+          "absatz": "24",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kategorie Wissen, also etwas, das nur der Nutzer weiß",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Facts.knowledgeCategory",
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Examples.knowledge_category_is_something_only_user_knows"
+          ],
+          "caseIds": [
+            "zag-1-knowledge-category",
+            "zag-1-knowledge-category-not-established"
+          ],
+          "premises": [
+            "Der Einsatz eines Elements der Kategorie Wissen, das nur der Nutzer weiß, ist festgestellt."
+          ]
+        },
+        {
+          "id": "zag.1.29.1.at-least-75-percent-hard-core-capital",
+          "absatz": "29",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wobei mindestens 75 Prozent des Kernkapitals in Form von hartem Kernkapital nach Artikel 50 der genannten Verordnung gehalten werden müssen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Facts.hardCore75Percent",
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Facts.ownFundsComposition",
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Examples.own_funds_75_percent_hard_core_capital"
+          ],
+          "caseIds": [
+            "zag-1-own-funds-composition-ok",
+            "zag-1-own-funds-75-percent-too-low"
+          ],
+          "premises": [
+            "Kernkapital und hartes Kernkapital in Euro sind festgestellt."
+          ]
+        },
+        {
+          "id": "zag.1.29.1.supplementary-capital-at-most-one-third-of-hard-core-capital",
+          "absatz": "29",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "das Ergänzungskapital höchstens ein Drittel des harten Kernkapitals betragen muss",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Facts.supplementaryWithinThird",
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Facts.ownFundsComposition",
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Examples.supplementary_at_most_one_third_of_hard_core"
+          ],
+          "caseIds": [
+            "zag-1-own-funds-composition-ok",
+            "zag-1-own-funds-supplementary-too-high"
+          ],
+          "premises": [
+            "Hartes Kernkapital und Ergänzungskapital in Euro sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2",
+      "xmlDocumentId": "BJNR244610017BJNE000305119",
+      "sha256": "2c350995f27d8cf6b6d7fad1733407bab83b80f18d3dcb706c02a7158ef420f4",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zag.2.1.1.cash-direct-not-a-payment-service",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Zahlungsvorgänge, die ohne zwischengeschaltete Stellen ausschließlich als unmittelbare Bargeldzahlung vom Zahler an den Zahlungsempfänger erfolgen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Facts.notPaymentServiceCashDirect",
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Examples.cash_direct_payment_is_not_a_payment_service"
+          ],
+          "caseIds": [
+            "zag-2-cash-direct-not-a-payment-service",
+            "zag-2-cash-direct-not-established"
+          ],
+          "premises": [
+            "Der Zahlungsvorgang erfolgt ohne zwischengeschaltete Stellen ausschließlich als unmittelbare Bargeldzahlung vom Zahler an den Zahlungsempfänger."
+          ]
+        },
+        {
+          "id": "zag.2.1.5.cash-money-exchange-not-a-payment-service",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 5,
+          "excerpt": "Geldwechselgeschäfte, die bar abgewickelt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Facts.notPaymentServiceCashExchange",
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZAG.DefinitionsAndScope.Examples.cash_money_exchange_is_not_a_payment_service"
+          ],
+          "caseIds": [
+            "zag-2-cash-money-exchange-not-a-payment-service",
+            "zag-2-cash-money-exchange-not-established"
+          ],
+          "premises": [
+            "Das Geldwechselgeschäft wird bar abgewickelt."
+          ]
+        }
+      ]
+    }
+  ]
+}

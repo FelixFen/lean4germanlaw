@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 1,
+  "id": "insolvency-application",
+  "normSet": "inso-gii-xml-20261204215518",
+  "leanModule": "GermanLegalLean.Statutes.InsO.InsolvencyApplication",
+  "limits": [
+    "Rechtliche Tatsachen wie das Vorliegen eines Eröffnungsgrunds, die Glaubhaftmachung von Forderung, Eröffnungsgrund und Führungslosigkeit, das rechtliche Interesse des Gläubigers und die Führungslosigkeit sind ausschließlich festgestellte Evidence-Prämissen und werden nicht aus anderen Angaben oder Beträgen abgeleitet.",
+    "Der Eröffnungsgrund selbst wird nicht modelliert; § 16 wird nur als Ausschluss der Eröffnung ohne gegebenen Eröffnungsgrund geprüft. Zahlungsunfähigkeit, drohende Zahlungsunfähigkeit und Überschuldung sind nicht Gegenstand dieses Pakets.",
+    "§ 13 Abs. 1 Sätze 4 bis 6 zu Verzeichnis-Kennzeichnungen und Bilanzangaben, die zugehörige Erklärungspflicht sowie § 13 Abs. 4 zur Formularermächtigung sind nicht modelliert.",
+    "§ 14 Abs. 3 Satz 2 zur Stabilisierungsanordnung nach dem Unternehmensstabilisierungs- und -restrukturierungsgesetz und § 15 Abs. 3 zur fortgesetzten Verbindung von Gesellschaften sind nicht modelliert. Beim Aufsichtsrat sind Antragstellerart, Gesellschaftsform als Aktiengesellschaft oder Genossenschaft und Führungslosigkeit festgestellt und werden nicht eigenständig geprüft.",
+    "Die Anhörungen nach § 14 Abs. 2 und § 15 Abs. 2 Satz 3 werden als festgestellte Anhörungstatsachen geprüft; ob eine Anhörung inhaltlich ordnungsgemäß war, ist nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "13",
+      "xmlDocumentId": "BJNR286600994BJNE001504311",
+      "sha256": "e275278e148e8c0e684ac2361b4a861f728840a568111fa73b776b27913cb5d7",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.13.1.1.written-application-only",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Insolvenzverfahren wird nur auf schriftlichen Antrag eröffnet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.writtenApplication",
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.admissibleApplication"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Examples.written_and_entitled_applicants"
+          ],
+          "caseIds": [
+            "inso-14-1-fulfilment-does-not-bar",
+            "inso-13-3-cure-inadmissible-application"
+          ],
+          "premises": [
+            "Die Schriftlichkeit des Antrags ist festgestellt."
+          ]
+        },
+        {
+          "id": "inso.13.1.1.entitled-applicants",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Antragsberechtigt sind die Gläubiger und der Schuldner.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.entitledGeneral",
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.entitledToApply",
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.admissibleApplication"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Examples.written_and_entitled_applicants",
+            "GermanLegalLean.InsO.InsolvencyApplication.Examples.admissible_application_variants"
+          ],
+          "caseIds": [
+            "inso-14-1-fulfilment-does-not-bar",
+            "inso-15-1-shareholder-without-leaderlessness"
+          ],
+          "premises": [
+            "Die Antragstellerart ist festgestellt."
+          ]
+        },
+        {
+          "id": "inso.13.1.3.creditor-list-annex",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Dem Antrag des Schuldners ist ein Verzeichnis der Gläubiger und ihrer Forderungen beizufügen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.creditorListAnnex"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Examples.creditor_list_annex_for_debtor_application"
+          ],
+          "caseIds": [
+            "inso-13-1-debtor-written-application",
+            "inso-16-debtor-ground-missing"
+          ],
+          "premises": [
+            "Die Beifügung des Verzeichnisses ist festgestellt."
+          ]
+        },
+        {
+          "id": "inso.13.2.1.withdrawal-until-decision",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Antrag kann zurückgenommen werden, bis das Insolvenzverfahren eröffnet oder der Antrag rechtskräftig abgewiesen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.withdrawalPossible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Examples.withdrawal_until_opening_or_final_dismissal"
+          ],
+          "caseIds": [
+            "inso-13-1-debtor-written-application",
+            "inso-13-2-withdrawal-after-opening"
+          ],
+          "premises": [
+            "Ob das Verfahren eröffnet ist und ob der Antrag rechtskräftig abgewiesen ist, ist festgestellt."
+          ]
+        },
+        {
+          "id": "inso.13.3.1.cure-inadmissible-application",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist der Eröffnungsantrag unzulässig, so fordert das Insolvenzgericht den Antragsteller unverzüglich auf, den Mangel zu beheben und räumt ihm hierzu eine angemessene Frist ein.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.cureInadmissibleApplication"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Examples.cure_of_inadmissible_application"
+          ],
+          "caseIds": [
+            "inso-13-3-cure-inadmissible-application",
+            "inso-13-1-debtor-written-application"
+          ],
+          "premises": [
+            "Die Unzulässigkeit des Eröffnungsantrags ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "14",
+      "xmlDocumentId": "BJNR286600994BJNE001603125",
+      "sha256": "f4154fa4b33f3f2edd907ffbcf287e4b5cee77c2011c119838357cb9d2427bb2",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.14.1.1.creditor-application-requirements",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Antrag eines Gläubigers ist zulässig, wenn der Gläubiger ein rechtliches Interesse an der Eröffnung des Insolvenzverfahrens hat und seine Forderung und den Eröffnungsgrund glaubhaft macht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.creditorRequirements",
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.creditorApplicationAdmissible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Examples.creditor_application_requirements_and_fulfilment"
+          ],
+          "caseIds": [
+            "inso-14-1-fulfilment-does-not-bar",
+            "inso-13-3-cure-inadmissible-application"
+          ],
+          "premises": [
+            "Das rechtliche Interesse sowie die Glaubhaftmachung von Forderung und Eröffnungsgrund sind festgestellt."
+          ]
+        },
+        {
+          "id": "inso.14.1.2.fulfilment-does-not-bar",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Antrag wird nicht allein dadurch unzulässig, dass die Forderung erfüllt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.fulfilmentDoesNotBar",
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.creditorApplicationAdmissible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Examples.creditor_application_requirements_and_fulfilment"
+          ],
+          "caseIds": [
+            "inso-14-1-fulfilment-does-not-bar",
+            "inso-14-1-creditor-application-admissible"
+          ],
+          "premises": [
+            "Die Erfüllung der Forderung nach Antragstellung ist festgestellt."
+          ]
+        },
+        {
+          "id": "inso.14.2.1.debtor-hearing",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist der Antrag zulässig, so hat das Insolvenzgericht den Schuldner zu hören.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.debtorHearing",
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.creditorApplicationAdmissible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Examples.debtor_hearing_for_admissible_creditor_application"
+          ],
+          "caseIds": [
+            "inso-14-1-creditor-application-admissible",
+            "inso-14-2-creditor-debtor-not-heard"
+          ],
+          "premises": [
+            "Die Anhörung des Schuldners ist festgestellt."
+          ]
+        },
+        {
+          "id": "inso.14.3.1.costs-after-fulfilment",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird die Forderung des Gläubigers nach Antragstellung erfüllt, so hat der Schuldner die Kosten des Verfahrens zu tragen, wenn der Antrag als unbegründet abgewiesen wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.costsAfterFulfilment"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Examples.costs_after_fulfilment_and_unfounded_dismissal"
+          ],
+          "caseIds": [
+            "inso-14-3-costs-after-fulfilment",
+            "inso-14-1-fulfilment-does-not-bar"
+          ],
+          "premises": [
+            "Die Erfüllung nach Antragstellung und die Abweisung als unbegründet sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "15",
+      "xmlDocumentId": "BJNR286600994BJNE001702125",
+      "sha256": "ab28cc4bb91b4934de17ebaac33fbd4cd14521d4abf8bfead50864d8fdd210d6",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.15.1.1.organs-entitled",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zum Antrag auf Eröffnung eines Insolvenzverfahrens über das Vermögen einer juristischen Person oder einer rechtsfähigen Personengesellschaft ist außer den Gläubigern jedes Mitglied des Vertretungsorgans, bei einer rechtsfähigen Personengesellschaft oder bei einer Kommanditgesellschaft auf Aktien jeder persönlich haftende Gesellschafter, sowie jeder Abwickler berechtigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.entitledOrgans",
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.entitledToApply"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Examples.organ_members_and_liquidators_entitled",
+            "GermanLegalLean.InsO.InsolvencyApplication.Examples.admissible_application_variants"
+          ],
+          "caseIds": [
+            "inso-15-2-organ-not-all-credible-ground",
+            "inso-15-1-shareholder-without-leaderlessness"
+          ],
+          "premises": [
+            "Die Antragstellerart als Mitglied des Vertretungsorgans, persönlich haftender Gesellschafter oder Abwickler ist festgestellt."
+          ]
+        },
+        {
+          "id": "inso.15.1.2.leaderless-shareholders-and-supervisory",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Bei einer juristischen Person ist im Fall der Führungslosigkeit auch jeder Gesellschafter, bei einer Aktiengesellschaft oder einer Genossenschaft zudem auch jedes Mitglied des Aufsichtsrats zur Antragstellung berechtigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.entitledLeaderlessPersons",
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.entitledToApply"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Examples.leaderless_shareholders_and_supervisory_entitled"
+          ],
+          "caseIds": [
+            "inso-15-1-shareholder-leaderless",
+            "inso-15-1-shareholder-without-leaderlessness"
+          ],
+          "premises": [
+            "Die Führungslosigkeit und die Antragstellerart sind festgestellt; beim Aufsichtsrat ist die Gesellschaft Aktiengesellschaft oder Genossenschaft festgestellt."
+          ]
+        },
+        {
+          "id": "inso.15.2.1.not-all-organs-credible-ground",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird der Antrag nicht von allen Mitgliedern des Vertretungsorgans, allen persönlich haftenden Gesellschaftern, allen Gesellschaftern der juristischen Person, allen Mitgliedern des Aufsichtsrats oder allen Abwicklern gestellt, so ist er zulässig, wenn der Eröffnungsgrund glaubhaft gemacht wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.notAllOrgansCredibleGround",
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.groundCredibleUnlessAllApplied",
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.admissibleApplication"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Examples.not_all_organs_credible_ground_admissible",
+            "GermanLegalLean.InsO.InsolvencyApplication.Examples.admissible_application_variants"
+          ],
+          "caseIds": [
+            "inso-15-2-organ-not-all-credible-ground",
+            "inso-15-2-organ-not-all-ground-not-credible"
+          ],
+          "premises": [
+            "Es ist festgestellt, dass nicht alle genannten Personen den Antrag gestellt haben und dass der Eröffnungsgrund glaubhaft gemacht wird."
+          ]
+        },
+        {
+          "id": "inso.15.2.2.leaderlessness-credible",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Zusätzlich ist bei Antragstellung durch Gesellschafter einer juristischen Person oder Mitglieder des Aufsichtsrats auch die Führungslosigkeit glaubhaft zu machen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.leaderlessCredibleApplication",
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.leaderlessCredibleIfShareholderOrSupervisory",
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.notAllOrgansCredibleGround"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Examples.leaderlessness_credible_for_shareholders_and_supervisory",
+            "GermanLegalLean.InsO.InsolvencyApplication.Examples.admissible_application_variants"
+          ],
+          "caseIds": [
+            "inso-15-1-shareholder-leaderless",
+            "inso-15-2-shareholder-leaderless-not-credible"
+          ],
+          "premises": [
+            "Die Glaubhaftmachung der Führungslosigkeit ist festgestellt."
+          ]
+        },
+        {
+          "id": "inso.15.2.3.hearing-remaining-members",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Das Insolvenzgericht hat die übrigen Mitglieder des Vertretungsorgans, persönlich haftenden Gesellschafter, Gesellschafter der juristischen Person, Mitglieder des Aufsichtsrats oder Abwickler zu hören.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.hearingRemainingMembers",
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.notAllOrgansCredibleGround"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Examples.hearing_remaining_members"
+          ],
+          "caseIds": [
+            "inso-15-2-organ-not-all-credible-ground",
+            "inso-15-1-supervisory-leaderless-not-heard"
+          ],
+          "premises": [
+            "Die Anhörung der übrigen Mitglieder ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "16",
+      "xmlDocumentId": "BJNR286600994BJNE001800000",
+      "sha256": "2f23e39960ce10aa9be6bb7c7de55325ca677d2c34dec8107f5f6a9e5c933ce0",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "inso.16.1.1.ground-required",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Eröffnung des Insolvenzverfahrens setzt voraus, daß ein Eröffnungsgrund gegeben ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Applicant.openingRequiresGround"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.InsO.InsolvencyApplication.Examples.opening_without_given_ground_excluded"
+          ],
+          "caseIds": [
+            "inso-16-debtor-ground-missing",
+            "inso-13-1-debtor-written-application"
+          ],
+          "premises": [
+            "Das Vorliegen eines Eröffnungsgrunds ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "id": "costs-basic",
+  "normSet": "zpo-gii-xml-20261130215505",
+  "leanModule": "GermanLegalLean.Statutes.ZPO.CostsBasic",
+  "limits": [
+    "Gebührenhöhen, Streitwertfestsetzung und die Bemessung notwendiger Kosten sind Eingaben; das RVG und das GKG sind nicht modelliert. Ermessensentscheidungen des Gerichts (etwa § 92 Abs. 2, § 96) sind Evidence-Prämissen.",
+    "Die Notfrist des § 91a Abs. 1 Satz 2 wird als 14-Tage-Tick gerechnet; eine Verschiebung nach § 222 Abs. 2 ZPO (Sonnabend, Sonntag, Feiertag) und andere Kalendereffekte sind nicht modelliert.",
+    "§§ 99 bis 102 und § 104 werden nicht erfasst."
+  ],
+  "sections": [
+    {
+      "paragraph": "91",
+      "xmlDocumentId": "BJNR005330950BJNE154602125",
+      "sha256": "52e272ac438a0c0235da0c067934399ca4ccf44a941411971e69324ad59dd8e7",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.91.1.1.losing-party-bears-necessary-costs",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die unterliegende Partei hat die Kosten des Rechtsstreits zu tragen, insbesondere die dem Gegner erwachsenen Kosten zu erstatten, soweit sie zur zweckentsprechenden Rechtsverfolgung oder Rechtsverteidigung notwendig waren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.CostsBasic.CostCase.loserBears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.CostsBasic.Examples.basicCostsChecked"
+          ],
+          "caseIds": [
+            "zpo-costs-loser"
+          ],
+          "premises": [
+            "Unterliegen und Notwendigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.91.2.1.winning-partys-statutory-lawyer-fees-reimbursable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die gesetzlichen Gebühren und Auslagen des Rechtsanwalts der obsiegenden Partei sind in allen Prozessen zu erstatten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.CostsBasic.CostCase.lawyerFees"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.CostsBasic.Examples.basicCostsChecked"
+          ],
+          "caseIds": [
+            "zpo-costs-loser"
+          ],
+          "premises": [
+            "Geltend gemachte gesetzliche Gebühren sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "91a",
+      "xmlDocumentId": "BJNR005330950BJNE154700301",
+      "sha256": "5de6a92afbbb55c7732604ebef4c14c69242cc8ae6d13dd478f6c1c576be0dd7",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.91a.1.1.costs-after-main-matter-settled-declared",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Haben die Parteien in der mündlichen Verhandlung oder durch Einreichung eines Schriftsatzes oder zu Protokoll der Geschäftsstelle den Rechtsstreit in der Hauptsache für erledigt erklärt, so entscheidet das Gericht über die Kosten unter Berücksichtigung des bisherigen Sach- und Streitstandes nach billigem Ermessen durch Beschluss.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.CostsBasic.CostCase.settledCosts",
+            "GermanLegalLean.ZPO.CostsBasic.CostCase.deemedSettledCosts"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.CostsBasic.Examples.settledAndSettlementCostsChecked"
+          ],
+          "caseIds": [
+            "zpo-costs-settled"
+          ],
+          "premises": [
+            "Die Erledigungserklärungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.91a.1.2.deemed-settlement-if-no-contradiction-within-two-weeks",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dasselbe gilt, wenn der Beklagte der Erledigungserklärung des Klägers nicht innerhalb einer Notfrist von zwei Wochen seit der Zustellung des Schriftsatzes widerspricht, wenn der Beklagte zuvor auf diese Folge hingewiesen worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.CostsBasic.CostCase.deemedSettledCosts",
+            "GermanLegalLean.ZPO.CostsBasic.twoWeekNotfrist"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.CostsBasic.Examples.settledAndSettlementCostsChecked"
+          ],
+          "caseIds": [
+            "zpo-costs-settled",
+            "zpo-costs-settled-late"
+          ],
+          "premises": [
+            "Zustellung, Hinweis und Ausbleiben des fristgerechten Widerspruchs sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "92",
+      "xmlDocumentId": "BJNR005330950BJNE154800301",
+      "sha256": "3003736a10f1a8f96406eab181d3cd8d6936d15307a662be37db62f8654cd45d",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.92.1.1.costs-split-if-each-party-partly-prevails",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wenn jede Partei teils obsiegt, teils unterliegt, so sind die Kosten gegeneinander aufzuheben oder verhältnismäßig zu teilen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.CostsBasic.CostCase.splitCosts",
+            "GermanLegalLean.ZPO.CostsBasic.CostCase.halfCourtCosts"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.CostsBasic.Examples.basicCostsChecked"
+          ],
+          "caseIds": [
+            "zpo-costs-partial"
+          ],
+          "premises": [
+            "Beiderseitiges teilweises Obsiegen ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.92.1.2.court-costs-halved-if-costs-set-off",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sind die Kosten gegeneinander aufgehoben, so fallen die Gerichtskosten jeder Partei zur Hälfte zur Last.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.CostsBasic.CostCase.halfCourtCosts"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.CostsBasic.Examples.basicCostsChecked"
+          ],
+          "caseIds": [
+            "zpo-costs-partial"
+          ],
+          "premises": [
+            "Aufhebung der Kosten ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "93",
+      "xmlDocumentId": "BJNR005330950BJNE001192301",
+      "sha256": "c109d44a1cf0b16b3a6de491273a77b3aacf5d9bcc924a120a2ab30d107ad691",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.93.1.claimant-bears-costs-on-immediate-acknowledgement",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Beklagte nicht durch sein Verhalten zur Erhebung der Klage Veranlassung gegeben, so fallen dem Kläger die Prozesskosten zur Last, wenn der Beklagte den Anspruch sofort anerkennt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.CostsBasic.CostCase.immediateAckCosts"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.CostsBasic.Examples.basicCostsChecked"
+          ],
+          "caseIds": [
+            "zpo-costs-ack"
+          ],
+          "premises": [
+            "Fehlende Veranlassung und sofortige Anerkennung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "96",
+      "xmlDocumentId": "BJNR005330950BJNE155500301",
+      "sha256": "ea712ff373dea403184e3cc8508d1cd4591a3c770ef3ccf842ae3fbffebfabad",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.96.1.costs-of-unsuccessful-means-on-asserting-party",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Kosten eines ohne Erfolg gebliebenen Angriffs- oder Verteidigungsmittels können der Partei auferlegt werden, die es geltend gemacht hat, auch wenn sie in der Hauptsache obsiegt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.CostsBasic.CostCase.unsuccessfulMeansCosts"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.CostsBasic.Examples.basicCostsChecked"
+          ],
+          "caseIds": [
+            "zpo-costs-means-appeal"
+          ],
+          "premises": [
+            "Erfolglosigkeit des Mittels ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "97",
+      "xmlDocumentId": "BJNR005330950BJNE155601160",
+      "sha256": "a2c82da05b7aa0fd2cef970ac1623c27e34511bcbc5b1ee5294cc102046d55c7",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.97.1.1.unsuccessful-appeal-costs-on-appellant",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Kosten eines ohne Erfolg eingelegten Rechtsmittels fallen der Partei zur Last, die es eingelegt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.CostsBasic.CostCase.appealCosts"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.CostsBasic.Examples.basicCostsChecked"
+          ],
+          "caseIds": [
+            "zpo-costs-means-appeal"
+          ],
+          "premises": [
+            "Erfolglosigkeit des Rechtsmittels ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "98",
+      "xmlDocumentId": "BJNR005330950BJNE155700301",
+      "sha256": "9d6ed9f37f857f6de990bce567f9b533212c7ba158cbb3da952c7c4dd795a722",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.98.1.settlement-costs-deemed-set-off-absent-other-agreement",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Kosten eines abgeschlossenen Vergleichs sind als gegeneinander aufgehoben anzusehen, wenn nicht die Parteien ein anderes vereinbart haben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.CostsBasic.CostCase.settlementCostsSetOff"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.CostsBasic.Examples.settledAndSettlementCostsChecked"
+          ],
+          "caseIds": [
+            "zpo-costs-settlement"
+          ],
+          "premises": [
+            "Vergleichsabschluss und fehlende Gegenvereinbarung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "103",
+      "xmlDocumentId": "BJNR005330950BJNE156100301",
+      "sha256": "10ee84a6ad7b35b99418bc91ba758ed7349d6c3c21c8510336ec648263a372ea",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.103.1.1.reimbursement-only-on-enforceable-title",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Anspruch auf Erstattung der Prozesskosten kann nur auf Grund eines zur Zwangsvollstreckung geeigneten Titels geltend gemacht werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.CostsBasic.CostCase.fixationTitle"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.CostsBasic.Examples.fixationChecked"
+          ],
+          "caseIds": [
+            "zpo-costs-fixation"
+          ],
+          "premises": [
+            "Der geeignete Titel ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.103.2.1.fixation-application-at-first-instance-court",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Antrag auf Festsetzung des zu erstattenden Betrages ist bei dem Gericht des ersten Rechtszuges anzubringen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.CostsBasic.CostCase.fixationApplication"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.CostsBasic.Examples.fixationChecked"
+          ],
+          "caseIds": [
+            "zpo-costs-fixation"
+          ],
+          "premises": [
+            "Der Antrag beim erstinstanzlichen Gericht ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

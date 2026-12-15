@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "id": "security-for-costs",
+  "normSet": "zpo-gii-xml-20261130215505",
+  "leanModule": "GermanLegalLean.Statutes.ZPO.SecurityForCosts",
+  "limits": [
+    "Art und Höhe der Sicherheit sowie der voraussichtliche Beklagtenaufwand sind Eingaben beziehungsweise gerichtliche Ermessensprämissen; eine Vorschrift zur Bemessung konkreter Beträge wird nicht nachgerechnet.",
+    "§ 108 Abs. 2 (entsprechende Anwendung von §§ 234, 235 BGB) und die völkervertraglichen Ausschlusstatbestände des § 110 Abs. 2 Nr. 1, 2, 4 und 5 werden nur gebündelt als Prämisse erfasst; modelliert ist Nr. 3."
+  ],
+  "sections": [
+    {
+      "paragraph": "108",
+      "xmlDocumentId": "BJNR005330950BJNE001352301",
+      "sha256": "b07a0e98b2c2441cf224967092d509a489c27d2770c2a00f369ea75811d4d474",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.108.1.1.court-determines-kind-and-amount-of-security",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In den Fällen der Bestellung einer prozessualen Sicherheit kann das Gericht nach freiem Ermessen bestimmen, in welcher Art und Höhe die Sicherheit zu leisten ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.SecurityForCosts.SecurityCase.courtDetermination"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.SecurityForCosts.Examples.securityDeterminationChecked"
+          ],
+          "caseIds": [
+            "zpo-security-ordered"
+          ],
+          "premises": [
+            "Bestellung und gerichtliche Bestimmung sind festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.108.1.2.default-guarantee-or-deposit-if-no-determination",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "ist die Sicherheitsleistung durch die schriftliche, unwiderrufliche, unbedingte und unbefristete Bürgschaft eines im Inland zum Geschäftsbetrieb befugten Kreditinstituts oder durch Hinterlegung von Geld oder solchen Wertpapieren zu bewirken",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.SecurityForCosts.SecurityCase.defaultPerformance"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.SecurityForCosts.Examples.securityDeterminationChecked"
+          ],
+          "caseIds": [
+            "zpo-security-default"
+          ],
+          "premises": [
+            "Fehlende Bestimmung und bezeichnete Leistung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "109",
+      "xmlDocumentId": "BJNR005330950BJNE156600301",
+      "sha256": "f48878e03db5abe5a75e02ed1ab23e79a9b30c36277d657d2b8786c131be8508",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.109.1.1.deadline-for-consent-to-return",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Veranlassung für eine Sicherheitsleistung weggefallen, so hat auf Antrag das Gericht, das die Bestellung der Sicherheit angeordnet oder zugelassen hat, eine Frist zu bestimmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.SecurityForCosts.SecurityCase.returnDeadline"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.SecurityForCosts.Examples.securityDeterminationChecked"
+          ],
+          "caseIds": [
+            "zpo-security-return"
+          ],
+          "premises": [
+            "Wegfall der Veranlassung und Antrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.109.2.1.return-ordered-after-deadline-absent-claim",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach Ablauf der Frist hat das Gericht auf Antrag die Rückgabe der Sicherheit anzuordnen, wenn nicht inzwischen die Erhebung der Klage nachgewiesen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.SecurityForCosts.SecurityCase.returnOrdered"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.SecurityForCosts.Examples.securityDeterminationChecked"
+          ],
+          "caseIds": [
+            "zpo-security-return"
+          ],
+          "premises": [
+            "Fristablauf, Antrag und fehlender Klagenachweis sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "110",
+      "xmlDocumentId": "BJNR005330950BJNE156700301",
+      "sha256": "a1d148a24e1f57b86f5a49393f2987c07515555965fd233e962d233df651ab36",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.110.1.1.security-for-costs-for-non-eu-claimant-on-demand",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kläger, die ihren gewöhnlichen Aufenthalt nicht in einem Mitgliedstaat der Europäischen Union oder einem Vertragsstaat des Abkommens über den Europäischen Wirtschaftsraum haben, leisten auf Verlangen des Beklagten wegen der Prozesskosten Sicherheit.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.SecurityForCosts.SecurityCase.costsSecurityDuty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.SecurityForCosts.Examples.foreignDutyChecked"
+          ],
+          "caseIds": [
+            "zpo-security-foreign"
+          ],
+          "premises": [
+            "Aufenthalt und Verlangen sind festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.110.2.3.no-security-if-sufficient-domestic-assets",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "wenn der Kläger im Inland ein zur Deckung der Prozesskosten hinreichendes Grundvermögen oder dinglich gesicherte Forderungen besitzt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.SecurityForCosts.SecurityCase.assetsException",
+            "GermanLegalLean.ZPO.SecurityForCosts.SecurityCase.costsSecurityDuty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.SecurityForCosts.Examples.foreignDutyChecked"
+          ],
+          "caseIds": [
+            "zpo-security-assets"
+          ],
+          "premises": [
+            "Hinreichende Inlandsdeckung ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "111",
+      "xmlDocumentId": "BJNR005330950BJNE156800301",
+      "sha256": "4604a2f7480c9d2fefd821684f11072a6c701c3f501f6ac9521951f5d427c021",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.111.1.later-security-if-prerequisites-arise-during-case",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Beklagte kann auch dann Sicherheit verlangen, wenn die Voraussetzungen für die Verpflichtung zur Sicherheitsleistung erst im Laufe des Rechtsstreits eintreten und nicht ein zur Deckung ausreichender Teil des erhobenen Anspruchs unbestritten ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.SecurityForCosts.SecurityCase.laterSecurity"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.SecurityForCosts.Examples.foreignDutyChecked"
+          ],
+          "caseIds": [
+            "zpo-security-later"
+          ],
+          "premises": [
+            "Nachträglicher Eintritt und fehlende unbestrittene Deckung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "112",
+      "xmlDocumentId": "BJNR005330950BJNE156900301",
+      "sha256": "495fea2957748933622a750d8a6b2d73f637768fbc01ffafde60be7db1ef352e",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.112.1.1.court-sets-amount-of-security",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Höhe der zu leistenden Sicherheit wird von dem Gericht nach freiem Ermessen festgesetzt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.SecurityForCosts.SecurityCase.amountSet"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.SecurityForCosts.Examples.securityDeterminationChecked"
+          ],
+          "caseIds": [
+            "zpo-security-ordered"
+          ],
+          "premises": [
+            "Gerichtliche Festsetzung und Kostenbetrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.112.2.1.probable-defendant-costs-as-basis",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei der Festsetzung ist derjenige Betrag der Prozesskosten zugrunde zu legen, den der Beklagte wahrscheinlich aufzuwenden haben wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.SecurityForCosts.SecurityCase.probableBasis"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.SecurityForCosts.Examples.securityDeterminationChecked"
+          ],
+          "caseIds": [
+            "zpo-security-ordered"
+          ],
+          "premises": [
+            "Der wahrscheinliche Betrag ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.112.3.1.further-security-if-first-insufficient",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ergibt sich im Laufe des Rechtsstreits, dass die geleistete Sicherheit nicht hinreicht, so kann der Beklagte die Leistung einer weiteren Sicherheit verlangen, sofern nicht ein zur Deckung ausreichender Teil des erhobenen Anspruchs unbestritten ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.SecurityForCosts.SecurityCase.furtherSecurity"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.SecurityForCosts.Examples.foreignDutyChecked"
+          ],
+          "caseIds": [
+            "zpo-security-later"
+          ],
+          "premises": [
+            "Unzureichendwerden der Sicherheit ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "113",
+      "xmlDocumentId": "BJNR005330950BJNE157000301",
+      "sha256": "bd196881091ce1cce3c07fbcd37f2642fd6fa2d5ad6a1f1cda5e527cbc2b49c1",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.113.1.court-sets-deadline-for-security",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht hat dem Kläger bei Anordnung der Sicherheitsleistung eine Frist zu bestimmen, binnen der die Sicherheit zu leisten ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.SecurityForCosts.SecurityCase.deadlineSet"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.SecurityForCosts.Examples.deadlineChecked"
+          ],
+          "caseIds": [
+            "zpo-security-missed"
+          ],
+          "premises": [
+            "Anordnung und Fristbestimmung sind festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.113.2.claim-deemed-withdrawn-if-security-not-given",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Nach Ablauf der Frist ist auf Antrag des Beklagten, wenn die Sicherheit bis zur Entscheidung nicht geleistet ist, die Klage für zurückgenommen zu erklären oder, wenn über ein Rechtsmittel des Klägers zu verhandeln ist, dieses zu verwerfen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.SecurityForCosts.SecurityCase.deadlineExpiry"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.SecurityForCosts.Examples.deadlineChecked"
+          ],
+          "caseIds": [
+            "zpo-security-missed"
+          ],
+          "premises": [
+            "Fristablauf, Antrag und Nichtleistung bis zur Entscheidung sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

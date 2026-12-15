@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 1,
+  "id": "false-testimony",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.FalseTestimony",
+  "limits": [
+    "§§ 159 (Versuch der Anstiftung zur Falschaussage) und 160 (Verleitung zur Falschaussage) sind nicht Gegenstand dieses Pakets; die Anstiftung und Verleitung eines anderen bleiben eine gesonderte Prüfung.",
+    "Objektive Falschheit der Aussage, die Zuständigkeit der Vernehmungs- oder Abnahmestelle, die Eigenschaft als Zeuge oder Sachverständiger sowie das Wider-besseres-Wissen (Vorsatz) oder die Fahrlässigkeit sind getrennt festzustellende Fallprämissen; die §§ 153, 154 und 156 setzen im Modell Wissen wider besseres Wissen voraus, § 161 Abs. 1 dagegen Fahrlässigkeit bei einer Handlung der §§ 154 bis 156 (nicht bei § 153).",
+    "Die Bezeichnung für die zur Abnahme zuständige Stelle und die Annahme des § 156 folgen dem Handoff aus dem BGB-Paket AccountingAndSwornStatements (givenBeforeCompetentAcceptanceAuthority); ob eine Behörde zur Abnahme einer Versicherung an Eides Statt zuständig ist, bleibt Feststellung im Einzelfall.",
+    "§ 157 und § 158 Abs. 1 sind Ermessensregeln (kann mildern, von Strafe absehen); das Modell bildet nur die tatbestandlichen Voraussetzungen der Ermessensentscheidung ab, nicht ihre Ausübung oder die Strafhöhe. Nur § 161 Abs. 2 ordnet Straflosigkeit zwingend an, wenn die fahrlässig falsche Angabe rechtzeitig berichtigt wird.",
+    "Rechtzeitigkeit der Berichtigung folgt aus dem Fehlen der Verspätungsgründe des § 158 Abs. 2 (Verwertbarkeit bei der Entscheidung, Nachteil für einen anderen, Anzeige oder Untersuchung); diese Gründe und der Berichtigungsort des § 158 Abs. 3 sind eigene Feststellungen, die bei § 161 Abs. 2 entsprechend gelten.",
+    "Die Schuldfeststellung des § 157 Abs. 1 (Meineid oder falsche uneidliche Aussage) und der Rettungszweck davor sind eigene Prämissen und werden nicht aus den übrigen Tatbestandsmerkmalen abgeleitet. Strafrahmen werden nicht berechnet."
+  ],
+  "sections": [
+    {
+      "paragraph": "153",
+      "xmlDocumentId": "BJNR001270871BJNE031004140",
+      "sha256": "2a1db6480f2383b696bd85ee58a6463005f11e135588a536ea21aea2f6f8f7fb",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.153.1.false-unsworn-statement-before-court-or-competent-authority",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer vor Gericht oder vor einer anderen zur eidlichen Vernehmung von Zeugen oder Sachverständigen zuständigen Stelle als Zeuge oder Sachverständiger uneidlich falsch aussagt, wird mit Freiheitsstrafe von drei Monaten bis zu fünf Jahren bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FalseTestimony.falseUnswornRule",
+            "GermanLegalLean.StGB.FalseTestimony.unswornElements"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FalseTestimony.offenceCases",
+            "GermanLegalLean.StGB.FalseTestimony.noKnowledge_blocksFalseUnsworn"
+          ],
+          "caseIds": [
+            "ft-false-unsworn-before-court",
+            "ft-false-unsworn-before-competent-authority",
+            "ft-false-unsworn-incompetent-place",
+            "ft-true-unsworn-statement",
+            "ft-falsity-open",
+            "ft-negligent-false-unsworn-only"
+          ],
+          "premises": [
+            "Gericht oder zuständige Stelle, Zeugen- oder Sachverständigeneigenschaft, uneidliche Aussage und objektive Falschheit sind getrennt festzustellen; das Wissen wider besseres Wissen ist eigene Feststellung (ohne sie bleibt nur § 161 bei §§ 154 bis 156)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "154",
+      "xmlDocumentId": "BJNR001270871BJNE031102307",
+      "sha256": "773049291d9a540c7e3b5c97b271b27bc0040f02972c9b7b631a5ea1d7ab2f9a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.154.1.perjury-before-court-or-competent-oath-authority",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer vor Gericht oder vor einer anderen zur Abnahme von Eiden zuständigen Stelle falsch schwört, wird mit Freiheitsstrafe nicht unter einem Jahr bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FalseTestimony.perjuryRule",
+            "GermanLegalLean.StGB.FalseTestimony.perjuryElements"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FalseTestimony.offenceCases",
+            "GermanLegalLean.StGB.FalseTestimony.lessSerious_blocksPerjuryAbs1",
+            "GermanLegalLean.StGB.FalseTestimony.correctionAndNegligenceCases"
+          ],
+          "caseIds": [
+            "ft-perjury-before-court",
+            "ft-perjury-less-serious",
+            "ft-oath-substitute-affirmation",
+            "ft-reliance-on-earlier-oath",
+            "ft-timely-correction-of-perjury",
+            "ft-negligent-false-oath"
+          ],
+          "premises": [
+            "Gericht oder zur Abnahme von Eiden zuständige Stelle und das Falschschwören (einschließlich der Eidesgleichen des § 155) sind festzustellen; ein minder schwerer Fall schließt Absatz 1 aus."
+          ]
+        },
+        {
+          "id": "stgb.154.2.perjury-less-serious-case",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen ist die Strafe Freiheitsstrafe von sechs Monaten bis zu fünf Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FalseTestimony.perjuryLessSeriousRule",
+            "GermanLegalLean.StGB.FalseTestimony.perjuryElements"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FalseTestimony.offenceCases",
+            "GermanLegalLean.StGB.FalseTestimony.lessSerious_blocksPerjuryAbs1"
+          ],
+          "caseIds": [
+            "ft-perjury-less-serious",
+            "ft-perjury-before-court"
+          ],
+          "premises": [
+            "Das Vorliegen eines minder schweren Falles ist eine eigene Feststellung; der Strafrahmen selbst wird nicht berechnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "155",
+      "xmlDocumentId": "BJNR001270871BJNE031202307",
+      "sha256": "3478bf401e0ef43f2989c32ebf0c13ed91c11d2679991b9356533195d8e8b156",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.155.1.oath-substitute-affirmation-equals-oath",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die den Eid ersetzende Bekräftigung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FalseTestimony.oathSubstituteRule",
+            "GermanLegalLean.StGB.FalseTestimony.perjuryElements"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FalseTestimony.offenceCases"
+          ],
+          "caseIds": [
+            "ft-oath-substitute-affirmation"
+          ],
+          "premises": [
+            "Dass die Bekräftigung den Eid ersetzt, ist festzustellen; sie steht dann dem Eid gleich."
+          ]
+        },
+        {
+          "id": "stgb.155.2.reliance-on-earlier-oath-or-affirmation-equals-oath",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "die Berufung auf einen früheren Eid oder auf eine frühere Bekräftigung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FalseTestimony.relianceRule",
+            "GermanLegalLean.StGB.FalseTestimony.perjuryElements"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FalseTestimony.offenceCases"
+          ],
+          "caseIds": [
+            "ft-reliance-on-earlier-oath"
+          ],
+          "premises": [
+            "Dass auf einen früheren Eid oder eine frühere Bekräftigung berufen wird, ist festzustellen; die Berufung steht dann dem Eid gleich."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "156",
+      "xmlDocumentId": "BJNR001270871BJNE031302307",
+      "sha256": "1cbf96bea918d7906578569885a5ebcbd1120e1a3614cf5ee3345d359cd8a516",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.156.1.false-affidavit-or-statement-by-reference",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer vor einer zur Abnahme einer Versicherung an Eides Statt zuständigen Behörde eine solche Versicherung falsch abgibt oder unter Berufung auf eine solche Versicherung falsch aussagt, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FalseTestimony.falseAffidavitRule",
+            "GermanLegalLean.StGB.FalseTestimony.falseStatementByReferenceRule",
+            "GermanLegalLean.StGB.FalseTestimony.affidavitElements"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FalseTestimony.offenceCases",
+            "GermanLegalLean.StGB.FalseTestimony.correctionAndNegligenceCases"
+          ],
+          "caseIds": [
+            "ft-false-affidavit-competent-authority",
+            "ft-false-statement-by-reference",
+            "ft-false-affidavit-incompetent-authority",
+            "ft-negligent-correction-after-complaint"
+          ],
+          "premises": [
+            "Die Abgabe vor der zur Abnahme zuständigen Behörde (Handoff-Bezeichnung des BGB-Pakets), die falsche Abgabe oder die falsche Aussage unter Berufung auf die Versicherung und das Wissen wider besseres Wissen sind getrennt festzustellen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "157",
+      "xmlDocumentId": "BJNR001270871BJNE031402307",
+      "sha256": "1847a7e0f929f4875becb24a7f1a7dc96713fac6e1eec20562b7e12331588f97",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.157.1.relatives-danger-mitigation-for-perjury-or-false-unsworn",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat ein Zeuge oder Sachverständiger sich eines Meineids oder einer falschen uneidlichen Aussage schuldig gemacht, so kann das Gericht die Strafe nach seinem Ermessen mildern (§ 49 Abs. 2) und im Falle uneidlicher Aussage auch ganz von Strafe absehen, wenn der Täter die Unwahrheit gesagt hat, um von einem Angehörigen oder von sich selbst die Gefahr abzuwenden, bestraft oder einer freiheitsentziehenden Maßregel der Besserung und Sicherung unterworfen zu werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FalseTestimony.aussagenotstandRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FalseTestimony.correctionAndNegligenceCases"
+          ],
+          "caseIds": [
+            "ft-aussagenotstand-relative"
+          ],
+          "premises": [
+            "Die Schuld wegen Meineids oder falscher uneidlicher Aussage und der Rettungszweck für einen Angehörigen oder den Täter selbst sind eigene Feststellungen; die Milderung oder das Absehen von Strafe bleibt Ermessen."
+          ]
+        },
+        {
+          "id": "stgb.157.2.mitigation-for-not-yet-oath-capable-minor",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht kann auch dann die Strafe nach seinem Ermessen mildern (§ 49 Abs. 2) oder ganz von Strafe absehen, wenn ein noch nicht Eidesmündiger uneidlich falsch ausgesagt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FalseTestimony.notYetOathCapableRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FalseTestimony.correctionAndNegligenceCases"
+          ],
+          "caseIds": [
+            "ft-not-yet-oath-capable-minor"
+          ],
+          "premises": [
+            "Die noch nicht erreichte Eidesmündigkeit und die uneidliche Falschaussage sind festzustellen; die Folge bleibt Ermessen des Gerichts."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "158",
+      "xmlDocumentId": "BJNR001270871BJNE031502307",
+      "sha256": "b6bb54d5242b1a0c04b003d9206b1dc3055133bbea858c668b2aaa08ac7b858e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.158.1.timely-correction-mitigation-or-waiver",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht kann die Strafe wegen Meineids, falscher Versicherung an Eides Statt oder falscher uneidlicher Aussage nach seinem Ermessen mildern (§ 49 Abs. 2) oder von Strafe absehen, wenn der Täter die falsche Angabe rechtzeitig berichtigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FalseTestimony.correctionMitigationRule",
+            "GermanLegalLean.StGB.FalseTestimony.timelyCorrection",
+            "GermanLegalLean.StGB.FalseTestimony.intentionalOffence"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FalseTestimony.correctionAndNegligenceCases"
+          ],
+          "caseIds": [
+            "ft-timely-correction-of-perjury",
+            "ft-late-correction-disadvantage",
+            "ft-correction-wrong-place"
+          ],
+          "premises": [
+            "Berichtigung, Berichtigungsort nach Absatz 3 und das Fehlen aller Verspätungsgründe des Absatzes 2 machen die Berichtigung rechtzeitig; die Milderung oder das Absehen von Strafe bleibt Ermessen und setzt eine vorsätzliche Tat nach §§ 153, 154 oder 156 voraus."
+          ]
+        },
+        {
+          "id": "stgb.158.2.correction-late-if-unusable-disadvantage-or-proceedings",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Berichtigung ist verspätet, wenn sie bei der Entscheidung nicht mehr verwertet werden kann oder aus der Tat ein Nachteil für einen anderen entstanden ist oder wenn schon gegen den Täter eine Anzeige erstattet oder eine Untersuchung eingeleitet worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FalseTestimony.correctionLateRule",
+            "GermanLegalLean.StGB.FalseTestimony.lateGrounds",
+            "GermanLegalLean.StGB.FalseTestimony.timelyCorrection"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FalseTestimony.correctionAndNegligenceCases",
+            "GermanLegalLean.StGB.FalseTestimony.noLateGround_blocksLateCorrection"
+          ],
+          "caseIds": [
+            "ft-late-correction-disadvantage",
+            "ft-negligent-correction-after-complaint",
+            "ft-timely-correction-of-perjury"
+          ],
+          "premises": [
+            "Jeder der drei Verspätungsgründe (Unverwertbarkeit, Nachteil für einen anderen, Anzeige oder Untersuchung) ist eine eigene Feststellung; fehlt jeder Grund, ist die Berichtigung nicht verspätet."
+          ]
+        },
+        {
+          "id": "stgb.158.3.correction-at-original-or-other-statutory-place",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Berichtigung kann bei der Stelle, der die falsche Angabe gemacht worden ist oder die sie im Verfahren zu prüfen hat, sowie bei einem Gericht, einem Staatsanwalt oder einer Polizeibehörde erfolgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FalseTestimony.correctionPlaceRule",
+            "GermanLegalLean.StGB.FalseTestimony.timelyCorrection"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FalseTestimony.correctionAndNegligenceCases"
+          ],
+          "caseIds": [
+            "ft-correction-wrong-place",
+            "ft-timely-correction-of-perjury",
+            "ft-late-correction-disadvantage"
+          ],
+          "premises": [
+            "Der Berichtigungsort ist festzustellen: Stelle der falschen Angabe oder prüfende Stelle, Gericht, Staatsanwalt oder Polizeibehörde."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "161",
+      "xmlDocumentId": "BJNR001270871BJNE031803140",
+      "sha256": "cabe3290b29d47c192bb1cd06f29b1ba8c9e8c7ab4ad9c5567ca44a478f4e3b7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.161.1.negligent-false-oath-or-affidavit-under-sections-154-to-156",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wenn eine der in den §§ 154 bis 156 bezeichneten Handlungen aus Fahrlässigkeit begangen worden ist, so tritt Freiheitsstrafe bis zu einem Jahr oder Geldstrafe ein.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FalseTestimony.negligentRule",
+            "GermanLegalLean.StGB.FalseTestimony.negligentOffenceBasis"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FalseTestimony.correctionAndNegligenceCases"
+          ],
+          "caseIds": [
+            "ft-negligent-false-oath",
+            "ft-negligent-false-unsworn-only",
+            "ft-negligent-timely-correction-impunity",
+            "ft-negligent-correction-after-complaint"
+          ],
+          "premises": [
+            "Grundhandlung nach §§ 154 bis 156 einschließlich § 155 und Fahrlässigkeit sind festzustellen; eine nur fahrlässig falsche uneidliche Aussage (§ 153) fällt nicht unter § 161."
+          ]
+        },
+        {
+          "id": "stgb.161.2.1.negligent-act-impunity-on-timely-correction",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Straflosigkeit tritt ein, wenn der Täter die falsche Angabe rechtzeitig berichtigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FalseTestimony.negligentImpunityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FalseTestimony.correctionAndNegligenceCases"
+          ],
+          "caseIds": [
+            "ft-negligent-timely-correction-impunity",
+            "ft-negligent-correction-after-complaint"
+          ],
+          "premises": [
+            "Bei der fahrlässigen Handlung der §§ 154 bis 156 führt die rechtzeitige Berichtigung zwingend zur Straflosigkeit (anders als das Ermessen des § 158 Abs. 1)."
+          ]
+        },
+        {
+          "id": "stgb.161.2.2.section-158-abs2-and-3-apply-correspondingly",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Vorschriften des § 158 Abs. 2 und 3 gelten entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FalseTestimony.negligentImpunityRule",
+            "GermanLegalLean.StGB.FalseTestimony.timelyCorrection"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FalseTestimony.correctionAndNegligenceCases"
+          ],
+          "caseIds": [
+            "ft-negligent-timely-correction-impunity",
+            "ft-negligent-correction-after-complaint"
+          ],
+          "premises": [
+            "Verspätungsgründe und Berichtigungsort des § 158 Abs. 2 und 3 gelten für die Berichtigung nach § 161 Abs. 2 entsprechend."
+          ]
+        }
+      ]
+    }
+  ]
+}
