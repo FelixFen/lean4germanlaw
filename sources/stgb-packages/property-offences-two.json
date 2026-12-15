@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 1,
+  "id": "property-offences-two",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.PropertyOffencesTwo",
+  "limits": [
+    "Modelliert sind §§ 244a, 245, 248c, 256, 260, 260a und 262 StGB; §§ 242 bis 244, 246 bis 248b, 249 bis 255, 257 bis 259 und 261 stehen in anderen Paketen. Jeder Satz und jede Nummer der sieben Paragraphen hat eine Aussage (inventoryComplete); die weggefallenen Absätze 3 der §§ 244a, 260 und 260a haben keine.",
+    "Vorsatz, der Diebstahl, die Merkmale des § 243 Abs. 1 Satz 2 und des § 244 Abs. 1 Nr. 1 und 3, die Bande und die Mitwirkung eines anderen Mitglieds, Gewerbsmäßigkeit, der minder schwere Fall (Gesamtwürdigung), die Merkmale der Hehlerei (Vortat, Ankauf, Verschaffen, Absetzen, Bereicherungsabsicht), die Merkmale des § 248c (Anlage, fremde Energie, Leiter, Zueignungs- und Schädigungsabsicht), Angehörigeneigenschaft, Geringwertigkeit, Strafantrag, besonderes öffentliches Interesse, die Gefahr weiterer Straftaten und die Verurteilung samt Strafhöhe sind Eingaben (`Evidence`, `Option`) mit Voreinstellung unbekannt; eine unbekannte oder bestrittene Tatsache stellt keinen Befund fest. Strafrahmen sind als `Mitigation.Range` ausgegeben.",
+    "§ 244a: Der Befund verlangt Vorsatz, den Diebstahl, eines der Merkmale des § 243 Abs. 1 Satz 2 oder des § 244 Abs. 1 Nr. 1 oder 3, die Bandenmitgliedschaft (Raub oder Diebstahl) und die Mitwirkung eines anderen Mitglieds; Absatz 2 verlangt zusätzlich die Eingabe, dass ein minder schwerer Fall vorliegt. Der Versuch ist nicht eigens geregelt (§ 23 Abs. 1) und wird nicht abgebildet.",
+    "§§ 245, 256, 262 sind Kann-Vorschriften: Der Befund sagt nur, dass die Voraussetzungen vorliegen (Verurteilung wegen einer Tat nach den genannten Vorschriften, zeitige Freiheitsstrafe von mindestens sechs Monaten, Gefahr weiterer Straftaten nach § 68 Abs. 1); die Anordnung selbst, ihre Dauer und die Weisungen werden nicht abgebildet. Die Verurteilung ist als `Option Norm` mit den verzeichneten Vorschriften eingegeben; § 254 ist weggefallen.",
+    "§ 248c: Abs. 1 verlangt Vorsatz, eine elektrische Anlage oder Einrichtung, fremde Energie, das Entziehen mittels eines zur ordnungsmäßigen Entnahme nicht bestimmten Leiters und die Absicht rechtswidriger Zueignung. Der Versuch (Absatz 2) wird nur für Absatz 1 abgebildet, wie bei den übrigen Versuchsregeln mit festgestelltem Tatentschluss, unmittelbarem Ansetzen und festgestelltem Fehlen der Vollendung; die Tatsachen des Grundtatbestands beschreiben dabei die Vorstellung des Täters. Absatz 3 (§§ 247, 248a entsprechend) wird für Absatz 1 abgebildet: Der Befund gilt, wenn der Strafantrag erforderlich ist und vorliegt (Angehöriger, Vormund, Betreuer oder häusliche Gemeinschaft: nur Antrag; geringwertige Sache: Antrag oder besonderes öffentliches Interesse); ohne beide Voraussetzungen gilt keine Einschränkung und der Befund entfällt. Antragsfrist und Antragsberechtigung werden nicht geprüft. Absatz 4 wird als Tat ohne Zueignungsabsicht in Schädigungsabsicht gelesen (andernfalls gilt Absatz 1); Satz 2 verlangt den Strafantrag ohne Möglichkeit, das besondere öffentliche Interesse an seine Stelle zu setzen.",
+    "§§ 260, 260a: Die Hehlerei (§ 259) ist im Paket selbst als Tatbestand mit Eingaben gebildet (Vortat, Ankauf oder Verschaffen oder Absetzen, Bereicherungsabsicht); § 259 steht außerdem in einem anderen Paket. § 260 verlangt gewerbsmäßiges Handeln oder die Bandenmitgliedschaft, § 260a beides. Der Versuch ist nur für § 260 (Absatz 2) abgebildet. Der minder schwere Fall des § 260a Abs. 2 ist eine Eingabe."
+  ],
+  "sections": [
+    {
+      "paragraph": "244a",
+      "xmlDocumentId": "BJNR001270871BJNE064101123",
+      "sha256": "ae657b112b78abbfbfe084424b04ad78931e3d090d55634337f1ac27bbe488b7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.244a.1.1.punishment-for-aggravated-gang-theft",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren wird bestraft, wer den Diebstahl",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.abs1_244a",
+            "GermanLegalLean.StGB.PropertyOffencesTwo.oneToTen"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.aggravated_gang_theft_needs_the_basic_aggravation_the_gang_and_a_cooperating_member"
+          ],
+          "caseIds": [
+            "stgb-244a-gang-burglary-theft",
+            "stgb-244a-gang-theft-with-weapon",
+            "stgb-244a-gang-dwelling-burglary",
+            "stgb-244a-no-aggravation",
+            "stgb-244a-not-a-gang-member"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.244a.1.1.aggravating-circumstances-of-section-243-or-section-244",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "unter den in § 243 Abs. 1 Satz 2 genannten Voraussetzungen oder in den Fällen des § 244 Abs. 1 Nr. 1 oder 3",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.basis244a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.aggravated_gang_theft_needs_the_basic_aggravation_the_gang_and_a_cooperating_member"
+          ],
+          "caseIds": [
+            "stgb-244a-gang-burglary-theft",
+            "stgb-244a-gang-theft-with-weapon",
+            "stgb-244a-gang-dwelling-burglary",
+            "stgb-244a-no-aggravation"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.244a.1.1.as-a-member-of-a-gang-of-robbery-or-theft",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "als Mitglied einer Bande, die sich zur fortgesetzten Begehung von Raub oder Diebstahl verbunden hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.band244a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.aggravated_gang_theft_needs_the_basic_aggravation_the_gang_and_a_cooperating_member"
+          ],
+          "caseIds": [
+            "stgb-244a-gang-burglary-theft",
+            "stgb-244a-gang-theft-with-weapon",
+            "stgb-244a-gang-dwelling-burglary",
+            "stgb-244a-not-a-gang-member",
+            "stgb-244a-open-gang"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.244a.1.1.with-the-cooperation-of-another-gang-member",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "unter Mitwirkung eines anderen Bandenmitglieds begeht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.coop244a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.aggravated_gang_theft_needs_the_basic_aggravation_the_gang_and_a_cooperating_member"
+          ],
+          "caseIds": [
+            "stgb-244a-gang-burglary-theft",
+            "stgb-244a-gang-theft-with-weapon",
+            "stgb-244a-gang-dwelling-burglary",
+            "stgb-244a-no-cooperation"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.244a.2.1.less-serious-cases",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen ist die Strafe Freiheitsstrafe von sechs Monaten bis zu fünf Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.abs2_244a",
+            "GermanLegalLean.StGB.PropertyOffencesTwo.sixMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.aggravated_gang_theft_needs_the_basic_aggravation_the_gang_and_a_cooperating_member"
+          ],
+          "caseIds": [
+            "stgb-244a-less-serious-case",
+            "stgb-244a-gang-burglary-theft",
+            "stgb-244a-gang-theft-with-weapon"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "245",
+      "xmlDocumentId": "BJNR001270871BJNE043204307",
+      "sha256": "c26f56fccba2e9cea2cae23b03ec8d03363739332431bb96ae0d5970fb584e30",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.245.1.supervision-may-be-ordered-after-theft",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In den Fällen der §§ 242 bis 244a kann das Gericht Führungsaufsicht anordnen (§ 68 Abs. 1)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.may245"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.supervision_orders_need_a_listed_offence_six_months_and_a_danger_of_further_offences"
+          ],
+          "caseIds": [
+            "stgb-245-supervision-after-aggravated-gang-theft",
+            "stgb-245-exactly-six-months",
+            "stgb-256-theft-not-listed",
+            "stgb-245-sentence-too-short",
+            "stgb-245-no-danger"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "248c",
+      "xmlDocumentId": "BJNR001270871BJNE043803307",
+      "sha256": "c5b285100a8bb461353f244ef7abd6acf3f1e0457573d9fd14d83dedf91b327e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.248c.1.1.punishment-for-withdrawing-electrical-energy",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.abs1_248c",
+            "GermanLegalLean.StGB.PropertyOffencesTwo.fiveYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.withdrawing_electrical_energy_needs_foreign_energy_an_improper_conductor_and_the_intent_to_appropriate"
+          ],
+          "caseIds": [
+            "stgb-248c-tapping-the-mains",
+            "stgb-248c-attempt",
+            "stgb-248c-attempt-without-resolve",
+            "stgb-248c-intended-connection",
+            "stgb-248c-own-energy"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.248c.1.1.withdrawal-by-an-improper-conductor",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einer elektrischen Anlage oder Einrichtung fremde elektrische Energie mittels eines Leiters entzieht, der zur ordnungsmäßigen Entnahme von Energie aus der Anlage oder Einrichtung nicht bestimmt ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.conduct248c"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.withdrawing_electrical_energy_needs_foreign_energy_an_improper_conductor_and_the_intent_to_appropriate"
+          ],
+          "caseIds": [
+            "stgb-248c-tapping-the-mains",
+            "stgb-248c-no-appropriation",
+            "stgb-248c-appropriation-lawful",
+            "stgb-248c-intended-connection",
+            "stgb-248c-own-energy"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.248c.1.1.intention-of-unlawful-appropriation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn er die Handlung in der Absicht begeht, die elektrische Energie sich oder einem Dritten rechtswidrig zuzueignen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.appr248c"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.withdrawing_electrical_energy_needs_foreign_energy_an_improper_conductor_and_the_intent_to_appropriate"
+          ],
+          "caseIds": [
+            "stgb-248c-tapping-the-mains",
+            "stgb-248c-intended-connection",
+            "stgb-248c-own-energy",
+            "stgb-248c-no-appropriation",
+            "stgb-248c-appropriation-lawful"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.248c.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.att248c"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.attempt_complaint_requirements_and_harm_intent_of_electricity_withdrawal_need_their_own_features"
+          ],
+          "caseIds": [
+            "stgb-248c-attempt",
+            "stgb-248c-tapping-the-mains",
+            "stgb-248c-intended-connection"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.248c.3.1.sections-247-and-248a-apply-accordingly",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die §§ 247 und 248a gelten entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.complaint248c"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.attempt_complaint_requirements_and_harm_intent_of_electricity_withdrawal_need_their_own_features"
+          ],
+          "caseIds": [
+            "stgb-248c-relative-with-complaint",
+            "stgb-248c-low-value-with-complaint",
+            "stgb-248c-low-value-public-interest",
+            "stgb-248c-tapping-the-mains",
+            "stgb-248c-intended-connection"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.248c.4.1.intention-of-harming-another",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird die in Absatz 1 bezeichnete Handlung in der Absicht begangen, einem anderen rechtswidrig Schaden zuzufügen, so ist die Strafe Freiheitsstrafe bis zu zwei Jahren oder Geldstrafe",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.abs4_248c",
+            "GermanLegalLean.StGB.PropertyOffencesTwo.twoYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.attempt_complaint_requirements_and_harm_intent_of_electricity_withdrawal_need_their_own_features"
+          ],
+          "caseIds": [
+            "stgb-248c-harm-intent-with-complaint",
+            "stgb-248c-harm-intent-without-complaint",
+            "stgb-248c-tapping-the-mains",
+            "stgb-248c-intended-connection"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.248c.4.2.prosecution-only-on-complaint",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Tat wird nur auf Antrag verfolgt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.complaint248c4"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.attempt_complaint_requirements_and_harm_intent_of_electricity_withdrawal_need_their_own_features"
+          ],
+          "caseIds": [
+            "stgb-248c-harm-intent-with-complaint",
+            "stgb-248c-tapping-the-mains",
+            "stgb-248c-intended-connection"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "256",
+      "xmlDocumentId": "BJNR001270871BJNE044605123",
+      "sha256": "0225ac4a6f8a74e284e2191e455376709e2e799a3887c69989b9719300b943a2",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.256.1.supervision-may-be-ordered-after-robbery-and-extortion",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In den Fällen der §§ 249 bis 255 kann das Gericht Führungsaufsicht anordnen (§ 68 Abs. 1)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.may256"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.supervision_orders_need_a_listed_offence_six_months_and_a_danger_of_further_offences"
+          ],
+          "caseIds": [
+            "stgb-256-supervision-after-robbery",
+            "stgb-256-supervision-after-extortion",
+            "stgb-262-robbery-not-listed",
+            "stgb-256-sentence-too-short",
+            "stgb-256-theft-not-listed"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "260",
+      "xmlDocumentId": "BJNR001270871BJNE045104123",
+      "sha256": "4372b6417ad77afecde98c6c8652cbe938bba7fb65e469883f36d35cc8cff6ba",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.260.1.1.punishment-for-commercial-or-gang-handling",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe von sechs Monaten bis zu zehn Jahren wird bestraft, wer die Hehlerei",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.abs1_260",
+            "GermanLegalLean.StGB.PropertyOffencesTwo.sixMonthsToTen"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.commercial_or_gang_handling_needs_the_handling_and_one_of_the_two_features"
+          ],
+          "caseIds": [
+            "stgb-260-commercial-handling",
+            "stgb-260-gang-handling",
+            "stgb-260-selling",
+            "stgb-260-neither-commercial-nor-gang",
+            "stgb-260-open-commercial"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.260.1.1.1.commercial-handling",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "gewerbsmäßig",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.n1_260"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.commercial_or_gang_handling_needs_the_handling_and_one_of_the_two_features"
+          ],
+          "caseIds": [
+            "stgb-260-commercial-handling",
+            "stgb-260-selling",
+            "stgb-260-no-enrichment",
+            "stgb-260-gang-handling",
+            "stgb-260-neither-commercial-nor-gang"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.260.1.1.2.as-a-member-of-a-gang-of-robbery-theft-or-handling",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "als Mitglied einer Bande, die sich zur fortgesetzten Begehung von Raub, Diebstahl oder Hehlerei verbunden hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.n2_260"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.commercial_or_gang_handling_needs_the_handling_and_one_of_the_two_features"
+          ],
+          "caseIds": [
+            "stgb-260-gang-handling",
+            "stgb-260a-commercial-gang-handling",
+            "stgb-260a-only-gang",
+            "stgb-260-commercial-handling",
+            "stgb-260-neither-commercial-nor-gang"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.260.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.att260"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.commercial_or_gang_handling_needs_the_handling_and_one_of_the_two_features"
+          ],
+          "caseIds": [
+            "stgb-260-attempt",
+            "stgb-260-commercial-handling",
+            "stgb-260-gang-handling"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "260a",
+      "xmlDocumentId": "BJNR001270871BJNE058702123",
+      "sha256": "25ca9d100f155b9b776f0e7b99b5845e0ab29d15f73f24db1754de897531c760",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.260a.1.1.punishment-for-commercial-gang-handling",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren wird bestraft, wer die Hehlerei",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.abs1_260a",
+            "GermanLegalLean.StGB.PropertyOffencesTwo.oneToTen"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.commercial_gang_handling_needs_both_features_and_less_serious_cases_a_judgment"
+          ],
+          "caseIds": [
+            "stgb-260a-commercial-gang-handling",
+            "stgb-260a-less-serious-case",
+            "stgb-260a-only-commercial",
+            "stgb-260a-only-gang"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.260a.1.1.as-a-member-of-a-gang-of-robbery-theft-or-handling",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "als Mitglied einer Bande, die sich zur fortgesetzten Begehung von Raub, Diebstahl oder Hehlerei verbunden hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.n2_260"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.commercial_gang_handling_needs_both_features_and_less_serious_cases_a_judgment"
+          ],
+          "caseIds": [
+            "stgb-260-gang-handling",
+            "stgb-260a-commercial-gang-handling",
+            "stgb-260a-only-gang",
+            "stgb-260a-only-commercial"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.260a.1.1.commits-the-handling-commercially",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "gewerbsmäßig begeht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.n1_260"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.commercial_gang_handling_needs_both_features_and_less_serious_cases_a_judgment"
+          ],
+          "caseIds": [
+            "stgb-260-commercial-handling",
+            "stgb-260-selling",
+            "stgb-260-no-enrichment",
+            "stgb-260a-only-gang"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.260a.2.1.less-serious-cases",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen ist die Strafe Freiheitsstrafe von sechs Monaten bis zu fünf Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.abs2_260a",
+            "GermanLegalLean.StGB.PropertyOffencesTwo.sixMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.commercial_gang_handling_needs_both_features_and_less_serious_cases_a_judgment"
+          ],
+          "caseIds": [
+            "stgb-260a-less-serious-case",
+            "stgb-260a-commercial-gang-handling",
+            "stgb-260a-only-commercial"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "262",
+      "xmlDocumentId": "BJNR001270871BJNE045304307",
+      "sha256": "6db7052bd532098221a3c79813faf6e9e8c18c3700700bfa45c27a1f97919633",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.262.1.supervision-may-be-ordered-after-handling-and-laundering",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In den Fällen der §§ 259 bis 261 kann das Gericht Führungsaufsicht anordnen (§ 68 Abs. 1)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Act.may262"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.PropertyOffencesTwo.Examples.supervision_orders_need_a_listed_offence_six_months_and_a_danger_of_further_offences"
+          ],
+          "caseIds": [
+            "stgb-262-supervision-after-laundering",
+            "stgb-262-supervision-after-gang-handling",
+            "stgb-262-robbery-not-listed",
+            "stgb-262-sentence-too-short"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Diebstahl, Bande, Gewerbsmäßigkeit, Bereicherungs- und Zueignungsabsicht, Strafantrag, Verurteilung, Gefahr weiterer Straftaten) sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

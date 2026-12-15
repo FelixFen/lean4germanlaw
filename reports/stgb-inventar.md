@@ -28,9 +28,9 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 | `020160` | Straftaten gegen das Leben | 13 | 11 | 1 | 1 |
 | `020170` | Straftaten gegen die körperliche Unversehrtheit | 10 | 9 | 1 | 0 |
 | `020180` | Straftaten gegen die persönliche Freiheit | 20 | 13 | 7 | 0 |
-| `020190` | Diebstahl und Unterschlagung | 10 | 5 | 2 | 3 |
-| `020200` | Raub und Erpressung | 7 | 6 | 0 | 1 |
-| `020210` | Begünstigung und Hehlerei | 8 | 3 | 2 | 3 |
+| `020190` | Diebstahl und Unterschlagung | 10 | 8 | 2 | 0 |
+| `020200` | Raub und Erpressung | 7 | 7 | 0 | 0 |
+| `020210` | Begünstigung und Hehlerei | 8 | 6 | 2 | 0 |
 | `020220` | Betrug und Untreue | 13 | 10 | 3 | 0 |
 | `020230` | Urkundenfälschung | 15 | 15 | 0 | 0 |
 | `020240` | Insolvenzstraftaten | 5 | 5 | 0 | 0 |
