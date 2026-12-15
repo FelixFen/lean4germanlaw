@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "id": "manufacturer-status",
+  "normSet": "prodhaftg-gii-xml-20261027220026",
+  "leanModule": "GermanLegalLean.Statutes.ProdHaftG.ManufacturerStatus",
+  "limits": [
+    "Die Monatsfrist des § 4 Abs. 3 Satz 1 (Benennung innerhalb eines Monats nach Zugang der Aufforderung) wird als festgestellte Rechtzeitigkeit modelliert und nicht kalendarisch nachgerechnet.",
+    "Ob jemand Hersteller, Markeninhaber, Einführer in den EWR oder Lieferant ist, sind festgestellte Evidence-Prämissen; die Abgrenzung im Einzelfall ist nicht abgebildet.",
+    "Die BGB-Gesamtschuldregeln (§§ 421 bis 425, 426 Abs. 1 Satz 2 und Abs. 2 BGB) werden im Innenverhältnis nur als Prämisse einbezogen (§ 5 Satz 2, 2. Teilsatz); ein Ausgleichsverfahren wird nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "4",
+      "xmlDocumentId": "BJNR021980989BJNE002003307",
+      "sha256": "b60ef9a3cbb953a63b8bf24a9df70bacf0b95fcd0953e5741c7dbbf9fba90b22",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "prodhaftg.4.1.end-basic-or-part-maker",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hersteller im Sinne dieses Gesetzes ist, wer das Endprodukt, einen Grundstoff oder ein Teilprodukt hergestellt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.ManufacturerStatus.makerRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.ManufacturerStatus.Examples.maker_and_brand_holder"
+          ],
+          "caseIds": [
+            "prodhaftg-4-maker-end",
+            "prodhaftg-4-maker-part"
+          ],
+          "premises": [
+            "Die Herstellung von Endprodukt, Grundstoff oder Teilprodukt ist festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.4.1.brand-holder-deemed-manufacturer",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Als Hersteller gilt auch jeder, der sich durch das Anbringen seines Namens, seiner Marke oder eines anderen unterscheidungskräftigen Kennzeichens als Hersteller ausgibt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.ManufacturerStatus.brandRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.ManufacturerStatus.Examples.maker_and_brand_holder"
+          ],
+          "caseIds": [
+            "prodhaftg-4-brand-holder"
+          ],
+          "premises": [
+            "Das Ausgeben als Hersteller durch Namen, Marke oder Kennzeichen ist festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.4.2.importer-into-eea-deemed-manufacturer",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Als Hersteller gilt ferner, wer ein Produkt zum Zweck des Verkaufs, der Vermietung, des Mietkaufs oder einer anderen Form des Vertriebs mit wirtschaftlichem Zweck im Rahmen seiner geschäftlichen Tätigkeit in den Geltungsbereich des Abkommens über den Europäischen Wirtschaftsraum einführt oder verbringt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.ManufacturerStatus.importerRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.ManufacturerStatus.Examples.importer_into_eea"
+          ],
+          "caseIds": [
+            "prodhaftg-4-importer-eea"
+          ],
+          "premises": [
+            "Vertriebszweck mit wirtschaftlichem Zweck, geschäftliche Tätigkeit und Einführen in den EWR sind festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.4.3.supplier-deemed-if-maker-unknown",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kann der Hersteller des Produkts nicht festgestellt werden, so gilt jeder Lieferant als dessen Hersteller, es sei denn, daß er dem Geschädigten innerhalb eines Monats, nachdem ihm dessen diesbezügliche Aufforderung zugegangen ist, den Hersteller oder diejenige Person benennt, die ihm das Produkt geliefert hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.ManufacturerStatus.supplierRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.ManufacturerStatus.Examples.supplier_fallback_requires_unknown_maker_and_no_timely_naming"
+          ],
+          "caseIds": [
+            "prodhaftg-4-supplier-unknown-maker",
+            "prodhaftg-4-supplier-timely-naming"
+          ],
+          "premises": [
+            "Lieferanteneigenschaft, fehlende Feststellbarkeit des Herstellers und fristgerechte oder ausgebliebene Benennung sind festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.4.3.imported-product-importer-unknown",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt auch für ein eingeführtes Produkt, wenn sich bei diesem die in Absatz 2 genannte Person nicht feststellen läßt, selbst wenn der Name des Herstellers bekannt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.ManufacturerStatus.supplierImportedRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.ManufacturerStatus.Examples.imported_product_supplier_even_if_maker_known"
+          ],
+          "caseIds": [
+            "prodhaftg-4-imported-importer-unknown"
+          ],
+          "premises": [
+            "Eingeführtes Produkt, fehlende Feststellbarkeit der Person nach Abs. 2 und Lieferanteneigenschaft sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "5",
+      "xmlDocumentId": "BJNR021980989BJNE000500328",
+      "sha256": "250e137781c897422ab194f565927714a49ca3a0b952e75203f6c695f1e9ba53",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "prodhaftg.5.1.several-manufacturers-joint-debtors",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind für denselben Schaden mehrere Hersteller nebeneinander zum Schadensersatz verpflichtet, so haften sie als Gesamtschuldner.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.ManufacturerStatus.jointRule",
+            "GermanLegalLean.ProdHaftG.ManufacturerStatus.internalRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.ManufacturerStatus.Examples.joint_and_internal_allocation"
+          ],
+          "caseIds": [
+            "prodhaftg-5-joint-debtors"
+          ],
+          "premises": [
+            "Mehrere Hersteller sind für denselben Schaden nebeneinander ersatzpflichtig."
+          ]
+        },
+        {
+          "id": "prodhaftg.5.1.s2-internal-allocation-by-causation",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "soweit nichts anderes bestimmt ist, die Verpflichtung zum Ersatz sowie der Umfang des zu leistenden Ersatzes von den Umständen, insbesondere davon ab, inwieweit der Schaden vorwiegend von dem einen oder dem anderen Teil verursacht worden ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.ManufacturerStatus.internalRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.ManufacturerStatus.Examples.joint_and_internal_allocation"
+          ],
+          "caseIds": [
+            "prodhaftg-5-joint-debtors"
+          ],
+          "premises": [
+            "Der vorwiegende Verursachungsanteil und das Fehlen einer anderen Bestimmung sind festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.5.1.s2-bgb-421-to-426",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "gelten die §§ 421 bis 425 sowie § 426 Abs. 1 Satz 2 und Abs. 2 des Bürgerlichen Gesetzbuchs",
+          "status": "premise",
+          "leanRules": [],
+          "leanTheorems": [],
+          "caseIds": [],
+          "premises": [
+            "Die BGB-Gesamtschuldregeln gelten im übrigen; sie werden nur als Prämisse einbezogen und nicht eigenständig modelliert."
+          ]
+        }
+      ]
+    }
+  ]
+}

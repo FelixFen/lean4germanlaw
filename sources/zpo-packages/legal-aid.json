@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "id": "legal-aid",
+  "normSet": "zpo-gii-xml-20261130215505",
+  "leanModule": "GermanLegalLean.Statutes.ZPO.LegalAid",
+  "limits": [
+    "Die Abzüge des § 115 Abs. 1 (Regelsätze, Unterkunft, Mehrbedarfe) sind nicht nachgerechnet; ihr Ergebnis ist das als Eingabe geführte einzusetzende Einkommen in vollen Euro. Zeitabhängige Regelsätze und § 90 SGB XII sind nicht modelliert.",
+    "Die Ratenberechnung arbeitet in vollen Euro und ohne Kalendermonate; Ratenzahlung, Festsetzung im Einzelnen (§ 120), Beiordnung (§ 121) und Aufhebung (§ 124) sind nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "114",
+      "xmlDocumentId": "BJNR005330950BJNE157201311",
+      "sha256": "3a68f7ca15bdbe6614f73f8b90e6718e7b91f6a4a07bee74cbe9564c338b38e5",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.114.1.1.legal-aid-if-no-means-and-prospects-and-not-wanton",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Partei, die nach ihren persönlichen und wirtschaftlichen Verhältnissen die Kosten der Prozessführung nicht, nur zum Teil oder nur in Raten aufbringen kann, erhält auf Antrag Prozesskostenhilfe, wenn die beabsichtigte Rechtsverfolgung oder Rechtsverteidigung hinreichende Aussicht auf Erfolg bietet und nicht mutwillig erscheint.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.LegalAid.AidCase.aidGranted",
+            "GermanLegalLean.ZPO.LegalAid.AidCase.legalPersonAid"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.LegalAid.Examples.aidConditionsChecked",
+            "GermanLegalLean.ZPO.LegalAid.Examples.rateAndExclusionChecked"
+          ],
+          "caseIds": [
+            "zpo-aid-granted"
+          ],
+          "premises": [
+            "Mittellosigkeit, Aussicht auf Erfolg und fehlende Mutwilligkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.114.2.1.wantoness-test-rational-party-would-abstain",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mutwillig ist die Rechtsverfolgung oder Rechtsverteidigung, wenn eine Partei, die keine Prozesskostenhilfe beansprucht, bei verständiger Würdigung aller Umstände von der Rechtsverfolgung oder Rechtsverteidigung absehen würde, obwohl eine hinreichende Aussicht auf Erfolg besteht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.LegalAid.AidCase.wantonDefinition"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.LegalAid.Examples.rateAndExclusionChecked"
+          ],
+          "caseIds": [
+            "zpo-aid-wanton"
+          ],
+          "premises": [
+            "Die Würdigung der verständigen Partei ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "115",
+      "xmlDocumentId": "BJNR005330950BJNE052711125",
+      "sha256": "18e3580009ddd8cc57bc8fcaad06a0e0334fa840d4ce15bd21f633492950aa01",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.115.1.1.party-must-use-income",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Partei hat ihr Einkommen einzusetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.LegalAid.AidCase.incomeUse"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.LegalAid.Examples.aidConditionsChecked"
+          ],
+          "caseIds": [
+            "zpo-aid-granted"
+          ],
+          "premises": [
+            "Einkommenseinsatz ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.115.2.1.monthly-rate-half-of-disposable-income-rounded-down",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Von dem nach den Abzügen verbleibenden Teil des monatlichen Einkommens (einzusetzendes Einkommen) sind Monatsraten in Höhe der Hälfte des einzusetzenden Einkommens festzusetzen; die Monatsraten sind auf volle Euro abzurunden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.LegalAid.monthlyRate",
+            "GermanLegalLean.ZPO.LegalAid.AidCase.halfRate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.LegalAid.Examples.monthlyRatesChecked",
+            "GermanLegalLean.ZPO.LegalAid.Examples.rateAndExclusionChecked"
+          ],
+          "caseIds": [
+            "zpo-aid-granted"
+          ],
+          "premises": [
+            "Einzusetzendes Einkommen ist als Betrag festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.115.2.2.no-rate-below-ten-euros",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Beträgt die Höhe einer Monatsrate weniger als 10 Euro, ist von der Festsetzung von Monatsraten abzusehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.LegalAid.monthlyRate",
+            "GermanLegalLean.ZPO.LegalAid.AidCase.noRateBelowTen"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.LegalAid.Examples.monthlyRatesChecked",
+            "GermanLegalLean.ZPO.LegalAid.Examples.rateAndExclusionChecked"
+          ],
+          "caseIds": [
+            "zpo-aid-no-rate"
+          ],
+          "premises": [
+            "Einzusetzendes Einkommen unter 20 Euro ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.115.2.3.rate-above-600-income",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Bei einem einzusetzenden Einkommen von mehr als 600 Euro beträgt die Monatsrate 300 Euro zuzüglich des Teils des einzusetzenden Einkommens, der 600 Euro übersteigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.LegalAid.monthlyRate",
+            "GermanLegalLean.ZPO.LegalAid.AidCase.rateOver600"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.LegalAid.Examples.monthlyRatesChecked",
+            "GermanLegalLean.ZPO.LegalAid.Examples.rateAndExclusionChecked"
+          ],
+          "caseIds": [
+            "zpo-aid-over600"
+          ],
+          "premises": [
+            "Einzusetzendes Einkommen über 600 Euro ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.115.2.4.at-most-48-monthly-rates",
+          "absatz": "2",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Unabhängig von der Zahl der Rechtszüge sind höchstens 48 Monatsraten aufzubringen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.LegalAid.maxRateTotal",
+            "GermanLegalLean.ZPO.LegalAid.AidCase.maxRates48"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.LegalAid.Examples.monthlyRatesChecked",
+            "GermanLegalLean.ZPO.LegalAid.Examples.aidConditionsChecked"
+          ],
+          "caseIds": [
+            "zpo-aid-granted"
+          ],
+          "premises": [
+            "Positive Monatsrate ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.115.3.1.party-must-use-assets-if-reasonable",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Partei hat ihr Vermögen einzusetzen, soweit dies zumutbar ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.LegalAid.AidCase.assetUse"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.LegalAid.Examples.aidConditionsChecked"
+          ],
+          "caseIds": [
+            "zpo-aid-granted"
+          ],
+          "premises": [
+            "Zumutbarer Vermögenseinsatz ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.115.4.1.no-aid-if-costs-within-four-rates",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Prozesskostenhilfe wird nicht bewilligt, wenn die Kosten der Prozessführung der Partei vier Monatsraten und die aus dem Vermögen aufzubringenden Teilbeträge voraussichtlich nicht übersteigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.LegalAid.withinFourRates",
+            "GermanLegalLean.ZPO.LegalAid.AidCase.fourRatesExclusion"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.LegalAid.Examples.rateAndExclusionChecked"
+          ],
+          "caseIds": [
+            "zpo-aid-cheap",
+            "zpo-aid-no-rate"
+          ],
+          "premises": [
+            "Erwartete Kosten und Vermögensanteile sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "116",
+      "xmlDocumentId": "BJNR005330950BJNE157302311",
+      "sha256": "ae2d03e5bfbc4e964fec295e73d648c1925578843b3beb7b09921605bd68dd04",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.116.1.2.legal-aid-for-legal-persons-in-general-interest",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "eine juristische Person oder parteifähige Vereinigung, die im Inland, in einem anderen Mitgliedstaat der Europäischen Union oder einem anderen Vertragsstaat des Abkommens über den Europäischen Wirtschaftsraum gegründet und dort ansässig ist, wenn die Kosten weder von ihr noch von den am Gegenstand des Rechtsstreits wirtschaftlich Beteiligten aufgebracht werden können und wenn die Unterlassung der Rechtsverfolgung oder Rechtsverteidigung allgemeinen Interessen zuwiderlaufen würde",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.LegalAid.AidCase.legalPersonAid"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.LegalAid.Examples.rateAndExclusionChecked"
+          ],
+          "caseIds": [
+            "zpo-aid-legal-person"
+          ],
+          "premises": [
+            "Sitz, fehlende Aufbringbarkeit und Allgemeininteresse sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "117",
+      "xmlDocumentId": "BJNR005330950BJNE157404125",
+      "sha256": "e3fa1273c9d43ba97d8e2905b37c7ffd8297e706dbb2f00131af904ef38a00d7",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.117.1.1.application-to-trial-court",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Antrag auf Bewilligung der Prozesskostenhilfe ist bei dem Prozessgericht zu stellen; er kann vor der Geschäftsstelle zu Protokoll erklärt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.LegalAid.AidCase.applicationAtCourt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.LegalAid.Examples.aidConditionsChecked"
+          ],
+          "caseIds": [
+            "zpo-aid-granted"
+          ],
+          "premises": [
+            "Antragstellung beim Prozessgericht ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.117.2.1.application-with-financial-statement-and-evidence",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Dem Antrag sind eine Erklärung der Partei über ihre persönlichen und wirtschaftlichen Verhältnisse (Familienverhältnisse, Beruf, Vermögen, Einkommen und Lasten) sowie entsprechende Belege beizufügen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.LegalAid.AidCase.applicationDocuments"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.LegalAid.Examples.aidConditionsChecked"
+          ],
+          "caseIds": [
+            "zpo-aid-granted"
+          ],
+          "premises": [
+            "Erklärung und Belege sind beigefügt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "119",
+      "xmlDocumentId": "BJNR005330950BJNE157601311",
+      "sha256": "27387380e5227acc0e314466794a47bc341bac4defaf30f403a38928dbeb1692",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.119.1.1.grant-for-each-instance-separately",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Bewilligung der Prozesskostenhilfe erfolgt für jeden Rechtszug besonders.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.LegalAid.AidCase.perInstanceGrant"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.LegalAid.Examples.aidConditionsChecked"
+          ],
+          "caseIds": [
+            "zpo-aid-granted"
+          ],
+          "premises": [
+            "Bewilligung für diesen Rechtszug ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

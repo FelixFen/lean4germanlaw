@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "id": "employer-duties",
+  "normSet": "agg-gii-xml-20260506175555",
+  "leanModule": "GermanLegalLean.Statutes.AGG.EmployerDuties",
+  "limits": [
+    "§ 12 Abs. 2 Satz 1 ist eine Soll-Vorschrift und wird nicht als harte Pflicht modelliert; modelliert ist nur Abs. 2 Satz 2 (Schulung als Erfüllung nach Abs. 1). Die Art der Bekanntmachung (§ 12 Abs. 5 Satz 2) ist nicht modelliert.",
+    "§ 15 Abs. 5 bleibt unberücksichtigt; ein Anspruch aus anderen Rechtsvorschriften (otherLawClaim) ist nur Eingabe. § 15 Abs. 6 ist ohne die Ausnahme für einen anderen Rechtsgrund modelliert.",
+    "Die Zwei-Monate-Frist (§ 15 Abs. 4) wird über die Eingabe monthsElapsed ab dem festgestellten Beginn nach Abs. 4 Satz 2 gezählt; eine Kalenderberechnung und abweichende Tarifvereinbarungen sind nicht modelliert.",
+    "Monatsgehalt, Entschädigung und Schaden sind Eingaben; die Angemessenheit der Entschädigung und die Schadenshöhe werden nicht berechnet (§ 15 Abs. 1, Abs. 2 Satz 1), nur die Drei-Monats-Obergrenze des Abs. 2 Satz 2 geprüft.",
+    "Alle Tatbestandsmerkmale (Verstoß, Verursachung, Vertretenmüssen, Belästigung, Erforderlichkeit, Eignung und Angemessenheit der Maßnahmen) sind festgestellte Evidence-Eingaben; Beweislastregeln (§ 22), § 13 Abs. 2 und § 273 BGB (§ 14) sind nicht Teil des Pakets."
+  ],
+  "sections": [
+    {
+      "paragraph": "11",
+      "xmlDocumentId": "BJNR189710006BJNE001100000",
+      "sha256": "8f744aa097514a9da9b18f811800229e9ba66de87eeceb40777b1b31525b7dfb",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "agg.11.1.advertisement-must-not-violate-ban",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Arbeitsplatz darf nicht unter Verstoß gegen § 7 Abs. 1 ausgeschrieben werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmployerDuties.AdRec.violates",
+            "GermanLegalLean.AGG.EmployerDuties.AdRec.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmployerDuties.Examples.advertisement_must_not_violate_ban"
+          ],
+          "caseIds": [
+            "agg-employer-ad-violates"
+          ],
+          "premises": [
+            "Der Verstoß der Ausschreibung gegen § 7 Abs. 1 ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "12",
+      "xmlDocumentId": "BJNR189710006BJNE001200000",
+      "sha256": "63fac291342095624ec2475245f6210dc6fbd173e4471238e5e5670239d3e80d",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "agg.12.1.1.required-protection-measures",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Arbeitgeber ist verpflichtet, die erforderlichen Maßnahmen zum Schutz vor Benachteiligungen wegen eines in § 1 genannten Grundes zu treffen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmployerDuties.EmployerProtection.requiredProtection",
+            "GermanLegalLean.AGG.EmployerDuties.EmployerProtection.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmployerDuties.Examples.required_and_preventive_measures_satisfy_abs1"
+          ],
+          "caseIds": [
+            "agg-employer-training-fulfilment",
+            "agg-employer-stop-breach",
+            "agg-employer-third-party-protection"
+          ],
+          "premises": [
+            "Die getroffenen erforderlichen Maßnahmen sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.12.1.2.protection-includes-prevention",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dieser Schutz umfasst auch vorbeugende Maßnahmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmployerDuties.EmployerProtection.requiredProtection",
+            "GermanLegalLean.AGG.EmployerDuties.EmployerProtection.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmployerDuties.Examples.required_and_preventive_measures_satisfy_abs1"
+          ],
+          "caseIds": [
+            "agg-employer-training-fulfilment",
+            "agg-employer-stop-breach",
+            "agg-employer-third-party-protection"
+          ],
+          "premises": [
+            "Die getroffenen vorbeugenden Maßnahmen sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.12.2.2.training-deemed-fulfilment",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Hat der Arbeitgeber seine Beschäftigten in geeigneter Weise zum Zwecke der Verhinderung von Benachteiligung geschult, gilt dies als Erfüllung seiner Pflichten nach Absatz 1.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmployerDuties.EmployerProtection.trainingFulfilment",
+            "GermanLegalLean.AGG.EmployerDuties.EmployerProtection.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmployerDuties.Examples.training_is_deemed_fulfilment_of_abs1"
+          ],
+          "caseIds": [
+            "agg-employer-training-fulfilment"
+          ],
+          "premises": [
+            "§ 12 Abs. 2 Satz 1 ist ein Soll-Hinweis und keine harte Pflicht; die Schulung nach Satz 2 ist festgestellt."
+          ]
+        },
+        {
+          "id": "agg.12.3.1.stop-employee-breach-with-suitable-measures",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verstoßen Beschäftigte gegen das Benachteiligungsverbot des § 7 Abs. 1, so hat der Arbeitgeber die im Einzelfall geeigneten, erforderlichen und angemessenen Maßnahmen zur Unterbindung der Benachteiligung wie Abmahnung, Umsetzung, Versetzung oder Kündigung zu ergreifen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmployerDuties.EmployerProtection.stopEmployeeBreach",
+            "GermanLegalLean.AGG.EmployerDuties.EmployerProtection.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmployerDuties.Examples.employer_stops_employee_breach_with_suitable_measures"
+          ],
+          "caseIds": [
+            "agg-employer-stop-breach"
+          ],
+          "premises": [
+            "Verstoß eines Beschäftigten und die geeigneten Maßnahmen zur Unterbindung sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.12.4.1.protection-against-third-parties",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Werden Beschäftigte bei der Ausübung ihrer Tätigkeit durch Dritte nach § 7 Abs. 1 benachteiligt, so hat der Arbeitgeber die im Einzelfall geeigneten, erforderlichen und angemessenen Maßnahmen zum Schutz der Beschäftigten zu ergreifen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmployerDuties.EmployerProtection.thirdPartyProtection",
+            "GermanLegalLean.AGG.EmployerDuties.EmployerProtection.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmployerDuties.Examples.employer_protects_against_third_parties"
+          ],
+          "caseIds": [
+            "agg-employer-third-party-protection"
+          ],
+          "premises": [
+            "Die Benachteiligung durch Dritte und die Schutzmaßnahmen sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.12.5.1.notice-of-law-and-complaint-offices",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Dieses Gesetz und § 61b des Arbeitsgerichtsgesetzes sowie Informationen über die für die Behandlung von Beschwerden nach § 13 zuständigen Stellen sind im Betrieb oder in der Dienststelle bekannt zu machen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmployerDuties.EmployerProtection.noticeDone",
+            "GermanLegalLean.AGG.EmployerDuties.EmployerProtection.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmployerDuties.Examples.notice_is_published"
+          ],
+          "caseIds": [
+            "agg-employer-training-fulfilment",
+            "agg-employer-stop-breach",
+            "agg-employer-third-party-protection"
+          ],
+          "premises": [
+            "Die Bekanntmachung im Betrieb ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "13",
+      "xmlDocumentId": "BJNR189710006BJNE001300000",
+      "sha256": "bf116fabab7760caf110d2c097f8cf5be4369429d63fb47a86dac7964b23fe64",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "agg.13.1.1.right-to-complain",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Beschäftigten haben das Recht, sich bei den zuständigen Stellen des Betriebs, des Unternehmens oder der Dienststelle zu beschweren, wenn sie sich im Zusammenhang mit ihrem Beschäftigungsverhältnis vom Arbeitgeber, von Vorgesetzten, anderen Beschäftigten oder Dritten wegen eines in § 1 genannten Grundes benachteiligt fühlen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmployerDuties.Complaint.rightToComplain",
+            "GermanLegalLean.AGG.EmployerDuties.Complaint.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmployerDuties.Examples.employee_may_complain_and_get_review_and_notice"
+          ],
+          "caseIds": [
+            "agg-employer-complaint-notified"
+          ],
+          "premises": [
+            "Das Benachteiligt-Fühlen ist festgestellt."
+          ]
+        },
+        {
+          "id": "agg.13.1.2.complaint-reviewed-result-notified",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Beschwerde ist zu prüfen und das Ergebnis der oder dem beschwerdeführenden Beschäftigten mitzuteilen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmployerDuties.Complaint.reviewedAndNotified",
+            "GermanLegalLean.AGG.EmployerDuties.Complaint.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmployerDuties.Examples.employee_may_complain_and_get_review_and_notice"
+          ],
+          "caseIds": [
+            "agg-employer-complaint-notified"
+          ],
+          "premises": [
+            "Die Prüfung der Beschwerde und die Mitteilung des Ergebnisses sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "14",
+      "xmlDocumentId": "BJNR189710006BJNE001400000",
+      "sha256": "1c07344548d84dc20a797ac476fc3810826a1d30bddf4921a45ff402d1f60d0e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "agg.14.1.stop-work-without-loss-of-pay",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sind die betroffenen Beschäftigten berechtigt, ihre Tätigkeit ohne Verlust des Arbeitsentgelts einzustellen, soweit dies zu ihrem Schutz erforderlich ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmployerDuties.Refusal.stopWork",
+            "GermanLegalLean.AGG.EmployerDuties.Refusal.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmployerDuties.Examples.refusal_without_loss_of_pay"
+          ],
+          "caseIds": [
+            "agg-employer-refusal-of-work"
+          ],
+          "premises": [
+            "Die Belästigung, das Untätigbleiben des Arbeitgebers und die Erforderlichkeit der Einstellung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "15",
+      "xmlDocumentId": "BJNR189710006BJNE001500000",
+      "sha256": "338f13f89fb1f5ee06fe47f56a1912da421fb9ebe1da3e9ad5a95dbd649452f4",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "agg.15.1.1.employer-compensates-loss",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei einem Verstoß gegen das Benachteiligungsverbot ist der Arbeitgeber verpflichtet, den hierdurch entstandenen Schaden zu ersetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmployerDuties.Claim15.damages",
+            "GermanLegalLean.AGG.EmployerDuties.Claim15.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmployerDuties.Examples.employer_compensates_loss_and_not_if_not_responsible"
+          ],
+          "caseIds": [
+            "agg-employer-damages-timely-written",
+            "agg-employer-non-responsible"
+          ],
+          "premises": [
+            "Verstoß, Schaden und Vertretenmüssen sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.15.1.2.no-damages-if-not-responsible",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht, wenn der Arbeitgeber die Pflichtverletzung nicht zu vertreten hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmployerDuties.Claim15.noDamages",
+            "GermanLegalLean.AGG.EmployerDuties.Claim15.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmployerDuties.Examples.employer_compensates_loss_and_not_if_not_responsible"
+          ],
+          "caseIds": [
+            "agg-employer-non-responsible"
+          ],
+          "premises": [
+            "Verstoß und Schaden sind festgestellt; das fehlende Vertretenmüssen ist festgestellt."
+          ]
+        },
+        {
+          "id": "agg.15.2.1.nonpecuniary-compensation",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wegen eines Schadens, der nicht Vermögensschaden ist, kann der oder die Beschäftigte eine angemessene Entschädigung in Geld verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmployerDuties.Claim15.nonPecuniaryCompensation",
+            "GermanLegalLean.AGG.EmployerDuties.Claim15.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmployerDuties.Examples.nonpecuniary_compensation_and_three_months_cap"
+          ],
+          "caseIds": [
+            "agg-employer-damages-timely-written"
+          ],
+          "premises": [
+            "Der nichtvermögensrechtliche Schaden und die bezifferte Entschädigung sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.15.2.2.three-months-cap",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Entschädigung darf bei einer Nichteinstellung drei Monatsgehälter nicht übersteigen, wenn der oder die Beschäftigte auch bei benachteiligungsfreier Auswahl nicht eingestellt worden wäre.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmployerDuties.Claim15.capRespected",
+            "GermanLegalLean.AGG.EmployerDuties.Claim15.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmployerDuties.Examples.nonpecuniary_compensation_and_three_months_cap"
+          ],
+          "caseIds": [
+            "agg-employer-damages-timely-written",
+            "agg-employer-cap-exceeded"
+          ],
+          "premises": [
+            "Die Person wäre auch bei benachteiligungsfreier Auswahl nicht eingestellt worden; Monatsgehalt und Entschädigung sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.15.3.1.collective-only-intent-or-gross-negligence",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Arbeitgeber ist bei der Anwendung kollektivrechtlicher Vereinbarungen nur dann zur Entschädigung verpflichtet, wenn er vorsätzlich oder grob fahrlässig handelt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmployerDuties.Claim15.collectiveCompensation",
+            "GermanLegalLean.AGG.EmployerDuties.Claim15.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmployerDuties.Examples.collective_compensation_only_intent_or_gross_negligence"
+          ],
+          "caseIds": [
+            "agg-employer-damages-timely-written"
+          ],
+          "premises": [
+            "Die Anwendung kollektivrechtlicher Vereinbarungen sowie Vorsatz oder grobe Fahrlässigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "agg.15.4.1.two-months-written-deadline",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Anspruch nach Absatz 1 oder 2 muss innerhalb einer Frist von zwei Monaten schriftlich geltend gemacht werden, es sei denn, die Tarifvertragsparteien haben etwas anderes vereinbart.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmployerDuties.Claim15.timelyWritten",
+            "GermanLegalLean.AGG.EmployerDuties.Claim15.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmployerDuties.Examples.two_months_written_deadline"
+          ],
+          "caseIds": [
+            "agg-employer-damages-timely-written",
+            "agg-employer-late-claim"
+          ],
+          "premises": [
+            "Die abgelaufenen Monate sind ab dem Beginn nach § 15 Abs. 4 Satz 2 gezählt und als Eingabe festgestellt; die schriftliche Geltendmachung ist festgestellt."
+          ]
+        },
+        {
+          "id": "agg.15.4.2.deadline-starts-with-rejection-or-knowledge",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Frist beginnt im Falle einer Bewerbung oder eines beruflichen Aufstiegs mit dem Zugang der Ablehnung und in den sonstigen Fällen einer Benachteiligung zu dem Zeitpunkt, in dem der oder die Beschäftigte von der Benachteiligung Kenntnis erlangt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmployerDuties.Claim15.timelyWritten",
+            "GermanLegalLean.AGG.EmployerDuties.Claim15.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmployerDuties.Examples.two_months_written_deadline"
+          ],
+          "caseIds": [
+            "agg-employer-damages-timely-written",
+            "agg-employer-late-claim"
+          ],
+          "premises": [
+            "Der Beginn mit dem Zugang der Ablehnung oder der Kenntnis der Benachteiligung ist festgestellt."
+          ]
+        },
+        {
+          "id": "agg.15.6.1.no-claim-to-establish-employment",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Verstoß des Arbeitgebers gegen das Benachteiligungsverbot des § 7 Abs. 1 begründet keinen Anspruch auf Begründung eines Beschäftigungsverhältnisses",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.AGG.EmployerDuties.Claim15.noEstablishmentClaim",
+            "GermanLegalLean.AGG.EmployerDuties.Claim15.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.AGG.EmployerDuties.Examples.no_claim_to_establish_employment"
+          ],
+          "caseIds": [
+            "agg-employer-damages-timely-written"
+          ],
+          "premises": [
+            "Der Verstoß gegen § 7 Abs. 1 und die Geltendmachung eines Begründungsanspruchs sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

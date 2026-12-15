@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "id": "restoration",
+  "normSet": "zpo-gii-xml-20261130215505",
+  "leanModule": "GermanLegalLean.Statutes.ZPO.Restoration",
+  "limits": [
+    "Kalendervereinfachung: Tick sind Tage; zwei Wochen zählen 14, der Monatsfall des § 234 Abs. 1 Satz 2 vereinfachend 30 und ein Jahr 365 Tage. Monatliche Längen, Schaltjahre und die Verschiebung des § 222 Abs. 2 ZPO auf den nächsten Werktag sind nicht modelliert.",
+    "Verschulden, Verhinderung und die Eignung der Gründe sind Evidence-Prämissen; § 235 ist weggefallen und wird nicht erfasst."
+  ],
+  "sections": [
+    {
+      "paragraph": "222",
+      "xmlDocumentId": "BJNR005330950BJNE026302301",
+      "sha256": "ae3d11b0054c5ec94a540ed5325de020b154c371483562c692b1dbfb2e5bc0c8",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.222.1.1.deadline-calculation-under-bgb-rules",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Berechnung der Fristen gelten die Vorschriften des Bürgerlichen Gesetzbuchs.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Restoration.RestorationCase.bgbCalculation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Restoration.Examples.restorationConditionsChecked"
+          ],
+          "caseIds": [
+            "zpo-restoration-timely"
+          ],
+          "premises": [
+            "Anwendbarkeit der BGB-Fristberechnung ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "224",
+      "xmlDocumentId": "BJNR005330950BJNE026503301",
+      "sha256": "ad9716dc7cdbddf584ba1f81a521031c8fd684089876c3273f5175c65ece7464",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.224.1.1.deadlines-may-be-shortened-except-notfristen",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Durch Vereinbarung der Parteien können Fristen, mit Ausnahme der Notfristen, abgekürzt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Restoration.RestorationCase.agreedShortening"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Restoration.Examples.restorationConditionsChecked"
+          ],
+          "caseIds": [
+            "zpo-restoration-timely"
+          ],
+          "premises": [
+            "Vereinbarung über eine Nicht-Notfrist ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.224.1.2.notfristen-only-those-designated-as-such",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Notfristen sind nur diejenigen Fristen, die in diesem Gesetz als solche bezeichnet sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Restoration.RestorationCase.notfristDefinition"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Restoration.Examples.restorationConditionsChecked"
+          ],
+          "caseIds": [
+            "zpo-restoration-timely"
+          ],
+          "premises": [
+            "Bezeichnung als Notfrist ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "233",
+      "xmlDocumentId": "BJNR005330950BJNE027504308",
+      "sha256": "0c806d4df4878b2c13bb403ab07ba3183e7a09cbb150457703c47e357e8de04d",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.233.1.1.restoration-if-prevented-without-fault",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "War eine Partei ohne ihr Verschulden verhindert, eine Notfrist oder die Frist zur Begründung der Berufung, der Revision, der Nichtzulassungsbeschwerde oder der Rechtsbeschwerde oder die Frist des § 234 Abs. 1 einzuhalten, so ist ihr auf Antrag Wiedereinsetzung in den vorigen Stand zu gewähren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Restoration.RestorationCase.noFault",
+            "GermanLegalLean.ZPO.Restoration.RestorationCase.restorationGrantedByApplication"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Restoration.Examples.restorationConditionsChecked",
+            "GermanLegalLean.ZPO.Restoration.Examples.presumedAndBoundaryChecked"
+          ],
+          "caseIds": [
+            "zpo-restoration-timely"
+          ],
+          "premises": [
+            "Verhinderung ohne Verschulden ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.233.2.1.no-fault-presumed-if-instruction-defective",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein Fehlen des Verschuldens wird vermutet, wenn eine Rechtsbehelfsbelehrung unterblieben oder fehlerhaft ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Restoration.RestorationCase.faultPresumed",
+            "GermanLegalLean.ZPO.Restoration.RestorationCase.restorationGrantedByApplication"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Restoration.Examples.presumedAndBoundaryChecked"
+          ],
+          "caseIds": [
+            "zpo-restoration-presumed"
+          ],
+          "premises": [
+            "Unterbliebene oder fehlerhafte Belehrung ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "234",
+      "xmlDocumentId": "BJNR005330950BJNE027604160",
+      "sha256": "cd2996810f2850f031a9c74f3fe7dbbb8b14c27815032acd98b2cc3163c7a0c5",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.234.1.1.restoration-application-within-two-weeks",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Wiedereinsetzung muss innerhalb einer zweiwöchigen Frist beantragt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Restoration.restorationDeadline",
+            "GermanLegalLean.ZPO.Restoration.RestorationCase.twoWeekDeadline",
+            "GermanLegalLean.ZPO.Restoration.RestorationCase.restorationGrantedByApplication"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Restoration.Examples.deadlineArithmeticChecked",
+            "GermanLegalLean.ZPO.Restoration.Examples.restorationConditionsChecked"
+          ],
+          "caseIds": [
+            "zpo-restoration-timely"
+          ],
+          "premises": [
+            "Antrag innerhalb von 14 Tagen nach Hindernisbeseitigung ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.234.1.2.one-month-for-statement-of-grounds-deadlines",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Frist beträgt einen Monat, wenn die Partei verhindert ist, die Frist zur Begründung der Berufung, der Revision, der Nichtzulassungsbeschwerde oder der Rechtsbeschwerde einzuhalten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Restoration.restorationDeadline",
+            "GermanLegalLean.ZPO.Restoration.RestorationCase.monthDeadline"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Restoration.Examples.deadlineArithmeticChecked",
+            "GermanLegalLean.ZPO.Restoration.Examples.presumedAndBoundaryChecked"
+          ],
+          "caseIds": [
+            "zpo-restoration-month"
+          ],
+          "premises": [
+            "Begründungsversäumnis und Monatsfrist sind festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.234.2.1.deadline-starts-when-obstacle-removed",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Frist beginnt mit dem Tag, an dem das Hindernis behoben ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Restoration.RestorationCase.deadlineStarts",
+            "GermanLegalLean.ZPO.Restoration.RestorationCase.restorationGrantedByApplication"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Restoration.Examples.restorationConditionsChecked"
+          ],
+          "caseIds": [
+            "zpo-restoration-timely"
+          ],
+          "premises": [
+            "Tag der Hindernisbeseitigung ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.234.3.1.no-restoration-after-one-year",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach Ablauf eines Jahres, von dem Ende der versäumten Frist an gerechnet, kann die Wiedereinsetzung nicht mehr beantragt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Restoration.withinOneYear",
+            "GermanLegalLean.ZPO.Restoration.RestorationCase.yearLimit",
+            "GermanLegalLean.ZPO.Restoration.RestorationCase.restorationGrantedByApplication"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Restoration.Examples.deadlineArithmeticChecked",
+            "GermanLegalLean.ZPO.Restoration.Examples.restorationConditionsChecked"
+          ],
+          "caseIds": [
+            "zpo-restoration-timely"
+          ],
+          "premises": [
+            "Antrag innerhalb der Jahresgrenze ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "236",
+      "xmlDocumentId": "BJNR005330950BJNE027802301",
+      "sha256": "fd0959421571522537b8a23b98b82f653c26a5ad5634e6c6fcf49e8ea53add27",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.236.1.1.application-form-follows-missed-act",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Form des Antrags auf Wiedereinsetzung richtet sich nach den Vorschriften, die für die versäumte Prozesshandlung gelten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Restoration.RestorationCase.applicationForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Restoration.Examples.restorationConditionsChecked"
+          ],
+          "caseIds": [
+            "zpo-restoration-timely"
+          ],
+          "premises": [
+            "Formfolge ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.236.2.1.grounds-must-be-stated-and-made-credible",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Antrag muss die Angabe der die Wiedereinsetzung begründenden Tatsachen enthalten; diese sind bei der Antragstellung oder im Verfahren über den Antrag glaubhaft zu machen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Restoration.RestorationCase.grounds",
+            "GermanLegalLean.ZPO.Restoration.RestorationCase.restorationGrantedByApplication"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Restoration.Examples.restorationConditionsChecked"
+          ],
+          "caseIds": [
+            "zpo-restoration-timely"
+          ],
+          "premises": [
+            "Angabe und Glaubhaftmachung sind festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.236.2.2.missed-act-to-be-made-up-within-deadline",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Innerhalb der Antragsfrist ist die versäumte Prozesshandlung nachzuholen; ist dies geschehen, so kann Wiedereinsetzung auch ohne Antrag gewährt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Restoration.RestorationCase.madeUpAct",
+            "GermanLegalLean.ZPO.Restoration.RestorationCase.restorationGrantedByApplication"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Restoration.Examples.restorationConditionsChecked"
+          ],
+          "caseIds": [
+            "zpo-restoration-timely"
+          ],
+          "premises": [
+            "Rechtzeitige Nachholung ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "237",
+      "xmlDocumentId": "BJNR005330950BJNE027902301",
+      "sha256": "d3005d2447e02d025273f9a022217d210330eef769bf21b6aef2a0131ec1be91",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.237.1.1.court-competent-for-made-up-act-decides",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Über den Antrag auf Wiedereinsetzung entscheidet das Gericht, dem die Entscheidung über die nachgeholte Prozesshandlung zusteht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Restoration.RestorationCase.competentCourt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Restoration.Examples.restorationConditionsChecked"
+          ],
+          "caseIds": [
+            "zpo-restoration-timely"
+          ],
+          "premises": [
+            "Zuständigkeit des Gerichts ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "238",
+      "xmlDocumentId": "BJNR005330950BJNE028002301",
+      "sha256": "13f33eddb60bfe98bf91a303a2b9bed7c954a28cef919e94afa30ca2b42ff398",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "zpo.238.3.1.restoration-is-unchallengeable",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Wiedereinsetzung ist unanfechtbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Restoration.RestorationCase.unchallengeable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Restoration.Examples.restorationConditionsChecked"
+          ],
+          "caseIds": [
+            "zpo-restoration-timely"
+          ],
+          "premises": [
+            "Gewährung der Wiedereinsetzung ist festgestellt."
+          ]
+        },
+        {
+          "id": "zpo.238.4.1.restoration-costs-on-applicant",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Kosten der Wiedereinsetzung fallen dem Antragsteller zur Last, soweit sie nicht durch einen unbegründeten Widerspruch des Gegners entstanden sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ZPO.Restoration.RestorationCase.restorationCosts"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ZPO.Restoration.Examples.restorationConditionsChecked"
+          ],
+          "caseIds": [
+            "zpo-restoration-timely"
+          ],
+          "premises": [
+            "Kostenlast und fehlender unbegründeter Widerspruch sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

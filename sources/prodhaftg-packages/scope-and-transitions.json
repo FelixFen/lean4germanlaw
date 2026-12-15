@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "id": "scope-and-transitions",
+  "normSet": "prodhaftg-gii-xml-20261027220026",
+  "leanModule": "GermanLegalLean.Statutes.ProdHaftG.ScopeAndTransitions",
+  "limits": [
+    "Der gepinnte XML-Stand (Provider-Stand: zuletzt geändert durch Art. 2 G v. 22.10.2026 I Nr. 321; Aufhebung durch § 19 mit Wirkung zum 9.12.2026) wird modelliert, wie er im Archiv steht; § 19 wird mit einem YYYYMMDD-Datumscode berechenbar geprüft (Zeitkomponenten nicht modelliert).",
+    "Arzneimittel-Eigenschaften (§ 15 Abs. 1), andere Haftungsgrundlagen (§ 15 Abs. 2), die Erforderlichkeit für eine EG-Richtlinie (§ 17) und die Maßgaben des Dritten Überleitungsgesetzes (§ 18) sind festgestellte Evidence-Prämissen; der Erlass einer Rechtsverordnung oder die Arzneimittelzulassung wird nicht abgebildet.",
+    "Die Übergangsvorschrift (§ 16) wird mit synthetischen Jahres-Ticks (Inverkehrbringen < Inkrafttreten) gerechnet; das konkrete Inkrafttretensdatum steht nicht im Wortlaut des § 16 und wird als Prämisse vorausgesetzt."
+  ],
+  "sections": [
+    {
+      "paragraph": "14",
+      "xmlDocumentId": "BJNR021980989BJNE001400328",
+      "sha256": "84acd6ef6ce9df08e9589f7e98e410973307496dd42f2f39e3ceeb9981181997",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "prodhaftg.14.1.prior-exclusion-prohibited",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Ersatzpflicht des Herstellers nach diesem Gesetz darf im voraus weder ausgeschlossen noch beschränkt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.priorAgreementRule",
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.voidAgreementRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.Examples.prior_agreements_void"
+          ],
+          "caseIds": [
+            "prodhaftg-14-prior-agreement"
+          ],
+          "premises": [
+            "Eine Vereinbarung, die die Ersatzpflicht im Voraus ausschließt oder beschränkt, ist festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.14.1.conflicting-agreements-void",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Entgegenstehende Vereinbarungen sind nichtig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.voidAgreementRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.Examples.prior_agreements_void"
+          ],
+          "caseIds": [
+            "prodhaftg-14-prior-agreement",
+            "prodhaftg-14-no-agreement"
+          ],
+          "premises": [
+            "Die Vereinbarung steht § 14 entgegen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "15",
+      "xmlDocumentId": "BJNR021980989BJNE001500328",
+      "sha256": "ab5a7bbcb00972875f1f0143ac890fe4b0296b599e8a60b85941b122962c11df",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "prodhaftg.15.1.medicinal-products-excluded",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird infolge der Anwendung eines zum Gebrauch bei Menschen bestimmten Arzneimittels, das im Geltungsbereich des Arzneimittelgesetzes an den Verbraucher abgegeben wurde und der Pflicht zur Zulassung unterliegt oder durch Rechtsverordnung von der Zulassung befreit worden ist, jemand getötet, sein Körper oder seine Gesundheit verletzt, so sind die Vorschriften des Produkthaftungsgesetzes nicht anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.medicinalExclusionRule",
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.medicinalAppliesRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.Examples.medicinal_exclusion_and_other_liability"
+          ],
+          "caseIds": [
+            "prodhaftg-15-medicinal-excluded",
+            "prodhaftg-15-ordinary-product"
+          ],
+          "premises": [
+            "Humanarzneimittel, Abgabe im Arzneimittelgesetz-Bereich, Zulassungspflicht oder Befreiung und Tötung oder Verletzung sind festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.15.2.other-liability-preserved",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Haftung aufgrund anderer Vorschriften bleibt unberührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.otherLiabilityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.Examples.medicinal_exclusion_and_other_liability"
+          ],
+          "caseIds": [
+            "prodhaftg-15-other-liability"
+          ],
+          "premises": [
+            "Eine Haftung aufgrund anderer Vorschriften ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "16",
+      "xmlDocumentId": "BJNR021980989BJNE001600328",
+      "sha256": "a4b7aa71dd9e35d96f9acfe20412e86e1144c4193290cd1423a6922b1d5dbab4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "prodhaftg.16.1.pre-commencement-products-excluded",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Dieses Gesetz ist nicht auf Produkte anwendbar, die vor seinem Inkrafttreten in den Verkehr gebracht worden sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.preCommencementRule",
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.postCommencementRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.Examples.transition_before_commencement"
+          ],
+          "caseIds": [
+            "prodhaftg-16-pre-commencement",
+            "prodhaftg-16-post-commencement"
+          ],
+          "premises": [
+            "Inverkehrbringen und Inkrafttreten als Jahres-Ticks sind festgestellt (synthetisch)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "17",
+      "xmlDocumentId": "BJNR021980989BJNE001701301",
+      "sha256": "a8fa49cdf47f1ae89e21082e1853d295732cdc1ba2f16aca32e4b7b7937a06ee",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "prodhaftg.17.1.ordinance-power-amounts-and-cap-repeal",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Bundesministerium der Justiz und für Verbraucherschutz wird ermächtigt, durch Rechtsverordnung die Beträge der §§ 10 und 11 zu ändern oder das Außerkrafttreten des § 10 anzuordnen, wenn und soweit dies zur Umsetzung einer Richtlinie des Rates der Europäischen Gemeinschaften auf der Grundlage der Artikel 16 Abs. 2 und 18 Abs. 2 der Richtlinie des Rates vom 25. Juli 1985 zur Angleichung der Rechts- und Verwaltungsvorschriften der Mitgliedstaaten über die Haftung für fehlerhafte Produkte erforderlich ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.ordinanceRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.Examples.ordinance_and_berlin"
+          ],
+          "caseIds": [
+            "prodhaftg-17-directive-required"
+          ],
+          "premises": [
+            "Die Erforderlichkeit zur Umsetzung der bezeichneten EG-Richtlinie ist festgestellt; der Verordnungserlass selbst wird nicht modelliert."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "18",
+      "xmlDocumentId": "BJNR021980989BJNE001800328",
+      "sha256": "3db669834b3d51e449bdb3f807f1151270e34685e054470ef692ed71e5f7cf32",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "prodhaftg.18.1.berlin-application",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Dieses Gesetz gilt nach Maßgabe des § 13 Abs. 1 des Dritten Überleitungsgesetzes auch im Land Berlin.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.berlinRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.Examples.ordinance_and_berlin"
+          ],
+          "caseIds": [
+            "prodhaftg-18-berlin"
+          ],
+          "premises": [
+            "Die Maßgabe des § 13 Abs. 1 des Dritten Überleitungsgesetzes ist festgestellt."
+          ]
+        },
+        {
+          "id": "prodhaftg.18.1.berlin-ordinances",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Rechtsverordnungen, die aufgrund dieses Gesetzes erlassen werden, gelten nach Maßgabe des § 14 des Dritten Überleitungsgesetzes auch im Land Berlin.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.berlinOrdinanceRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.Examples.ordinance_and_berlin"
+          ],
+          "caseIds": [
+            "prodhaftg-18-berlin"
+          ],
+          "premises": [
+            "Die Maßgabe des § 14 des Dritten Überleitungsgesetzes ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "19",
+      "xmlDocumentId": "BJNR021980989BJNE001901360",
+      "sha256": "821640cd1e1872bb08ece9fc6a530f6419728fbbf63d7334f3a4defb1ebf5abb",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "prodhaftg.19.1.repeal-9-december-2026",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Dieses Gesetz tritt am 9. Dezember 2026 außer Kraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.beforeRepealRule",
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.repealedRule",
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.repealDateCode"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.ProdHaftG.ScopeAndTransitions.Examples.repeal_on_9_december_2026"
+          ],
+          "caseIds": [
+            "prodhaftg-19-before-repeal",
+            "prodhaftg-19-repeal-date"
+          ],
+          "premises": [
+            "Der Bewertungszeitpunkt ist als YYYYMMDD-Datumscode festgestellt; gültige Daten vorausgesetzt."
+          ]
+        }
+      ]
+    }
+  ]
+}

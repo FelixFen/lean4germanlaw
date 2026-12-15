@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "id": "unreasonable-harassment",
+  "normSet": "uwg-gii-xml-20261119215525",
+  "leanModule": "GermanLegalLean.Statutes.UWG.UnreasonableHarassment",
+  "limits": [
+    "§ 7a UWG (Telefonwerbung und Einwilligung) ist nicht modelliert; die Einwilligungsvoraussetzungen des § 7 Abs. 2 werden als Evidence-Prämissen abgebildet.",
+    "§ 6 Abs. 1 des Digitale-Dienste-Gesetzes ist nicht modelliert; ein Verstoß nach § 7 Abs. 2 Nr. 3 Buchst. b ist eine benannte Evidence-Prämisse.",
+    "Die Zumutbarkeit der Belästigung, die Erkennbarkeit des Nichtwünschens der Werbung und die übrigen normativen Merkmale sind Eingaben (Evidence) und werden nicht berechnet.",
+    "Der Ausnahme-Zweig des § 7 Abs. 3 negiert den Per-se-Zweig des § 7 Abs. 2 Nr. 2 im Modell nicht; beide Feststellungen können nebeneinander bestehen.",
+    "Der Kanal automaticOrFaxOrEmail fasst automatische Anrufmaschine, Faxgerät und elektronische Post zusammen; die Ausnahme des § 7 Abs. 3 setzt im Modell diesen Kanal voraus."
+  ],
+  "sections": [
+    {
+      "paragraph": "7",
+      "xmlDocumentId": "BJNR141400004BJNE000706360",
+      "sha256": "64ea265780b0d4a7088a82c895d24014bc30dc703492eb06b3e819843aeb7b20",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "uwg.7.1.unreasonable-harassment-inadmissible",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine geschäftliche Handlung, durch die ein Marktteilnehmer in unzumutbarer Weise belästigt wird, ist unzulässig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.generalUnreasonable",
+            "GermanLegalLean.UWG.UnreasonableHarassment.generalRule",
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Examples.generalUnreasonableCases"
+          ],
+          "caseIds": [
+            "uwg-7-general-unreasonable",
+            "uwg-7-general-open"
+          ],
+          "premises": [
+            "Die unzumutbare Belästigung eines Marktteilnehmers durch die geschäftliche Handlung ist festgestellt."
+          ]
+        },
+        {
+          "id": "uwg.7.1.2.advertising-despite-recognizable-rejection",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt insbesondere für Werbung, obwohl erkennbar ist, dass der angesprochene Marktteilnehmer diese Werbung nicht wünscht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.unwantedAdvertising",
+            "GermanLegalLean.UWG.UnreasonableHarassment.unwantedRule",
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Examples.unwantedAdvertisingCases"
+          ],
+          "caseIds": [
+            "uwg-7-unwanted-advertising"
+          ],
+          "premises": [
+            "Es liegt Werbung vor, und es ist erkennbar, dass der angesprochene Marktteilnehmer diese Werbung nicht wünscht."
+          ]
+        },
+        {
+          "id": "uwg.7.2.1.phone-without-consent",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "bei Werbung mit einem Telefonanruf gegenüber einem Verbraucher ohne dessen vorherige ausdrückliche Einwilligung oder gegenüber einem sonstigen Marktteilnehmer ohne dessen zumindest mutmaßliche Einwilligung,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.phonePerSe",
+            "GermanLegalLean.UWG.UnreasonableHarassment.phoneRule",
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Examples.phonePerSeCases"
+          ],
+          "caseIds": [
+            "uwg-7-phone-consumer-no-consent",
+            "uwg-7-phone-other-no-presumed-consent",
+            "uwg-7-phone-with-consent"
+          ],
+          "premises": [
+            "Der verwendete Kanal ist ein Telefonanruf; der Empfänger ist Verbraucher oder sonstiger Marktteilnehmer, und die Einwilligungslage ist festgestellt."
+          ]
+        },
+        {
+          "id": "uwg.7.2.2.automatic-machine-fax-or-email-without-consent",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "bei Werbung unter Verwendung einer automatischen Anrufmaschine, eines Faxgerätes oder elektronischer Post, ohne dass eine vorherige ausdrückliche Einwilligung des Adressaten vorliegt, oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.automaticPerSe",
+            "GermanLegalLean.UWG.UnreasonableHarassment.automaticRule",
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Examples.automaticPerSeCases"
+          ],
+          "caseIds": [
+            "uwg-7-automatic-without-consent",
+            "uwg-7-email-existing-customer-exception"
+          ],
+          "premises": [
+            "Der verwendete Kanal ist eine automatische Anrufmaschine, ein Faxgerät oder elektronische Post, und die vorherige ausdrückliche Einwilligung des Adressaten ist festgestellt oder ihr Fehlen ist festgestellt."
+          ]
+        },
+        {
+          "id": "uwg.7.2.3.a.sender-identity-concealed",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "buchstabe": "a",
+          "excerpt": "bei der die Identität des Absenders, in dessen Auftrag die Nachricht übermittelt wird, verschleiert oder verheimlicht wird oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.messagePerSe",
+            "GermanLegalLean.UWG.UnreasonableHarassment.messageRule",
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Examples.messagePerSeCases"
+          ],
+          "caseIds": [
+            "uwg-7-message-sender-concealed"
+          ],
+          "premises": [
+            "Der verwendete Kanal ist eine Nachricht, und die Absenderidentität wird verschleiert oder verheimlicht."
+          ]
+        },
+        {
+          "id": "uwg.7.2.3.b.violation-of-digital-services-act",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "buchstabe": "b",
+          "excerpt": "bei der gegen § 6 Absatz 1 des Digitale-Dienste-Gesetzes verstoßen wird oder in der der Empfänger aufgefordert wird, eine Website aufzurufen, die gegen diese Vorschrift verstößt, oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.messagePerSe",
+            "GermanLegalLean.UWG.UnreasonableHarassment.messageRule",
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Examples.messagePerSeCases"
+          ],
+          "caseIds": [
+            "uwg-7-message-ddg-violation"
+          ],
+          "premises": [
+            "Der verwendete Kanal ist eine Nachricht, und ein Verstoß gegen § 6 Abs. 1 DDG oder eine Aufforderung zum Aufruf einer gegen diese Vorschrift verstoßenden Website ist festgestellt."
+          ]
+        },
+        {
+          "id": "uwg.7.2.3.c.no-valid-reply-address",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "buchstabe": "c",
+          "excerpt": "bei der keine gültige Adresse vorhanden ist, an die der Empfänger eine Aufforderung zur Einstellung solcher Nachrichten richten kann, ohne dass hierfür andere als die Übermittlungskosten nach den Basistarifen entstehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.messagePerSe",
+            "GermanLegalLean.UWG.UnreasonableHarassment.messageRule",
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Examples.messagePerSeCases"
+          ],
+          "caseIds": [
+            "uwg-7-message-no-valid-reply-address"
+          ],
+          "premises": [
+            "Der verwendete Kanal ist eine Nachricht, und eine gültige Adresse zur Aufforderung zur Einstellung solcher Nachrichten zu Basistarif-Übermittlungskosten ist nicht vorhanden."
+          ]
+        },
+        {
+          "id": "uwg.7.3.email-existing-customer-exception",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Abweichend von Absatz 2 Nummer 2 ist eine unzumutbare Belästigung bei einer Werbung unter Verwendung elektronischer Post nicht anzunehmen, wenn",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.emailException",
+            "GermanLegalLean.UWG.UnreasonableHarassment.emailExceptionRule",
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Examples.emailExceptionCases"
+          ],
+          "caseIds": [
+            "uwg-7-email-existing-customer-exception",
+            "uwg-7-email-existing-customer-objected"
+          ],
+          "premises": [
+            "Es liegt Werbung unter Verwendung elektronischer Post vor."
+          ]
+        },
+        {
+          "id": "uwg.7.3.1.address-obtained-in-sale",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "ein Unternehmer im Zusammenhang mit dem Verkauf einer Ware oder Dienstleistung von dem Kunden dessen elektronische Postadresse erhalten hat,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.emailException",
+            "GermanLegalLean.UWG.UnreasonableHarassment.emailExceptionRule",
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Examples.emailExceptionCases"
+          ],
+          "caseIds": [
+            "uwg-7-email-existing-customer-exception",
+            "uwg-7-email-existing-customer-objected"
+          ],
+          "premises": [
+            "Der Unternehmer hat die elektronische Postadresse des Kunden im Zusammenhang mit dem Verkauf einer Ware oder Dienstleistung erhalten."
+          ]
+        },
+        {
+          "id": "uwg.7.3.2.own-similar-goods",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der Unternehmer die Adresse zur Direktwerbung für eigene ähnliche Waren oder Dienstleistungen verwendet,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.emailException",
+            "GermanLegalLean.UWG.UnreasonableHarassment.emailExceptionRule",
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Examples.emailExceptionCases"
+          ],
+          "caseIds": [
+            "uwg-7-email-existing-customer-exception",
+            "uwg-7-email-existing-customer-objected"
+          ],
+          "premises": [
+            "Der Unternehmer verwendet die Adresse zur Direktwerbung für eigene ähnliche Waren oder Dienstleistungen."
+          ]
+        },
+        {
+          "id": "uwg.7.3.3.customer-has-not-objected",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "der Kunde der Verwendung nicht widersprochen hat und",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.emailException",
+            "GermanLegalLean.UWG.UnreasonableHarassment.emailExceptionRule",
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Examples.emailExceptionCases"
+          ],
+          "caseIds": [
+            "uwg-7-email-existing-customer-exception",
+            "uwg-7-email-existing-customer-objected"
+          ],
+          "premises": [
+            "Der Kunde hat der Verwendung nicht widersprochen."
+          ]
+        },
+        {
+          "id": "uwg.7.3.4.objection-notice-given",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "der Kunde bei Erhebung der Adresse und bei jeder Verwendung klar und deutlich darauf hingewiesen wird, dass er der Verwendung jederzeit widersprechen kann, ohne dass hierfür andere als die Übermittlungskosten nach den Basistarifen entstehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.emailException",
+            "GermanLegalLean.UWG.UnreasonableHarassment.emailExceptionRule",
+            "GermanLegalLean.UWG.UnreasonableHarassment.Advertising.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.UWG.UnreasonableHarassment.Examples.emailExceptionCases"
+          ],
+          "caseIds": [
+            "uwg-7-email-existing-customer-exception",
+            "uwg-7-email-existing-customer-objected"
+          ],
+          "premises": [
+            "Der Kunde wird bei Erhebung der Adresse und bei jeder Verwendung klar und deutlich auf sein jederzeitiges Widerspruchsrecht ohne andere als die Übermittlungskosten nach den Basistarifen hingewiesen."
+          ]
+        }
+      ]
+    }
+  ]
+}

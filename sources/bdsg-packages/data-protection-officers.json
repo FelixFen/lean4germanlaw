@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "id": "data-protection-officers",
+  "normSet": "bdsg-gii-xml-20261119215526",
+  "leanModule": "GermanLegalLean.Statutes.BDSG.DataProtectionOfficers",
+  "limits": [
+    "§ 6 Abs. 4 BDSG wird nur über die Verweisung in § 38 Abs. 2 BDSG modelliert (Aussage bdsg.38.2.1.dismissal-protection-only-if-appointment-mandatory); eine eigene Aussage zu § 6 Abs. 4 ist nicht verzeichnet. Das Ein-Jahr-Fenster wird als check yearsSinceEnd ≤ 1 in ganzen Jahren geprüft; § 626 BGB wird nicht eigenständig modelliert, wichtiger Grund ist Bool-Eingabe.",
+    "§ 5 Abs. 1, 2, 4 und 5, § 6 Abs. 5 und 6, § 7 Abs. 1 und 3 sowie die Angaben zu Artikel 37 DSGVO in § 38 sind nicht als eigene Aussagen modelliert; die Inventur ist je Paragraph unvollständig (inventoryComplete=false).",
+    "Qualifikation und Fachwissen, frühzeitige Einbindung, Ressourcen und Zugang, Weisungsfreiheit, Bericht an die höchste Leitungsebene, Benachteiligungsverbot, Interessenkonfliktfreiheit und die Verpflichtendheit der Benennung sind Evidence-Eingaben; ihre Feststellung bleibt Fallprämisse.",
+    "Die Schwelle in § 38 Abs. 1 Satz 1 wird als feste Grenze 20 ≤ n modelliert (personsProcessing); Zählweise (ständig, automatisiert) und die Wendung in der Regel sind Eingaben. § 38 Abs. 1 Satz 2 wird als Disjunktion der Bool-Felder dpiaRequired, commercialTransfer und marketOpinionResearch modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "5",
+      "xmlDocumentId": "BJNR209710017BJNE000600000",
+      "sha256": "8c59f4be7881630ce8d9cc93ed753e37ff1a70dfbd4af525912069ef0ebe5add",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bdsg.5.3.1.appointment-based-on-qualification-and-expertise",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die oder der Datenschutzbeauftragte wird auf der Grundlage ihrer oder seiner beruflichen Qualifikation und insbesondere ihres oder seines Fachwissens benannt, das sie oder er auf dem Gebiet des Datenschutzrechts und der Datenschutzpraxis besitzt, sowie auf der Grundlage ihrer oder seiner Fähigkeit zur Erfüllung der in § 7 genannten Aufgaben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Appointment.qualificationGuard",
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Appointment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Examples.qualified_supported_position_and_resources"
+          ],
+          "caseIds": [
+            "bdsg-dpo-qualification",
+            "bdsg-dpo-position"
+          ],
+          "premises": [
+            "Berufliche Qualifikation, Fachwissen auf dem Gebiet des Datenschutzrechts und der Datenschutzpraxis sowie die Fähigkeit zur Erfüllung der Aufgaben nach § 7 sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "6",
+      "xmlDocumentId": "BJNR209710017BJNE000700000",
+      "sha256": "ef0af1f2ac6e29c3f0fab6f7a0dec43ee2a89bffc1c389e9c9e203f6668dc458",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bdsg.6.1.1.early-and-proper-involvement",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die öffentliche Stelle stellt sicher, dass die oder der Datenschutzbeauftragte ordnungsgemäß und frühzeitig in alle mit dem Schutz personenbezogener Daten zusammenhängenden Fragen eingebunden wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Appointment.earlyInvolvementGuard",
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Appointment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Examples.qualified_supported_position_and_resources"
+          ],
+          "caseIds": [
+            "bdsg-dpo-position"
+          ],
+          "premises": [
+            "Die ordnungsgemäße und frühzeitige Einbindung in alle datenschutzbezogenen Fragen ist festgestellt."
+          ]
+        },
+        {
+          "id": "bdsg.6.2.1.resources-and-access-provided",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die öffentliche Stelle unterstützt die Datenschutzbeauftragte oder den Datenschutzbeauftragten bei der Erfüllung ihrer oder seiner Aufgaben gemäß § 7, indem sie die für die Erfüllung dieser Aufgaben erforderlichen Ressourcen und den Zugang zu personenbezogenen Daten und Verarbeitungsvorgängen sowie die zur Erhaltung ihres oder seines Fachwissens erforderlichen Ressourcen zur Verfügung stellt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Appointment.resourcesGuard",
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Appointment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Examples.qualified_supported_position_and_resources"
+          ],
+          "caseIds": [
+            "bdsg-dpo-position"
+          ],
+          "premises": [
+            "Die erforderlichen Ressourcen, der Zugang zu personenbezogenen Daten und Verarbeitungsvorgängen sowie die Ressourcen zur Erhaltung des Fachwissens sind festgestellt."
+          ]
+        },
+        {
+          "id": "bdsg.6.3.1.no-instructions-direct-report-no-disadvantage",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die öffentliche Stelle stellt sicher, dass die oder der Datenschutzbeauftragte bei der Erfüllung ihrer oder seiner Aufgaben keine Anweisungen bezüglich der Ausübung dieser Aufgaben erhält. Die oder der Datenschutzbeauftragte berichtet unmittelbar der höchsten Leitungsebene der öffentlichen Stelle. Die oder der Datenschutzbeauftragte darf von der öffentlichen Stelle wegen der Erfüllung ihrer oder seiner Aufgaben nicht abberufen oder benachteiligt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Appointment.independentPositionGuard",
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Appointment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Examples.qualified_supported_position_and_resources"
+          ],
+          "caseIds": [
+            "bdsg-dpo-position"
+          ],
+          "premises": [
+            "Weisungsfreiheit bei der Aufgabenausübung, unmittelbarer Bericht an die höchste Leitungsebene und das Abberufungs- und Benachteiligungsverbot sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "7",
+      "xmlDocumentId": "BJNR209710017BJNE000800000",
+      "sha256": "ebd6edd38f764b4ccb744d5262555f95da54c44bde93530451a589df72e74a74",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bdsg.7.2.2.no-conflict-from-other-tasks",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die öffentliche Stelle stellt sicher, dass derartige Aufgaben und Pflichten nicht zu einem Interessenkonflikt führen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Appointment.noConflictGuard",
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Appointment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Examples.qualified_supported_position_and_resources"
+          ],
+          "caseIds": [
+            "bdsg-dpo-conflict"
+          ],
+          "premises": [
+            "Die Übertragung weiterer Aufgaben und Pflichten und das Ausbleiben eines Interessenkonflikts sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "38",
+      "xmlDocumentId": "BJNR209710017BJNE003901116",
+      "sha256": "484dc1c0833b4fcdb83f176ed8c2980e76a1c73541164c33cacefd50925632a1",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bdsg.38.1.1.appointment-at-least-twenty-persons",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ergänzend zu Artikel 37 Absatz 1 Buchstabe b und c der Verordnung (EU) 2016/679 benennen der Verantwortliche und der Auftragsverarbeiter eine Datenschutzbeauftragte oder einen Datenschutzbeauftragten, soweit sie in der Regel mindestens 20 Personen ständig mit der automatisierten Verarbeitung personenbezogener Daten beschäftigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.DataProtectionOfficers.dpoRequiredThreshold",
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Appointment.thresholdGuard",
+            "GermanLegalLean.BDSG.DataProtectionOfficers.mandatoryAppointment",
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Appointment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Examples.threshold_boundary_at_twenty_persons"
+          ],
+          "caseIds": [
+            "bdsg-dpo-38-threshold-20",
+            "bdsg-dpo-38-threshold-19"
+          ],
+          "premises": [
+            "Die Zahl der Personen, die ständig mit der automatisierten Verarbeitung personenbezogener Daten beschäftigt sind, ist festgestellt."
+          ]
+        },
+        {
+          "id": "bdsg.38.1.2.appointment-for-dpia-or-commercial-processing-regardless-of-number",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Nehmen der Verantwortliche oder der Auftragsverarbeiter Verarbeitungen vor, die einer Datenschutz-Folgenabschätzung nach Artikel 35 der Verordnung (EU) 2016/679 unterliegen, oder verarbeiten sie personenbezogene Daten geschäftsmäßig zum Zweck der Übermittlung, der anonymisierten Übermittlung oder für Zwecke der Markt- oder Meinungsforschung, haben sie unabhängig von der Anzahl der mit der Verarbeitung beschäftigten Personen eine Datenschutzbeauftragte oder einen Datenschutzbeauftragten zu benennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Appointment.activityGuard",
+            "GermanLegalLean.BDSG.DataProtectionOfficers.activityMandatory",
+            "GermanLegalLean.BDSG.DataProtectionOfficers.mandatoryAppointment",
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Appointment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Examples.activity_mandates_appointment_regardless_of_number"
+          ],
+          "caseIds": [
+            "bdsg-dpo-38-dpia-3-persons",
+            "bdsg-dpo-38-commercial-transfer",
+            "bdsg-dpo-38-threshold-19"
+          ],
+          "premises": [
+            "Das Vorliegen einer DSFA-pflichtigen Verarbeitung oder einer geschäftsmäßigen Übermittlung beziehungsweise Markt- oder Meinungsforschung ist festgestellt."
+          ]
+        },
+        {
+          "id": "bdsg.38.2.1.dismissal-protection-only-if-appointment-mandatory",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 6 Absatz 4, 5 Satz 2 und Absatz 6 finden Anwendung, § 6 Absatz 4 jedoch nur, wenn die Benennung einer oder eines Datenschutzbeauftragten verpflichtend ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Appointment.dismissalProtectionGuard",
+            "GermanLegalLean.BDSG.DataProtectionOfficers.mandatoryAppointment",
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Appointment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BDSG.DataProtectionOfficers.Examples.one_year_dismissal_protection_window"
+          ],
+          "caseIds": [
+            "bdsg-dpo-dismissal-protection",
+            "bdsg-dpo-dismissal-important-reason"
+          ],
+          "premises": [
+            "Die Verpflichtendheit der Benennung, das Vorliegen oder Fehlen eines wichtigen Grundes und die Zeit seit dem Ende der Tätigkeit sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

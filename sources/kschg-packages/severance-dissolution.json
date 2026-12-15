@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "id": "severance-dissolution",
+  "normSet": "kschg-gii-xml-20260506174759",
+  "leanModule": "GermanLegalLean.Statutes.KSchG.SeveranceDissolution",
+  "limits": [
+    "Gerichtsfeststellung, Zumutbarkeit der Fortsetzung, Antragstellungen und Betriebszweckgründe sind Evidence-Eingaben; ihre rechtliche Bewertung ist nicht modelliert.",
+    "Alle Tick-Werte (applicationTick/closingHearingTick, dissolutionTick, rechtskraftTick/refusalTick, Entlassungs- und Neueintrittszeitpunkte) sind abstrakte Tage; die Kalenderumrechnung und die Einordnung von Postaufgabe und Zugang sind Prämissen.",
+    "Die erreichte Regelaltersgrenze nach § 10 Abs. 2 Satz 2 ist eine Bool-Prämisse (reachedRegelaltersgrenze); das maßgebende Lebensalter nach dem SGB VI steht nicht im KSchG und wird nicht berechnet. Lebensalter und Dienstjahre sind Nat-Eingaben.",
+    "Monatsverdienst (§ 10 Abs. 3), beantragte Monatsverdienstzahl und alle Beträge zu § 11 sind Nat-Eingaben; Geld- und Sachbezüge, regelmäßige Arbeitszeit und die Kategorien des § 11 Nr. 1 bis 3 (insbesondere böswilliges Unterlassen zumutbarer Arbeit) sind nicht bewertet, sondern als festgestellt eingegeben. Die Erstattung an die leistende Stelle (§ 11 Satz 2) ist nicht modelliert.",
+    "Die Angemessenheit der Abfindung innerhalb der Höchstzahl, die Festsetzung des Auflösungszeitpunkts als Tatsachenfrage und Rahmenfristen außerhalb der modellierten Tick-Vergleiche sind Prämissen; § 9 Abs. 1 Satz 3 wird nur als Tick-Vergleich zum Schluss der letzten mündlichen Verhandlung in der Berufungsinstanz abbildet.",
+    "§ 12 Satz 2 bis 5 (Postaufgabe, Erlöschen mit Zugang, Verdienstgrenze und entsprechende Anwendung des § 11) sind über die Tick-Eingaben und die Intervallprüfung abgebildet, nicht als eigene Aussagen. Sittenwidrigkeit, Einstufung der sonstigen Unwirksamkeitsgründe nach § 1 Abs. 2 und 3 sowie die Prämissen zu § 13 Abs. 1 Satz 2 (§ 4 Satz 1, §§ 5 bis 7) sind Evidence-Eingaben.",
+    "§ 13 Abs. 1 Satz 3 bis 5 (Auflösung bei unbegründeter außerordentlicher Kündigung, Zeitpunkt des Ausspruchs, entsprechende Anwendung der §§ 10 bis 12) ist nicht als eigene Aussage modelliert; die außerordentliche Kündigung selbst und ihre Rechtsfolgen außerhalb dieser Sätze sind nicht Teil des Pakets."
+  ],
+  "sections": [
+    {
+      "paragraph": "9",
+      "xmlDocumentId": "BJNR004990951BJNE001300311",
+      "sha256": "e200ac23d3c83ed8426ea99e00e740b4d7ece8f9770ae4083279b04000339335",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.9.1.dissolution-on-employee-request",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Stellt das Gericht fest, daß das Arbeitsverhältnis durch die Kündigung nicht aufgelöst ist, ist jedoch dem Arbeitnehmer die Fortsetzung des Arbeitsverhältnisses nicht zuzumuten, so hat das Gericht auf Antrag des Arbeitnehmers das Arbeitsverhältnis aufzulösen und den Arbeitgeber zur Zahlung einer angemessenen Abfindung zu verurteilen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.employeeDissolution",
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.SeveranceDissolution.Examples.employee_dissolution_requires_court_finding_and_unreasonable_continuation"
+          ],
+          "caseIds": [
+            "kschg-9-employee",
+            "kschg-9-continuation-reasonable"
+          ],
+          "premises": [
+            "Das Gericht stellt fest, dass das Arbeitsverhältnis durch die Kündigung nicht aufgelöst ist (Evidence).",
+            "Die Fortsetzung des Arbeitsverhältnisses ist dem Arbeitnehmer nicht zuzumuten (Evidence).",
+            "Der Arbeitnehmer stellt den Antrag auf Auflösung (Evidence); die Antragstellung bis zum Schluss der letzten mündlichen Verhandlung in der Berufungsinstanz ist ein Tick-Vergleich (applicationTick ≤ closingHearingTick)."
+          ]
+        },
+        {
+          "id": "kschg.9.1.dissolution-on-employer-request",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die gleiche Entscheidung hat das Gericht auf Antrag des Arbeitgebers zu treffen, wenn Gründe vorliegen, die eine den Betriebszwecken dienliche weitere Zusammenarbeit zwischen Arbeitgeber und Arbeitnehmer nicht erwarten lassen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.employerDissolution",
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.SeveranceDissolution.Examples.employer_dissolution_requires_operational_grounds"
+          ],
+          "caseIds": [
+            "kschg-9-employer",
+            "kschg-9-employee"
+          ],
+          "premises": [
+            "Das Gericht stellt fest, dass das Arbeitsverhältnis durch die Kündigung nicht aufgelöst ist (Evidence).",
+            "Gründe liegen vor, die eine den Betriebszwecken dienliche weitere Zusammenarbeit nicht erwarten lassen (Evidence).",
+            "Der Arbeitgeber stellt den Antrag auf die gleiche Entscheidung (Evidence); die Antragstellung bis zum Schluss der letzten mündlichen Verhandlung in der Berufungsinstanz ist ein Tick-Vergleich (applicationTick ≤ closingHearingTick)."
+          ]
+        },
+        {
+          "id": "kschg.9.2.dissolution-date",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht hat für die Auflösung des Arbeitsverhältnisses den Zeitpunkt festzusetzen, an dem es bei sozial gerechtfertigter Kündigung geendet hätte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.dissolutionDateGuard",
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.SeveranceDissolution.Examples.dissolution_date_is_end_of_socially_justified_termination"
+          ],
+          "caseIds": [
+            "kschg-9-employee",
+            "kschg-9-employer"
+          ],
+          "premises": [
+            "Das Gericht setzt den Auflösungszeitpunkt fest (Evidence).",
+            "Der festgesetzte Zeitpunkt (Tick) ist der Zeitpunkt, an dem das Arbeitsverhältnis bei sozial gerechtfertigter Kündigung geendet hätte (Nat-Gleichheit der Ticks; Kalenderumrechnung ist Prämisse)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "10",
+      "xmlDocumentId": "BJNR004990951BJNE001401308",
+      "sha256": "09835733328862bac5c1bffa2d5b648d513c45beb2e74a58e7e9fad4208fd934",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.10.1.max-twelve-monthly",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Als Abfindung ist ein Betrag bis zu zwölf Monatsverdiensten festzusetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.SeveranceDissolution.capMonths",
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.withinCap",
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.maxSeverance",
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.SeveranceDissolution.Examples.cap_months_age_service_and_regelaltersgrenze",
+            "GermanLegalLean.KSchG.SeveranceDissolution.Examples.within_cap_and_maximum_amount"
+          ],
+          "caseIds": [
+            "kschg-9-employee",
+            "kschg-10-reached-limit"
+          ],
+          "premises": [
+            "Lebensalter und Dienstjahre sind Nat-Eingaben; die Höchstzahl beträgt ohne die Voraussetzungen des Abs. 2 zwölf Monatsverdienste.",
+            "Die erreichte Regelaltersgrenze ist eine Bool-Prämisse (SGB VI-Alter nicht im KSchG).",
+            "Der beantragte Betrag (requestedMonths mal monthlyEarnings) überschreitet die Höchstzahl nicht (Nat-Vergleich)."
+          ]
+        },
+        {
+          "id": "kschg.10.2.elevated-caps-age-service",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Arbeitnehmer das fünfzigste Lebensjahr vollendet und hat das Arbeitsverhältnis mindestens fünfzehn Jahre bestanden, so ist ein Betrag bis zu fünfzehn Monatsverdiensten, hat der Arbeitnehmer das fünfundfünfzigste Lebensjahr vollendet und hat das Arbeitsverhältnis mindestens zwanzig Jahre bestanden, so ist ein Betrag bis zu achtzehn Monatsverdiensten festzusetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.SeveranceDissolution.capMonths",
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.withinCap",
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.SeveranceDissolution.Examples.cap_months_age_service_and_regelaltersgrenze",
+            "GermanLegalLean.KSchG.SeveranceDissolution.Examples.within_cap_and_maximum_amount"
+          ],
+          "caseIds": [
+            "kschg-10-elevated-cap",
+            "kschg-10-reached-limit"
+          ],
+          "premises": [
+            "Lebensalter (ageYears) und Dienstjahre (yearsOfService) sind Nat-Eingaben: ab 50 Jahren und 15 Jahren fünfzehn, ab 55 Jahren und 20 Jahren achtzehn Monatsverdienste.",
+            "Nach § 10 Abs. 2 Satz 2 gilt die Erhöhung nicht, wenn der Arbeitnehmer im festgesetzten Auflösungszeitpunkt die Regelaltersgrenze erreicht hat; reachedRegelaltersgrenze ist eine Bool-Prämisse (SGB VI-Alter nicht im KSchG, nicht berechnet)."
+          ]
+        },
+        {
+          "id": "kschg.10.3.monthly-earnings-definition",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Als Monatsverdienst gilt, was dem Arbeitnehmer bei der für ihn maßgebenden regelmäßigen Arbeitszeit in dem Monat, in dem das Arbeitsverhältnis endet (§ 9 Abs. 2), an Geld und Sachbezügen zusteht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.withinCap",
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.maxSeverance",
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.SeveranceDissolution.Examples.within_cap_and_maximum_amount"
+          ],
+          "caseIds": [
+            "kschg-10-elevated-cap",
+            "kschg-9-employee"
+          ],
+          "premises": [
+            "Der Monatsverdienst ist festgestellt (Evidence): Geld- und Sachbezüge bei maßgebender regelmäßiger Arbeitszeit im Monat, in dem das Arbeitsverhältnis nach § 9 Abs. 2 endet; der Betrag (monthlyEarnings) ist eine Nat-Eingabe."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "11",
+      "xmlDocumentId": "BJNR004990951BJNE001501308",
+      "sha256": "4d19a401e4eafe3fcca24aa9c70f5dc5199895eda179592e98622ab482a164d9",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.11.1.crediting-interim-earnings",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Besteht nach der Entscheidung des Gerichts das Arbeitsverhältnis fort, so muß sich der Arbeitnehmer auf das Arbeitsentgelt, das ihm der Arbeitgeber für die Zeit nach der Entlassung schuldet, anrechnen lassen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.creditingApplies",
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.creditableTotal",
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.SeveranceDissolution.Examples.crediting_requires_continuation_and_creditable_amount"
+          ],
+          "caseIds": [
+            "kschg-11-crediting",
+            "kschg-9-employee"
+          ],
+          "premises": [
+            "Das Arbeitsverhältnis besteht nach der Entscheidung des Gerichts fort (Evidence).",
+            "Anrechenbare Beträge sind Nat-Eingaben: Nr. 1 anderweitig verdient (interimEarned), Nr. 2 hätte verdienen können bei böswillig unterlassenem zumutbarem Arbeitsangebot (earnableForgone), Nr. 3 öffentlich-rechtliche Leistungen für die Zwischenzeit (publicBenefits); bewertet werden sie nicht.",
+            "Die Erstattung an die leistende Stelle (§ 11 Satz 2) ist nicht modelliert."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "12",
+      "xmlDocumentId": "BJNR004990951BJNE001600311",
+      "sha256": "b8a248ad47f2c1c23978a712f16512b40ced346d73b03738e7b6edde37e3a32b",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.12.1.refuse-after-new-employment-one-week",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Besteht nach der Entscheidung des Gerichts das Arbeitsverhältnis fort, ist jedoch der Arbeitnehmer inzwischen ein neues Arbeitsverhältnis eingegangen, so kann er binnen einer Woche nach der Rechtskraft des Urteils durch Erklärung gegenüber dem alten Arbeitgeber die Fortsetzung des Arbeitsverhältnisses bei diesem verweigern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.refusalApplies",
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.SeveranceDissolution.Examples.refusal_within_one_week_earnings_only_until_new_job"
+          ],
+          "caseIds": [
+            "kschg-12-refusal",
+            "kschg-12-late-refusal"
+          ],
+          "premises": [
+            "Das Arbeitsverhältnis besteht nach der Entscheidung fort und der Arbeitnehmer ist inzwischen ein neues Arbeitsverhältnis eingegangen (je Evidence).",
+            "Die Verweigerungserklärung erfolgt binnen einer Woche nach Rechtskraft: refusalTick ≤ rechtskraftTick + 7 (Ticks sind abstrakte Tage); eine vor Ablauf zur Post gegebene schriftliche Erklärung (§ 12 Satz 2) und der Zugang mit Erlöschen (§ 12 Satz 3) sind als eingegebener Erklärungszeitpunkt Prämissen.",
+            "Entgangener Verdienst wird nur für die Zeit zwischen Entlassung und Eintritt in das neue Arbeitsverhältnis gewährt (§ 12 Satz 4): dismissalTick ≤ earningsClaimEndTick ≤ newEmploymentStartTick (Ticks sind abstrakte Tage); § 11 findet entsprechende Anwendung (§ 12 Satz 5)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "13",
+      "xmlDocumentId": "BJNR004990951BJNE001701308",
+      "sha256": "c9aa0607c3f980c14dbf29d23f97e0c587b5f773f3d3f15f5b085787ed9bf97b",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "kschg.13.1.extraordinary-termination-unaffected",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschriften über das Recht zur außerordentlichen Kündigung eines Arbeitsverhältnisses werden durch das vorliegende Gesetz nicht berührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.extraordinaryApplies",
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.SeveranceDissolution.Examples.extraordinary_immoral_and_other_invalid_terminations"
+          ],
+          "caseIds": [
+            "kschg-13-special-terminations",
+            "kschg-9-employee"
+          ],
+          "premises": [
+            "Die Vorschriften über das Recht zur außerordentlichen Kündigung werden durch das KSchG nicht berührt (Evidence-Eingabe).",
+            "Die Rechtsunwirksamkeit einer außerordentlichen Kündigung kann nur nach Maßgabe des § 4 Satz 1 und der §§ 5 bis 7 geltend gemacht werden (§ 13 Abs. 1 Satz 2; Evidence-Eingabe)."
+          ]
+        },
+        {
+          "id": "kschg.13.2.immoral-termination",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verstößt eine Kündigung gegen die guten Sitten, so finden die Vorschriften des § 9 Abs. 1 Satz 1 und Abs. 2 und der §§ 10 bis 12 entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.immoralApplies",
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.SeveranceDissolution.Examples.extraordinary_immoral_and_other_invalid_terminations"
+          ],
+          "caseIds": [
+            "kschg-13-special-terminations",
+            "kschg-9-employee"
+          ],
+          "premises": [
+            "Die Kündigung verstößt gegen die guten Sitten (Evidence-Eingabe immoralTermination)."
+          ]
+        },
+        {
+          "id": "kschg.13.3.other-invalid-terminations-excluded",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Übrigen finden die Vorschriften dieses Abschnitts mit Ausnahme der §§ 4 bis 7 auf eine Kündigung, die bereits aus anderen als den in § 1 Abs. 2 und 3 bezeichneten Gründen rechtsunwirksam ist, keine Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.otherInvalidExcludedApplies",
+            "GermanLegalLean.KSchG.SeveranceDissolution.Dissolution.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.KSchG.SeveranceDissolution.Examples.extraordinary_immoral_and_other_invalid_terminations"
+          ],
+          "caseIds": [
+            "kschg-13-special-terminations",
+            "kschg-9-employee"
+          ],
+          "premises": [
+            "Die Kündigung ist bereits aus anderen als den in § 1 Abs. 2 und 3 bezeichneten Gründen rechtsunwirksam (Evidence-Eingabe; Einstufung der Gründe ist Prämisse)."
+          ]
+        }
+      ]
+    }
+  ]
+}
