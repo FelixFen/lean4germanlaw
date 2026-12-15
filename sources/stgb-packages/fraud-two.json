@@ -1,0 +1,1449 @@
+{
+  "schemaVersion": 1,
+  "id": "fraud-two",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.FraudTwo",
+  "limits": [
+    "Modelliert sind §§ 264, 264a, 265c, 265d, 265e und 266b StGB; §§ 263 und 263a, 265, 265a, 265b, 266 und 266a stehen in anderen Paketen, §§ 265f und weitere sind nicht Gegenstand. Jeder Satz und jede Nummer der sechs Paragraphen hat eine Aussage (inventoryComplete).",
+    "Vorsatz, Leichtfertigkeit, die Merkmale des Subventionsbegriffs, der Subventionserheblichkeit, des Prospekts, des Sportwettbewerbs, des Vorteils und der Gegenleistung, die Beeinflussung des Wettbewerbs, der Vermögensvorteil durch die Sportwette, Überlassung und Mißbrauch der Karte, der Schaden, die Gesamtwürdigung eines besonders schweren Falls, Gewerbsmäßigkeit, Bandenmitgliedschaft, tätige Reue, Strafantrag und das Merkmal des geringen Schadens sind Eingaben (`Evidence`) mit Voreinstellung unbekannt und werden nicht hergeleitet; eine unbekannte oder bestrittene Tatsache stellt keinen Befund fest. Strafrahmen sind als `Mitigation.Range` ausgegeben.",
+    "§ 264: Die Nummern 1 bis 4 des Absatzes 1 sind je eine Regel; Nummern 1 und 3 verlangen den Subventionsgeber und eine subventionserhebliche Tatsache, Nummer 2 und 4 nur die Subvention. Absatz 2 Satz 1 verlangt den Grundtatbestand und die Gesamtwürdigung als Eingabe; Satz 2 prüft die Regelbeispiele als Indiz für den Grundtatbestand. Absatz 3 verweist auf § 263 Abs. 5 (Bande und Gewerbsmäßigkeit): Der Befund gibt den Strafrahmen von einem bis zu zehn Jahren und, für minder schwere Fälle, sechs Monate bis fünf Jahre an; ob ein minder schwerer Fall vorliegt, wird nicht geprüft. Der Versuch (Absatz 4) gilt nur für Nummer 2. Absatz 5 verlangt festgestellte Leichtfertigkeit; die Abgrenzung zum Vorsatz wird nicht geprüft. Absatz 6: Die Straflosigkeit setzt den Tatbestand voraus; freiwilliges Verhindern und ernsthaftes Bemühen sind Eingaben. Absatz 7 ist Kann-Vorschrift: Der Befund sagt nur, dass die Voraussetzungen (Verurteilung nach Absatz 1 bis 3, Freiheitsstrafe von mindestens einem Jahr, Gegenstand der Tat) vorliegen; § 45 Abs. 2 und § 74a werden nicht abgebildet.",
+    "§ 264a: Die Absätze 1 und 2 verlangen Vertrieb oder Angebot der Einlagenerhöhung, die Darstellung in Prospekten oder Vermögensübersichten gegenüber einem größeren Kreis und unrichtige vorteilhafte Angaben oder das Verschweigen nachteiliger Tatsachen. Ob die Umstände erheblich sind und ein größerer Kreis angesprochen ist, ist Eingabe. Absatz 3 setzt den Tatbestand der Absätze 1 oder 2 voraus. Es gibt keinen Versuch.",
+    "§§ 265c, 265d: Sportler, Trainer (Absatz 6, Verweisung in § 265d Abs. 6), Schieds-, Wertungs- oder Kampfrichter, die Gegenleistung, die Beeinflussung (zugunsten des Wettbewerbsgegners, regelwidrig) und die Merkmale des Wettbewerbs nach Absatz 5 sind Eingaben. § 265c verlangt zusätzlich den infolgedessen erlangten rechtswidrigen Vermögensvorteil durch eine öffentliche Sportwette, § 265d nicht. Die Tathandlungen des Fordern, Sichversprechenlassens und Annehmens sind eine Eingabe, die des Anbietens, Versprechens und Gewährens eine zweite. Die Vollendung durch Beeinflussung selbst wird nicht verlangt.",
+    "§ 265e: Satz 1 verlangt eine Tat nach §§ 265c oder 265d und die Gesamtwürdigung als Eingabe; Satz 2 prüft die Regelbeispiele (Vorteil großen Ausmaßes; gewerbsmäßig oder als Mitglied einer Bande) als Indiz.",
+    "§ 266b: Der Befund verlangt Vorsatz, die Überlassung einer Scheck- oder Kreditkarte, den Mißbrauch der dadurch eingeräumten Möglichkeit und die Schädigung des Ausstellers; ob ein Mißbrauch nach der Rechtsprechung vorliegt (Drei-Partner-System), ist Eingabe. Absatz 2 (§ 248a entsprechend): Bei geringem Schaden ist die Tat nur mit Strafantrag oder bei besonderem öffentlichem Interesse verfolgbar; bei nicht geringem Schaden gilt keine Einschränkung und der Befund entfällt. Antragsfrist und Antragsberechtigung werden nicht geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "264",
+      "xmlDocumentId": "BJNR001270871BJNE045506360",
+      "sha256": "0eb146533fbad5d5235eae6ddb3792f792c8ddc13dd71c983ee488bd5ee2cdb8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.264.1.1.punishment-for-subsidy-fraud",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe wird bestraft, wer",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.abs1_264",
+            "GermanLegalLean.StGB.FraudTwo.fiveYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.subsidy_fraud_needs_the_subsidy_the_relevant_fact_and_the_false_or_unlawful_conduct"
+          ],
+          "caseIds": [
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds",
+            "stgb-264-public-enterprise",
+            "stgb-264-no-relevant-fact",
+            "stgb-264-no-economic-promotion"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.1.1.1.false-or-incomplete-statements-to-the-subsidy-giver",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "einer für die Bewilligung einer Subvention zuständigen Behörde oder einer anderen in das Subventionsverfahren eingeschalteten Stelle oder Person (Subventionsgeber) über subventionserhebliche Tatsachen für sich oder einen anderen unrichtige oder unvollständige Angaben macht, die für ihn oder den anderen vorteilhaft sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.n1_264"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.subsidy_fraud_needs_the_subsidy_the_relevant_fact_and_the_false_or_unlawful_conduct"
+          ],
+          "caseIds": [
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds",
+            "stgb-264-public-enterprise",
+            "stgb-264-no-relevant-fact",
+            "stgb-264-no-economic-promotion"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.1.1.2.use-contrary-to-a-restriction-on-use",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "einen Gegenstand oder eine Geldleistung, deren Verwendung durch Rechtsvorschriften oder durch den Subventionsgeber im Hinblick auf eine Subvention beschränkt ist, entgegen der Verwendungsbeschränkung verwendet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.n2_264"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.subsidy_fraud_needs_the_subsidy_the_relevant_fact_and_the_false_or_unlawful_conduct"
+          ],
+          "caseIds": [
+            "stgb-264-restricted-use",
+            "stgb-264-restricted-use-attempt",
+            "stgb-264-attempt-without-aim",
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.1.1.3.leaving-the-subsidy-giver-unaware",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "den Subventionsgeber entgegen den Rechtsvorschriften über die Subventionsvergabe über subventionserhebliche Tatsachen in Unkenntnis läßt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.n3_264"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.subsidy_fraud_needs_the_subsidy_the_relevant_fact_and_the_false_or_unlawful_conduct"
+          ],
+          "caseIds": [
+            "stgb-264-leaving-unaware",
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.1.1.4.use-of-a-certificate-obtained-by-false-statements",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "in einem Subventionsverfahren eine durch unrichtige oder unvollständige Angaben erlangte Bescheinigung über eine Subventionsberechtigung oder über subventionserhebliche Tatsachen gebraucht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.n4_264"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.subsidy_fraud_needs_the_subsidy_the_relevant_fact_and_the_false_or_unlawful_conduct"
+          ],
+          "caseIds": [
+            "stgb-264-certificate",
+            "stgb-264-reckless-certificate",
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.2.1.punishment-in-especially-serious-cases",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen ist die Strafe Freiheitsstrafe von sechs Monaten bis zu zehn Jahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.severe264",
+            "GermanLegalLean.StGB.FraudTwo.sixMonthsToTen"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.especially_serious_gang_attempt_and_reckless_cases_need_their_own_features"
+          ],
+          "caseIds": [
+            "stgb-264-severe-case",
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.2.2.especially-serious-case-as-a-rule",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein besonders schwerer Fall liegt in der Regel vor, wenn der Täter",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.rule264"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.especially_serious_gang_attempt_and_reckless_cases_need_their_own_features"
+          ],
+          "caseIds": [
+            "stgb-264-severe-case",
+            "stgb-264-severe-office-abuse",
+            "stgb-264-severe-gross-selfishness",
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.2.2.1.gross-self-interest-or-forged-documents-and-subsidy-of-great-extent",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "aus grobem Eigennutz oder unter Verwendung nachgemachter oder verfälschter Belege für sich oder einen anderen eine nicht gerechtfertigte Subvention großen Ausmaßes erlangt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.n1_264_2"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.especially_serious_gang_attempt_and_reckless_cases_need_their_own_features"
+          ],
+          "caseIds": [
+            "stgb-264-severe-case",
+            "stgb-264-severe-gross-selfishness",
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.2.2.2.abuse-of-powers-or-position-as-an-official",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "seine Befugnisse oder seine Stellung als Amtsträger oder Europäischer Amtsträger mißbraucht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.n2_264_2"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.especially_serious_gang_attempt_and_reckless_cases_need_their_own_features"
+          ],
+          "caseIds": [
+            "stgb-264-severe-case",
+            "stgb-264-severe-office-abuse",
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.2.2.3.exploiting-the-help-of-an-abusing-official",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 3,
+          "excerpt": "die Mithilfe eines Amtsträgers oder Europäischen Amtsträgers ausnutzt, der seine Befugnisse oder seine Stellung mißbraucht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.n3_264_2"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.especially_serious_gang_attempt_and_reckless_cases_need_their_own_features"
+          ],
+          "caseIds": [
+            "stgb-264-severe-case",
+            "stgb-264-severe-official-helper",
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.3.1.gang-and-commercial-subsidy-fraud-as-in-section-263-paragraph-5",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 263 Abs. 5 gilt entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.abs3_264",
+            "GermanLegalLean.StGB.FraudTwo.oneToTen",
+            "GermanLegalLean.StGB.FraudTwo.sixMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.especially_serious_gang_attempt_and_reckless_cases_need_their_own_features"
+          ],
+          "caseIds": [
+            "stgb-264-gang",
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.4.1.attempt-of-use-contrary-to-a-restriction",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In den Fällen des Absatzes 1 Nummer 2 ist der Versuch strafbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.att264"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.especially_serious_gang_attempt_and_reckless_cases_need_their_own_features"
+          ],
+          "caseIds": [
+            "stgb-264-restricted-use-attempt",
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.5.1.reckless-subsidy-fraud",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in den Fällen des Absatzes 1 Nr. 1 bis 3 leichtfertig handelt, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.abs5_264",
+            "GermanLegalLean.StGB.FraudTwo.threeYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.especially_serious_gang_attempt_and_reckless_cases_need_their_own_features"
+          ],
+          "caseIds": [
+            "stgb-264-reckless",
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.6.1.no-punishment-where-the-grant-is-prevented-voluntarily",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach den Absätzen 1 und 5 wird nicht bestraft, wer freiwillig verhindert, daß auf Grund der Tat die Subvention gewährt wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.reue264_1"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.voluntary_prevention_and_the_discretionary_consequences_need_their_preconditions"
+          ],
+          "caseIds": [
+            "stgb-264-prevented-grant",
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.6.2.no-punishment-where-the-grant-fails-and-the-offender-seriously-tries-to-prevent-it",
+          "absatz": "6",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wird die Subvention ohne Zutun des Täters nicht gewährt, so wird er straflos, wenn er sich freiwillig und ernsthaft bemüht, das Gewähren der Subvention zu verhindern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.reue264_2"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.voluntary_prevention_and_the_discretionary_consequences_need_their_preconditions"
+          ],
+          "caseIds": [
+            "stgb-264-grant-fails-without-help",
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.7.1.court-may-deny-capacity-for-public-office-and-electoral-rights",
+          "absatz": "7",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Neben einer Freiheitsstrafe von mindestens einem Jahr wegen einer Straftat nach den Absätzen 1 bis 3 kann das Gericht die Fähigkeit, öffentliche Ämter zu bekleiden, und die Fähigkeit, Rechte aus öffentlichen Wahlen zu erlangen, aberkennen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.may264_7"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.voluntary_prevention_and_the_discretionary_consequences_need_their_preconditions"
+          ],
+          "caseIds": [
+            "stgb-264-sentence-one-year",
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.7.2.objects-to-which-the-offence-relates-may-be-confiscated",
+          "absatz": "7",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Gegenstände, auf die sich die Tat bezieht, können eingezogen werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.confiscate264"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.voluntary_prevention_and_the_discretionary_consequences_need_their_preconditions"
+          ],
+          "caseIds": [
+            "stgb-264-sentence-one-year",
+            "stgb-264-sentence-short",
+            "stgb-264-sentence-open",
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.8.1.definition-of-a-subsidy",
+          "absatz": "8",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Subvention im Sinne dieser Vorschrift ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.subsidy"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.subsidy_fraud_needs_the_subsidy_the_relevant_fact_and_the_false_or_unlawful_conduct"
+          ],
+          "caseIds": [
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds",
+            "stgb-264-public-enterprise",
+            "stgb-264-no-economic-promotion",
+            "stgb-264-with-consideration"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.8.1.1.public-funds-under-federal-or-state-law-to-businesses",
+          "absatz": "8",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "eine Leistung aus öffentlichen Mitteln nach Bundes- oder Landesrecht an Betriebe oder Unternehmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.n1_8"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.subsidy_fraud_needs_the_subsidy_the_relevant_fact_and_the_false_or_unlawful_conduct"
+          ],
+          "caseIds": [
+            "stgb-264-false-statements",
+            "stgb-264-public-enterprise",
+            "stgb-264-fact-by-agreement",
+            "stgb-264-eu-funds",
+            "stgb-264-no-economic-promotion"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.8.1.1.a.at-least-in-part-without-consideration-at-market-terms",
+          "absatz": "8",
+          "satz": 1,
+          "nummer": 1,
+          "buchstabe": "a",
+          "excerpt": "ohne marktmäßige Gegenleistung gewährt wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.noCons"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.subsidy_fraud_needs_the_subsidy_the_relevant_fact_and_the_false_or_unlawful_conduct"
+          ],
+          "caseIds": [
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds",
+            "stgb-264-public-enterprise",
+            "stgb-264-with-consideration"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.8.1.1.b.meant-to-promote-the-economy",
+          "absatz": "8",
+          "satz": 1,
+          "nummer": 1,
+          "buchstabe": "b",
+          "excerpt": "der Förderung der Wirtschaft dienen soll",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.promo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.subsidy_fraud_needs_the_subsidy_the_relevant_fact_and_the_false_or_unlawful_conduct"
+          ],
+          "caseIds": [
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds",
+            "stgb-264-public-enterprise",
+            "stgb-264-no-economic-promotion"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.8.1.2.public-funds-under-the-law-of-the-european-union",
+          "absatz": "8",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "eine Leistung aus öffentlichen Mitteln nach dem Recht der Europäischen Union, die wenigstens zum Teil ohne marktmäßige Gegenleistung gewährt wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.n2_8"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.subsidy_fraud_needs_the_subsidy_the_relevant_fact_and_the_false_or_unlawful_conduct"
+          ],
+          "caseIds": [
+            "stgb-264-eu-funds",
+            "stgb-264-false-statements",
+            "stgb-264-public-enterprise"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.8.2.public-enterprise-counts-as-business-or-enterprise",
+          "absatz": "8",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Betrieb oder Unternehmen im Sinne des Satzes 1 Nr. 1 ist auch das öffentliche Unternehmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.pubFirm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.subsidy_fraud_needs_the_subsidy_the_relevant_fact_and_the_false_or_unlawful_conduct"
+          ],
+          "caseIds": [
+            "stgb-264-public-enterprise",
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.9.1.definition-of-facts-relevant-to-the-subsidy",
+          "absatz": "9",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Subventionserheblich im Sinne des Absatzes 1 sind Tatsachen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.relevant9"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.subsidy_fraud_needs_the_subsidy_the_relevant_fact_and_the_false_or_unlawful_conduct"
+          ],
+          "caseIds": [
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds",
+            "stgb-264-public-enterprise",
+            "stgb-264-no-relevant-fact"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.9.1.1.facts-designated-as-relevant-by-or-under-a-statute",
+          "absatz": "9",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die durch Gesetz oder auf Grund eines Gesetzes von dem Subventionsgeber als subventionserheblich bezeichnet sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.n1_9"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.subsidy_fraud_needs_the_subsidy_the_relevant_fact_and_the_false_or_unlawful_conduct"
+          ],
+          "caseIds": [
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds",
+            "stgb-264-public-enterprise",
+            "stgb-264-fact-by-agreement",
+            "stgb-264-no-relevant-fact"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264.9.1.2.facts-on-which-the-subsidy-legally-depends",
+          "absatz": "9",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "von denen die Bewilligung, Gewährung, Rückforderung, Weitergewährung oder das Belassen einer Subvention oder eines Subventionsvorteils gesetzlich oder nach dem Subventionsvertrag abhängig ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.n2_9"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.subsidy_fraud_needs_the_subsidy_the_relevant_fact_and_the_false_or_unlawful_conduct"
+          ],
+          "caseIds": [
+            "stgb-264-fact-by-agreement",
+            "stgb-264-false-statements",
+            "stgb-264-eu-funds"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "264a",
+      "xmlDocumentId": "BJNR001270871BJNE056302307",
+      "sha256": "746291f35f822fa31fdef4228ae872ca88dd2ca7f778b8efdae1904e8d92e074",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.264a.1.1.1.distribution-of-securities-subscription-rights-or-shares",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "dem Vertrieb von Wertpapieren, Bezugsrechten oder von Anteilen, die eine Beteiligung an dem Ergebnis eines Unternehmens gewähren sollen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.n1_264a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.capital_investment_fraud_needs_the_distribution_the_prospectus_and_a_wider_circle"
+          ],
+          "caseIds": [
+            "stgb-264a-prospectus",
+            "stgb-264a-concealment",
+            "stgb-264a-small-circle",
+            "stgb-264a-raising-contribution",
+            "stgb-264a-no-distribution"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264a.1.1.2.offer-to-increase-the-contribution-to-such-shares",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "dem Angebot, die Einlage auf solche Anteile zu erhöhen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.n2_264a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.capital_investment_fraud_needs_the_distribution_the_prospectus_and_a_wider_circle"
+          ],
+          "caseIds": [
+            "stgb-264a-raising-contribution",
+            "stgb-264a-prospectus",
+            "stgb-264a-concealment"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264a.1.1.false-favourable-statements-or-concealing-unfavourable-facts",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in Prospekten oder in Darstellungen oder Übersichten über den Vermögensstand hinsichtlich der für die Entscheidung über den Erwerb oder die Erhöhung erheblichen Umstände gegenüber einem größeren Kreis von Personen unrichtige vorteilhafte Angaben macht oder nachteilige Tatsachen verschweigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.conduct264a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.capital_investment_fraud_needs_the_distribution_the_prospectus_and_a_wider_circle"
+          ],
+          "caseIds": [
+            "stgb-264a-prospectus",
+            "stgb-264a-raising-contribution",
+            "stgb-264a-concealment",
+            "stgb-264a-small-circle",
+            "stgb-264a-no-prospectus"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264a.1.1.punishment-for-capital-investment-fraud",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.abs1_264a",
+            "GermanLegalLean.StGB.FraudTwo.threeYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.capital_investment_fraud_needs_the_distribution_the_prospectus_and_a_wider_circle"
+          ],
+          "caseIds": [
+            "stgb-264a-prospectus",
+            "stgb-264a-raising-contribution",
+            "stgb-264a-concealment",
+            "stgb-264a-small-circle",
+            "stgb-264a-no-prospectus"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264a.2.1.shares-in-assets-managed-for-third-party-account",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Absatz 1 gilt entsprechend, wenn sich die Tat auf Anteile an einem Vermögen bezieht, das ein Unternehmen im eigenen Namen, jedoch für fremde Rechnung verwaltet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.abs2_264a",
+            "GermanLegalLean.StGB.FraudTwo.threeYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.capital_investment_fraud_needs_the_distribution_the_prospectus_and_a_wider_circle"
+          ],
+          "caseIds": [
+            "stgb-264a-managed-assets",
+            "stgb-264a-prospectus",
+            "stgb-264a-raising-contribution"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264a.3.1.no-punishment-where-the-performance-is-prevented-voluntarily",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach den Absätzen 1 und 2 wird nicht bestraft, wer freiwillig verhindert, daß auf Grund der Tat die durch den Erwerb oder die Erhöhung bedingte Leistung erbracht wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.reue264a_1"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.capital_investment_fraud_needs_the_distribution_the_prospectus_and_a_wider_circle"
+          ],
+          "caseIds": [
+            "stgb-264a-prevented-performance",
+            "stgb-264a-prospectus",
+            "stgb-264a-raising-contribution"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.264a.3.2.no-punishment-where-the-performance-fails-and-the-offender-seriously-tries-to-prevent-it",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wird die Leistung ohne Zutun des Täters nicht erbracht, so wird er straflos, wenn er sich freiwillig und ernsthaft bemüht, das Erbringen der Leistung zu verhindern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.reue264a_2"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.capital_investment_fraud_needs_the_distribution_the_prospectus_and_a_wider_circle"
+          ],
+          "caseIds": [
+            "stgb-264a-performance-fails",
+            "stgb-264a-prospectus",
+            "stgb-264a-raising-contribution"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "265c",
+      "xmlDocumentId": "BJNR001270871BJNE068000123",
+      "sha256": "831747538be7df2a1ee807e3b08e1adad971118dd4c4ccb6d40b5109f63c55dd",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.265c.1.1.athlete-or-coach-takes-an-advantage-for-influencing-a-competition",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer als Sportler oder Trainer einen Vorteil für sich oder einen Dritten als Gegenleistung dafür fordert, sich versprechen lässt oder annimmt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.abs1_265c",
+            "GermanLegalLean.StGB.FraudTwo.threeYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.sports_betting_fraud_and_the_manipulation_of_professional_sport_need_the_player_the_deal_and_the_competition"
+          ],
+          "caseIds": [
+            "stgb-265c-athlete-takes",
+            "stgb-265c-coach",
+            "stgb-265c-person-equated-with-coach",
+            "stgb-265c-no-betting-gain",
+            "stgb-265c-not-organised-sport"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265c.2.1.offering-an-advantage-to-an-athlete-or-coach",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer einem Sportler oder Trainer einen Vorteil für diesen oder einen Dritten als Gegenleistung dafür anbietet, verspricht oder gewährt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.abs2_265c",
+            "GermanLegalLean.StGB.FraudTwo.threeYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.sports_betting_fraud_and_the_manipulation_of_professional_sport_need_the_player_the_deal_and_the_competition"
+          ],
+          "caseIds": [
+            "stgb-265c-offer-to-athlete",
+            "stgb-265c-athlete-takes",
+            "stgb-265c-no-betting-gain"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265c.3.1.referee-takes-an-advantage-for-influencing-a-competition",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer als Schieds-, Wertungs- oder Kampfrichter einen Vorteil für sich oder einen Dritten als Gegenleistung dafür fordert, sich versprechen lässt oder annimmt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.abs3_265c",
+            "GermanLegalLean.StGB.FraudTwo.threeYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.sports_betting_fraud_and_the_manipulation_of_professional_sport_need_the_player_the_deal_and_the_competition"
+          ],
+          "caseIds": [
+            "stgb-265c-referee",
+            "stgb-265c-athlete-takes",
+            "stgb-265c-no-betting-gain"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265c.4.1.offering-an-advantage-to-a-referee",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer einem Schieds-, Wertungs- oder Kampfrichter einen Vorteil für diesen oder einen Dritten als Gegenleistung dafür anbietet, verspricht oder gewährt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.abs4_265c",
+            "GermanLegalLean.StGB.FraudTwo.threeYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.sports_betting_fraud_and_the_manipulation_of_professional_sport_need_the_player_the_deal_and_the_competition"
+          ],
+          "caseIds": [
+            "stgb-265c-offer-to-referee",
+            "stgb-265c-athlete-takes",
+            "stgb-265c-no-betting-gain"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265c.5.1.sports-event-at-home-or-abroad",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Wettbewerb des organisierten Sports im Sinne dieser Vorschrift ist jede Sportveranstaltung im Inland oder im Ausland",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.sportsEv"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.sports_betting_fraud_and_the_manipulation_of_professional_sport_need_the_player_the_deal_and_the_competition"
+          ],
+          "caseIds": [
+            "stgb-265c-athlete-takes",
+            "stgb-265c-no-betting-gain",
+            "stgb-265c-not-organised-sport"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265c.5.1.1.organised-by-or-recognised-by-a-sports-organisation",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die von einer nationalen oder internationalen Sportorganisation oder in deren Auftrag oder mit deren Anerkennung organisiert wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.n1_265c5"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.sports_betting_fraud_and_the_manipulation_of_professional_sport_need_the_player_the_deal_and_the_competition"
+          ],
+          "caseIds": [
+            "stgb-265c-athlete-takes",
+            "stgb-265c-no-betting-gain",
+            "stgb-265c-no-influence",
+            "stgb-265c-not-organised-sport"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265c.5.1.2.binding-rules-of-a-sports-organisation",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "bei der Regeln einzuhalten sind, die von einer nationalen oder internationalen Sportorganisation mit verpflichtender Wirkung für ihre Mitgliedsorganisationen verabschiedet wurden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.rules265"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.sports_betting_fraud_and_the_manipulation_of_professional_sport_need_the_player_the_deal_and_the_competition"
+          ],
+          "caseIds": [
+            "stgb-265c-athlete-takes",
+            "stgb-265c-no-betting-gain",
+            "stgb-265c-not-organised-sport"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265c.6.1.coach-is-the-person-deciding-on-deployment-and-instruction",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Trainer im Sinne dieser Vorschrift ist, wer bei dem sportlichen Wettbewerb über den Einsatz und die Anleitung von Sportlern entscheidet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.coach1"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.sports_betting_fraud_and_the_manipulation_of_professional_sport_need_the_player_the_deal_and_the_competition"
+          ],
+          "caseIds": [
+            "stgb-265c-coach",
+            "stgb-265c-athlete-takes",
+            "stgb-265c-no-betting-gain"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265c.6.2.persons-with-essential-influence-are-equated-with-a-coach",
+          "absatz": "6",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Einem Trainer stehen Personen gleich, die aufgrund ihrer beruflichen oder wirtschaftlichen Stellung wesentlichen Einfluss auf den Einsatz oder die Anleitung von Sportlern nehmen können",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.coach2"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.sports_betting_fraud_and_the_manipulation_of_professional_sport_need_the_player_the_deal_and_the_competition"
+          ],
+          "caseIds": [
+            "stgb-265c-person-equated-with-coach",
+            "stgb-265c-athlete-takes",
+            "stgb-265c-no-betting-gain"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "265d",
+      "xmlDocumentId": "BJNR001270871BJNE068100123",
+      "sha256": "76a12c482e3d503a8c918833fdc7f5216b8b45ad91f031b589f88be7c0170fd6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.265d.1.1.athlete-or-coach-takes-an-advantage-for-influencing-a-professional-competition",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer als Sportler oder Trainer einen Vorteil für sich oder einen Dritten als Gegenleistung dafür fordert, sich versprechen lässt oder annimmt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.abs1_265d",
+            "GermanLegalLean.StGB.FraudTwo.threeYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.sports_betting_fraud_and_the_manipulation_of_professional_sport_need_the_player_the_deal_and_the_competition"
+          ],
+          "caseIds": [
+            "stgb-265c-athlete-takes",
+            "stgb-265c-no-betting-gain",
+            "stgb-265c-not-organised-sport",
+            "stgb-265d-professional-income-missing"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265d.2.1.offering-an-advantage-to-an-athlete-or-coach-in-professional-sport",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer einem Sportler oder Trainer einen Vorteil für diesen oder einen Dritten als Gegenleistung dafür anbietet, verspricht oder gewährt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.abs2_265d",
+            "GermanLegalLean.StGB.FraudTwo.threeYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.sports_betting_fraud_and_the_manipulation_of_professional_sport_need_the_player_the_deal_and_the_competition"
+          ],
+          "caseIds": [
+            "stgb-265c-offer-to-athlete",
+            "stgb-265d-professional-income-missing",
+            "stgb-265d-no-betting-needed"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265d.3.1.referee-takes-an-advantage-in-professional-sport",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer als Schieds-, Wertungs- oder Kampfrichter einen Vorteil für sich oder einen Dritten als Gegenleistung dafür fordert, sich versprechen lässt oder annimmt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.abs3_265d",
+            "GermanLegalLean.StGB.FraudTwo.threeYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.sports_betting_fraud_and_the_manipulation_of_professional_sport_need_the_player_the_deal_and_the_competition"
+          ],
+          "caseIds": [
+            "stgb-265c-referee",
+            "stgb-265d-professional-income-missing",
+            "stgb-265d-no-betting-needed"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265d.4.1.offering-an-advantage-to-a-referee-in-professional-sport",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer einem Schieds-, Wertungs- oder Kampfrichter einen Vorteil für diesen oder einen Dritten als Gegenleistung dafür anbietet, verspricht oder gewährt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.abs4_265d",
+            "GermanLegalLean.StGB.FraudTwo.threeYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.sports_betting_fraud_and_the_manipulation_of_professional_sport_need_the_player_the_deal_and_the_competition"
+          ],
+          "caseIds": [
+            "stgb-265c-offer-to-referee",
+            "stgb-265d-professional-income-missing",
+            "stgb-265d-no-betting-needed"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265d.5.1.sports-event-at-home-or-abroad-professional",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein berufssportlicher Wettbewerb im Sinne dieser Vorschrift ist jede Sportveranstaltung im Inland oder im Ausland",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.sportsEv"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.sports_betting_fraud_and_the_manipulation_of_professional_sport_need_the_player_the_deal_and_the_competition"
+          ],
+          "caseIds": [
+            "stgb-265c-athlete-takes",
+            "stgb-265c-no-betting-gain",
+            "stgb-265c-not-organised-sport"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265d.5.1.1.organised-by-a-federation-or-international-organisation",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die von einem Sportbundesverband oder einer internationalen Sportorganisation veranstaltet oder in deren Auftrag oder mit deren Anerkennung organisiert wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.n1_265d5"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.sports_betting_fraud_and_the_manipulation_of_professional_sport_need_the_player_the_deal_and_the_competition"
+          ],
+          "caseIds": [
+            "stgb-265c-athlete-takes",
+            "stgb-265c-no-betting-gain",
+            "stgb-265c-not-organised-sport"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265d.5.1.2.binding-rules-of-a-sports-organisation-professional",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "bei der Regeln einzuhalten sind, die von einer nationalen oder internationalen Sportorganisation mit verpflichtender Wirkung für ihre Mitgliedsorganisationen verabschiedet wurden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.rules265"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.sports_betting_fraud_and_the_manipulation_of_professional_sport_need_the_player_the_deal_and_the_competition"
+          ],
+          "caseIds": [
+            "stgb-265c-athlete-takes",
+            "stgb-265c-no-betting-gain",
+            "stgb-265c-not-organised-sport"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265d.5.1.3.mainly-participants-earning-considerable-income-from-sport",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "an der überwiegend Sportler teilnehmen, die durch ihre sportliche Betätigung unmittelbar oder mittelbar Einnahmen von erheblichem Umfang erzielen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.n3_265d5"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.sports_betting_fraud_and_the_manipulation_of_professional_sport_need_the_player_the_deal_and_the_competition"
+          ],
+          "caseIds": [
+            "stgb-265c-athlete-takes",
+            "stgb-265c-no-betting-gain",
+            "stgb-265c-not-organised-sport",
+            "stgb-265d-professional-income-missing"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265d.6.1.coach-definition-of-section-265c-applies",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 265c Absatz 6 gilt entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.coach265"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.sports_betting_fraud_and_the_manipulation_of_professional_sport_need_the_player_the_deal_and_the_competition"
+          ],
+          "caseIds": [
+            "stgb-265c-coach",
+            "stgb-265c-person-equated-with-coach",
+            "stgb-265d-professional-income-missing",
+            "stgb-265d-no-betting-needed"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "265e",
+      "xmlDocumentId": "BJNR001270871BJNE068200123",
+      "sha256": "504fb0a2fc79b1a34f3b69e192f30ecc9ae4ac579d2e057640b5052f7d866eb9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.265e.1.punishment-in-especially-serious-cases-of-sports-betting-fraud",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen wird eine Tat nach den §§ 265c und 265d mit Freiheitsstrafe von drei Monaten bis zu fünf Jahren bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.sev265e",
+            "GermanLegalLean.StGB.FraudTwo.threeMonthsToFive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.especially_serious_sports_cases_and_card_misuse_need_their_features_and_a_complaint_for_small_damage"
+          ],
+          "caseIds": [
+            "stgb-265e-severe-sports-case",
+            "stgb-265e-gang",
+            "stgb-265e-not-severe",
+            "stgb-265e-no-basic-offence"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265e.2.especially-serious-case-as-a-rule",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein besonders schwerer Fall liegt in der Regel vor, wenn",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.rule265e"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.especially_serious_sports_cases_and_card_misuse_need_their_features_and_a_complaint_for_small_damage"
+          ],
+          "caseIds": [
+            "stgb-265e-severe-sports-case",
+            "stgb-265e-gang",
+            "stgb-265e-not-severe",
+            "stgb-265e-no-basic-offence"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265e.2.1.advantage-of-great-extent",
+          "absatz": null,
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "die Tat sich auf einen Vorteil großen Ausmaßes bezieht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.n1_265e"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.especially_serious_sports_cases_and_card_misuse_need_their_features_and_a_complaint_for_small_damage"
+          ],
+          "caseIds": [
+            "stgb-265e-severe-sports-case",
+            "stgb-265e-no-basic-offence",
+            "stgb-265e-gang",
+            "stgb-265e-not-severe"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.265e.2.2.commercial-or-as-member-of-a-gang",
+          "absatz": null,
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "der Täter gewerbsmäßig handelt oder als Mitglied einer Bande, die sich zur fortgesetzten Begehung solcher Taten verbunden hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.n2_265e"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.especially_serious_sports_cases_and_card_misuse_need_their_features_and_a_complaint_for_small_damage"
+          ],
+          "caseIds": [
+            "stgb-264-gang",
+            "stgb-264-gang-not-commercial",
+            "stgb-265e-severe-sports-case",
+            "stgb-265e-not-severe"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "266b",
+      "xmlDocumentId": "BJNR001270871BJNE056502307",
+      "sha256": "ab05dc5160b3910b482e5665175dfd9969ba3e68f5633efea50de89c8d172b94",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.266b.1.1.possibility-granted-by-handing-over-a-cheque-card-or-credit-card",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die ihm durch die Überlassung einer Scheckkarte oder einer Kreditkarte eingeräumte Möglichkeit, den Aussteller zu einer Zahlung zu veranlassen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.card266b"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.especially_serious_sports_cases_and_card_misuse_need_their_features_and_a_complaint_for_small_damage"
+          ],
+          "caseIds": [
+            "stgb-266b-card-misuse",
+            "stgb-266b-no-damage",
+            "stgb-266b-no-misuse",
+            "stgb-266b-no-card"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.266b.1.1.misuse-of-that-possibility",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "mißbraucht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.misuse266b"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.especially_serious_sports_cases_and_card_misuse_need_their_features_and_a_complaint_for_small_damage"
+          ],
+          "caseIds": [
+            "stgb-266b-card-misuse",
+            "stgb-266b-no-damage",
+            "stgb-266b-no-card",
+            "stgb-266b-no-misuse"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.266b.1.1.thereby-damaging-the-issuer",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "diesen dadurch schädigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.dam266b"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.especially_serious_sports_cases_and_card_misuse_need_their_features_and_a_complaint_for_small_damage"
+          ],
+          "caseIds": [
+            "stgb-266b-card-misuse",
+            "stgb-266b-no-misuse",
+            "stgb-266b-no-card",
+            "stgb-266b-no-damage"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.266b.1.1.punishment-for-misuse-of-cheque-and-credit-cards",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.abs1_266b",
+            "GermanLegalLean.StGB.FraudTwo.threeYearsOrFine"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.especially_serious_sports_cases_and_card_misuse_need_their_features_and_a_complaint_for_small_damage"
+          ],
+          "caseIds": [
+            "stgb-266b-card-misuse",
+            "stgb-266b-small-damage-with-complaint",
+            "stgb-266b-small-damage-public-interest",
+            "stgb-266b-no-damage",
+            "stgb-266b-no-misuse"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.266b.2.1.section-248a-applies-accordingly",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 248a gilt entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.FraudTwo.Act.abs2_266b"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.FraudTwo.Examples.especially_serious_sports_cases_and_card_misuse_need_their_features_and_a_complaint_for_small_damage"
+          ],
+          "caseIds": [
+            "stgb-266b-small-damage-with-complaint",
+            "stgb-266b-small-damage-public-interest",
+            "stgb-266b-card-misuse",
+            "stgb-266b-no-damage"
+          ],
+          "premises": [
+            "Vorsatz und die jeweils geprüften Merkmale (Subvention, Täuschung, Prospekt, Sportwettbewerb, Karte, Schaden, Reue, Strafantrag) sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}
