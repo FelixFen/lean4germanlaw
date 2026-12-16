@@ -1,0 +1,1687 @@
+{
+  "schemaVersion": 1,
+  "id": "group-consolidation",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.GroupConsolidation",
+  "limits": [
+    "Modelliert werden aus dem Abschnitt Konzernabschluss die Kapitalkonsolidierung (§ 301), die Schuldenkonsolidierung (§ 303), die Zwischenergebnisse (§ 304), die Aufwands- und Ertragskonsolidierung (§ 305), die latenten Steuern (§ 306), die Anteile anderer Gesellschafter (§ 307), die einheitliche Bewertung (§ 308), die Währungsumrechnung (§ 308a), der Unterschiedsbetrag (§ 309) und die anteilmäßige Konsolidierung (§ 310). § 302 und § 308 Absatz 3 sind weggefallen; die §§ 290 bis 300 gehören zu anderen Paketen.",
+    "Alle Absätze, Sätze und Nummern der §§ 301, 303 bis 310 haben je eine Aussage; deshalb sind diese Paragrafen als vollständig ausgewiesen. Nicht einzeln gerechnet sind die in § 301 Absatz 1 Satz 3 in Bezug genommenen Bewertungsregeln der §§ 253 und 274 (nur als Beleg), der Inhalt des § 274 Absatz 2 und 3 in § 306 Satz 5, die Einzelheiten der Abschreibung des Geschäfts- oder Firmenwerts nach den §§ 252 bis 256a außer der linearen Verteilung auf die Nutzungsdauer, bei nicht verlässlicher Schätzung zehn Jahre, und außerplanmäßiger Abschreibung, die Zuordnung konzerninterner Posten zu einzelnen Posten der Bilanz, die Ermittlung von Eigenkapital, Zeitwerten und Steuersätzen (Eingaben), der Umfang der entsprechend anzuwendenden §§ 297 bis 301, 303 bis 306, 308, 308a und 309 in § 310 Absatz 2 (nur als Liste) und die Fassungsvorbehalte des Zeitpunkts.",
+    "Annahmen der Modellierung: Rechtsbegriffe ohne Zahlengrenze (untergeordnete Bedeutung, voraussichtlicher Abbau, Ausnahmefall, Entsprechung mit den Grundsätzen der §§ 297 und 298) sind Belege, die der Anwender feststellt; unbekannte Belege begründen weder Pflicht noch Wegfall. Wahlrechte (§ 301 Absatz 2 Satz 5, § 303 Absatz 2, § 304 Absatz 2, § 305 Absatz 2, § 306 Sätze 2 und 6, § 308 Absatz 1 Satz 2, Absatz 2 Sätze 2 bis 4, § 309 Absatz 2, § 310 Absatz 1) gelten als ausgeübt, wenn die tatbestandlichen Voraussetzungen und die verlangten Angaben vorliegen. Beträge sind ganze Euro, Kurse Zehntausendstel Euro; Divisionen sind ganzzahlig. Die Steuerbelastung einer Differenz ist Differenz mal Steuersatz in Promille; der Abbau wird je Differenz als Beleg festgestellt. Der Anteil am Eigenkapital und am Ergebnis folgt dem Kapitalanteil. Das Zwischenergebnis ist Lieferpreis abzüglich des Betrags, zu dem der Gegenstand in der Bilanz eines einzigen Unternehmens angesetzt werden könnte. Die Zwölfmonatsfrist des § 301 Absatz 2 Satz 2 endet am gleichen Tag des zwölften folgenden Monats. Die Umrechnungsdifferenz ist der Unterschied von Aktiva und Passiva in Euro, wobei das Jahresergebnis zum Durchschnittskurs als Passivposten gilt."
+  ],
+  "sections": [
+    {
+      "paragraph": "301",
+      "xmlDocumentId": "BJNR002190897BJNE009603360",
+      "sha256": "b46bc0fd61d9904e186d2201defe5a63dd68549d392b321519d89dda5e7fff3e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.301.1.1.shares-set-off-against-the-equity-share",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Wertansatz der dem Mutterunternehmen gehörenden Anteile an einem in den Konzernabschluß einbezogenen Tochterunternehmen wird mit dem auf diese Anteile entfallenden Betrag des Eigenkapitals des Tochterunternehmens verrechnet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.rule_301_1_1",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.equityShare",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.diff",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.later",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.deadline",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.adjustedInTime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.capital_consolidation_sets_off_the_equity_share_at_the_right_date_and_shows_the_difference"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-301-full",
+            "hgb-group-consolidation-301-offset-below-the-equity-share",
+            "hgb-group-consolidation-301-equity-not-at-fair-value",
+            "hgb-group-consolidation-301-provisions-unknown",
+            "hgb-group-consolidation-301-deferred-taxes-not-measured-by-their-rule",
+            "hgb-group-consolidation-301-date-of-inclusion-without-ground",
+            "hgb-group-consolidation-301-provisional-values-adjusted-in-time",
+            "hgb-group-consolidation-301-provisional-values-adjusted-one-day-late",
+            "hgb-group-consolidation-301-provisional-values-not-adjusted",
+            "hgb-group-consolidation-301-first-group-accounts",
+            "hgb-group-consolidation-301-first-group-accounts-subsidiary-of-this-year",
+            "hgb-group-consolidation-301-first-inclusion-after-a-waiver",
+            "hgb-group-consolidation-301-exception-with-note",
+            "hgb-group-consolidation-301-exception-not-reasoned",
+            "hgb-group-consolidation-301-exception-unknown",
+            "hgb-group-consolidation-301-negative-difference",
+            "hgb-group-consolidation-301-goodwill-shown-too-low",
+            "hgb-group-consolidation-301-no-difference",
+            "hgb-group-consolidation-301-change-explained",
+            "hgb-group-consolidation-301-change-not-explained",
+            "hgb-group-consolidation-301-change-unknown",
+            "hgb-group-consolidation-301-item-not-explained",
+            "hgb-group-consolidation-301-parent-shares-without-nominal-value",
+            "hgb-group-consolidation-301-parent-shares-deducted-wrongly",
+            "hgb-group-consolidation-301-parent-shares-not-in-the-pre-column",
+            "hgb-group-consolidation-301-no-parent-shares",
+            "hgb-group-consolidation-301-other-version"
+          ],
+          "premises": [
+            "Das Vorhandensein der Anteile, die Beträge von Anteilswert, Eigenkapital und Zeitwerten sowie die Zeitpunkte sind Eingaben; Verrechnungsbetrag, Unterschiedsbetrag, Absetzung eigener Anteile und die Zwölfmonatsfrist werden gerechnet; Bewertung nach §§ 253 und 274 und Ausnahmefall sind Belege; unbekannte Belege begründen weder Pflicht noch Ausnahme."
+          ]
+        },
+        {
+          "id": "hgb.301.1.2.equity-at-fair-value",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Eigenkapital ist mit dem Betrag anzusetzen, der dem Zeitwert der in den Konzernabschluss aufzunehmenden Vermögensgegenstände, Schulden, Rechnungsabgrenzungsposten und Sonderposten entspricht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.rule_301_1_2",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.equityShare",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.diff",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.later",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.deadline",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.adjustedInTime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.capital_consolidation_sets_off_the_equity_share_at_the_right_date_and_shows_the_difference"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-301-full",
+            "hgb-group-consolidation-301-offset-below-the-equity-share",
+            "hgb-group-consolidation-301-equity-not-at-fair-value",
+            "hgb-group-consolidation-301-provisions-unknown",
+            "hgb-group-consolidation-301-deferred-taxes-not-measured-by-their-rule",
+            "hgb-group-consolidation-301-date-of-inclusion-without-ground",
+            "hgb-group-consolidation-301-provisional-values-adjusted-in-time",
+            "hgb-group-consolidation-301-provisional-values-adjusted-one-day-late",
+            "hgb-group-consolidation-301-provisional-values-not-adjusted",
+            "hgb-group-consolidation-301-first-group-accounts",
+            "hgb-group-consolidation-301-first-group-accounts-subsidiary-of-this-year",
+            "hgb-group-consolidation-301-first-inclusion-after-a-waiver",
+            "hgb-group-consolidation-301-exception-with-note",
+            "hgb-group-consolidation-301-exception-not-reasoned",
+            "hgb-group-consolidation-301-exception-unknown",
+            "hgb-group-consolidation-301-negative-difference",
+            "hgb-group-consolidation-301-goodwill-shown-too-low",
+            "hgb-group-consolidation-301-no-difference",
+            "hgb-group-consolidation-301-change-explained",
+            "hgb-group-consolidation-301-change-not-explained",
+            "hgb-group-consolidation-301-change-unknown",
+            "hgb-group-consolidation-301-item-not-explained",
+            "hgb-group-consolidation-301-parent-shares-without-nominal-value",
+            "hgb-group-consolidation-301-parent-shares-deducted-wrongly",
+            "hgb-group-consolidation-301-parent-shares-not-in-the-pre-column",
+            "hgb-group-consolidation-301-no-parent-shares",
+            "hgb-group-consolidation-301-other-version"
+          ],
+          "premises": [
+            "Das Vorhandensein der Anteile, die Beträge von Anteilswert, Eigenkapital und Zeitwerten sowie die Zeitpunkte sind Eingaben; Verrechnungsbetrag, Unterschiedsbetrag, Absetzung eigener Anteile und die Zwölfmonatsfrist werden gerechnet; Bewertung nach §§ 253 und 274 und Ausnahmefall sind Belege; unbekannte Belege begründen weder Pflicht noch Ausnahme."
+          ]
+        },
+        {
+          "id": "hgb.301.1.3.provisions-and-deferred-taxes-measured-by-their-rules",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Rückstellungen sind nach § 253 Abs. 1 Satz 2 und 3, Abs. 2 und latente Steuern nach § 274 Abs. 2 zu bewerten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.rule_301_1_3",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.equityShare",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.diff",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.later",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.deadline",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.adjustedInTime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.capital_consolidation_sets_off_the_equity_share_at_the_right_date_and_shows_the_difference"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-301-full",
+            "hgb-group-consolidation-301-offset-below-the-equity-share",
+            "hgb-group-consolidation-301-equity-not-at-fair-value",
+            "hgb-group-consolidation-301-provisions-unknown",
+            "hgb-group-consolidation-301-deferred-taxes-not-measured-by-their-rule",
+            "hgb-group-consolidation-301-date-of-inclusion-without-ground",
+            "hgb-group-consolidation-301-provisional-values-adjusted-in-time",
+            "hgb-group-consolidation-301-provisional-values-adjusted-one-day-late",
+            "hgb-group-consolidation-301-provisional-values-not-adjusted",
+            "hgb-group-consolidation-301-first-group-accounts",
+            "hgb-group-consolidation-301-first-group-accounts-subsidiary-of-this-year",
+            "hgb-group-consolidation-301-first-inclusion-after-a-waiver",
+            "hgb-group-consolidation-301-exception-with-note",
+            "hgb-group-consolidation-301-exception-not-reasoned",
+            "hgb-group-consolidation-301-exception-unknown",
+            "hgb-group-consolidation-301-negative-difference",
+            "hgb-group-consolidation-301-goodwill-shown-too-low",
+            "hgb-group-consolidation-301-no-difference",
+            "hgb-group-consolidation-301-change-explained",
+            "hgb-group-consolidation-301-change-not-explained",
+            "hgb-group-consolidation-301-change-unknown",
+            "hgb-group-consolidation-301-item-not-explained",
+            "hgb-group-consolidation-301-parent-shares-without-nominal-value",
+            "hgb-group-consolidation-301-parent-shares-deducted-wrongly",
+            "hgb-group-consolidation-301-parent-shares-not-in-the-pre-column",
+            "hgb-group-consolidation-301-no-parent-shares",
+            "hgb-group-consolidation-301-other-version"
+          ],
+          "premises": [
+            "Das Vorhandensein der Anteile, die Beträge von Anteilswert, Eigenkapital und Zeitwerten sowie die Zeitpunkte sind Eingaben; Verrechnungsbetrag, Unterschiedsbetrag, Absetzung eigener Anteile und die Zwölfmonatsfrist werden gerechnet; Bewertung nach §§ 253 und 274 und Ausnahmefall sind Belege; unbekannte Belege begründen weder Pflicht noch Ausnahme."
+          ]
+        },
+        {
+          "id": "hgb.301.2.1.set-off-at-the-date-of-becoming-a-subsidiary",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Verrechnung nach Absatz 1 ist auf Grundlage der Wertansätze zu dem Zeitpunkt durchzuführen, zu dem das Unternehmen Tochterunternehmen geworden ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.rule_301_2_1",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.rule_301_2_5",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.equityShare",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.diff",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.later",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.deadline",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.adjustedInTime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.capital_consolidation_sets_off_the_equity_share_at_the_right_date_and_shows_the_difference"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-301-full",
+            "hgb-group-consolidation-301-offset-below-the-equity-share",
+            "hgb-group-consolidation-301-equity-not-at-fair-value",
+            "hgb-group-consolidation-301-provisions-unknown",
+            "hgb-group-consolidation-301-deferred-taxes-not-measured-by-their-rule",
+            "hgb-group-consolidation-301-date-of-inclusion-without-ground",
+            "hgb-group-consolidation-301-provisional-values-adjusted-in-time",
+            "hgb-group-consolidation-301-provisional-values-adjusted-one-day-late",
+            "hgb-group-consolidation-301-provisional-values-not-adjusted",
+            "hgb-group-consolidation-301-first-group-accounts",
+            "hgb-group-consolidation-301-first-group-accounts-subsidiary-of-this-year",
+            "hgb-group-consolidation-301-first-inclusion-after-a-waiver",
+            "hgb-group-consolidation-301-exception-with-note",
+            "hgb-group-consolidation-301-exception-not-reasoned",
+            "hgb-group-consolidation-301-exception-unknown",
+            "hgb-group-consolidation-301-negative-difference",
+            "hgb-group-consolidation-301-goodwill-shown-too-low",
+            "hgb-group-consolidation-301-no-difference",
+            "hgb-group-consolidation-301-change-explained",
+            "hgb-group-consolidation-301-change-not-explained",
+            "hgb-group-consolidation-301-change-unknown",
+            "hgb-group-consolidation-301-item-not-explained",
+            "hgb-group-consolidation-301-parent-shares-without-nominal-value",
+            "hgb-group-consolidation-301-parent-shares-deducted-wrongly",
+            "hgb-group-consolidation-301-parent-shares-not-in-the-pre-column",
+            "hgb-group-consolidation-301-no-parent-shares",
+            "hgb-group-consolidation-301-other-version"
+          ],
+          "premises": [
+            "Das Vorhandensein der Anteile, die Beträge von Anteilswert, Eigenkapital und Zeitwerten sowie die Zeitpunkte sind Eingaben; Verrechnungsbetrag, Unterschiedsbetrag, Absetzung eigener Anteile und die Zwölfmonatsfrist werden gerechnet; Bewertung nach §§ 253 und 274 und Ausnahmefall sind Belege; unbekannte Belege begründen weder Pflicht noch Ausnahme."
+          ]
+        },
+        {
+          "id": "hgb.301.2.2.provisional-values-adjusted-within-twelve-months",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Können die Wertansätze zu diesem Zeitpunkt nicht endgültig ermittelt werden, sind sie innerhalb der darauf folgenden zwölf Monate anzupassen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.rule_301_2_2",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.equityShare",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.diff",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.later",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.deadline",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.adjustedInTime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.capital_consolidation_sets_off_the_equity_share_at_the_right_date_and_shows_the_difference"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-301-full",
+            "hgb-group-consolidation-301-offset-below-the-equity-share",
+            "hgb-group-consolidation-301-equity-not-at-fair-value",
+            "hgb-group-consolidation-301-provisions-unknown",
+            "hgb-group-consolidation-301-deferred-taxes-not-measured-by-their-rule",
+            "hgb-group-consolidation-301-date-of-inclusion-without-ground",
+            "hgb-group-consolidation-301-provisional-values-adjusted-in-time",
+            "hgb-group-consolidation-301-provisional-values-adjusted-one-day-late",
+            "hgb-group-consolidation-301-provisional-values-not-adjusted",
+            "hgb-group-consolidation-301-first-group-accounts",
+            "hgb-group-consolidation-301-first-group-accounts-subsidiary-of-this-year",
+            "hgb-group-consolidation-301-first-inclusion-after-a-waiver",
+            "hgb-group-consolidation-301-exception-with-note",
+            "hgb-group-consolidation-301-exception-not-reasoned",
+            "hgb-group-consolidation-301-exception-unknown",
+            "hgb-group-consolidation-301-negative-difference",
+            "hgb-group-consolidation-301-goodwill-shown-too-low",
+            "hgb-group-consolidation-301-no-difference",
+            "hgb-group-consolidation-301-change-explained",
+            "hgb-group-consolidation-301-change-not-explained",
+            "hgb-group-consolidation-301-change-unknown",
+            "hgb-group-consolidation-301-item-not-explained",
+            "hgb-group-consolidation-301-parent-shares-without-nominal-value",
+            "hgb-group-consolidation-301-parent-shares-deducted-wrongly",
+            "hgb-group-consolidation-301-parent-shares-not-in-the-pre-column",
+            "hgb-group-consolidation-301-no-parent-shares",
+            "hgb-group-consolidation-301-other-version"
+          ],
+          "premises": [
+            "Das Vorhandensein der Anteile, die Beträge von Anteilswert, Eigenkapital und Zeitwerten sowie die Zeitpunkte sind Eingaben; Verrechnungsbetrag, Unterschiedsbetrag, Absetzung eigener Anteile und die Zwölfmonatsfrist werden gerechnet; Bewertung nach §§ 253 und 274 und Ausnahmefall sind Belege; unbekannte Belege begründen weder Pflicht noch Ausnahme."
+          ]
+        },
+        {
+          "id": "hgb.301.2.3.first-group-accounts-use-the-date-of-inclusion",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Stellt ein Mutterunternehmen erstmalig einen Konzernabschluss auf, sind die Wertansätze zum Zeitpunkt der Einbeziehung des Tochterunternehmens in den Konzernabschluss zugrunde zu legen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.rule_301_2_3",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.rule_301_2_5",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.equityShare",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.diff",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.later",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.deadline",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.adjustedInTime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.capital_consolidation_sets_off_the_equity_share_at_the_right_date_and_shows_the_difference"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-301-full",
+            "hgb-group-consolidation-301-offset-below-the-equity-share",
+            "hgb-group-consolidation-301-equity-not-at-fair-value",
+            "hgb-group-consolidation-301-provisions-unknown",
+            "hgb-group-consolidation-301-deferred-taxes-not-measured-by-their-rule",
+            "hgb-group-consolidation-301-date-of-inclusion-without-ground",
+            "hgb-group-consolidation-301-provisional-values-adjusted-in-time",
+            "hgb-group-consolidation-301-provisional-values-adjusted-one-day-late",
+            "hgb-group-consolidation-301-provisional-values-not-adjusted",
+            "hgb-group-consolidation-301-first-group-accounts",
+            "hgb-group-consolidation-301-first-group-accounts-subsidiary-of-this-year",
+            "hgb-group-consolidation-301-first-inclusion-after-a-waiver",
+            "hgb-group-consolidation-301-exception-with-note",
+            "hgb-group-consolidation-301-exception-not-reasoned",
+            "hgb-group-consolidation-301-exception-unknown",
+            "hgb-group-consolidation-301-negative-difference",
+            "hgb-group-consolidation-301-goodwill-shown-too-low",
+            "hgb-group-consolidation-301-no-difference",
+            "hgb-group-consolidation-301-change-explained",
+            "hgb-group-consolidation-301-change-not-explained",
+            "hgb-group-consolidation-301-change-unknown",
+            "hgb-group-consolidation-301-item-not-explained",
+            "hgb-group-consolidation-301-parent-shares-without-nominal-value",
+            "hgb-group-consolidation-301-parent-shares-deducted-wrongly",
+            "hgb-group-consolidation-301-parent-shares-not-in-the-pre-column",
+            "hgb-group-consolidation-301-no-parent-shares",
+            "hgb-group-consolidation-301-other-version"
+          ],
+          "premises": [
+            "Das Vorhandensein der Anteile, die Beträge von Anteilswert, Eigenkapital und Zeitwerten sowie die Zeitpunkte sind Eingaben; Verrechnungsbetrag, Unterschiedsbetrag, Absetzung eigener Anteile und die Zwölfmonatsfrist werden gerechnet; Bewertung nach §§ 253 und 274 und Ausnahmefall sind Belege; unbekannte Belege begründen weder Pflicht noch Ausnahme."
+          ]
+        },
+        {
+          "id": "hgb.301.2.4.first-inclusion-after-a-waiver-uses-the-date-of-inclusion",
+          "absatz": "2",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Das Gleiche gilt für die erstmalige Einbeziehung eines Tochterunternehmens, auf die bisher gemäß § 296 verzichtet wurde",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.rule_301_2_4",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.rule_301_2_5",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.equityShare",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.diff",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.later",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.deadline",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.adjustedInTime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.capital_consolidation_sets_off_the_equity_share_at_the_right_date_and_shows_the_difference"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-301-full",
+            "hgb-group-consolidation-301-offset-below-the-equity-share",
+            "hgb-group-consolidation-301-equity-not-at-fair-value",
+            "hgb-group-consolidation-301-provisions-unknown",
+            "hgb-group-consolidation-301-deferred-taxes-not-measured-by-their-rule",
+            "hgb-group-consolidation-301-date-of-inclusion-without-ground",
+            "hgb-group-consolidation-301-provisional-values-adjusted-in-time",
+            "hgb-group-consolidation-301-provisional-values-adjusted-one-day-late",
+            "hgb-group-consolidation-301-provisional-values-not-adjusted",
+            "hgb-group-consolidation-301-first-group-accounts",
+            "hgb-group-consolidation-301-first-group-accounts-subsidiary-of-this-year",
+            "hgb-group-consolidation-301-first-inclusion-after-a-waiver",
+            "hgb-group-consolidation-301-exception-with-note",
+            "hgb-group-consolidation-301-exception-not-reasoned",
+            "hgb-group-consolidation-301-exception-unknown",
+            "hgb-group-consolidation-301-negative-difference",
+            "hgb-group-consolidation-301-goodwill-shown-too-low",
+            "hgb-group-consolidation-301-no-difference",
+            "hgb-group-consolidation-301-change-explained",
+            "hgb-group-consolidation-301-change-not-explained",
+            "hgb-group-consolidation-301-change-unknown",
+            "hgb-group-consolidation-301-item-not-explained",
+            "hgb-group-consolidation-301-parent-shares-without-nominal-value",
+            "hgb-group-consolidation-301-parent-shares-deducted-wrongly",
+            "hgb-group-consolidation-301-parent-shares-not-in-the-pre-column",
+            "hgb-group-consolidation-301-no-parent-shares",
+            "hgb-group-consolidation-301-other-version"
+          ],
+          "premises": [
+            "Das Vorhandensein der Anteile, die Beträge von Anteilswert, Eigenkapital und Zeitwerten sowie die Zeitpunkte sind Eingaben; Verrechnungsbetrag, Unterschiedsbetrag, Absetzung eigener Anteile und die Zwölfmonatsfrist werden gerechnet; Bewertung nach §§ 253 und 274 und Ausnahmefall sind Belege; unbekannte Belege begründen weder Pflicht noch Ausnahme."
+          ]
+        },
+        {
+          "id": "hgb.301.2.5.exceptionally-the-date-of-becoming-a-subsidiary-with-a-note",
+          "absatz": "2",
+          "satz": 5,
+          "nummer": null,
+          "excerpt": "In Ausnahmefällen dürfen die Wertansätze nach Satz 1 auch in den Fällen der Sätze 3 und 4 zugrunde gelegt werden; dies ist im Konzernanhang anzugeben und zu begründen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.rule_301_2_5",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.equityShare",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.diff",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.later",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.deadline",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.adjustedInTime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.capital_consolidation_sets_off_the_equity_share_at_the_right_date_and_shows_the_difference"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-301-full",
+            "hgb-group-consolidation-301-offset-below-the-equity-share",
+            "hgb-group-consolidation-301-equity-not-at-fair-value",
+            "hgb-group-consolidation-301-provisions-unknown",
+            "hgb-group-consolidation-301-deferred-taxes-not-measured-by-their-rule",
+            "hgb-group-consolidation-301-date-of-inclusion-without-ground",
+            "hgb-group-consolidation-301-provisional-values-adjusted-in-time",
+            "hgb-group-consolidation-301-provisional-values-adjusted-one-day-late",
+            "hgb-group-consolidation-301-provisional-values-not-adjusted",
+            "hgb-group-consolidation-301-first-group-accounts",
+            "hgb-group-consolidation-301-first-group-accounts-subsidiary-of-this-year",
+            "hgb-group-consolidation-301-first-inclusion-after-a-waiver",
+            "hgb-group-consolidation-301-exception-with-note",
+            "hgb-group-consolidation-301-exception-not-reasoned",
+            "hgb-group-consolidation-301-exception-unknown",
+            "hgb-group-consolidation-301-negative-difference",
+            "hgb-group-consolidation-301-goodwill-shown-too-low",
+            "hgb-group-consolidation-301-no-difference",
+            "hgb-group-consolidation-301-change-explained",
+            "hgb-group-consolidation-301-change-not-explained",
+            "hgb-group-consolidation-301-change-unknown",
+            "hgb-group-consolidation-301-item-not-explained",
+            "hgb-group-consolidation-301-parent-shares-without-nominal-value",
+            "hgb-group-consolidation-301-parent-shares-deducted-wrongly",
+            "hgb-group-consolidation-301-parent-shares-not-in-the-pre-column",
+            "hgb-group-consolidation-301-no-parent-shares",
+            "hgb-group-consolidation-301-other-version"
+          ],
+          "premises": [
+            "Das Vorhandensein der Anteile, die Beträge von Anteilswert, Eigenkapital und Zeitwerten sowie die Zeitpunkte sind Eingaben; Verrechnungsbetrag, Unterschiedsbetrag, Absetzung eigener Anteile und die Zwölfmonatsfrist werden gerechnet; Bewertung nach §§ 253 und 274 und Ausnahmefall sind Belege; unbekannte Belege begründen weder Pflicht noch Ausnahme."
+          ]
+        },
+        {
+          "id": "hgb.301.3.1.difference-shown-as-goodwill-or-negative-difference",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein nach der Verrechnung verbleibender Unterschiedsbetrag ist in der Konzernbilanz, wenn er auf der Aktivseite entsteht, als Geschäfts- oder Firmenwert",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.rule_301_3_1",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.equityShare",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.diff",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.later",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.deadline",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.adjustedInTime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.capital_consolidation_sets_off_the_equity_share_at_the_right_date_and_shows_the_difference"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-301-full",
+            "hgb-group-consolidation-301-offset-below-the-equity-share",
+            "hgb-group-consolidation-301-equity-not-at-fair-value",
+            "hgb-group-consolidation-301-provisions-unknown",
+            "hgb-group-consolidation-301-deferred-taxes-not-measured-by-their-rule",
+            "hgb-group-consolidation-301-date-of-inclusion-without-ground",
+            "hgb-group-consolidation-301-provisional-values-adjusted-in-time",
+            "hgb-group-consolidation-301-provisional-values-adjusted-one-day-late",
+            "hgb-group-consolidation-301-provisional-values-not-adjusted",
+            "hgb-group-consolidation-301-first-group-accounts",
+            "hgb-group-consolidation-301-first-group-accounts-subsidiary-of-this-year",
+            "hgb-group-consolidation-301-first-inclusion-after-a-waiver",
+            "hgb-group-consolidation-301-exception-with-note",
+            "hgb-group-consolidation-301-exception-not-reasoned",
+            "hgb-group-consolidation-301-exception-unknown",
+            "hgb-group-consolidation-301-negative-difference",
+            "hgb-group-consolidation-301-goodwill-shown-too-low",
+            "hgb-group-consolidation-301-no-difference",
+            "hgb-group-consolidation-301-change-explained",
+            "hgb-group-consolidation-301-change-not-explained",
+            "hgb-group-consolidation-301-change-unknown",
+            "hgb-group-consolidation-301-item-not-explained",
+            "hgb-group-consolidation-301-parent-shares-without-nominal-value",
+            "hgb-group-consolidation-301-parent-shares-deducted-wrongly",
+            "hgb-group-consolidation-301-parent-shares-not-in-the-pre-column",
+            "hgb-group-consolidation-301-no-parent-shares",
+            "hgb-group-consolidation-301-other-version"
+          ],
+          "premises": [
+            "Das Vorhandensein der Anteile, die Beträge von Anteilswert, Eigenkapital und Zeitwerten sowie die Zeitpunkte sind Eingaben; Verrechnungsbetrag, Unterschiedsbetrag, Absetzung eigener Anteile und die Zwölfmonatsfrist werden gerechnet; Bewertung nach §§ 253 und 274 und Ausnahmefall sind Belege; unbekannte Belege begründen weder Pflicht noch Ausnahme."
+          ]
+        },
+        {
+          "id": "hgb.301.3.2.item-and-material-changes-explained-in-the-annex",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Posten und wesentliche Änderungen gegenüber dem Vorjahr sind im Konzernanhang zu erläutern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.rule_301_3_2",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.equityShare",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.diff",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.later",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.deadline",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.adjustedInTime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.capital_consolidation_sets_off_the_equity_share_at_the_right_date_and_shows_the_difference"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-301-full",
+            "hgb-group-consolidation-301-offset-below-the-equity-share",
+            "hgb-group-consolidation-301-equity-not-at-fair-value",
+            "hgb-group-consolidation-301-provisions-unknown",
+            "hgb-group-consolidation-301-deferred-taxes-not-measured-by-their-rule",
+            "hgb-group-consolidation-301-date-of-inclusion-without-ground",
+            "hgb-group-consolidation-301-provisional-values-adjusted-in-time",
+            "hgb-group-consolidation-301-provisional-values-adjusted-one-day-late",
+            "hgb-group-consolidation-301-provisional-values-not-adjusted",
+            "hgb-group-consolidation-301-first-group-accounts",
+            "hgb-group-consolidation-301-first-group-accounts-subsidiary-of-this-year",
+            "hgb-group-consolidation-301-first-inclusion-after-a-waiver",
+            "hgb-group-consolidation-301-exception-with-note",
+            "hgb-group-consolidation-301-exception-not-reasoned",
+            "hgb-group-consolidation-301-exception-unknown",
+            "hgb-group-consolidation-301-negative-difference",
+            "hgb-group-consolidation-301-goodwill-shown-too-low",
+            "hgb-group-consolidation-301-no-difference",
+            "hgb-group-consolidation-301-change-explained",
+            "hgb-group-consolidation-301-change-not-explained",
+            "hgb-group-consolidation-301-change-unknown",
+            "hgb-group-consolidation-301-item-not-explained",
+            "hgb-group-consolidation-301-parent-shares-without-nominal-value",
+            "hgb-group-consolidation-301-parent-shares-deducted-wrongly",
+            "hgb-group-consolidation-301-parent-shares-not-in-the-pre-column",
+            "hgb-group-consolidation-301-no-parent-shares",
+            "hgb-group-consolidation-301-other-version"
+          ],
+          "premises": [
+            "Das Vorhandensein der Anteile, die Beträge von Anteilswert, Eigenkapital und Zeitwerten sowie die Zeitpunkte sind Eingaben; Verrechnungsbetrag, Unterschiedsbetrag, Absetzung eigener Anteile und die Zwölfmonatsfrist werden gerechnet; Bewertung nach §§ 253 und 274 und Ausnahmefall sind Belege; unbekannte Belege begründen weder Pflicht noch Ausnahme."
+          ]
+        },
+        {
+          "id": "hgb.301.4.1.subsidiarys-shares-in-the-parent-deducted-from-subscribed-capital",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Anteile an dem Mutterunternehmen, die einem in den Konzernabschluss einbezogenen Tochterunternehmen gehören, sind in der Konzernbilanz als eigene Anteile des Mutterunternehmens",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.rule_301_4_1",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.equityShare",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.diff",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.later",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.deadline",
+            "GermanLegalLean.HGB.GroupConsolidation.Offset.adjustedInTime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.capital_consolidation_sets_off_the_equity_share_at_the_right_date_and_shows_the_difference"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-301-full",
+            "hgb-group-consolidation-301-offset-below-the-equity-share",
+            "hgb-group-consolidation-301-equity-not-at-fair-value",
+            "hgb-group-consolidation-301-provisions-unknown",
+            "hgb-group-consolidation-301-deferred-taxes-not-measured-by-their-rule",
+            "hgb-group-consolidation-301-date-of-inclusion-without-ground",
+            "hgb-group-consolidation-301-provisional-values-adjusted-in-time",
+            "hgb-group-consolidation-301-provisional-values-adjusted-one-day-late",
+            "hgb-group-consolidation-301-provisional-values-not-adjusted",
+            "hgb-group-consolidation-301-first-group-accounts",
+            "hgb-group-consolidation-301-first-group-accounts-subsidiary-of-this-year",
+            "hgb-group-consolidation-301-first-inclusion-after-a-waiver",
+            "hgb-group-consolidation-301-exception-with-note",
+            "hgb-group-consolidation-301-exception-not-reasoned",
+            "hgb-group-consolidation-301-exception-unknown",
+            "hgb-group-consolidation-301-negative-difference",
+            "hgb-group-consolidation-301-goodwill-shown-too-low",
+            "hgb-group-consolidation-301-no-difference",
+            "hgb-group-consolidation-301-change-explained",
+            "hgb-group-consolidation-301-change-not-explained",
+            "hgb-group-consolidation-301-change-unknown",
+            "hgb-group-consolidation-301-item-not-explained",
+            "hgb-group-consolidation-301-parent-shares-without-nominal-value",
+            "hgb-group-consolidation-301-parent-shares-deducted-wrongly",
+            "hgb-group-consolidation-301-parent-shares-not-in-the-pre-column",
+            "hgb-group-consolidation-301-no-parent-shares",
+            "hgb-group-consolidation-301-other-version"
+          ],
+          "premises": [
+            "Das Vorhandensein der Anteile, die Beträge von Anteilswert, Eigenkapital und Zeitwerten sowie die Zeitpunkte sind Eingaben; Verrechnungsbetrag, Unterschiedsbetrag, Absetzung eigener Anteile und die Zwölfmonatsfrist werden gerechnet; Bewertung nach §§ 253 und 274 und Ausnahmefall sind Belege; unbekannte Belege begründen weder Pflicht noch Ausnahme."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "303",
+      "xmlDocumentId": "BJNR002190897BJNE009800306",
+      "sha256": "9ce9ab1723a1ca2b87d6d018a3ade99d3b32c1d58c7a4453403a3149c7978161",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.303.1.1.intragroup-items-left-out",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ausleihungen und andere Forderungen, Rückstellungen und Verbindlichkeiten zwischen den in den Konzernabschluß einbezogenen Unternehmen sowie entsprechende Rechnungsabgrenzungsposten sind wegzulassen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Elim.rule_303_1_1",
+            "GermanLegalLean.HGB.GroupConsolidation.Elim.rule_303_2_1"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.intragroup_items_are_left_out_unless_of_minor_importance"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-303-full",
+            "hgb-group-consolidation-303-provision-left-in",
+            "hgb-group-consolidation-303-left-in-of-minor-importance",
+            "hgb-group-consolidation-303-minor-importance-unknown",
+            "hgb-group-consolidation-303-only-items-with-third-parties",
+            "hgb-group-consolidation-303-accrual-eliminated",
+            "hgb-group-consolidation-303-other-version"
+          ],
+          "premises": [
+            "Die Posten und ihre Weglassung sind Eingaben; die untergeordnete Bedeutung ist ein Beleg; ein unbekannter Beleg begründet die Ausnahme nicht."
+          ]
+        },
+        {
+          "id": "hgb.303.2.1.left-in-if-only-of-minor-importance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Absatz 1 braucht nicht angewendet zu werden, wenn die wegzulassenden Beträge für die Vermittlung eines den tatsächlichen Verhältnissen entsprechenden Bildes der Vermögens-, Finanz- und Ertragslage des Konzerns nur von untergeordneter Bedeutung sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Elim.rule_303_2_1"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.intragroup_items_are_left_out_unless_of_minor_importance"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-303-full",
+            "hgb-group-consolidation-303-provision-left-in",
+            "hgb-group-consolidation-303-left-in-of-minor-importance",
+            "hgb-group-consolidation-303-minor-importance-unknown",
+            "hgb-group-consolidation-303-only-items-with-third-parties",
+            "hgb-group-consolidation-303-accrual-eliminated",
+            "hgb-group-consolidation-303-other-version"
+          ],
+          "premises": [
+            "Die Posten und ihre Weglassung sind Eingaben; die untergeordnete Bedeutung ist ein Beleg; ein unbekannter Beleg begründet die Ausnahme nicht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "304",
+      "xmlDocumentId": "BJNR002190897BJNE009901377",
+      "sha256": "ebb296351abfb0372c4810089157bcc394ffa767f1f317798c760b3305554d10",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.304.1.1.assets-from-intragroup-supplies-at-the-single-entity-value",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sind in der Konzernbilanz mit einem Betrag anzusetzen, zu dem sie in der auf den Stichtag des Konzernabschlusses aufgestellten Jahresbilanz dieses Unternehmens angesetzt werden könnten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Interim.rule_304_1_1",
+            "GermanLegalLean.HGB.GroupConsolidation.Interim.rule_304_2_1",
+            "GermanLegalLean.HGB.GroupConsolidation.Supply.interim"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.interim_results_are_eliminated_to_the_single_entity_value_unless_of_minor_importance"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-304-full",
+            "hgb-group-consolidation-304-carried-at-the-supply-price",
+            "hgb-group-consolidation-304-interim-profit-eliminated-in-part",
+            "hgb-group-consolidation-304-interim-loss",
+            "hgb-group-consolidation-304-kept-of-minor-importance",
+            "hgb-group-consolidation-304-minor-importance-unknown",
+            "hgb-group-consolidation-304-no-intragroup-supplies",
+            "hgb-group-consolidation-304-other-version"
+          ],
+          "premises": [
+            "Lieferpreis, Einheitswert, Konzernansatz und eliminiertes Zwischenergebnis sind Eingaben, das Zwischenergebnis wird gerechnet; die untergeordnete Bedeutung ist ein Beleg; ein unbekannter Beleg begründet die Ausnahme nicht."
+          ]
+        },
+        {
+          "id": "hgb.304.2.1.interim-results-kept-if-only-of-minor-importance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Absatz 1 braucht nicht angewendet zu werden, wenn die Behandlung der Zwischenergebnisse nach Absatz 1 für die Vermittlung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Interim.rule_304_2_1",
+            "GermanLegalLean.HGB.GroupConsolidation.Supply.interim"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.interim_results_are_eliminated_to_the_single_entity_value_unless_of_minor_importance"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-304-full",
+            "hgb-group-consolidation-304-carried-at-the-supply-price",
+            "hgb-group-consolidation-304-interim-profit-eliminated-in-part",
+            "hgb-group-consolidation-304-interim-loss",
+            "hgb-group-consolidation-304-kept-of-minor-importance",
+            "hgb-group-consolidation-304-minor-importance-unknown",
+            "hgb-group-consolidation-304-no-intragroup-supplies",
+            "hgb-group-consolidation-304-other-version"
+          ],
+          "premises": [
+            "Lieferpreis, Einheitswert, Konzernansatz und eliminiertes Zwischenergebnis sind Eingaben, das Zwischenergebnis wird gerechnet; die untergeordnete Bedeutung ist ein Beleg; ein unbekannter Beleg begründet die Ausnahme nicht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "305",
+      "xmlDocumentId": "BJNR002190897BJNE010000306",
+      "sha256": "101eb130fad7349a2db0bba662b5886d5e52c32c39d137dad3987bb7f4bcb419",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.305.1.1.intragroup-income-and-expenses-set-off",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In der Konzern-Gewinn- und Verlustrechnung sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.IncExp.rule_305_1_1",
+            "GermanLegalLean.HGB.GroupConsolidation.IncExp.rule_305_1_1_1",
+            "GermanLegalLean.HGB.GroupConsolidation.IncExp.rule_305_1_1_2",
+            "GermanLegalLean.HGB.GroupConsolidation.IncExp.rule_305_2_1"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.intragroup_income_is_set_off_against_expenses_less_capitalised_parts_unless_of_minor_importance"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-305-full",
+            "hgb-group-consolidation-305-revenue-set-off-without-capitalised-parts",
+            "hgb-group-consolidation-305-expenses-not-set-off",
+            "hgb-group-consolidation-305-capitalised-parts-exceed-the-revenue",
+            "hgb-group-consolidation-305-other-income-set-off-in-full",
+            "hgb-group-consolidation-305-left-out-of-minor-importance",
+            "hgb-group-consolidation-305-minor-importance-unknown",
+            "hgb-group-consolidation-305-no-intragroup-revenue",
+            "hgb-group-consolidation-305-other-version"
+          ],
+          "premises": [
+            "Erlöse, Erträge, aktivierte Teile und die verrechneten Beträge sind Eingaben, der zu verrechnende Betrag wird gerechnet; die untergeordnete Bedeutung ist ein Beleg; ein unbekannter Beleg begründet die Ausnahme nicht."
+          ]
+        },
+        {
+          "id": "hgb.305.1.1.1.revenue-set-off-against-expenses",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "bei den Umsatzerlösen die Erlöse aus Lieferungen und Leistungen zwischen den in den Konzernabschluß einbezogenen Unternehmen mit den auf sie entfallenden Aufwendungen zu verrechnen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.IncExp.rule_305_1_1_1",
+            "GermanLegalLean.HGB.GroupConsolidation.IncExp.rule_305_2_1"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.intragroup_income_is_set_off_against_expenses_less_capitalised_parts_unless_of_minor_importance"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-305-full",
+            "hgb-group-consolidation-305-revenue-set-off-without-capitalised-parts",
+            "hgb-group-consolidation-305-expenses-not-set-off",
+            "hgb-group-consolidation-305-capitalised-parts-exceed-the-revenue",
+            "hgb-group-consolidation-305-other-income-set-off-in-full",
+            "hgb-group-consolidation-305-left-out-of-minor-importance",
+            "hgb-group-consolidation-305-minor-importance-unknown",
+            "hgb-group-consolidation-305-no-intragroup-revenue",
+            "hgb-group-consolidation-305-other-version"
+          ],
+          "premises": [
+            "Erlöse, Erträge, aktivierte Teile und die verrechneten Beträge sind Eingaben, der zu verrechnende Betrag wird gerechnet; die untergeordnete Bedeutung ist ein Beleg; ein unbekannter Beleg begründet die Ausnahme nicht."
+          ]
+        },
+        {
+          "id": "hgb.305.1.1.2.other-income-set-off-against-expenses",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "andere Erträge aus Lieferungen und Leistungen zwischen den in den Konzernabschluß einbezogenen Unternehmen mit den auf sie entfallenden Aufwendungen zu verrechnen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.IncExp.rule_305_1_1_2",
+            "GermanLegalLean.HGB.GroupConsolidation.IncExp.rule_305_2_1"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.intragroup_income_is_set_off_against_expenses_less_capitalised_parts_unless_of_minor_importance"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-305-full",
+            "hgb-group-consolidation-305-revenue-set-off-without-capitalised-parts",
+            "hgb-group-consolidation-305-expenses-not-set-off",
+            "hgb-group-consolidation-305-capitalised-parts-exceed-the-revenue",
+            "hgb-group-consolidation-305-other-income-set-off-in-full",
+            "hgb-group-consolidation-305-left-out-of-minor-importance",
+            "hgb-group-consolidation-305-minor-importance-unknown",
+            "hgb-group-consolidation-305-no-intragroup-revenue",
+            "hgb-group-consolidation-305-other-version"
+          ],
+          "premises": [
+            "Erlöse, Erträge, aktivierte Teile und die verrechneten Beträge sind Eingaben, der zu verrechnende Betrag wird gerechnet; die untergeordnete Bedeutung ist ein Beleg; ein unbekannter Beleg begründet die Ausnahme nicht."
+          ]
+        },
+        {
+          "id": "hgb.305.2.1.left-in-if-only-of-minor-importance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Aufwendungen und Erträge brauchen nach Absatz 1 nicht weggelassen zu werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.IncExp.rule_305_2_1"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.intragroup_income_is_set_off_against_expenses_less_capitalised_parts_unless_of_minor_importance"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-305-full",
+            "hgb-group-consolidation-305-revenue-set-off-without-capitalised-parts",
+            "hgb-group-consolidation-305-expenses-not-set-off",
+            "hgb-group-consolidation-305-capitalised-parts-exceed-the-revenue",
+            "hgb-group-consolidation-305-other-income-set-off-in-full",
+            "hgb-group-consolidation-305-left-out-of-minor-importance",
+            "hgb-group-consolidation-305-minor-importance-unknown",
+            "hgb-group-consolidation-305-no-intragroup-revenue",
+            "hgb-group-consolidation-305-other-version"
+          ],
+          "premises": [
+            "Erlöse, Erträge, aktivierte Teile und die verrechneten Beträge sind Eingaben, der zu verrechnende Betrag wird gerechnet; die untergeordnete Bedeutung ist ein Beleg; ein unbekannter Beleg begründet die Ausnahme nicht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "306",
+      "xmlDocumentId": "BJNR002190897BJNE010102360",
+      "sha256": "df5231909a837e3d5f730c166efdc5564137d26e516a4d4cec94575b5197f2c6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.306.1.temporary-differences-from-consolidation-give-deferred-taxes",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Führen Maßnahmen, die nach den Vorschriften dieses Titels durchgeführt worden sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.rule_306_1",
+            "GermanLegalLean.HGB.GroupConsolidation.Temp.burden",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.counted",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.passiveGross",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.activeGross",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.net"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.deferred_taxes_arise_from_the_net_burden_not_from_the_initial_difference_or_outside_basis"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-306-full",
+            "hgb-group-consolidation-306-shown-gross",
+            "hgb-group-consolidation-306-gross-not-matching",
+            "hgb-group-consolidation-306-net-amount-wrong",
+            "hgb-group-consolidation-306-net-not-offset-although-netted",
+            "hgb-group-consolidation-306-temporary-difference-does-not-reverse",
+            "hgb-group-consolidation-306-reversal-unknown",
+            "hgb-group-consolidation-306-initial-difference-recognised",
+            "hgb-group-consolidation-306-no-initial-difference",
+            "hgb-group-consolidation-306-outside-basis-recognised",
+            "hgb-group-consolidation-306-paragraph-274-not-applied",
+            "hgb-group-consolidation-306-paragraph-274-unknown",
+            "hgb-group-consolidation-306-items-combined",
+            "hgb-group-consolidation-306-no-items-of-paragraph-274",
+            "hgb-group-consolidation-306-other-version"
+          ],
+          "premises": [
+            "Handels- und Steuerwerte, Steuersatz und angesetzte Beträge sind Eingaben; Belastung, Entlastung und Saldo werden gerechnet; der voraussichtliche Abbau, die entsprechende Anwendung des § 274 und das Vorhandensein von Posten nach § 274 sind Belege; ein unbekannter Beleg begründet weder Ansatz noch Wegfall."
+          ]
+        },
+        {
+          "id": "hgb.306.2.deferred-taxes-may-be-shown-gross",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die sich ergebende Steuerbe- und die sich ergebende Steuerentlastung können auch unverrechnet angesetzt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.rule_306_2",
+            "GermanLegalLean.HGB.GroupConsolidation.Temp.burden",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.counted",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.passiveGross",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.activeGross",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.net"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.deferred_taxes_arise_from_the_net_burden_not_from_the_initial_difference_or_outside_basis"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-306-full",
+            "hgb-group-consolidation-306-shown-gross",
+            "hgb-group-consolidation-306-gross-not-matching",
+            "hgb-group-consolidation-306-net-amount-wrong",
+            "hgb-group-consolidation-306-net-not-offset-although-netted",
+            "hgb-group-consolidation-306-temporary-difference-does-not-reverse",
+            "hgb-group-consolidation-306-reversal-unknown",
+            "hgb-group-consolidation-306-initial-difference-recognised",
+            "hgb-group-consolidation-306-no-initial-difference",
+            "hgb-group-consolidation-306-outside-basis-recognised",
+            "hgb-group-consolidation-306-paragraph-274-not-applied",
+            "hgb-group-consolidation-306-paragraph-274-unknown",
+            "hgb-group-consolidation-306-items-combined",
+            "hgb-group-consolidation-306-no-items-of-paragraph-274",
+            "hgb-group-consolidation-306-other-version"
+          ],
+          "premises": [
+            "Handels- und Steuerwerte, Steuersatz und angesetzte Beträge sind Eingaben; Belastung, Entlastung und Saldo werden gerechnet; der voraussichtliche Abbau, die entsprechende Anwendung des § 274 und das Vorhandensein von Posten nach § 274 sind Belege; ein unbekannter Beleg begründet weder Ansatz noch Wegfall."
+          ]
+        },
+        {
+          "id": "hgb.306.3.no-deferred-tax-on-the-initial-difference",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Differenzen aus dem erstmaligen Ansatz eines nach § 301 Abs. 3 verbleibenden Unterschiedsbetrages bleiben unberücksichtigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.rule_306_3",
+            "GermanLegalLean.HGB.GroupConsolidation.Temp.burden",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.counted",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.passiveGross",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.activeGross",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.net"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.deferred_taxes_arise_from_the_net_burden_not_from_the_initial_difference_or_outside_basis"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-306-full",
+            "hgb-group-consolidation-306-shown-gross",
+            "hgb-group-consolidation-306-gross-not-matching",
+            "hgb-group-consolidation-306-net-amount-wrong",
+            "hgb-group-consolidation-306-net-not-offset-although-netted",
+            "hgb-group-consolidation-306-temporary-difference-does-not-reverse",
+            "hgb-group-consolidation-306-reversal-unknown",
+            "hgb-group-consolidation-306-initial-difference-recognised",
+            "hgb-group-consolidation-306-no-initial-difference",
+            "hgb-group-consolidation-306-outside-basis-recognised",
+            "hgb-group-consolidation-306-paragraph-274-not-applied",
+            "hgb-group-consolidation-306-paragraph-274-unknown",
+            "hgb-group-consolidation-306-items-combined",
+            "hgb-group-consolidation-306-no-items-of-paragraph-274",
+            "hgb-group-consolidation-306-other-version"
+          ],
+          "premises": [
+            "Handels- und Steuerwerte, Steuersatz und angesetzte Beträge sind Eingaben; Belastung, Entlastung und Saldo werden gerechnet; der voraussichtliche Abbau, die entsprechende Anwendung des § 274 und das Vorhandensein von Posten nach § 274 sind Belege; ein unbekannter Beleg begründet weder Ansatz noch Wegfall."
+          ]
+        },
+        {
+          "id": "hgb.306.4.no-deferred-tax-on-outside-basis-differences",
+          "absatz": null,
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Das Gleiche gilt für Differenzen, die sich zwischen dem steuerlichen Wertansatz einer Beteiligung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.rule_306_4",
+            "GermanLegalLean.HGB.GroupConsolidation.Temp.burden",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.counted",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.passiveGross",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.activeGross",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.net"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.deferred_taxes_arise_from_the_net_burden_not_from_the_initial_difference_or_outside_basis"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-306-full",
+            "hgb-group-consolidation-306-shown-gross",
+            "hgb-group-consolidation-306-gross-not-matching",
+            "hgb-group-consolidation-306-net-amount-wrong",
+            "hgb-group-consolidation-306-net-not-offset-although-netted",
+            "hgb-group-consolidation-306-temporary-difference-does-not-reverse",
+            "hgb-group-consolidation-306-reversal-unknown",
+            "hgb-group-consolidation-306-initial-difference-recognised",
+            "hgb-group-consolidation-306-no-initial-difference",
+            "hgb-group-consolidation-306-outside-basis-recognised",
+            "hgb-group-consolidation-306-paragraph-274-not-applied",
+            "hgb-group-consolidation-306-paragraph-274-unknown",
+            "hgb-group-consolidation-306-items-combined",
+            "hgb-group-consolidation-306-no-items-of-paragraph-274",
+            "hgb-group-consolidation-306-other-version"
+          ],
+          "premises": [
+            "Handels- und Steuerwerte, Steuersatz und angesetzte Beträge sind Eingaben; Belastung, Entlastung und Saldo werden gerechnet; der voraussichtliche Abbau, die entsprechende Anwendung des § 274 und das Vorhandensein von Posten nach § 274 sind Belege; ein unbekannter Beleg begründet weder Ansatz noch Wegfall."
+          ]
+        },
+        {
+          "id": "hgb.306.5.paragraph-274-paragraphs-2-and-3-apply-alike",
+          "absatz": null,
+          "satz": 5,
+          "nummer": null,
+          "excerpt": "§ 274 Absatz 2 und 3 ist entsprechend anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.rule_306_5",
+            "GermanLegalLean.HGB.GroupConsolidation.Temp.burden",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.counted",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.passiveGross",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.activeGross",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.net"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.deferred_taxes_arise_from_the_net_burden_not_from_the_initial_difference_or_outside_basis"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-306-full",
+            "hgb-group-consolidation-306-shown-gross",
+            "hgb-group-consolidation-306-gross-not-matching",
+            "hgb-group-consolidation-306-net-amount-wrong",
+            "hgb-group-consolidation-306-net-not-offset-although-netted",
+            "hgb-group-consolidation-306-temporary-difference-does-not-reverse",
+            "hgb-group-consolidation-306-reversal-unknown",
+            "hgb-group-consolidation-306-initial-difference-recognised",
+            "hgb-group-consolidation-306-no-initial-difference",
+            "hgb-group-consolidation-306-outside-basis-recognised",
+            "hgb-group-consolidation-306-paragraph-274-not-applied",
+            "hgb-group-consolidation-306-paragraph-274-unknown",
+            "hgb-group-consolidation-306-items-combined",
+            "hgb-group-consolidation-306-no-items-of-paragraph-274",
+            "hgb-group-consolidation-306-other-version"
+          ],
+          "premises": [
+            "Handels- und Steuerwerte, Steuersatz und angesetzte Beträge sind Eingaben; Belastung, Entlastung und Saldo werden gerechnet; der voraussichtliche Abbau, die entsprechende Anwendung des § 274 und das Vorhandensein von Posten nach § 274 sind Belege; ein unbekannter Beleg begründet weder Ansatz noch Wegfall."
+          ]
+        },
+        {
+          "id": "hgb.306.6.items-may-be-combined-with-those-of-paragraph-274",
+          "absatz": null,
+          "satz": 6,
+          "nummer": null,
+          "excerpt": "Die Posten dürfen mit den Posten nach § 274 zusammengefasst werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.rule_306_6",
+            "GermanLegalLean.HGB.GroupConsolidation.Temp.burden",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.counted",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.passiveGross",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.activeGross",
+            "GermanLegalLean.HGB.GroupConsolidation.Deferred.net"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.deferred_taxes_arise_from_the_net_burden_not_from_the_initial_difference_or_outside_basis"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-306-full",
+            "hgb-group-consolidation-306-shown-gross",
+            "hgb-group-consolidation-306-gross-not-matching",
+            "hgb-group-consolidation-306-net-amount-wrong",
+            "hgb-group-consolidation-306-net-not-offset-although-netted",
+            "hgb-group-consolidation-306-temporary-difference-does-not-reverse",
+            "hgb-group-consolidation-306-reversal-unknown",
+            "hgb-group-consolidation-306-initial-difference-recognised",
+            "hgb-group-consolidation-306-no-initial-difference",
+            "hgb-group-consolidation-306-outside-basis-recognised",
+            "hgb-group-consolidation-306-paragraph-274-not-applied",
+            "hgb-group-consolidation-306-paragraph-274-unknown",
+            "hgb-group-consolidation-306-items-combined",
+            "hgb-group-consolidation-306-no-items-of-paragraph-274",
+            "hgb-group-consolidation-306-other-version"
+          ],
+          "premises": [
+            "Handels- und Steuerwerte, Steuersatz und angesetzte Beträge sind Eingaben; Belastung, Entlastung und Saldo werden gerechnet; der voraussichtliche Abbau, die entsprechende Anwendung des § 274 und das Vorhandensein von Posten nach § 274 sind Belege; ein unbekannter Beleg begründet weder Ansatz noch Wegfall."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "307",
+      "xmlDocumentId": "BJNR002190897BJNE010202360",
+      "sha256": "d90585a38137f721adf2aad3c570b8e497457b2ce392fd4d7353370ba0c882da",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.307.1.1.balance-sheet-item-for-the-other-shareholders",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ist für nicht dem Mutterunternehmen gehörende Anteile an in den Konzernabschluß einbezogenen Tochterunternehmen ein Ausgleichsposten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Minority.rule_307_1_1",
+            "GermanLegalLean.HGB.GroupConsolidation.Minority.others"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.other_shareholders_items_follow_their_share_of_equity_and_result"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-307-full",
+            "hgb-group-consolidation-307-wholly-owned",
+            "hgb-group-consolidation-307-equity-share-wrong",
+            "hgb-group-consolidation-307-not-shown-within-equity",
+            "hgb-group-consolidation-307-result-share-wrong",
+            "hgb-group-consolidation-307-loss-share",
+            "hgb-group-consolidation-307-not-shown-after-the-result",
+            "hgb-group-consolidation-307-other-version"
+          ],
+          "premises": [
+            "Beteiligungsquote, Eigenkapital, Ergebnis und ausgewiesene Beträge sind Eingaben; die Anteile anderer Gesellschafter werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.307.2.1.income-statement-item-for-the-other-shareholders",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ist der im Jahresergebnis enthaltene, anderen Gesellschaftern zustehende Gewinn und der auf sie entfallende Verlust",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Minority.rule_307_2_1",
+            "GermanLegalLean.HGB.GroupConsolidation.Minority.others"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.other_shareholders_items_follow_their_share_of_equity_and_result"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-307-full",
+            "hgb-group-consolidation-307-wholly-owned",
+            "hgb-group-consolidation-307-equity-share-wrong",
+            "hgb-group-consolidation-307-not-shown-within-equity",
+            "hgb-group-consolidation-307-result-share-wrong",
+            "hgb-group-consolidation-307-loss-share",
+            "hgb-group-consolidation-307-not-shown-after-the-result",
+            "hgb-group-consolidation-307-other-version"
+          ],
+          "premises": [
+            "Beteiligungsquote, Eigenkapital, Ergebnis und ausgewiesene Beträge sind Eingaben; die Anteile anderer Gesellschafter werden gerechnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "308",
+      "xmlDocumentId": "BJNR002190897BJNE010301377",
+      "sha256": "794a09676de5992d7eb3a348f519ca51561b3b9eaa5b2e10618707156bae8f18",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.308.1.1.uniform-valuation-by-the-parents-methods",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die in den Konzernabschluß nach § 300 Abs. 2 übernommenen Vermögensgegenstände und Schulden der in den Konzernabschluß einbezogenen Unternehmen sind nach den auf den Jahresabschluß des Mutterunternehmens anwendbaren Bewertungsmethoden einheitlich zu bewerten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Uniform.rule_308_1_1",
+            "GermanLegalLean.HGB.GroupConsolidation.Uniform.rule_308_2_2",
+            "GermanLegalLean.HGB.GroupConsolidation.Uniform.rule_308_2_3",
+            "GermanLegalLean.HGB.GroupConsolidation.Uniform.rule_308_2_4",
+            "GermanLegalLean.HGB.GroupConsolidation.Uniform.itemOk"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.uniform_valuation_revalues_differing_items_and_allows_only_noted_departures"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-308-full",
+            "hgb-group-consolidation-308-item-not-revalued",
+            "hgb-group-consolidation-308-option-not-permitted",
+            "hgb-group-consolidation-308-option-unknown",
+            "hgb-group-consolidation-308-departure-stated-and-reasoned",
+            "hgb-group-consolidation-308-departure-not-reasoned",
+            "hgb-group-consolidation-308-sector-value-kept-with-note",
+            "hgb-group-consolidation-308-sector-value-kept-without-note",
+            "hgb-group-consolidation-308-sector-basis-unknown",
+            "hgb-group-consolidation-308-minor-importance",
+            "hgb-group-consolidation-308-minor-importance-unknown",
+            "hgb-group-consolidation-308-exceptional-departure-reasoned",
+            "hgb-group-consolidation-308-exceptional-departure-not-stated",
+            "hgb-group-consolidation-308-all-values-alike",
+            "hgb-group-consolidation-308-other-version"
+          ],
+          "premises": [
+            "Die Wertansätze und ihre Abweichungsgründe sind Eingaben; Wahlrecht, Branchenvorschrift, untergeordnete Bedeutung und Ausnahmefall sind Belege; ein unbekannter Beleg begründet weder Pflicht noch Ausnahme."
+          ]
+        },
+        {
+          "id": "hgb.308.1.2.valuation-options-exercised-independently",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Nach dem Recht des Mutterunternehmens zulässige Bewertungswahlrechte können im Konzernabschluß unabhängig von ihrer Ausübung in den Jahresabschlüssen der in den Konzernabschluß einbezogenen Unternehmen ausgeübt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Uniform.rule_308_1_2",
+            "GermanLegalLean.HGB.GroupConsolidation.Uniform.itemOk"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.uniform_valuation_revalues_differing_items_and_allows_only_noted_departures"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-308-full",
+            "hgb-group-consolidation-308-item-not-revalued",
+            "hgb-group-consolidation-308-option-not-permitted",
+            "hgb-group-consolidation-308-option-unknown",
+            "hgb-group-consolidation-308-departure-stated-and-reasoned",
+            "hgb-group-consolidation-308-departure-not-reasoned",
+            "hgb-group-consolidation-308-sector-value-kept-with-note",
+            "hgb-group-consolidation-308-sector-value-kept-without-note",
+            "hgb-group-consolidation-308-sector-basis-unknown",
+            "hgb-group-consolidation-308-minor-importance",
+            "hgb-group-consolidation-308-minor-importance-unknown",
+            "hgb-group-consolidation-308-exceptional-departure-reasoned",
+            "hgb-group-consolidation-308-exceptional-departure-not-stated",
+            "hgb-group-consolidation-308-all-values-alike",
+            "hgb-group-consolidation-308-other-version"
+          ],
+          "premises": [
+            "Die Wertansätze und ihre Abweichungsgründe sind Eingaben; Wahlrecht, Branchenvorschrift, untergeordnete Bedeutung und Ausnahmefall sind Belege; ein unbekannter Beleg begründet weder Pflicht noch Ausnahme."
+          ]
+        },
+        {
+          "id": "hgb.308.1.3.departures-from-the-parents-methods-stated-and-reasoned",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Abweichungen von den auf den Jahresabschluß des Mutterunternehmens angewandten Bewertungsmethoden sind im Konzernanhang anzugeben und zu begründen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Uniform.rule_308_1_3",
+            "GermanLegalLean.HGB.GroupConsolidation.Uniform.itemOk"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.uniform_valuation_revalues_differing_items_and_allows_only_noted_departures"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-308-full",
+            "hgb-group-consolidation-308-item-not-revalued",
+            "hgb-group-consolidation-308-option-not-permitted",
+            "hgb-group-consolidation-308-option-unknown",
+            "hgb-group-consolidation-308-departure-stated-and-reasoned",
+            "hgb-group-consolidation-308-departure-not-reasoned",
+            "hgb-group-consolidation-308-sector-value-kept-with-note",
+            "hgb-group-consolidation-308-sector-value-kept-without-note",
+            "hgb-group-consolidation-308-sector-basis-unknown",
+            "hgb-group-consolidation-308-minor-importance",
+            "hgb-group-consolidation-308-minor-importance-unknown",
+            "hgb-group-consolidation-308-exceptional-departure-reasoned",
+            "hgb-group-consolidation-308-exceptional-departure-not-stated",
+            "hgb-group-consolidation-308-all-values-alike",
+            "hgb-group-consolidation-308-other-version"
+          ],
+          "premises": [
+            "Die Wertansätze und ihre Abweichungsgründe sind Eingaben; Wahlrecht, Branchenvorschrift, untergeordnete Bedeutung und Ausnahmefall sind Belege; ein unbekannter Beleg begründet weder Pflicht noch Ausnahme."
+          ]
+        },
+        {
+          "id": "hgb.308.2.1.differently-valued-items-revalued",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so sind die abweichend bewerteten Vermögensgegenstände oder Schulden nach den auf den Konzernabschluß angewandten Bewertungsmethoden neu zu bewerten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Uniform.rule_308_2_1",
+            "GermanLegalLean.HGB.GroupConsolidation.Uniform.rule_308_2_2",
+            "GermanLegalLean.HGB.GroupConsolidation.Uniform.rule_308_2_3",
+            "GermanLegalLean.HGB.GroupConsolidation.Uniform.rule_308_2_4",
+            "GermanLegalLean.HGB.GroupConsolidation.Uniform.itemOk"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.uniform_valuation_revalues_differing_items_and_allows_only_noted_departures"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-308-full",
+            "hgb-group-consolidation-308-item-not-revalued",
+            "hgb-group-consolidation-308-option-not-permitted",
+            "hgb-group-consolidation-308-option-unknown",
+            "hgb-group-consolidation-308-departure-stated-and-reasoned",
+            "hgb-group-consolidation-308-departure-not-reasoned",
+            "hgb-group-consolidation-308-sector-value-kept-with-note",
+            "hgb-group-consolidation-308-sector-value-kept-without-note",
+            "hgb-group-consolidation-308-sector-basis-unknown",
+            "hgb-group-consolidation-308-minor-importance",
+            "hgb-group-consolidation-308-minor-importance-unknown",
+            "hgb-group-consolidation-308-exceptional-departure-reasoned",
+            "hgb-group-consolidation-308-exceptional-departure-not-stated",
+            "hgb-group-consolidation-308-all-values-alike",
+            "hgb-group-consolidation-308-other-version"
+          ],
+          "premises": [
+            "Die Wertansätze und ihre Abweichungsgründe sind Eingaben; Wahlrecht, Branchenvorschrift, untergeordnete Bedeutung und Ausnahmefall sind Belege; ein unbekannter Beleg begründet weder Pflicht noch Ausnahme."
+          ]
+        },
+        {
+          "id": "hgb.308.2.2.sector-specific-values-kept-with-a-note",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wertansätze, die auf der Anwendung von für Kreditinstitute oder Versicherungsunternehmen wegen der Besonderheiten des Geschäftszweigs geltenden Vorschriften beruhen, dürfen beibehalten werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Uniform.rule_308_2_2",
+            "GermanLegalLean.HGB.GroupConsolidation.Uniform.itemOk"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.uniform_valuation_revalues_differing_items_and_allows_only_noted_departures"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-308-full",
+            "hgb-group-consolidation-308-item-not-revalued",
+            "hgb-group-consolidation-308-option-not-permitted",
+            "hgb-group-consolidation-308-option-unknown",
+            "hgb-group-consolidation-308-departure-stated-and-reasoned",
+            "hgb-group-consolidation-308-departure-not-reasoned",
+            "hgb-group-consolidation-308-sector-value-kept-with-note",
+            "hgb-group-consolidation-308-sector-value-kept-without-note",
+            "hgb-group-consolidation-308-sector-basis-unknown",
+            "hgb-group-consolidation-308-minor-importance",
+            "hgb-group-consolidation-308-minor-importance-unknown",
+            "hgb-group-consolidation-308-exceptional-departure-reasoned",
+            "hgb-group-consolidation-308-exceptional-departure-not-stated",
+            "hgb-group-consolidation-308-all-values-alike",
+            "hgb-group-consolidation-308-other-version"
+          ],
+          "premises": [
+            "Die Wertansätze und ihre Abweichungsgründe sind Eingaben; Wahlrecht, Branchenvorschrift, untergeordnete Bedeutung und Ausnahmefall sind Belege; ein unbekannter Beleg begründet weder Pflicht noch Ausnahme."
+          ]
+        },
+        {
+          "id": "hgb.308.2.3.uniform-valuation-omitted-if-only-of-minor-importance",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Eine einheitliche Bewertung nach Satz 1 braucht nicht vorgenommen zu werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Uniform.rule_308_2_3",
+            "GermanLegalLean.HGB.GroupConsolidation.Uniform.itemOk"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.uniform_valuation_revalues_differing_items_and_allows_only_noted_departures"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-308-full",
+            "hgb-group-consolidation-308-item-not-revalued",
+            "hgb-group-consolidation-308-option-not-permitted",
+            "hgb-group-consolidation-308-option-unknown",
+            "hgb-group-consolidation-308-departure-stated-and-reasoned",
+            "hgb-group-consolidation-308-departure-not-reasoned",
+            "hgb-group-consolidation-308-sector-value-kept-with-note",
+            "hgb-group-consolidation-308-sector-value-kept-without-note",
+            "hgb-group-consolidation-308-sector-basis-unknown",
+            "hgb-group-consolidation-308-minor-importance",
+            "hgb-group-consolidation-308-minor-importance-unknown",
+            "hgb-group-consolidation-308-exceptional-departure-reasoned",
+            "hgb-group-consolidation-308-exceptional-departure-not-stated",
+            "hgb-group-consolidation-308-all-values-alike",
+            "hgb-group-consolidation-308-other-version"
+          ],
+          "premises": [
+            "Die Wertansätze und ihre Abweichungsgründe sind Eingaben; Wahlrecht, Branchenvorschrift, untergeordnete Bedeutung und Ausnahmefall sind Belege; ein unbekannter Beleg begründet weder Pflicht noch Ausnahme."
+          ]
+        },
+        {
+          "id": "hgb.308.2.4.departures-in-exceptional-cases-stated-and-reasoned",
+          "absatz": "2",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Darüber hinaus sind Abweichungen in Ausnahmefällen zulässig; sie sind im Konzernanhang anzugeben und zu begründen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Uniform.rule_308_2_4",
+            "GermanLegalLean.HGB.GroupConsolidation.Uniform.itemOk"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.uniform_valuation_revalues_differing_items_and_allows_only_noted_departures"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-308-full",
+            "hgb-group-consolidation-308-item-not-revalued",
+            "hgb-group-consolidation-308-option-not-permitted",
+            "hgb-group-consolidation-308-option-unknown",
+            "hgb-group-consolidation-308-departure-stated-and-reasoned",
+            "hgb-group-consolidation-308-departure-not-reasoned",
+            "hgb-group-consolidation-308-sector-value-kept-with-note",
+            "hgb-group-consolidation-308-sector-value-kept-without-note",
+            "hgb-group-consolidation-308-sector-basis-unknown",
+            "hgb-group-consolidation-308-minor-importance",
+            "hgb-group-consolidation-308-minor-importance-unknown",
+            "hgb-group-consolidation-308-exceptional-departure-reasoned",
+            "hgb-group-consolidation-308-exceptional-departure-not-stated",
+            "hgb-group-consolidation-308-all-values-alike",
+            "hgb-group-consolidation-308-other-version"
+          ],
+          "premises": [
+            "Die Wertansätze und ihre Abweichungsgründe sind Eingaben; Wahlrecht, Branchenvorschrift, untergeordnete Bedeutung und Ausnahmefall sind Belege; ein unbekannter Beleg begründet weder Pflicht noch Ausnahme."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "308a",
+      "xmlDocumentId": "BJNR002190897BJNE100200140",
+      "sha256": "6ff0bc5d1388627c646a81d5d435b120f709c7b51220d09e85d81aad798e7ff6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.308a.1.balance-sheet-items-at-closing-rate-equity-at-historical-rate",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sind, mit Ausnahme des Eigenkapitals, das zum historischen Kurs in Euro umzurechnen ist, zum Devisenkassamittelkurs am Abschlussstichtag in Euro umzurechnen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Currency.rule_308a_1",
+            "GermanLegalLean.HGB.GroupConsolidation.Line.conv",
+            "GermanLegalLean.HGB.GroupConsolidation.Currency.activeEuro",
+            "GermanLegalLean.HGB.GroupConsolidation.Currency.passiveEuro",
+            "GermanLegalLean.HGB.GroupConsolidation.Currency.diff"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.currency_translation_uses_closing_historical_and_average_rates_and_releases_the_difference_on_disposal"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-308a-full",
+            "hgb-group-consolidation-308a-equity-at-the-closing-rate",
+            "hgb-group-consolidation-308a-asset-at-the-historical-rate",
+            "hgb-group-consolidation-308a-result-at-the-closing-rate",
+            "hgb-group-consolidation-308a-difference-wrong",
+            "hgb-group-consolidation-308a-difference-not-in-equity",
+            "hgb-group-consolidation-308a-partial-disposal",
+            "hgb-group-consolidation-308a-complete-disposal",
+            "hgb-group-consolidation-308a-release-not-through-profit",
+            "hgb-group-consolidation-308a-release-too-low",
+            "hgb-group-consolidation-308a-other-version"
+          ],
+          "premises": [
+            "Beträge, Kurse und ausgewiesene Euro-Werte sind Eingaben (Kurse in Zehntausendstel Euro); die Umrechnung, die Umrechnungsdifferenz und der aufzulösende Betrag werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.308a.2.income-statement-items-at-the-average-rate",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Posten der Gewinn- und Verlustrechnung sind zum Durchschnittskurs in Euro umzurechnen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Currency.rule_308a_2",
+            "GermanLegalLean.HGB.GroupConsolidation.Line.conv",
+            "GermanLegalLean.HGB.GroupConsolidation.Currency.activeEuro",
+            "GermanLegalLean.HGB.GroupConsolidation.Currency.passiveEuro",
+            "GermanLegalLean.HGB.GroupConsolidation.Currency.diff"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.currency_translation_uses_closing_historical_and_average_rates_and_releases_the_difference_on_disposal"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-308a-full",
+            "hgb-group-consolidation-308a-equity-at-the-closing-rate",
+            "hgb-group-consolidation-308a-asset-at-the-historical-rate",
+            "hgb-group-consolidation-308a-result-at-the-closing-rate",
+            "hgb-group-consolidation-308a-difference-wrong",
+            "hgb-group-consolidation-308a-difference-not-in-equity",
+            "hgb-group-consolidation-308a-partial-disposal",
+            "hgb-group-consolidation-308a-complete-disposal",
+            "hgb-group-consolidation-308a-release-not-through-profit",
+            "hgb-group-consolidation-308a-release-too-low",
+            "hgb-group-consolidation-308a-other-version"
+          ],
+          "premises": [
+            "Beträge, Kurse und ausgewiesene Euro-Werte sind Eingaben (Kurse in Zehntausendstel Euro); die Umrechnung, die Umrechnungsdifferenz und der aufzulösende Betrag werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.308a.3.translation-difference-shown-in-group-equity",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Eine sich ergebende Umrechnungsdifferenz ist innerhalb des Konzerneigenkapitals nach den Rücklagen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Currency.rule_308a_3",
+            "GermanLegalLean.HGB.GroupConsolidation.Line.conv",
+            "GermanLegalLean.HGB.GroupConsolidation.Currency.activeEuro",
+            "GermanLegalLean.HGB.GroupConsolidation.Currency.passiveEuro",
+            "GermanLegalLean.HGB.GroupConsolidation.Currency.diff"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.currency_translation_uses_closing_historical_and_average_rates_and_releases_the_difference_on_disposal"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-308a-full",
+            "hgb-group-consolidation-308a-equity-at-the-closing-rate",
+            "hgb-group-consolidation-308a-asset-at-the-historical-rate",
+            "hgb-group-consolidation-308a-result-at-the-closing-rate",
+            "hgb-group-consolidation-308a-difference-wrong",
+            "hgb-group-consolidation-308a-difference-not-in-equity",
+            "hgb-group-consolidation-308a-partial-disposal",
+            "hgb-group-consolidation-308a-complete-disposal",
+            "hgb-group-consolidation-308a-release-not-through-profit",
+            "hgb-group-consolidation-308a-release-too-low",
+            "hgb-group-consolidation-308a-other-version"
+          ],
+          "premises": [
+            "Beträge, Kurse und ausgewiesene Euro-Werte sind Eingaben (Kurse in Zehntausendstel Euro); die Umrechnung, die Umrechnungsdifferenz und der aufzulösende Betrag werden gerechnet."
+          ]
+        },
+        {
+          "id": "hgb.308a.4.difference-released-through-profit-on-disposal",
+          "absatz": null,
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Bei teilweisem oder vollständigem Ausscheiden des Tochterunternehmens ist der Posten in entsprechender Höhe erfolgswirksam aufzulösen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Currency.rule_308a_4",
+            "GermanLegalLean.HGB.GroupConsolidation.Line.conv",
+            "GermanLegalLean.HGB.GroupConsolidation.Currency.activeEuro",
+            "GermanLegalLean.HGB.GroupConsolidation.Currency.passiveEuro",
+            "GermanLegalLean.HGB.GroupConsolidation.Currency.diff"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.currency_translation_uses_closing_historical_and_average_rates_and_releases_the_difference_on_disposal"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-308a-full",
+            "hgb-group-consolidation-308a-equity-at-the-closing-rate",
+            "hgb-group-consolidation-308a-asset-at-the-historical-rate",
+            "hgb-group-consolidation-308a-result-at-the-closing-rate",
+            "hgb-group-consolidation-308a-difference-wrong",
+            "hgb-group-consolidation-308a-difference-not-in-equity",
+            "hgb-group-consolidation-308a-partial-disposal",
+            "hgb-group-consolidation-308a-complete-disposal",
+            "hgb-group-consolidation-308a-release-not-through-profit",
+            "hgb-group-consolidation-308a-release-too-low",
+            "hgb-group-consolidation-308a-other-version"
+          ],
+          "premises": [
+            "Beträge, Kurse und ausgewiesene Euro-Werte sind Eingaben (Kurse in Zehntausendstel Euro); die Umrechnung, die Umrechnungsdifferenz und der aufzulösende Betrag werden gerechnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "309",
+      "xmlDocumentId": "BJNR002190897BJNE010403360",
+      "sha256": "7bcd3ef6db9a24f935d0b070f57524065c031d0f27695ec5b724142fb30f9236",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.309.1.1.goodwill-amortised-by-the-rules-of-the-first-section",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Abschreibung eines nach § 301 Abs. 3 auszuweisenden Geschäfts- oder Firmenwertes bestimmt sich nach den Vorschriften des Ersten Abschnitts",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Diff.rule_309_1_1",
+            "GermanLegalLean.HGB.GroupConsolidation.Diff.years"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.goodwill_is_amortised_over_its_life_or_ten_years_and_a_negative_difference_released_within_its_amount"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-309-full",
+            "hgb-group-consolidation-309-useful-life-not-estimable",
+            "hgb-group-consolidation-309-ten-years-not-applied",
+            "hgb-group-consolidation-309-zero-useful-life",
+            "hgb-group-consolidation-309-amortisation-wrong",
+            "hgb-group-consolidation-309-no-goodwill",
+            "hgb-group-consolidation-309-release-not-in-line-with-the-principles",
+            "hgb-group-consolidation-309-release-unknown",
+            "hgb-group-consolidation-309-release-exceeds-the-difference",
+            "hgb-group-consolidation-309-release-not-through-profit",
+            "hgb-group-consolidation-309-release-in-full",
+            "hgb-group-consolidation-309-no-negative-difference",
+            "hgb-group-consolidation-309-other-version"
+          ],
+          "premises": [
+            "Geschäftswert, Nutzungsdauer, Abschreibung, passiver Unterschiedsbetrag und Auflösungsbetrag sind Eingaben; die planmäßige Abschreibung wird gerechnet; die Übereinstimmung der Auflösung mit den Grundsätzen ist ein Beleg, ein unbekannter Beleg begründet sie nicht."
+          ]
+        },
+        {
+          "id": "hgb.309.2.1.negative-difference-may-be-released-through-profit",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein nach § 301 Absatz 3 auf der Passivseite auszuweisender Unterschiedsbetrag kann ergebniswirksam aufgelöst werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Diff.rule_309_2_1",
+            "GermanLegalLean.HGB.GroupConsolidation.Diff.years"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.goodwill_is_amortised_over_its_life_or_ten_years_and_a_negative_difference_released_within_its_amount"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-309-full",
+            "hgb-group-consolidation-309-useful-life-not-estimable",
+            "hgb-group-consolidation-309-ten-years-not-applied",
+            "hgb-group-consolidation-309-zero-useful-life",
+            "hgb-group-consolidation-309-amortisation-wrong",
+            "hgb-group-consolidation-309-no-goodwill",
+            "hgb-group-consolidation-309-release-not-in-line-with-the-principles",
+            "hgb-group-consolidation-309-release-unknown",
+            "hgb-group-consolidation-309-release-exceeds-the-difference",
+            "hgb-group-consolidation-309-release-not-through-profit",
+            "hgb-group-consolidation-309-release-in-full",
+            "hgb-group-consolidation-309-no-negative-difference",
+            "hgb-group-consolidation-309-other-version"
+          ],
+          "premises": [
+            "Geschäftswert, Nutzungsdauer, Abschreibung, passiver Unterschiedsbetrag und Auflösungsbetrag sind Eingaben; die planmäßige Abschreibung wird gerechnet; die Übereinstimmung der Auflösung mit den Grundsätzen ist ein Beleg, ein unbekannter Beleg begründet sie nicht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "310",
+      "xmlDocumentId": "BJNR002190897BJNE010502360",
+      "sha256": "773702935cf374030a476717c92d846d9e25f5b95eb5f507f14b327ba0f7ddba",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.310.1.1.jointly-run-undertaking-included-in-proportion-to-capital",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so darf das andere Unternehmen in den Konzernabschluß entsprechend den Anteilen am Kapital einbezogen werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Joint.rule_310_1_1",
+            "GermanLegalLean.HGB.GroupConsolidation.requiredRefs"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.proportionate_consolidation_needs_joint_management_the_capital_share_and_the_listed_rules"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-310-full",
+            "hgb-group-consolidation-310-not-jointly-run",
+            "hgb-group-consolidation-310-jointly-run-unknown",
+            "hgb-group-consolidation-310-no-outside-partner",
+            "hgb-group-consolidation-310-share-wrong",
+            "hgb-group-consolidation-310-not-included",
+            "hgb-group-consolidation-310-rule-missing",
+            "hgb-group-consolidation-310-paragraph-308a-missing",
+            "hgb-group-consolidation-310-additional-paragraph-307-listed",
+            "hgb-group-consolidation-310-other-version"
+          ],
+          "premises": [
+            "Das gemeinsame Führen ist ein Beleg; Zahl der Mitgesellschafter, Kapitalanteil, Gesamt- und einbezogene Posten sind Eingaben, der einbezogene Anteil wird gerechnet; die angewandten Vorschriften sind Eingabe."
+          ]
+        },
+        {
+          "id": "hgb.310.2.1.listed-rules-apply-alike",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf die anteilmäßige Konsolidierung sind die §§ 297 bis 301, §§ 303 bis 306, 308, 308a, 309 entsprechend anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.GroupConsolidation.Joint.rule_310_2_1",
+            "GermanLegalLean.HGB.GroupConsolidation.requiredRefs"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.GroupConsolidation.Examples.proportionate_consolidation_needs_joint_management_the_capital_share_and_the_listed_rules"
+          ],
+          "caseIds": [
+            "hgb-group-consolidation-310-full",
+            "hgb-group-consolidation-310-not-jointly-run",
+            "hgb-group-consolidation-310-jointly-run-unknown",
+            "hgb-group-consolidation-310-no-outside-partner",
+            "hgb-group-consolidation-310-share-wrong",
+            "hgb-group-consolidation-310-not-included",
+            "hgb-group-consolidation-310-rule-missing",
+            "hgb-group-consolidation-310-paragraph-308a-missing",
+            "hgb-group-consolidation-310-additional-paragraph-307-listed",
+            "hgb-group-consolidation-310-other-version"
+          ],
+          "premises": [
+            "Das gemeinsame Führen ist ein Beleg; Zahl der Mitgesellschafter, Kapitalanteil, Gesamt- und einbezogene Posten sind Eingaben, der einbezogene Anteil wird gerechnet; die angewandten Vorschriften sind Eingabe."
+          ]
+        }
+      ]
+    }
+  ]
+}
