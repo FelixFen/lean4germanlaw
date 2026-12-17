@@ -246,6 +246,7 @@ import GermanLegalLean.Statutes.HGB.LimitedPartnership
 import GermanLegalLean.Statutes.HGB.GeneralPartnershipRules
 import GermanLegalLean.Statutes.HGB.PartnershipDissolution
 import GermanLegalLean.Statutes.HGB.CorporateAccountsScope
+import GermanLegalLean.Statutes.HGB.CreditInstitutions
 import GermanLegalLean.Statutes.HGB.BalanceSheetLayout
 import GermanLegalLean.Statutes.HGB.IncomeStatementLayout
 import GermanLegalLean.Statutes.HGB.NotesDisclosures
@@ -302,6 +303,7 @@ def packages : List BGB.Package :=
    BalanceSheetLayout.package,
    IncomeStatementLayout.package,
    NotesDisclosures.package,
-   SustainabilityAndGroupScope.package]
+   SustainabilityAndGroupScope.package,
+   CreditInstitutions.package]
 
 end GermanLegalLean.HGB
