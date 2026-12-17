@@ -223,6 +223,7 @@ import GermanLegalLean.Statutes.HGB.MaritimeProcedure
 import GermanLegalLean.Statutes.HGB.MaritimeLiabilityLimitation
 import GermanLegalLean.Statutes.HGB.ShipCreditors
 import GermanLegalLean.Statutes.HGB.AccountingBodies
+import GermanLegalLean.Statutes.HGB.AccountingSanctions
 import GermanLegalLean.Statutes.HGB.ShipChartering
 import GermanLegalLean.Statutes.HGB.GeneralAverage
 import GermanLegalLean.Statutes.HGB.Salvage
@@ -302,6 +303,7 @@ def packages : List BGB.Package :=
    BalanceSheetLayout.package,
    IncomeStatementLayout.package,
    NotesDisclosures.package,
-   SustainabilityAndGroupScope.package]
+   SustainabilityAndGroupScope.package,
+   AccountingSanctions.package]
 
 end GermanLegalLean.HGB
