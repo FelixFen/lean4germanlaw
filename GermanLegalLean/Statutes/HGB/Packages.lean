@@ -138,6 +138,7 @@ import GermanLegalLean.Statutes.HGB.SilentPartnershipInsolvencyCases
 import GermanLegalLean.Statutes.HGB.SelfHelpSaleCases
 import GermanLegalLean.Statutes.HGB.BuyerDefaultCivilRemediesCases
 import GermanLegalLean.Statutes.HGB.SpecificationPurchaseCases
+import GermanLegalLean.Statutes.HGB.StatutoryAudit
 import GermanLegalLean.Statutes.HGB.FixedCommercialSaleCases
 import GermanLegalLean.Statutes.HGB.DefectNoticeCases
 import GermanLegalLean.Statutes.HGB.RejectedGoodsCareCases
@@ -302,6 +303,7 @@ def packages : List BGB.Package :=
    BalanceSheetLayout.package,
    IncomeStatementLayout.package,
    NotesDisclosures.package,
-   SustainabilityAndGroupScope.package]
+   SustainabilityAndGroupScope.package,
+   StatutoryAudit.package]
 
 end GermanLegalLean.HGB
